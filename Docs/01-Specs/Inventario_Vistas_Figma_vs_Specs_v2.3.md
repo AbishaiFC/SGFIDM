@@ -11,12 +11,13 @@
 |---|---:|---|
 | PWA/Wireframes | 102 vistas distintas (`Vista · …`) + sus variantes | Organizadas por Rol → Modo → Módulo → Vista → Variantes |
 | PWA/Prototype | 198 frames de alto nivel | 14 frames `ADM - Solo`, 113 `ADM - Con Empleados`, 11 `ADM - Con Sucursales`, 31 `ADM /`, 15 `EMP /`, 6 `EMP - Cajero`, 4 `EMP - Almacenista`, 4 `EMP - Supervisor` |
-| Código implementado (desarrollo actual) | 30 páginas de feature | Ver §4 |
+| Código implementado (desarrollo actual) | 71 rutas hoja en 12 módulos | Ver §4 (actualizado tras Fase 7) |
 | Specs v2.3 | ~140 IDs de pantalla/drawer/modal | Catálogo por módulos §3 a §13 |
 
-**Conclusión:** de los 14 frames prototipados para `ADM - Solo`, 12 están implementados y 2
-quedan pendientes (uno por revisión de canon). El resto del prototipo corresponde a otros
-modos/roles y debe planearse después de cerrar el alcance Solo.
+**Conclusión (actualizada 2026-11-30):** los 14 frames prototipados para `ADM - Solo`
+están implementados, incluidas la variante de dashboard vacío (`/dashboard?estado=vacio`)
+y la revisión de canon de Configuración. El resto del prototipo corresponde a otros
+modos/roles y se planificó en `ROADMAP_Desarrollo_Vistas_Pendientes.md` (Fases 1–7).
 
 ---
 
@@ -53,7 +54,7 @@ Estructura jerárquica: `Rol · …` → `Modo · …` → `Módulo · …` → 
 | 1 | Dashboard - primeros pasos · 0 pasos | INICIO-02 | ✅ Implementado |
 | 2 | Dashboard - primeros pasos · 0 pasos (Proto) | INICIO-02 | ✅ Implementado (variante) |
 | 3 | Dashboard - operativo | INICIO-03 | ✅ Implementado (tarjeta de caja abierta/cerrada) |
-| 4 | Dashboard - operativo · estado vacío | INICIO-03 | ⚠️ Pendiente (variante vacía) |
+| 4 | Dashboard - operativo · estado vacío | INICIO-03 | ✅ Implementado (`/dashboard?estado=vacio`) |
 | 5 | Actividad reciente | INICIO-06 | ✅ Implementado (drawer) |
 | 6 | Terminal de venta | POS-01 | ✅ Implementado |
 | 7 | Caja | CAJ-01 / CAJ-03 | ✅ Implementado |
@@ -63,7 +64,7 @@ Estructura jerárquica: `Rol · …` → `Modo · …` → `Módulo · …` → 
 | 11 | Registrar gasto | FIN-08 | ✅ Implementado (drawer) |
 | 12 | Reportes | REP-01 | ✅ Implementado |
 | 13 | Existencias generales | INV-01 | ✅ Implementado |
-| 14 | Configuración | CONF-01 | ⚠️ Pantalla existente, pendiente de revisar contra el canon |
+| 14 | Configuración | CONF-01 | ✅ Implementado y contrastado con el canon (`1145:86760`) |
 
 ### 3.2. Otros grupos (fuera del alcance Solo por ahora)
 
@@ -86,42 +87,45 @@ Métodos de pago, Configuración de seguridad.
 
 ---
 
-## 4. Estado del código (páginas implementadas en `develop`)
+## 4. Estado del código (actualizado tras Fase 7)
 
-| Módulo | Páginas / rutas | ID Specs |
+| Módulo | Rutas implementadas | ID Specs |
 |---|---|---|
-| Auth | login, register, verify-email, recover-account, recovery-sent, reset-password, password-reset-success, terminal-bloqueada, sesion-revocada, caja-pendiente, 7 flujos empleado | AUTH-01..12, AUTH-14, AUTH-16, AUTH-17 |
-| Inicio | bienvenida-configuración, primeros-pasos, dashboard, mi-perfil, configuración, select-branch | INICIO-01/02/03/06, AUTH-06, CONF-01 (parcial) |
-| POS | pos-terminal | POS-01 |
-| Caja | caja, abrir-caja, cerrar-caja | CAJ-01/02/03 |
-| Productos | registrar-producto | PROD-02 |
-| Finanzas | registrar-gasto | FIN-08 |
-| Reportes | reportes | REP-01 |
-| Inventario | inventario | INV-01 |
+| Auth | 16 rutas `/auth/*` (login, register, verificación, recuperación, 7 flujos de empleado, caja pendiente, terminal bloqueada, sesión revocada) | AUTH-01..12, AUTH-14, AUTH-16, AUTH-17 |
+| Inicio | `/inicio/configurar`, `/inicio/primeros-pasos` | INICIO-01/02 |
+| Dashboard | `/dashboard`, 8 rutas `/dashboard/configuracion/*`, `/dashboard/select-branch` (con guard de modo) | INICIO-03/06, CONF-01..07/11, AUTH-06, NOT-03 |
+| POS | `/pos`, `/pos/historial`, `/pos/ventas/:folio` + modales POS-02..04 | POS-01..10 |
+| Caja | `/caja`, `/caja/abrir`, `/caja/cerrar`, `/caja/sesiones/:codigo` | CAJ-01..03, CAJ-05/06/08 |
+| Productos | `/productos`, registrar, categorias, nueva, `:codigo`, `:codigo/editar` | PROD-01..06 |
+| Finanzas | `/finanzas` + gastos, ingresos, categorías, movimientos, detalle, análisis | FIN-01..10 |
+| Reportes | `/reportes` + ventas, inventario, caja, caja/:codigo, finanzas, exportaciones | REP-01..07, CAJ-06 |
+| Inventario | `/inventario`, alertas, movimientos, registrar (`?tipo=ajuste|transferencia`), `:codigo` | INV-01..08 |
+| Empleados | `/empleados`, registrar, roles, `:codigo` | EMP-01..12 |
+| Sucursales | `/sucursales`, registrar, `:id` | SUC-01..07 |
+| Notificaciones | `/notificaciones`, `:id`, preferencias en el hub | NOT-01..03 |
+
+Pendientes explícitos por falta de backend o de modo: INV-09..12, CONF-06/08/09.
 
 ---
 
 ## 5. Brechas (Specs v2.3 ↔ prototipo ↔ código)
 
-### 5.1. Prototipado en Solo pero no implementado
-- `Dashboard - operativo · estado vacío` (INICIO-03, variante).
-- `Configuración` (CONF-01): existe ruta/pantalla, pero sin validación de canon Figma.
+### 5.1. Prototipado en Solo — cerrado
+- `Dashboard - operativo · estado vacío` (INICIO-03): ✅ `/dashboard?estado=vacio`.
+- `Configuración` (CONF-01): ✅ validada contra `1145:86760`.
 
-### 5.2. Documentado y prototipado (Con Empleados) pero no implementado — candidatos a adaptación Solo
-- ~~FIN-01 Resumen financiero~~ ✅ (implementado en esta iteración), FIN-02 Ingresos, FIN-03 Gastos
-  (listado), FIN-04 Categorías
-  financieras, FIN-05 Movimientos, FIN-06 Análisis de rentabilidad, FIN-07 Registrar ingreso,
-  FIN-09 Detalle, FIN-10 Anular.
-- ~~PROD-01 Catálogo~~ ✅ (implementado en esta iteración), PROD-03 Detalle (5 pestañas), PROD-04
-  ~~PROD-03 Detalle (5 pestañas)~~ ✅, ~~PROD-05 Categorías~~ ✅, PROD-04 Editar, PROD-06 Archivar.
-- ~~POS-02 Procesar pago~~ ✅, ~~POS-03 Venta registrada~~ ✅, ~~POS-04 Comprobante~~ ✅,
-  POS-05..11 (historial, detalle, cancelación, devoluciones, reembolso, pendientes).
-- ~~INV-02 Detalle~~ ✅, ~~INV-03 Registrar movimiento~~ ✅, ~~INV-04 Historial~~ ✅,
-  ~~INV-08 Alertas de stock~~ ✅, INV-05..07 y INV-09..12 (ajustes, transferencias).
-- ~~REP-02 Ventas~~ ✅, ~~REP-03 Inventario~~ ✅, ~~REP-04 Caja~~ ✅, ~~REP-05 Finanzas~~ ✅,
-  ~~REP-06 Exportaciones~~ ✅, ~~REP-07 Exportar (modal)~~ ✅.
-- CONF-02..09 (negocio, métodos de pago, seguridad, auditoría, sesiones, cambio de modo).
-- NOT-01..03 (centro de notificaciones, detalle, preferencias).
+### 5.2. Antes pendiente de otros modos — implementado sobre mocks (Fases 1–6)
+- FIN-01..10 ✅ (resumen, ingresos, gastos, categorías, movimientos, análisis, detalle,
+  anulación).
+- PROD-01..06 ✅ (catálogo, registro, detalle, edición, categorías, archivado).
+- POS-01..10 ✅ (terminal, pago, confirmación, comprobante, historial, detalle,
+  cancelación, devoluciones, reembolsos y pendientes).
+- INV-01..08 ✅ (existencias, detalle, movimientos, historial, ajustes, transferencias,
+  alertas). INV-09..12 siguen pendientes (existencias por sucursal, requiere backend).
+- REP-01..07 ✅ (centro, ventas, inventario, caja, finanzas, exportaciones y descarga CSV/XLS).
+- CONF-01..07/11 ✅; CONF-06/08/09 siguen pendientes por depender de otros modos.
+- NOT-01..03 ✅ (centro, detalle y preferencias).
+- EMP-01..12 y SUC-01..07 ✅ sobre mocks; visibles solo en sus modos respectivos.
 
 ### 5.3. Documentado sin frame explícito en Wireframes (validar)
 AUTH-13 (selección de sucursal como paso), AUTH-14 (recuperación de caja), AUTH-15 (PIN como
@@ -134,18 +138,20 @@ mantienen como funcionalidad disponible pero **no se muestran en la navegación 
 
 ---
 
-## 6. Orden de creación propuesto (Solo primero)
+## 6. Orden de creación (ejecutado)
 
-1. **CONF-01 Configuración (Solo)** — único frame Solo pendiente de revisión/canonización.
-2. **INICIO-03 · estado vacío** — variante pendiente del dashboard operativo.
-3. **FIN-01 Resumen financiero** — adaptar el prototipo `ADM - Con Empleados` al modo Solo.
-4. **PROD-01 Catálogo → PROD-03 Detalle → PROD-05 Categorías** — completar el ciclo de productos
-   (ya existe PROD-02).
-5. **POS-02 Procesar pago → POS-03 Venta registrada → POS-04 Comprobante** — cerrar el flujo de venta.
-6. **INV-02 Detalle → INV-03 Movimiento → INV-04 Historial → INV-08 Alertas** — profundizar inventario.
-7. **REP-02..05 + REP-06/07** — reportes específicos y exportación (REP-01 ya listo).
-8. **Solo después:** módulos exclusivos de otros modos (SUC, EMP, transferencias, auditoría,
-   vistas por rol, notificaciones).
+El orden propuesto se ejecutó y cerró en `ROADMAP_Desarrollo_Vistas_Pendientes.md`:
+
+1. ✅ **Fase 0** saneamiento de rutas y comentarios ToDo.
+2. ✅ **Fase 1** PROD-04/05a/06, FIN-03, CAJ-06/08, REP-07.
+3. ✅ **Fase 2** FIN-02/04/05/06/07/09/10.
+4. ✅ **Fase 3** INV-05/06/07 (`?tipo=ajuste|transferencia`).
+5. ✅ **Fase 4** POS-05/06 y POS-07..10.
+6. ✅ **Fase 5** CONF-03/04/05/07/11 y NOT-01/02/03.
+7. ✅ **Fase 6** EMP-01..12 y SUC-01..07 sobre mocks.
+8. ✅ **Fase 7** correcciones de auditoría (responsive, guard de modo y ToDos falsos).
+
+Solo quedan para el habilitador backend: INV-09..12 y CONF-06/08/09.
 
 > Regla de trabajo vigente: una vista/patrón por rama → build + tests → push → aprobación de
 > GitHub Actions → merge a `develop`. Para cada vista se reutiliza el componente de mayor orden

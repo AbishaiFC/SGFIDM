@@ -1,0 +1,1976 @@
+# SGFIDM — Especificación consolidada de los 12 módulos
+
+**Versión 1.0 · Documento de consolidación para identificación de pendientes**
+
+**Estado:** borrador funcional completo.
+
+---
+
+## §1. Alcance, convenciones y correcciones transversales
+
+### 1.1. Catálogo completo de módulos
+
+| Módulo | Nombre                               | Sección en este documento |
+| ------ | ------------------------------------ | ------------------------- |
+| 00     | Autenticación y acceso               | §2                        |
+| 01     | Inicio                               | §3                        |
+| 02     | Sucursales                           | §4                        |
+| 03     | Empleados y Usuarios                 | §5                        |
+| 04     | Productos                            | §6                        |
+| 05     | Inventario                           | §7                        |
+| 06     | Punto de venta (POS)                 | §8                        |
+| 07     | Caja                                 | §9                        |
+| 08     | Finanzas                             | §10                       |
+| 09     | Alertas y notificaciones             | §11                       |
+| 10     | Reportes y exportaciones             | §12                       |
+| 11     | Seguridad, auditoría y configuración | §13                       |
+
+### 1.2. Roles
+
+- **Propietario** = rol técnico **Administrador**. Permisos totales, no editable, no eliminable.
+- **Cajero**, **Almacenista**, **Supervisor** = predefinidos, editables en permisos, no eliminables.
+- **Roles personalizados** = creados por el Propietario, editables y eliminables si no tienen cuentas.
+
+### 1.3. Identificadores estables
+
+| Entidad                  | Identificador | Regla                                                                             |
+| ------------------------ | ------------- | --------------------------------------------------------------------------------- |
+| Sucursal                 | `SUC-XXX`     | Autogenerado, obligatorio, inmutable, secuencial por negocio.                     |
+| Empleado                 | `EMP-XXX`     | Autogenerado, obligatorio, inmutable, secuencial por negocio. Nunca se reutiliza. |
+| Producto                 | `PROD-XXX`    | Idem.                                                                             |
+| Categoría de producto    | `CAT-XXX`     | Idem.                                                                             |
+| Movimiento de inventario | `MOV-XXX`     | Idem.                                                                             |
+| Transferencia            | `TRF-XXX`     | Idem.                                                                             |
+| Venta                    | `VTA-XXX`     | Idem.                                                                             |
+| Devolución               | `DEV-XXX`     | Idem.                                                                             |
+| Sesión de caja           | `CAJ-XXX`     | Idem.                                                                             |
+| Movimiento de caja       | `MOVC-XXX`    | Idem.                                                                             |
+| Ingreso manual           | `ING-XXX`     | Idem.                                                                             |
+| Gasto                    | `GAS-XXX`     | Idem.                                                                             |
+| Categoría financiera     | `CATF-XXX`    | Idem.                                                                             |
+| Método de pago           | `MP-XXX`      | Idem.                                                                             |
+| Auditoría                | `AUD-XXX`     | Idem.                                                                             |
+| Notificación             | `NOT-XXX`     | Interno, no visible en listado.                                                   |
+| Exportación              | `EXP-XXX`     | Idem.                                                                             |
+
+**Regla general:** el nombre es dato de presentación; el código es el identificador real. En selectores, reportes, auditoría y comprobantes siempre se incluye el código.
+
+### 1.4. Tokens y sesiones
+
+| Token                                  | Uso                                   | Regla                                                                                          | Tiempo |
+| -------------------------------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------- | ------ |
+| Verificación de correo                 | Confirmar control del correo          | Un solo uso, expiración propia.                                                                |        |
+| Recuperación de contraseña             | Restablecer contraseña                | Un solo uso, expiración propia. Independiente del de verificación.                             |        |
+| Invitación de empleado                 | Aceptar invitación y crear contraseña | Un solo uso, expiración propia. Independiente de los demás.                                    |        |
+| OTP de login / vinculación de teléfono | Acceso sin contraseña o vinculación   | Un solo uso, expira en 5 minutos.                                                              |        |
+| Contraseña temporal                    | Primer acceso de empleado             | Expira en 7 días o al primer inicio de sesión, lo que ocurra primero. Se muestra una sola vez. |        |
+
+**Reglas comunes:**
+
+- Los enlaces de verificación, recuperación e invitación **no comparten tokens**.
+
+- Tras restablecer contraseña se invalidan enlaces anteriores y se revocan sesiones activas.
+
+- Mensajes de recuperación siempre genéricos.
+
+- **Una cuenta tiene una sola sesión activa.** Un segundo inicio de sesión revoca el anterior.
+
+- **Límite de 5 intentos fallidos** de login u OTP → bloqueo de 15 minutos, auditado.
+
+### 1.5. Sucursal activa y caja
+
+- Empleado con **1 sucursal asignada**: sucursal implícita.
+
+- Empleado con **2+ sucursales asignadas**: debe seleccionar **sucursal activa** al iniciar sesión (AUTH-13).
+
+- Empleado con **0 sucursales asignadas** en negocio multisucursal: puede consultar, pero no operar POS / Caja / Inventario.
+
+- **Una sola caja abierta por empleado**, en cualquier sucursal.
+
+- Cambio de sucursal activa permitido **solo sin caja abierta y sin operaciones en curso**.
+
+- Propietario: acceso a todas las sucursales; su selector es **filtro de consulta**, no contexto operativo.
+
+### 1.6. Modo del negocio — dos flags persistentes
+
+| `sucursalesMultiples` | `empleadosRegistrados` | Etiqueta visible |
+
+|---|---|---|
+
+| No | No | Independiente |
+
+| Sí | No | Con sucursales |
+
+| No | Sí | Con empleados |
+
+| Sí | Sí | Con sucursales y empleados |
+
+**Transiciones cerradas:**
+
+- Crear la **segunda sucursal** activa `sucursalesMultiples` y muestra toast.
+
+- Crear el **primer empleado** activa `empleadosRegistrados` y muestra toast.
+
+- Los flags **no se revierten automáticamente** al archivar. El cambio manual desde Configuración solo se permite si las condiciones lo admiten.
+
+- Con 2+ sucursales no se puede volver a "Independiente" sin archivar sucursales primero.
+
+### 1.7. Distinción ingreso comercial vs. flujo de efectivo
+
+Regla transversal que atraviesa POS, Caja, Finanzas y Reportes:
+
+- **Ingreso comercial**: venta confirmada. Afecta resultado (ingresos, CMV, utilidad).
+
+- **Flujo de efectivo**: movimiento de caja. Afecta efectivo físico.
+
+- Una venta con tarjeta genera **ingreso comercial** pero **no** flujo de efectivo.
+
+- Una venta en efectivo genera **ambos**.
+
+- **Nunca se suman** en indicadores ni reportes.
+
+---
+
+## §2. Módulo 00 — Autenticación y acceso
+
+### 2.1. Catálogo de pantallas
+
+| ID | Pantalla | Tipo | Propósito |
+
+|---|---|---|---|
+
+| AUTH-R01 | Creación de cuenta | Pantalla | Registro del Propietario/negocio. |
+
+| AUTH-R02 | Verificación de cuenta | Pantalla | Confirmar correo mediante enlace. |
+
+| AUTH-01 | Inicio de sesión | Pantalla | Acceso del Propietario por correo. Incluye enlace **"Soy Empleado"**. |
+
+| AUTH-02 | Recuperar cuenta | Pantalla | Solicitar recuperación por correo. |
+
+| AUTH-03 | Recuperación enviada | Pantalla | Confirmación genérica. |
+
+| AUTH-04 | Restablecer contraseña | Pantalla | Definir nueva contraseña desde enlace. |
+
+| AUTH-05 | Contraseña restablecida | Pantalla | Confirmación y acceso a login. |
+
+| AUTH-06 | Mi perfil | Pantalla | Datos del Propietario; para empleados, **teléfono vinculado**. |
+
+| AUTH-07 | Soy Empleado — Inicio de sesión | Pantalla | Login con código `EMP-XXX` + contraseña; derivación a OTP. |
+
+| AUTH-08 | Soy Empleado — Verificación por teléfono | Pantalla | Ingreso de OTP. |
+
+| AUTH-09 | Soy Empleado — Configuración de acceso | Pantalla | Primer acceso: vincular teléfono o crear contraseña. |
+
+| AUTH-10 | Soy Empleado — Vincular teléfono | Pantalla | Verificación de teléfono con OTP. |
+
+| AUTH-11 | Soy Empleado — Establecer contraseña | Pantalla | Definir contraseña personal. |
+
+| AUTH-12 | Soy Empleado — Aceptar invitación | Pantalla | Aceptar invitación por correo y establecer contraseña. |
+
+| AUTH-13 | Selección de sucursal activa | Pantalla / paso | Obligatorio para empleados con 2+ sucursales. |
+
+### 2.2. Decisiones cerradas clave
+
+- Login del Propietario: correo + contraseña.
+
+- Login del empleado: **siempre código `EMP-XXX` + contraseña o OTP**. El correo no es identificador de login.
+
+- Dos vías de creación de cuenta para empleado: **invitación por correo** y **credenciales en persona**. SMS de invitación pospuesto.
+
+- La contraseña temporal nunca sobrevive al primer inicio de sesión: se reemplaza por vinculación de teléfono o contraseña personal.
+
+- Recuperación sin teléfono vinculado **siempre requiere al administrador**.
+
+- El administrador puede reasignar el teléfono vinculado sin OTP, con advertencia y auditoría.
+
+- Teléfono compartido entre empleados: bloqueado en flujo autónomo; permitido solo por el administrador con auditoría.
+
+- El Propietario no usa "Soy Empleado".
+
+- Una sola sesión activa por empleado (revoca la anterior).
+
+- AUTH-13 se ejecuta tras el login si el empleado tiene 2+ sucursales.
+
+### 2.3. Dependencias con otros módulos
+
+| Módulo | Dependencia |
+
+|---|---|
+
+| 01 Inicio | Tras login, redirige al dashboard según estado (`pending_config`, `pending_first_sale`, `operational`). |
+
+| 03 Empleados | AUTH-07 a AUTH-13 son dependencia directa del módulo. |
+
+| 06 POS | Requiere sesión autenticada, sucursal activa y caja abierta. |
+
+| 07 Caja | Requiere sesión y sucursal activa. |
+
+| 11 Configuración | Los parámetros de seguridad (longitud, bloqueo, expiración) se aplican aquí. |
+
+### 2.4. Pendientes específicos del módulo
+
+- Formalizar en AUTH la **política de sesión única** (regla ya definida, falta el detalle de implementación).
+
+- Definir la **duración exacta de los tokens** (verificación, recuperación, invitación).
+
+- Definir la **política de complejidad de contraseña** (más allá del mínimo de 8).
+
+- Definir el **bloqueo de POS por inactividad** (afecta AUTH y POS).
+
+- Decidir si el empleado puede ver su **historial de accesos** desde AUTH-06.
+
+- Decidir si se implementa **biometría** en aplicación móvil (futuro).
+
+- Definir el comportamiento de **"recordar dispositivo"** en POS (futuro).
+
+- Definir la **política de desbloqueo** tras bloqueo por intentos fallidos (automático vs. manual del administrador).
+
+---
+
+## §3. Módulo 01 — Inicio
+
+### 3.1. Catálogo de pantallas
+
+| ID | Pantalla | Tipo | Experiencia |
+
+|---|---|---|---|
+
+| INICIO-01 | Bienvenida y configuración | Pantalla | Bienvenida (estado `pending_config`). |
+
+| INICIO-02 | Dashboard de primeros pasos | Pantalla | Bienvenida (estado `pending_first_sale`). |
+
+| INICIO-03 | Dashboard operativo | Pantalla | Habitual (estado `operational`). |
+
+| INICIO-04 | Dashboard operativo — variante multiusuario | Variante de INICIO-03 | Habitual (2+ sucursales). |
+
+| INICIO-05 | Selector de sucursal | Overlay | Habitual (Propietario). |
+
+| INICIO-06 | Actividad reciente | Panel expandible | Habitual. |
+
+### 3.2. Decisiones cerradas clave
+
+- **Dos experiencias**: bienvenida (INICIO-01/02) y habitual (INICIO-03/04/05/06).
+
+- **El dashboard nunca se muestra vacío**: o guía de primeros pasos, o resumen operativo.
+
+- INICIO-01 recoge nombre del negocio, moneda y modo declarado. **No crea entidades**.
+
+- La transición de bienvenida a habitual ocurre al registrar la **primera venta** (o al ocultar la guía).
+
+- El dashboard operativo prioriza **estado de caja** y **acción** sobre análisis.
+
+- Sin gráficos en el dashboard; los gráficos viven en Reportes y Finanzas.
+
+- El bloque "Requiere tu atención" se alimenta del motor de notificaciones (prioridad Alta).
+
+- El modo del negocio determina qué bloques aparecen (selector de sucursal, comparativa, etc.).
+
+### 3.3. Dependencias con otros módulos
+
+| Módulo | Dependencia |
+
+|---|---|
+
+| 00 AUTH | Recibe al usuario tras login y decide qué experiencia mostrar. |
+
+| 02 Sucursales | Si hay 2+ sucursales, INICIO-03 se enriquece con selector y comparativa. |
+
+| 03 Empleados | Si el modo es Con empleados o superior, aparece el bloque de actividad de empleados. |
+
+| 05 Inventario | Alimenta alertas de bajo stock y agotados. |
+
+| 06 POS | Alimenta ventas del día y transacciones. |
+
+| 07 Caja | Alimenta el estado de caja. |
+
+| 08 Finanzas | Alimenta ingresos vs. gastos y utilidad bruta. |
+
+| 09 Notificaciones | El bloque "Requiere tu atención" consume notificaciones de prioridad Alta. |
+
+### 3.4. Pendientes específicos del módulo
+
+- Decidir si el dashboard permite **personalización de indicadores** (widgets configurables).
+
+- Decidir si el dashboard permite **filtro de fecha** (hoy / semana / mes) en esta fase.
+
+- Definir la **vista de dashboard para empleados no administradores** (Cajero, Almacenista).
+
+- Decidir si se implementa un **tour interactivo** sobre la interfaz para el primer uso.
+
+- Definir el **tiempo de auto-cierre** de la celebración tras la primera venta.
+
+---
+
+## §4. Módulo 02 — Sucursales
+
+### 4.1. Catálogo de pantallas
+
+| ID | Pantalla | Tipo |
+
+|---|---|---|
+
+| SUC-01 | Sucursales — Listado | Pantalla |
+
+| SUC-02 | Sucursales — Registrar sucursal | Pantalla |
+
+| SUC-03 | Sucursales — Detalle | Pantalla con pestañas |
+
+| SUC-04 | Sucursales — Editar | Drawer / modal |
+
+| SUC-05 | Sucursales — Configuración | Pestaña dentro de SUC-03 |
+
+| SUC-06 | Sucursales — Archivar | Modal |
+
+| SUC-07 | Sucursales — Reactivar | Modal |
+
+### 4.2. Decisiones cerradas clave
+
+- Visibilidad con **2 o más** sucursales.
+
+- Identificación: **código único autogenerado** obligatorio e inmutable + **nombre opcional** editable, único entre activas si se define.
+
+- **Sin jerarquía**; **solo archivar** (sin eliminación).
+
+- Catálogo de productos **global**; inventario por sucursal.
+
+- Creación mínima: solo se confirma el código autogenerado.
+
+- Dirección **opcional y no bloqueante**.
+
+- Métodos de pago **heredados** de la configuración global y **personalizables por sucursal** (SUC-05).
+
+- Comprobante de venta simple **sin validez fiscal**. Dirección no obligatoria.
+
+- Al crear la 2.ª sucursal se activa `sucursalesMultiples`.
+
+### 4.3. Dependencias con otros módulos
+
+| Módulo | Dependencia |
+
+|---|---|
+
+| 01 Inicio | Con 2+ sucursales, el dashboard enriquece. |
+
+| 03 Empleados | Empleados se asignan a sucursales. |
+
+| 04 Productos | Catálogo global compartido por todas las sucursales. |
+
+| 05 Inventario | Existencias por sucursal. |
+
+| 06 POS | Sucursal activa determina comprobante y existencias. |
+
+| 07 Caja | Sesiones por sucursal. |
+
+| 08 Finanzas | Ingresos y gastos asociados a sucursal activa. |
+
+| 10 Reportes | Filtros por sucursal. |
+
+| 11 Configuración | La sucursal única se gestiona desde Configuración → Negocio. |
+
+### 4.4. Pendientes específicos del módulo
+
+- **Jerarquía de sucursales** (matriz / principal): no jerárquica en esta fase.
+
+- **Límite de sucursales por plan**: nota reservada.
+
+- **Datos fiscales por sucursal**: dependen del módulo fiscal.
+
+- **Horarios por sucursal**: informativos en esta fase.
+
+- **Precios personalizados por sucursal**: viven en SUC-05 pero su alcance completo depende de decisiones de Productos y POS.
+
+- **Transferencia inicial de inventario guiada**: iniciada desde SUC-03, flujo completo en Inventario.
+
+- **Asignación masiva de empleados a una sucursal**: iniciada desde SUC-03, flujo completo en Empleados.
+
+- Definir si la **dirección del negocio** y la de la sucursal única son siempre la misma o pueden divergir.
+
+---
+
+## §5. Módulo 03 — Empleados y Usuarios
+
+### 5.1. Catálogo de pantallas
+
+| ID | Pantalla | Tipo |
+
+|---|---|---|
+
+| EMP-01 | Empleados — Listado | Pantalla |
+
+| EMP-02 | Empleados — Registrar | Pantalla |
+
+| EMP-03 | Empleados — Detalle | Pantalla con pestañas |
+
+| EMP-04 | Empleados — Editar | Drawer |
+
+| EMP-05 | Empleados — Cuenta de acceso | Drawer |
+
+| EMP-06 | Empleados — Roles y permisos | Pantalla |
+
+| EMP-07 | Empleados — Detalle de rol | Drawer |
+
+| EMP-08 | Empleados — Archivar / Reactivar | Modal |
+
+| EMP-09 | Empleados — Modal de credenciales | Modal |
+
+### 5.2. Decisiones cerradas clave
+
+- Empleado identificado por `EMP-XXX`. **Nunca se reutiliza**.
+
+- **Nombre completo obligatorio**; **teléfono de contacto obligatorio**; **correo opcional** (obligatorio solo si se elige invitación por correo).
+
+- Empleado puede existir **sin cuenta**.
+
+- Empleado puede pertenecer a **múltiples sucursales**.
+
+- **Sucursal predeterminada** opcional implementada.
+
+- **Una caja abierta por empleado**; **una sesión activa por empleado**.
+
+- Reactivar empleado **no reactiva su cuenta** automáticamente.
+
+- Roles: Propietario no editable/eliminable; predefinidos editables en permisos, no eliminables; personalizados editables y eliminables si no tienen cuentas.
+
+- Visibilidad del módulo con **1+ empleados**.
+
+- `EMP-XXX` se conserva aunque cambien nombre, teléfono o correo.
+
+### 5.3. Dependencias con otros módulos
+
+| Módulo | Dependencia |
+
+|---|---|
+
+| 00 AUTH | AUTH-07 a AUTH-13; teléfono vinculado en AUTH-06. |
+
+| 02 Sucursales | Asignación de empleados a sucursales. |
+
+| 06 POS | Login del cajero, asociación de ventas a `EMP-XXX`. |
+
+| 07 Caja | Apertura, cierre y movimientos asociados a `EMP-XXX`. |
+
+| 05 Inventario | Movimientos y ajustes asociados a `EMP-XXX`. |
+
+| 10 Reportes | Filtros por empleado. |
+
+| 11 Configuración | Roles y permisos enlazados desde Configuración. |
+
+### 5.4. Pendientes específicos del módulo
+
+- **Invitación por SMS**: pospuesta.
+
+- **2FA obligatorio para roles sensibles**: pendiente.
+
+- **Delegación de administración de roles**: pendiente.
+
+- **Permisos granulares por acción específica**: pendiente.
+
+- **Historial de cambios de rol y permisos**: pendiente.
+
+- **Restricciones de horario de acceso por empleado**: pendiente.
+
+- **Rol u horario distinto por sucursal**: fuera de alcance en esta fase.
+
+- **Transferencia de propiedad / múltiples Propietarios**: pendiente.
+
+- **Límite de empleados por plan**: nota reservada.
+
+- **Múltiples teléfonos vinculados por empleado**: pendiente.
+
+- **Historial de accesos visible para el empleado**: pendiente.
+
+- Definir el comportamiento de **empleado con 0 sucursales** en módulos operativos (mensaje consistente en POS, Caja, Inventario).
+
+- Definir si un **empleado puede tener roles distintos en distintas sucursales** (fuera de alcance, pero debe quedar como decisión explícita).
+
+---
+
+## §6. Módulo 04 — Productos
+
+### 6.1. Catálogo de pantallas
+
+| ID | Pantalla | Tipo |
+
+|---|---|---|
+
+| PROD-01 | Productos — Catálogo | Pantalla |
+
+| PROD-02 | Productos — Registrar | Pantalla |
+
+| PROD-03 | Productos — Detalle (5 pestañas) | Pantalla |
+
+| PROD-04 | Productos — Editar | Drawer |
+
+| PROD-05 | Productos — Categorías | Pantalla |
+
+| PROD-06 | Productos — Archivar / Reactivar | Modal |
+
+### 6.2. Decisiones cerradas clave
+
+- Producto identificado por `PROD-XXX`; **nunca se reutiliza**.
+
+- **Nombre y precio de venta obligatorios**; costo, código de barras, categoría, descripción, imagen, unidad de medida y stock mínimo **opcionales**.
+
+- **Catálogo global**; **inventario por sucursal**. Un producto nuevo tiene stock 0 en todas las sucursales.
+
+- **No se elimina: se archiva.** Archivado reversible.
+
+- Cada cambio de **precio o costo** se registra en **historial inmutable** con fecha, usuario, campo, valor anterior y valor nuevo.
+
+- **Categorías opcionales**; no se crean por defecto; no se eliminan, se archivan; no se archivan con productos activos asignados.
+
+- La sección **Productos siempre está visible** (función base).
+
+- El **primer producto** completa el ítem correspondiente de INICIO-02.
+
+- **Precios por sucursal** se gestionan en **SUC-05**, no en el detalle del producto.
+
+- **Variantes** fuera de alcance: cada variante es un producto separado.
+
+- **Stock mínimo global por producto** (no por sucursal).
+
+- Si no hay costo, margen bruto y utilidad se marcan como **"Sin costo registrado"**.
+
+### 6.3. Dependencias con otros módulos
+
+| Módulo | Dependencia |
+
+|---|---|
+
+| 01 Inicio | Primer producto completa ítem del checklist. |
+
+| 02 Sucursales | Precios personalizados por sucursal (SUC-05). |
+
+| 05 Inventario | Existencias por sucursal y movimientos. |
+
+| 06 POS | Búsqueda, selección, congelamiento de precio en línea. |
+
+| 08 Finanzas | Costo alimenta CMV y utilidad. |
+
+| 09 Notificaciones | Productos sin costo generan notificación (prioridad Baja). |
+
+| 10 Reportes | Productos por código + nombre en reportes de ventas e inventario. |
+
+### 6.4. Pendientes específicos del módulo
+
+- **Importación masiva de productos** (CSV/Excel): pendiente.
+
+- **Variantes de producto** (talla, color, presentación): fuera de alcance.
+
+- **Kits / combos / productos compuestos**: fuera de alcance.
+
+- **Múltiples imágenes por producto**: pendiente.
+
+- **Códigos de barras múltiples por producto**: pendiente.
+
+- **Unidades de medida con fracciones** (venta por peso/volumen): pendiente.
+
+- **Atributos personalizados por producto**: pendiente.
+
+- **Etiquetas / tags libres**: pendiente.
+
+- **Productos con receta / insumos**: fuera de alcance.
+
+- **Historial de cambios de nombre** (no solo precio/costo): pendiente.
+
+- **Comparativa de márgenes entre productos**: pendiente (vive en reportes).
+
+- **Umbral de stock mínimo por sucursal**: fuera de alcance.
+
+- **Impuestos por producto**: fuera de alcance (depende de módulo fiscal).
+
+- **Límite de productos por plan**: nota reservada.
+
+- Definir el **alcance de la personalización de precios por sucursal** (¿todos los productos o solo algunos?).
+
+---
+
+## §7. Módulo 05 — Inventario
+
+### 7.1. Catálogo de pantallas
+
+| ID | Pantalla | Tipo |
+
+|---|---|---|
+
+| INV-01 | Inventario — Existencias generales | Pantalla |
+
+| INV-02 | Inventario — Detalle de existencias | Pantalla |
+
+| INV-03 | Inventario — Registrar movimiento | Pantalla |
+
+| INV-04 | Inventario — Historial de movimientos | Pantalla |
+
+| INV-05 | Inventario — Ajustes de existencias | Pantalla |
+
+| INV-06 | Inventario — Transferencias (listado) | Pantalla |
+
+| INV-07 | Inventario — Crear transferencia | Pantalla |
+
+| INV-08 | Inventario — Alertas de stock | Pantalla |
+
+| INV-09 | Inventario — Detalle de transferencia | Pantalla |
+
+| INV-10 | Inventario — Enviar transferencia | Modal |
+
+| INV-11 | Inventario — Recibir transferencia | Modal |
+
+| INV-12 | Inventario — Cancelar / Rechazar | Modal |
+
+### 7.2. Decisiones cerradas clave
+
+- **Las existencias nunca se editan directamente**; se modifican solo mediante movimientos inmutables.
+
+- **Todo ocurre en la sucursal activa** del usuario.
+
+- **Una caja abierta bloquea el cambio de sucursal activa**, pero no bloquea las operaciones de inventario.
+
+- **Salidas no pueden exceder existencias**; no se permiten negativos.
+
+- **Productos y sucursales archivados** no admiten movimientos ni transferencias.
+
+- **Transferencias**: origen y destino distintos y activos; stock de origen se deduce **al enviar**, no al crear; stock de destino se aumenta **al recibir**.
+
+- **Cancelar (Pendiente) no modifica stock**; **Rechazar (En tránsito) devuelve stock al origen**.
+
+- **Los ajustes registran la diferencia**, no el valor absoluto.
+
+- **La recepción con diferencias** genera ajustes automáticos con motivo "Conteo físico".
+
+- **Los movimientos automáticos** (venta, transferencia) no se registran manualmente.
+
+- **Las alertas se calculan por sucursal** y se consolidan en el catálogo y el dashboard.
+
+### 7.3. Dependencias con otros módulos
+
+| Módulo | Dependencia |
+
+|---|---|
+
+| 04 Productos | Catálogo global, existencias por sucursal. |
+
+| 06 POS | Cada venta genera salida automática. |
+
+| 07 Caja | Comparte sucursal activa; caja abierta bloquea cambio de sucursal. |
+
+| 08 Finanzas | CMV se calcula a partir de salidas y costos. |
+
+| 09 Notificaciones | Bajo stock, agotado, ajuste, transferencia pendiente, transferencia en tránsito. |
+
+| 10 Reportes | Reporte de inventario por sucursal y producto. |
+
+### 7.4. Pendientes específicos del módulo
+
+- **Edición de transferencias Pendientes** (ajustar cantidades): fuera de alcance.
+
+- **Recepción parcial de transferencias** (dejar abierta): fuera de alcance.
+
+- **Transferencias con múltiples orígenes o destinos**: fuera de alcance.
+
+- **Umbral de stock mínimo por sucursal**: fuera de alcance.
+
+- **Reorden automático / sugerencia de compra**: pendiente.
+
+- **Conteo cíclico programado**: pendiente.
+
+- **Historial de ajustes con aprobación (workflow)**: pendiente.
+
+- **Inventario por lote / fecha de vencimiento**: pendiente.
+
+- **Transferencias con costo de envío**: pendiente.
+
+- **Recepción con escaneo de código de barras**: pendiente.
+
+- **Integración con proveedores para reposición**: pendiente.
+
+- **Límite de movimientos por plan**: nota reservada.
+
+- Definir el **tratamiento de existencias de productos archivados** (¿congeladas? ¿reactivables? ¿se pueden transferir?).
+
+---
+
+## §8. Módulo 06 — Punto de venta (POS)
+
+### 8.1. Catálogo de pantallas
+
+| ID | Pantalla | Tipo |
+
+|---|---|---|
+
+| POS-01 | POS — Terminal de venta | Pantalla (modo terminal) |
+
+| POS-02 | POS — Procesar pago | Modal |
+
+| POS-03 | POS — Confirmación de venta | Modal |
+
+| POS-04 | POS — Comprobante de venta | Overlay |
+
+| POS-05 | POS — Historial de ventas | Pantalla |
+
+| POS-06 | POS — Detalle de venta | Drawer / pantalla |
+
+| POS-07 | POS — Cancelar venta | Modal |
+
+| POS-08 | POS — Devoluciones (listado) | Pantalla |
+
+| POS-09 | POS — Registrar devolución | Pantalla / drawer |
+
+| POS-10 | POS — Reembolso | Modal |
+
+### 8.2. Decisiones cerradas clave
+
+- **POS requiere caja abierta y sucursal activa**.
+
+- **Terminal única**: búsqueda, escáner, carrito, totales y pago en POS-01.
+
+- **Un solo método de pago por venta** y **un solo descuento global por venta** en esta fase.
+
+- **Precio y descuento se congelan** al confirmar la venta.
+
+- **Cada venta genera movimientos automáticos**: salida de inventario, ingreso a caja (si efectivo), ingreso financiero.
+
+- **Las ventas no se eliminan**: se cancelan o se devuelven.
+
+- **Cancelar y devolver son excluyentes**: venta cancelada no se devuelve; venta devuelta no se cancela.
+
+- **Comprobante opcional y no fiscal**, con leyenda obligatoria *"No válido como factura"*.
+
+- Comprobante incluye datos del emisor (negocio + sucursal + dirección/teléfono si existen).
+
+- **Sucursal emisora = sucursal activa**.
+
+- **Devolución reintegra al inventario por defecto**, con opción de no reintegrar por línea.
+
+- **Reembolso usa el método original por defecto**; Propietario/Supervisor puede cambiarlo con auditoría.
+
+- **Cancelación de venta de caja cerrada** requiere Propietario y genera ajuste de caja explícito.
+
+- **Una sesión por empleado**: el POS no permite doble sesión.
+
+### 8.3. Dependencias con otros módulos
+
+| Módulo | Dependencia |
+
+|---|---|
+
+| 02 Sucursales | Dirección de sucursal para comprobante. |
+
+| 03 Empleados | Login del cajero; `EMP-XXX` en cada venta. |
+
+| 04 Productos | Búsqueda, selección, precio congelado. |
+
+| 05 Inventario | Salidas automáticas; consulta de existencias. |
+
+| 07 Caja | Requiere caja abierta; ventas en efectivo generan ingreso. |
+
+| 08 Finanzas | Cada venta genera ingreso; cancelaciones y devoluciones generan reversos. |
+
+| 09 Notificaciones | Cancelación de venta y devolución registrada emiten eventos. |
+
+| 10 Reportes | Reporte de ventas. |
+
+| 11 Configuración | Métodos de pago activos, formato de comprobante. |
+
+### 8.4. Pendientes específicos del módulo
+
+- **Pago dividido (split payment)**: fuera de alcance.
+
+- **Descuentos por línea**: fuera de alcance.
+
+- **Impuestos por producto**: fuera de alcance.
+
+- **Comprobante fiscal**: fuera de alcance.
+
+- **Envío del comprobante por correo**: fuera de alcance.
+
+- **Comprobante de devolución imprimible**: pendiente.
+
+- **Folio por sucursal**: pendiente (para fase fiscal).
+
+- **Venta libre (monto manual sin producto)**: fuera de alcance.
+
+- **Integración con pasarela de pago (tarjeta)**: pendiente.
+
+- **Devolución parcial con reembolso dividido**: fuera de alcance.
+
+- **Reembolso a tarjeta mediante pasarela**: pendiente.
+
+- **Cliente registrado / historial de compras por cliente**: fuera de alcance (solo nombre libre).
+
+- **Impresión en formatos A4 configurables**: pendiente.
+
+- **Auto-cierre configurable de POS-03**: pendiente.
+
+- **Modo offline con sincronización**: fuera de alcance.
+
+- **Sesión compartida en POS con cambio rápido de cajero**: pendiente (depende de AUTH).
+
+- **Bloqueo de POS por inactividad**: pendiente (depende de AUTH).
+
+- **Restricción de visibilidad de ventas por empleado**: pendiente de decisión.
+
+- **Límite de ventas por plan**: nota reservada.
+
+- **Búsqueda de ventas por cliente**: pendiente (requiere cliente registrado).
+
+- Definir el **formato y tipo de impresora** del comprobante (térmica 58/80 mm vs. A4).
+
+- Definir si la **cancelación de venta de caja cerrada** requiere también aprobación de Supervisor.
+
+---
+
+## §9. Módulo 07 — Caja
+
+### 9.1. Catálogo de pantallas
+
+| ID | Pantalla | Tipo |
+
+|---|---|---|
+
+| CAJ-01 | Caja — Estado de cajas (hub) | Pantalla |
+
+| CAJ-02 | Caja — Apertura | Pantalla |
+
+| CAJ-03 | Caja — Sesión activa | Pantalla |
+
+| CAJ-04 | Caja — Registrar movimiento | Modal |
+
+| CAJ-05 | Caja — Cierre | Pantalla |
+
+| CAJ-06 | Caja — Resumen de cierre | Pantalla |
+
+| CAJ-07 | Caja — Historial de sesiones | Pantalla |
+
+| CAJ-08 | Caja — Detalle de sesión | Drawer / pantalla |
+
+### 9.2. Decisiones cerradas clave
+
+- **Una sola sesión de caja abierta por empleado**, en cualquier sucursal.
+
+- **Sesión asociada a un empleado y a una sucursal**.
+
+- **POS requiere caja abierta**; Caja no requiere POS.
+
+- **Fondo inicial lo ingresa el cajero al abrir**; default 0; sugerencia del último cierre si existe.
+
+- **Ventas en efectivo** generan entradas automáticas; **cancelaciones y devoluciones en efectivo** generan salidas automáticas; **ventas con tarjeta/transferencia** no afectan caja física.
+
+- **Movimientos manuales con motivo del catálogo**; "Otro" requiere nota.
+
+- **Movimientos inmutables**; corrección mediante movimiento contrario con referencia.
+
+- **El cierre calcula efectivo esperado, contado y diferencia**. Diferencia ≠ 0 requiere motivo.
+
+- **Sesión cerrada es inmutable**: no se reabre.
+
+- **Cierre por tercero requiere nota obligatoria** y queda en auditoría.
+
+- **Pagos a proveedores y gastos en efectivo** se registran en Finanzas, no en Caja (en esta fase).
+
+- **Fórmula oficial**: `Efectivo esperado = Fondo inicial + Ventas efectivo + Entradas manuales − Cancelaciones efectivo − Reembolsos efectivo − Salidas manuales`; `Diferencia = Contado − Esperado`.
+
+### 9.3. Dependencias con otros módulos
+
+| Módulo | Dependencia |
+
+|---|---|
+
+| 01 Inicio | Estado de caja en el dashboard. |
+
+| 03 Empleados | Una caja por empleado; una sesión por empleado. |
+
+| 05 Inventario | Comparte sucursal activa; caja abierta bloquea cambio de sucursal. |
+
+| 06 POS | Requiere caja abierta; ventas en efectivo generan entradas. |
+
+| 08 Finanzas | Gastos e ingresos en efectivo generan movimientos de caja (con caja abierta). |
+
+| 09 Notificaciones | Diferencia de caja y caja abierta por muchas horas emiten eventos. |
+
+| 10 Reportes | Reporte de caja. |
+
+| 11 Configuración | Cierre de sesión forzado se bloquea si hay caja abierta. |
+
+### 9.4. Pendientes específicos del módulo
+
+- **Registro de pagos a proveedores y gastos en efectivo desde Caja**: fuera de alcance; se registran en Finanzas.
+
+- **Vinculación automática entre movimientos de Caja y Finanzas**: pendiente.
+
+- **Reapertura de sesión cerrada**: no prevista.
+
+- **Edición o cancelación de movimientos manuales**: no prevista; se corrigen con movimiento contrario.
+
+- **Arqueo parcial** (conteo intermedio sin cerrar): pendiente.
+
+- **Sesiones con múltiples cajeros en la misma caja física**: fuera de alcance.
+
+- **Impresión de resumen de cierre**: pendiente.
+
+- **Envío de resumen de cierre por correo**: pendiente.
+
+- **Conciliación con extractos bancarios**: pendiente.
+
+- **Integración con básculas / lectores de billetes**: pendiente.
+
+- **Alertas automáticas al Propietario por diferencias recurrentes**: pendiente.
+
+- **Fondo inicial configurable por sucursal (política)**: pendiente.
+
+- **Límite de monto en caja antes de requerir depósito**: pendiente.
+
+- **Registro de horas de apertura/cierre programadas**: pendiente.
+
+- **Notificación push al Propietario cuando hay diferencia**: pendiente.
+
+- **Límite de sesiones por plan**: nota reservada.
+
+- Definir la **resolución manual de la notificación de diferencia de caja** (marcar diferencia como "revisada" para resolver la notificación).
+
+- Definir la **vinculación retroactiva de gastos "no vinculados"** a una caja abierta.
+
+---
+
+## §10. Módulo 08 — Finanzas
+
+### 10.1. Catálogo de pantallas
+
+| ID | Pantalla | Tipo |
+
+|---|---|---|
+
+| FIN-01 | Finanzas — Resumen financiero | Pantalla |
+
+| FIN-02 | Finanzas — Ingresos | Pantalla |
+
+| FIN-03 | Finanzas — Gastos | Pantalla |
+
+| FIN-04 | Finanzas — Categorías financieras | Pantalla |
+
+| FIN-05 | Finanzas — Movimientos financieros | Pantalla |
+
+| FIN-06 | Finanzas — Análisis de rentabilidad | Pantalla |
+
+| FIN-07 | Finanzas — Registrar ingreso manual | Drawer |
+
+| FIN-08 | Finanzas — Registrar gasto | Drawer |
+
+| FIN-09 | Finanzas — Detalle de gasto / ingreso | Drawer |
+
+| FIN-10 | Finanzas — Anular gasto / ingreso | Modal |
+
+### 10.2. Decisiones cerradas clave
+
+- **Distinción estricta entre ingreso comercial y flujo de efectivo.**
+
+- **Las ventas no se registran manualmente**; se generan desde el POS.
+
+- **Ingresos manuales son excepcionales** (ingresos extraordinarios).
+
+- **Gastos son manuales** y requieren concepto, monto, método y sucursal activa.
+
+- **Categoría opcional** en gastos e ingresos manuales.
+
+- **Categorías globales** divididas en ingresos y gastos; opcionales; no se crean por defecto.
+
+- **Categoría "Ventas" es implícita** y no editable.
+
+- **Gastos e ingresos son inmutables**: se anulan con motivo.
+
+- **Gastos e ingresos en efectivo con caja abierta** generan movimientos de caja automáticos.
+
+- **Gastos e ingresos en efectivo sin caja abierta** se registran con badge **"No vinculado"** (no bloquean).
+
+- **La anulación genera reverso de caja** solo si el movimiento original estaba vinculado.
+
+- **Utilidad bruta y neta se marcan "Estimada"** si hay productos sin costo.
+
+- **CMV se calcula con el costo congelado en la línea de venta**.
+
+- **Flujo de efectivo se calcula desde caja**, no desde ventas.
+
+### 10.3. Dependencias con otros módulos
+
+| Módulo | Dependencia |
+
+|---|---|
+
+| 01 Inicio | Indicadores de ingresos, gastos, utilidad bruta. |
+
+| 04 Productos | Costo de adquisición para CMV. |
+
+| 05 Inventario | Salidas por venta para CMV. |
+
+| 06 POS | Cada venta genera ingreso; cancelaciones y devoluciones generan reversos. |
+
+| 07 Caja | Gastos e ingresos en efectivo con caja abierta generan movimientos. |
+
+| 09 Notificaciones | Gastos en efectivo sin caja vinculada emiten evento. |
+
+| 10 Reportes | Reporte de finanzas. |
+
+### 10.4. Pendientes específicos del módulo
+
+- **Vinculación retroactiva de gastos "no vinculados"** a caja: pendiente de mejora.
+
+- **Cuentas por pagar / cuentas por cobrar**: fuera de alcance.
+
+- **Gastos recurrentes / programados**: pendiente.
+
+- **Presupuestos por categoría**: pendiente.
+
+- **Impuestos y retenciones**: fuera de alcance (depende de módulo fiscal).
+
+- **Multimoneda**: fuera de alcance.
+
+- **Conciliación bancaria**: pendiente.
+
+- **Adjuntar comprobantes (imagen/PDF) a gastos**: pendiente.
+
+- **Aprobación de gastos por rol (workflow)**: pendiente.
+
+- **Centro de costo por sucursal más allá del filtro**: pendiente.
+
+- **Proyecciones financieras**: pendiente.
+
+- **Comparación con periodos anteriores como gráfico**: pendiente (MVP solo tabla).
+
+- **Exportación de análisis de rentabilidad**: cubierto por REP-06.
+
+- **Notificaciones al Propietario por gastos anómalos**: pendiente.
+
+- **Límite de movimientos por plan**: nota reservada.
+
+- **Categorías por sucursal**: fuera de alcance (globales por negocio).
+
+- **Cierre contable mensual / anual**: pendiente.
+
+- **Integración con contabilidad externa**: pendiente.
+
+- Definir si **"gastos no vinculados"** deben bloquear el cierre de mes o solo advertir.
+
+---
+
+## §11. Módulo 09 — Alertas y notificaciones
+
+### 11.1. Catálogo de pantallas
+
+| ID | Pantalla | Tipo |
+
+|---|---|---|
+
+| NOT-01 | Notificaciones — Centro | Drawer global |
+
+| NOT-02 | Notificaciones — Detalle | Drawer |
+
+| NOT-03 | Notificaciones — Preferencias | Pantalla |
+
+**Componente global:** campana con badge en la barra superior.
+
+### 11.2. Decisiones cerradas clave
+
+- **Una notificación es un puntero, no la fuente de verdad.**
+
+- **Solo se notifica lo accionable.**
+
+- **La resolución es automática**, derivada del estado de la entidad de origen.
+
+- **El usuario solo puede leer o descartar**; no puede marcar como resuelta manualmente (con excepción pendiente para diferencias de caja).
+
+- **Notificaciones del mismo tipo + sucursal en 24h se agregan.** Las de prioridad Alta sobre entidades únicas no se agregan.
+
+- **Notificaciones descartadas se regeneran a los 7 días si persisten.**
+
+- **Prioridades Altas no se pueden desactivar.**
+
+- **Solo el Propietario configura preferencias.**
+
+- **Cada usuario ve solo notificaciones de sus sucursales asignadas.**
+
+- **Canal solo in-app en MVP.** Correo y push son futuros.
+
+- **Retención de 90 días** para resueltas y descartadas.
+
+- **No existe entrada "Notificaciones" en el menú principal.**
+
+- **El motor es transversal**: los módulos emiten eventos; el motor aplica catálogo, agregación, deduplicación y prioridad.
+
+### 11.3. Dependencias con otros módulos
+
+| Módulo | Dependencia |
+
+|---|---|
+
+| 01 Inicio | El dashboard consume notificaciones de prioridad Alta. |
+
+| 04 Productos | Productos sin costo emiten evento agregado. |
+
+| 05 Inventario | Bajo stock, agotado, ajuste, transferencia pendiente, en tránsito. |
+
+| 06 POS | Cancelación de venta, devolución registrada. |
+
+| 07 Caja | Diferencia de caja, caja abierta por muchas horas. |
+
+| 08 Finanzas | Gastos en efectivo sin caja vinculada. |
+
+| 02 Sucursales | Sucursal sin dirección (agregado). |
+
+| 03 Empleados | Invitación por expirar, contraseña temporal por expirar, empleado sin sucursales. |
+
+| 11 Configuración | Preferencias de notificaciones enlazadas desde Configuración. |
+
+### 11.4. Pendientes específicos del módulo
+
+- **Canal de correo electrónico**: futuro.
+
+- **Canal push (PWA / móvil)**: futuro.
+
+- **Resumen diario o semanal por correo**: futuro.
+
+- **Notificaciones por usuario** (cada empleado configura las suyas): futuro.
+
+- **Marcar diferencia de caja como "revisada"** para resolver la notificación: pendiente.
+
+- **Centro de notificaciones con búsqueda avanzada**: futuro.
+
+- **Notificaciones de actualizaciones del sistema**: futuro.
+
+- **Plantillas personalizables de notificación**: fuera de alcance.
+
+- **Notificaciones de cumpleaños / eventos de RH**: fuera de alcance.
+
+- **Integración con Slack / Teams / WhatsApp**: fuera de alcance.
+
+- **Historial exportable de notificaciones**: pendiente.
+
+- **Retención configurable**: pendiente.
+
+- **Supresión temporal ("no molestar")**: futuro.
+
+- **Reconocimiento de patrones (alertas inteligentes)**: fuera de alcance.
+
+- **Motor de reglas configurable por el usuario**: fuera de alcance.
+
+- **Límite de notificaciones por plan**: nota reservada.
+
+- **Notificaciones de éxito (positivas)**: fuera de alcance.
+
+- **Modo "solo críticas"**: futuro; MVP cubierto por filtro de prioridad.
+
+---
+
+## §12. Módulo 10 — Reportes y exportaciones
+
+### 12.1. Catálogo de pantallas
+
+| ID | Pantalla | Tipo |
+
+|---|---|---|
+
+| REP-01 | Reportes — Centro de reportes | Pantalla |
+
+| REP-02 | Reportes — Ventas | Pantalla |
+
+| REP-03 | Reportes — Inventario | Pantalla |
+
+| REP-04 | Reportes — Caja | Pantalla |
+
+| REP-05 | Reportes — Finanzas | Pantalla |
+
+| REP-06 | Reportes — Exportaciones (historial + configuración) | Pantalla |
+
+| REP-07 | Reportes — Exportar (modal) | Modal |
+
+### 12.2. Decisiones cerradas clave
+
+- **Los reportes son de solo consulta.**
+
+- **Todos comparten estructura**: filtros, encabezado contextual, indicadores, detalle, exportación.
+
+- **Encabezado contextual obligatorio**: periodo, sucursal(es), filtros, fecha y hora, usuario, moneda.
+
+- **La exportación es un modal (REP-07) invocable desde cualquier reporte.**
+
+- **REP-06 es historial + configuración**, no exportación en sí.
+
+- **Formatos MVP: CSV y Excel (XLSX).**
+
+- **Límite de 50,000 filas por exportación.**
+
+- **La exportación incluye el encabezado contextual** en las primeras filas.
+
+- **Los archivos exportados no se almacenan**; solo metadatos por 90 días.
+
+- **Se mantiene la distinción ingreso comercial vs. flujo de efectivo** en REP-05.
+
+- **Inventario por sucursal**, no consolidado (salvo filtro "Todas").
+
+- **Reporte de caja muestra diferencia por sesión**, no la suma.
+
+- **Los reportes de ventas no se presentan como documento fiscal.**
+
+- **Referenciación por código + nombre** en todos los reportes.
+
+### 12.3. Dependencias con otros módulos
+
+| Módulo | Dependencia |
+
+|---|---|
+
+| 05 Inventario | Datos de movimientos y existencias. |
+
+| 06 POS | Datos de ventas. |
+
+| 07 Caja | Datos de sesiones y movimientos. |
+
+| 08 Finanzas | Datos de ingresos, gastos, categorías, CMV. |
+
+| 09 Notificaciones | Reporte de auditoría incluido en CONF-05; enlaces desde notificaciones. |
+
+| 11 Configuración | Exportación de auditoría usa REP-07. |
+
+### 12.4. Pendientes específicos del módulo
+
+- **Exportación en PDF**: pendiente.
+
+- **Exportación programada por correo**: futuro.
+
+- **Reportes con gráficos avanzados**: pendiente.
+
+- **Reportes personalizados por el usuario (constructor)**: fuera de alcance.
+
+- **Comparación entre periodos con variación porcentual**: parcial.
+
+- **Exportación multi-hoja en Excel**: pendiente.
+
+- **Exportación en segundo plano con notificación**: pendiente.
+
+- **Programación de reportes recurrentes**: futuro.
+
+- **Reporte consolidado multi-sucursal de inventario**: pendiente de decisión.
+
+- **Reporte de márgenes por producto con gráficos**: pendiente.
+
+- **Reportes de tendencia por categoría**: pendiente.
+
+- **Reportes por rango horario**: pendiente.
+
+- **Filtros por etiquetas / clientes**: pendiente (requiere cliente registrado).
+
+- **Exportación con nombre de archivo configurable**: pendiente.
+
+- **Marca de agua en exportaciones**: pendiente.
+
+- **Firma digital de exportaciones**: fuera de alcance.
+
+- **Retención configurable de exportaciones**: pendiente.
+
+- **Límite de exportaciones por plan**: nota reservada.
+
+- Definir el **contenido exacto del reporte de auditoría** exportable.
+
+---
+
+## §13. Módulo 11 — Seguridad, auditoría y configuración
+
+### 13.1. Catálogo de pantallas
+
+| ID | Pantalla | Tipo |
+
+|---|---|---|
+
+| CONF-01 | Configuración — General (hub) | Pantalla |
+
+| CONF-02 | Configuración — Negocio | Pantalla |
+
+| CONF-03 | Configuración — Métodos de pago | Pantalla |
+
+| CONF-04 | Configuración — Seguridad | Pantalla |
+
+| CONF-05 | Auditoría — Historial de operaciones | Pantalla |
+
+| CONF-06 | Auditoría — Detalle de operación | Drawer / pantalla |
+
+| CONF-07 | Configuración — Sesiones activas | Pantalla / pestaña |
+
+| CONF-08 | Configuración — Método de pago (crear / editar) | Drawer |
+
+| CONF-09 | Configuración — Confirmar cambio de modo | Modal |
+
+### 13.2. Decisiones cerradas clave
+
+- **Configuración es un hub**: no duplica funcionalidad, la enlaza.
+
+- **La moneda es fija una vez que existen movimientos.**
+
+- **El modo de operación** (dos flags) se actualiza automáticamente al crear entidades; el cambio manual hacia abajo se bloquea.
+
+- **El método Efectivo no se puede archivar.**
+
+- **Los métodos de pago archivados se conservan en ventas históricas.**
+
+- **Los métodos de pago globales se pueden desactivar por sucursal** desde SUC-05.
+
+- **Los parámetros de seguridad tienen valores por defecto sensatos.**
+
+- **Cambiar seguridad no afecta retroactivamente** a sesiones ni contraseñas existentes.
+
+- **2FA está fuera de alcance** en el MVP.
+
+- **El Propietario puede cerrar cualquier sesión** de su negocio.
+
+- **El cierre de sesión no cierra la caja** (se bloquea si hay caja abierta).
+
+- **La auditoría es inmutable** y se conserva por 12 meses.
+
+- **Solo se auditan operaciones sensibles** (catálogo §13.3). Las ventas normales no se auditan.
+
+- **La auditoría es consultable, filtrable y exportable.**
+
+- **La configuración no elimina entidades**: archiva o desactiva.
+
+### 13.3. Catálogo de operaciones auditadas
+
+AUTH (login exitoso/fallido, bloqueo, desbloqueo, restablecimiento, regeneración, vinculación/desvinculación/reasignación de teléfono, cierre de sesión forzado), SUC (creación, edición, archivado, reactivación, cambio de configuración), EMP (creación, edición, archivado, reactivación, creación de cuenta, cambio de rol, reasignación de teléfono), Roles (creación, cambio de permisos, eliminación), PROD (creación, edición, archivado, reactivación, cambio de precio, cambio de costo), INV (movimiento manual, ajuste, creación/envío/recepción/cancelación de transferencia), POS (cancelación, devolución, cancelación de caja cerrada, cambio de método de reembolso), CAJ (apertura, cierre, cierre por tercero, movimiento manual, diferencia ≠ 0), FIN (creación de gasto/ingreso, anulación, categoría), REP (exportación), NOT (cambio de preferencias), CONF (cambio de configuración, seguridad, métodos de pago, modo).
+
+### 13.4. Dependencias con otros módulos
+
+| Módulo | Dependencia |
+
+|---|---|
+
+| Todos | La auditoría registra operaciones de todos los módulos. |
+
+| 00 AUTH | Los parámetros de seguridad se aplican aquí. |
+
+| 01 Inicio | Los cambios de configuración del negocio se reflejan aquí. |
+
+| 02 Sucursales | La sucursal única se gestiona desde Configuración → Negocio. |
+
+| 03 Empleados | Roles y permisos se enlazan desde Configuración. |
+
+| 04 Productos | Categorías se enlazan desde Configuración. |
+
+| 08 Finanzas | Categorías financieras se enlazan desde Configuración. |
+
+| 09 Notificaciones | Preferencias se enlazan desde Configuración. |
+
+### 13.5. Pendientes específicos del módulo
+
+- **2FA (autenticación de dos factores)**: futuro.
+
+- **Sesión única por empleado (formalización en AUTH)**: pendiente.
+
+- **Expiración de sesión por inactividad**: pendiente.
+
+- **Cierre automático de sesión inactiva**: pendiente.
+
+- **Historial de sesiones** (no solo activas): pendiente.
+
+- **Política de retención de auditoría configurable**: pendiente (MVP: 12 meses).
+
+- **Exportación de auditoría en PDF**: pendiente.
+
+- **Notificaciones al Propietario por operaciones sensibles**: pendiente.
+
+- **Delegación de `audit.view` a otros roles**: pendiente.
+
+- **Delegación de `config.manage` a otros roles**: pendiente.
+
+- **Múltiples monedas**: fuera de alcance.
+
+- **Impuestos y datos fiscales**: fuera de alcance.
+
+- **Configuración de comprobantes** (formato, logo, leyendas): pendiente.
+
+- **Configuración de impresora térmica**: pendiente.
+
+- **Idiomas de la interfaz**: pendiente.
+
+- **Modo oscuro**: pendiente.
+
+- **Marca blanca / personalización visual**: fuera de alcance.
+
+- **Backup y restauración manual**: pendiente.
+
+- **Exportación completa de datos del negocio**: pendiente.
+
+- **Eliminación de la cuenta del negocio**: pendiente.
+
+- **Límite de operaciones auditadas por plan**: nota reservada.
+
+- **Auditoría de lectura de datos sensibles**: fuera de alcance.
+
+- **Configuración de zona horaria por sucursal**: fuera de alcance.
+
+- Definir el **alcance exacto de la auditoría** (confirmar catálogo §13.3).
+
+---
+
+## §14. Decisiones transversales consolidadas
+
+Estas decisiones atraviesan varios módulos y deben respetarse en todos.
+
+| # | Decisión | Módulos afectados |
+
+|---|---|---|
+
+| T1 | Identificadores estables por entidad, autogenerados, inmutables, secuenciales por negocio | 02, 03, 04, 05, 06, 07, 08, 09, 10, 11 |
+
+| T2 | Referenciación por **código + nombre** en todos los reportes, historial y auditoría | Todos |
+
+| T3 | **No eliminación**: solo archivar o anular | 02, 03, 04, 05, 06, 07, 08, 09 |
+
+| T4 | **Inmutabilidad** de movimientos, ventas confirmadas, sesiones cerradas, auditoría | 05, 06, 07, 08, 11 |
+
+| T5 | **Una sola sesión activa** por empleado | 00, 03, 06, 07, 11 |
+
+| T6 | **Una sola caja abierta** por empleado | 03, 06, 07 |
+
+| T7 | **Sucursal activa** por sesión (implícita, seleccionada o bloqueada según número de sucursales) | 03, 05, 06, 07, 08, 10 |
+
+| T8 | **Sucursal predeterminada** opcional | 03, 00, 06 |
+
+| T9 | **Distinción ingreso comercial vs. flujo de efectivo** | 06, 07, 08, 10 |
+
+| T10 | **Catálogo global de productos, inventario por sucursal** | 02, 04, 05, 06 |
+
+| T11 | **Métodos de pago globales, heredables y personalizables por sucursal** | 02, 06, 07, 11 |
+
+| T12 | **Tokens independientes** por propósito (verificación, recuperación, invitación, OTP) | 00, 03 |
+
+| T13 | **Modo del negocio como dos flags persistentes** | 01, 02, 03, 11 |
+
+| T14 | **Visibilidad de secciones basada en datos**, no en intención | 01, 02, 03 |
+
+| T15 | **Notificaciones como punteros** con resolución automática | 09, todos los módulos emisores |
+
+| T16 | **Resolución manual de notificaciones** solo en excepciones explícitas (pendiente de definición) | 07, 09 |
+
+| T17 | **Comprobante de venta simple sin validez fiscal** con leyenda obligatoria | 02, 06, 11 |
+
+| T18 | **El dashboard nunca se muestra vacío** | 01 |
+
+| T19 | **Los reportes son de solo consulta** y nunca modifican datos | 10 |
+
+| T20 | **El encabezado contextual es obligatorio** en todo reporte | 10 |
+
+| T21 | **La auditoría se limita a operaciones sensibles** (catálogo cerrado) | 11 |
+
+| T22 | **Configuración es un hub**, no duplica funcionalidad | 11 |
+
+| T23 | **Valores por defecto sensatos** en seguridad y configuración | 00, 11 |
+
+| T24 | **Cambio hacia abajo del modo bloqueado** sin archivar entidades | 02, 03, 11 |
+
+| T25 | **Parámetros de seguridad no retroactivos** | 00, 11 |
+
+---
+
+## §15. Inventario global de pantallas
+
+### 15.1. Conteo por módulo
+
+| Módulo | Pantallas funcionales | Overlays / drawers / modales | Total de artefactos |
+
+|---|---|---|---|
+
+| 00 — Autenticación | 13 | 2 (paso AUTH-13, sección perfil) | 15 |
+
+| 01 — Inicio | 3 | 3 (variante, overlay, panel) | 6 |
+
+| 02 — Sucursales | 5 | 2 (drawer, modal) | 7 |
+
+| 03 — Empleados | 4 | 5 (drawers, modales) | 9 |
+
+| 04 — Productos | 4 | 2 (drawer, modal) | 6 |
+
+| 05 — Inventario | 9 | 3 (modales) | 12 |
+
+| 06 — POS | 6 | 4 (modales, overlays) | 10 |
+
+| 07 — Caja | 7 | 1 (modal) | 8 |
+
+| 08 — Finanzas | 6 | 4 (drawers, modales) | 10 |
+
+| 09 — Notificaciones | 2 | 1 (componente global) | 3 |
+
+| 10 — Reportes | 6 | 1 (modal) | 7 |
+
+| 11 — Configuración | 7 | 2 (drawer, modal) | 9 |
+
+| **Total** | **72** | **30** | **102** |
+
+**Nota:** las cifras son indicativas. En Figma, muchos drawers y modales serán **variantes de componentes** compartidos, no frames independientes. El número de frames a dibujar será considerablemente menor.
+
+### 15.2. Componentes globales reutilizables
+
+A definir en el sistema de diseño antes de dibujar pantallas:
+
+- Barra superior (con campana, selector de sucursal, perfil).
+
+- Navegación lateral.
+
+- Drawer y modal.
+
+- Tabla con filtros y paginación.
+
+- Encabezado contextual de reporte.
+
+- Selector de sucursal activa.
+
+- Tarjetas de indicadores.
+
+- Formularios con validación en línea.
+
+- Confirmaciones destructivas.
+
+- Badges de estado y prioridad.
+
+- Componentes de checkout (POS).
+
+- Componentes de caja (apertura, movimientos, cierre).
+
+---
+
+## §16. Registro consolidado de pendientes
+
+**Propósito:** identificar todos los pendientes abiertos al ver el sistema completo. **No se resuelven aquí.** Se organizan por categoría para facilitar su resolución posterior.
+
+### 16.1. Categoría A — Entidades faltantes en el modelo
+
+Estas entidades aparecen implícitamente en varios módulos pero **no tienen módulo propio**. Su ausencia genera deudas que atraviesan 3+ módulos.
+
+| # | Entidad faltante | Dónde aparece | Módulos afectados |
+
+|---|---|---|---|
+
+| A1 | **Cliente** | POS (nombre libre), Reportes (búsqueda por cliente), Finanzas (historial) | 06, 08, 10 |
+
+| A2 | **Proveedor** | Finanzas (pagos), Inventario (reposición), Reportes | 05, 08, 10 |
+
+| A3 | **Orden de compra** | Inventario (reposición), Finanzas (gastos) | 05, 08 |
+
+| A4 | **Cuenta por pagar / cobrar** | Finanzas | 08 |
+
+| A5 | **Impuesto / tasa** | Productos, POS, Finanzas, Reportes, Fiscal | 04, 06, 08, 10 |
+
+| A6 | **Comprobante fiscal** | Módulo futuro | 02, 04, 06, 08, 10, 11 |
+
+| A7 | **Datos fiscales del negocio y del cliente** | Módulo futuro | 02, 06, 11 |
+
+| A8 | **Plan / suscripción** | Límites en todos los módulos | Todos |
+
+| A9 | **Dispositivo recordado / sesión histórica** | AUTH, POS | 00, 06, 11 |
+
+| A10 | **Notificación enviada por correo / push** | Módulo futuro | 09 |
+
+### 16.2. Categoría B — Decisiones que bloquean Figma
+
+Estas decisiones deben cerrarse **antes** de empezar a dibujar pantallas, porque afectan la estructura visual de múltiples frames.
+
+| # | Decisión | Módulos afectados | Impacto |
+
+|---|---|---|---|
+
+| B1 | Formato y tipo de impresora del comprobante (térmica 58/80 mm vs. A4) | 06, 11 | Define el diseño de POS-04 y CONF |
+
+| B2 | Auto-cierre de POS-03 (tiempo, comportamiento) | 06 | Define el flujo post-venta |
+
+| B3 | Visibilidad de ventas por empleado en POS-05 | 06, 10 | Define el filtro por defecto y el alcance de datos |
+
+| B4 | Visibilidad de ventas por empleado en REP-02 | 06, 10 | Consistencia con B3 |
+
+| B5 | Si el dashboard permite filtro de fecha (hoy / semana / mes) | 01 | Define la barra superior del dashboard |
+
+| B6 | Si el dashboard permite personalización de widgets | 01 | Define si hay modo edición |
+
+| B7 | Vista de dashboard para empleados no administradores | 01, 03 | Define si hay un dashboard reducido |
+
+| B8 | Si el empleado puede ver su historial de accesos en AUTH-06 | 00, 03 | Define la sección de perfil |
+
+| B9 | Si el POS bloquea por inactividad y con qué tiempo | 00, 06, 11 | Define el comportamiento del terminal |
+
+| B10 | Si el POS permite "recordar dispositivo" | 00, 06, 11 | Afecta seguridad y UX |
+
+| B11 | Tiempo de auto-cierre de la celebración tras primera venta | 01 | Microinteracción |
+
+| B12 | Comportamiento visual de empleado con 0 sucursales en POS/Caja/Inventario | 03, 05, 06, 07 | Mensaje consistente |
+
+| B13 | Definir si el reporte de auditoría exportable incluye valores anteriores/nuevos | 11 | Define contenido del export |
+
+| B14 | Si la sucursal única se edita desde Configuración → Negocio o desde SUC-04 | 02, 11 | Define dónde vive la edición |
+
+| B15 | Si el "modo del negocio" se puede cambiar manualmente hacia arriba desde Configuración | 11 | Define el flujo de CONF-02 |
+
+### 16.3. Categoría C — Decisiones que bloquean implementación (pero no Figma)
+
+| # | Decisión | Módulos afectados |
+
+|---|---|---|
+
+| C1 | Política de complejidad de contraseña detallada | 00, 11 |
+
+| C2 | Duración exacta de los tokens (verificación, recuperación, invitación) | 00, 11 |
+
+| C3 | Comportamiento exacto de sesión única (qué pasa con la sesión anterior) | 00, 03, 06 |
+
+| C4 | Política de desbloqueo tras intentos fallidos (automático vs. manual) | 00, 11 |
+
+| C5 | Vinculación retroactiva de gastos "no vinculados" a caja | 07, 08 |
+
+| C6 | Resolución manual de notificación de diferencia de caja | 07, 09 |
+
+| C7 | Tratamiento de existencias de productos archivados | 04, 05, 06 |
+
+| C8 | Alcance exacto de la personalización de precios por sucursal | 02, 04, 06 |
+
+| C9 | Si la cancelación de venta de caja cerrada requiere también aprobación de Supervisor | 06, 07 |
+
+| C10 | Alcance de la auditoría (confirmar catálogo §13.3) | 11 |
+
+| C11 | Política de retención de auditoría (¿12 meses fijos o configurable?) | 11 |
+
+| C12 | Si los "gastos no vinculados" bloquean el cierre de mes | 08 |
+
+| C13 | Si el "modo del negocio" puede cambiar manualmente hacia arriba | 11 |
+
+| C14 | Consistencia de mensaje de "0 sucursales" en todos los módulos operativos | 03, 05, 06, 07 |
+
+| C15 | Si el inventario de productos archivados se puede transferir | 04, 05 |
+
+### 16.4. Categoría D — Pendientes post-MVP (documentados, no bloquean)
+
+| # | Pendiente | Módulos afectados |
+
+|---|---|---|
+
+| D1 | Comprobante fiscal (factura, CFDI, DTE) | 02, 04, 06, 08, 10, 11 |
+
+| D2 | Datos fiscales del negocio y del cliente | 02, 06, 11 |
+
+| D3 | Integración con autoridad tributaria | 06, 11 |
+
+| D4 | Impuestos por producto | 04, 06, 08 |
+
+| D5 | Multimoneda | Todos |
+
+| D6 | Jerarquía de sucursales | 02, 10 |
+
+| D7 | Límite de sucursales/empleados/productos/movimientos/notificaciones/exportaciones por plan | 02, 03, 04, 05, 09, 10 |
+
+| D8 | Invitación por SMS | 03 |
+
+| D9 | 2FA obligatorio | 00, 03, 11 |
+
+| D10 | Dispositivos recordados / biometría | 00, 06, 11 |
+
+| D11 | Expiración de sesión por inactividad | 00, 11 |
+
+| D12 | Delegación de administración de roles | 03 |
+
+| D13 | Permisos granulares por acción | 03 |
+
+| D14 | Historial de cambios de rol/permisos | 03 |
+
+| D15 | Restricciones de horario por empleado | 03 |
+
+| D16 | Rol u horario distinto por sucursal | 03 |
+
+| D17 | Transferencia de propiedad / múltiples Propietarios | 00, 03, 11 |
+
+| D18 | Variantes de producto | 04, 05, 06 |
+
+| D19 | Kits / combos / productos compuestos | 04, 06 |
+
+| D20 | Importación masiva de productos | 04 |
+
+| D21 | Múltiples imágenes por producto | 04 |
+
+| D22 | Códigos de barras múltiples | 04 |
+
+| D23 | Unidades de medida con fracciones | 04, 06 |
+
+| D24 | Atributos personalizados por producto | 04 |
+
+| D25 | Etiquetas / tags libres | 04, 10 |
+
+| D26 | Productos con receta / insumos | 04, 05 |
+
+| D27 | Umbral de stock mínimo por sucursal | 04, 05, 09 |
+
+| D28 | Reorden automático / sugerencia de compra | 05 |
+
+| D29 | Conteo cíclico programado | 05 |
+
+| D30 | Historial de ajustes con aprobación | 05 |
+
+| D31 | Inventario por lote / vencimiento | 05 |
+
+| D32 | Transferencias con costo de envío | 05 |
+
+| D33 | Recepción con escaneo de código de barras | 05 |
+
+| D34 | Integración con proveedores para reposición | 05 |
+
+| D35 | Edición de transferencias Pendientes | 05 |
+
+| D36 | Recepción parcial de transferencias | 05 |
+
+| D37 | Transferencias multi-origen / multi-destino | 05 |
+
+| D38 | Pago dividido (split payment) | 06 |
+
+| D39 | Descuentos por línea | 06 |
+
+| D40 | Envío del comprobante por correo | 06 |
+
+| D41 | Comprobante de devolución imprimible | 06 |
+
+| D42 | Folio por sucursal | 06 |
+
+| D43 | Venta libre (monto manual) | 06 |
+
+| D44 | Integración con pasarela de pago | 06, 08 |
+
+| D45 | Reembolso a tarjeta mediante pasarela | 06 |
+
+| D46 | Cliente registrado / historial de compras | 06, 08, 10 |
+
+| D47 | Impresión A4 configurable | 06, 11 |
+
+| D48 | Modo offline con sincronización | 06 |
+
+| D49 | Sesión compartida en POS con cambio rápido de cajero | 06 |
+
+| D50 | Reapertura de sesión cerrada | 07 |
+
+| D51 | Edición / cancelación de movimientos manuales | 07 |
+
+| D52 | Arqueo parcial | 07 |
+
+| D53 | Múltiples cajeros en la misma caja física | 07 |
+
+| D54 | Impresión / envío del resumen de cierre | 07 |
+
+| D55 | Conciliación con extractos bancarios | 07, 08 |
+
+| D56 | Integración con básculas / lectores de billetes | 07 |
+
+| D57 | Alertas automáticas por diferencias recurrentes | 07, 09 |
+
+| D58 | Fondo inicial configurable por sucursal | 07 |
+
+| D59 | Límite de monto en caja antes de depósito | 07 |
+
+| D60 | Notificación push al Propietario por diferencia | 07, 09 |
+
+| D61 | Cuentas por pagar / cobrar | 08 |
+
+| D62 | Gastos recurrentes / programados | 08 |
+
+| D63 | Presupuestos por categoría | 08 |
+
+| D64 | Adjuntar comprobantes a gastos | 08 |
+
+| D65 | Aprobación de gastos por rol | 08 |
+
+| D66 | Centro de costo por sucursal | 08 |
+
+| D67 | Proyecciones financieras | 08 |
+
+| D68 | Comparación visual entre periodos | 08, 10 |
+
+| D69 | Notificaciones al Propietario por gastos anómalos | 08, 09 |
+
+| D70 | Cierre contable mensual / anual | 08 |
+
+| D71 | Integración con contabilidad externa | 08 |
+
+| D72 | Canal de correo en notificaciones | 09 |
+
+| D73 | Canal push en notificaciones | 09 |
+
+| D74 | Resumen diario / semanal por correo | 09 |
+
+| D75 | Notificaciones por usuario (cada empleado configura las suyas) | 09 |
+
+| D76 | Centro de notificaciones con búsqueda avanzada | 09 |
+
+| D77 | Notificaciones de actualizaciones del sistema | 09 |
+
+| D78 | Plantillas personalizables de notificación | 09 |
+
+| D79 | Integración con Slack / Teams / WhatsApp | 09 |
+
+| D80 | Historial exportable de notificaciones | 09 |
+
+| D81 | Retención configurable de notificaciones | 09 |
+
+| D82 | Supresión temporal ("no molestar") | 09 |
+
+| D83 | Reconocimiento de patrones (alertas inteligentes) | 09 |
+
+| D84 | Motor de reglas configurable por el usuario | 09 |
+
+| D85 | Modo "solo críticas" | 09 |
+
+| D86 | Exportación en PDF | 10 |
+
+| D87 | Exportación programada por correo | 10 |
+
+| D88 | Reportes con gráficos avanzados | 10 |
+
+| D89 | Constructor de reportes por el usuario | 10 |
+
+| D90 | Exportación multi-hoja en Excel | 10 |
+
+| D91 | Exportación en segundo plano con notificación | 10 |
+
+| D92 | Reporte consolidado multi-sucursal de inventario | 10 |
+
+| D93 | Reporte de márgenes por producto con gráficos | 10 |
+
+| D94 | Reportes de tendencia por categoría | 10 |
+
+| D95 | Reportes por rango horario | 10 |
+
+| D96 | Filtros por etiquetas / clientes | 10 |
+
+| D97 | Nombre de archivo configurable | 10 |
+
+| D98 | Marca de agua en exportaciones | 10 |
+
+| D99 | Firma digital de exportaciones | 10 |
+
+| D100 | Retención configurable de exportaciones | 10 |
+
+| D101 | 2FA en Configuración | 11 |
+
+| D102 | Historial de sesiones (no solo activas) | 11 |
+
+| D103 | Exportación de auditoría en PDF | 11 |
+
+| D104 | Notificaciones al Propietario por operaciones sensibles | 09, 11 |
+
+| D105 | Delegación de `audit.view` | 11 |
+
+| D106 | Delegación de `config.manage` | 11 |
+
+| D107 | Configuración de comprobantes (formato, logo, leyendas) | 11 |
+
+| D108 | Configuración de impresora térmica | 11 |
+
+| D109 | Idiomas de la interfaz | Todos |
+
+| D110 | Modo oscuro | Todos |
+
+| D111 | Marca blanca / personalización visual | 11 |
+
+| D112 | Backup y restauración manual | 11 |
+
+| D113 | Exportación completa de datos del negocio | 11 |
+
+| D114 | Eliminación de la cuenta del negocio | 11 |
+
+| D115 | Auditoría de lectura de datos sensibles | 11 |
+
+| D116 | Zona horaria por sucursal | 02, 11 |
+
+### 16.5. Categoría E — Hallazgos nuevos del análisis global
+
+Estos hallazgos **solo aparecen al ver el sistema completo** y no estaban identificados en ningún módulo individual.
+
+| # | Hallazgo | Descripción | Módulos afectados |
+
+|---|---|---|---|
+
+| E1 | **No existe un módulo de Cliente** | POS captura "nombre libre" pero no hay entidad Cliente. Esto impide historial de compras, segmentación, facturación fiscal, búsqueda por cliente en reportes, y consistencia entre POS, Finanzas y Reportes. Es una **deuda estructural** que probablemente deba resolverse antes de la fase fiscal. | 06, 08, 10 |
+
+| E2 | **No existe un módulo de Proveedor** | Finanzas registra gastos con "proveedor" como texto libre, e Inventario sugiere reposición. Sin entidad Proveedor no hay cuentas por pagar, órdenes de compra, ni conciliación. **Deuda estructural** para cuando el negocio crezca. | 05, 08, 10 |
+
+| E3 | **El "modo del negocio" como dos flags** | Aunque el documento base lo corrige, ningún módulo operativo (POS, Caja, Inventario) lo consulta explícitamente. Debe formalizarse en una regla transversal. | 01, 02, 03, 11 |
+
+| E4 | **El "cierre de sesión no cierra la caja"** genera una asimetría: el Propietario puede forzar el cierre de sesión de un cajero, pero el cajero debe cerrar su caja antes. **No está definido qué pasa si el cajero está ausente y hay caja abierta**. | 07, 11 |
+
+| E5 | **La cancelación de venta de caja cerrada** requiere Propietario, pero no está claro qué pasa si **no hay caja abierta en el momento de la cancelación** (ajuste de caja explícito ¿cómo se registra?). | 06, 07 |
+
+| E6 | **La anulación de gasto "no vinculado"** no genera movimiento de caja. Pero si el gasto se vinculó retroactivamente (pendiente), la anulación debería generar el reverso correspondiente. **Regla no definida.** | 07, 08 |
+
+| E7 | **La notificación de diferencia de caja** no se puede resolver manualmente en el MVP, pero la diferencia no se "corrige" retroactivamente. **La notificación podría quedar abierta indefinidamente.** | 07, 09 |
+
+| E8 | **La notificación de "empleado sin sucursales"** se resuelve al asignar sucursal, pero no está claro si el empleado puede consultar el dashboard mientras tanto. **Regla no definida.** | 01, 03, 09 |
+
+| E9 | **La sucursal única** se gestiona desde Configuración, pero **no hay una pantalla definida** para editarla. SUC-04 es para sucursales múltiples. **Falta especificar la pantalla de edición de sucursal única.** | 02, 11 |
+
+| E10 | **El "modo Con empleados sin sucursales"** permite empleados sin sucursales múltiples. Pero **la sucursal implícita** debe existir para que el inventario y la caja funcionen. **Regla no definida explícitamente.** | 01, 02, 03 |
+
+| E11 | **Los reportes de finanzas** dependen del CMV, que depende del costo. Pero **el costo puede cambiar después de la venta**. El MVP congela el costo en la línea, pero **no está definido qué pasa si el producto no tenía costo al momento de la venta y se agrega después**. | 04, 06, 08, 10 |
+
+| E12 | **La auditoría de 12 meses** es una decisión MVP, pero **no hay política de archivado** después de ese plazo. **Decisión pendiente.** | 11 |
+
+| E13 | **El "cierre por tercero"** requiere nota obligatoria, pero **no está definido qué pasa con la diferencia de caja** resultante. ¿Se atribuye al cajero ausente, al Propietario que cierra, o queda como diferencia sin responsable? | 07, 11 |
+
+| E14 | **La "una sesión activa por empleado"** se formaliza en AUTH, pero **no está definido el comportamiento del POS si el empleado es revocado en medio de una venta**. ¿Se pierde el carrito? ¿Se bloquea la venta? | 00, 06 |
+
+| E15 | **La "una caja abierta por empleado"** y **"una sesión activa por empleado"** interactúan: si el empleado cierra sesión sin cerrar caja, ¿queda la caja abierta huérfana? ¿Quién la cierra? **Regla no definida.** | 00, 03, 07 |
+
+| E16 | **La exportación de 50,000 filas** es un límite, pero **no está definido qué pasa si el usuario necesita más**. ¿Se fragmenta? ¿Se ofrece exportación en segundo plano? ¿Se bloquea? | 10 |
+
+| E17 | **El historial de exportaciones** conserva metadatos por 90 días, pero **no está definido si se puede "regenerar" una exportación** cuyos filtros originales ya no son válidos (por ejemplo, si cambió el nombre del producto). | 10 |
+
+| E18 | **Los métodos de pago archivados** se conservan en ventas históricas, pero **no está definido qué pasa si un método de pago se archiva y luego se reactiva**. ¿Las ventas históricas siguen mostrando el método original? | 06, 11 |
+
+| E19 | **La "categoría Ventas" implícita** en Finanzas no tiene código `CATF-XXX`. Esto puede generar inconsistencia en reportes que muestran todas las categorías. **Decisión pendiente.** | 08, 10 |
+
+| E20 | **El "modo Con sucursales"** requiere 2+ sucursales. Pero si se archivan sucursales hasta quedar 1, ¿el modo se revierte automáticamente? El documento dice que **no**. Entonces la sección Sucursales desaparece pero el flag `sucursalesMultiples` sigue activo. **Inconsistencia potencial.** | 01, 02, 03, 11 |
+
+---
+
+## §17. Cierre y siguiente paso
+
+### 17.1. Estado del documento
+
+- **12 módulos especificados** en estructura común: catálogo de pantallas, decisiones cerradas, dependencias, pendientes.
+
+- **25 decisiones transversales consolidadas** que deben respetarse en toda la implementación.
+
+- **102 artefactos de interfaz** inventariados (72 pantallas + 30 overlays/drawers/modales).
+
+- **Pendientes registrados**: 10 entidades faltantes, 15 decisiones que bloquean Figma, 15 que bloquean implementación, 116 post-MVP, **20 hallazgos nuevos del análisis global**.
+
+### 17.2. Priorización recomendada para resolver pendientes
+
+**Antes de Figma (bloqueantes):**
+
+1. Categoría B completa (B1 a B15).
+
+2. Categoría E, hallazgos E1, E2, E9, E10, E15, E20 (afectan estructura visual).
+
+3. Decisión sobre el rol del Cliente en el MVP (¿se incluye o no?).
+
+**Antes de implementación (no bloquean Figma, pero sí código):**
+
+4. Categoría C completa (C1 a C15).
+
+5. Categoría E, hallazgos E4, E5, E6, E7, E11, E13, E14, E16, E17, E18, E19.
+
+**Post-MVP (documentar y priorizar después):**
+
+6. Categoría D completa.
+
+7. Categoría A, entidades A3, A4, A5, A8, A9, A10 (dependen del crecimiento del negocio).
+
+### 17.3. Siguiente paso recomendado
+
+**Recomiendo resolver en este orden:**
+
+1. **Cerrar las decisiones que bloquean Figma** (Categoría B + hallazgos E1, E2, E9, E10, E15, E20).
+
+2. **Decidir el alcance del MVP** con respecto a las entidades faltantes (Cliente, Proveedor, Plan).
+
+3. **Actualizar el catálogo de pantallas** con las pantallas que falten por las decisiones anteriores (por ejemplo, si se incluye Cliente, se agrega un módulo 12).
+
+4. **Iniciar Figma** por el orden recomendado en el mensaje inicial: sistema de navegación y componentes globales → dashboard → catálogo de productos → terminal POS.
+
+5. **Documentar las decisiones transversales** en un documento de arquitectura separado, para que el equipo de implementación no tenga que releer toda la especificación.

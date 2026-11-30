@@ -25,7 +25,7 @@ describe('ProcesarPagoComponent (POS-02 Solo)', () => {
     expect(text).toContain('TOTAL A PAGAR');
     expect(text).toContain('$774.00');
     expect(text).toContain('MÉTODO DE PAGO');
-    expect(text).toContain('Efectivo · predeterminado');
+    expect(text).toContain('Efectivo');
     expect(text).toContain('DENOMINACIONES COMUNES');
     expect(text).toContain('Confirmar pago');
   });

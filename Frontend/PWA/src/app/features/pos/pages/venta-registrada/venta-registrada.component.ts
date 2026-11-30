@@ -7,7 +7,8 @@ import { PagoConfirmado } from '../procesar-pago/procesar-pago.component';
  * POS-03 — Venta registrada (modal de confirmación), modo Solo.
  * Canon Figma 1045:149650. Cierre automático a los 5 s (spec §3.8).
  *
- * ToDo: POS-04 comprobante, impresora térmica (CONF-11) y personalización del cierre.
+ * POS-04 comprobante implementado como modal. ToDo: impresora térmica
+ * (CONF-11) y personalización del cierre.
  */
 @Component({
   standalone: true,

@@ -4,9 +4,9 @@
 <section class="pago-modal" role="dialog" aria-modal="true" aria-label="Procesar pago">
   <header class="pago-modal__header">
     <h2 class="pago-modal__titulo">Procesar pago</h2>
-    <button type="button" class="pago-modal__cerrar" aria-label="Cerrar" (click)="cancelar.emit()">
-      <sgfidm-icon class="sgfidm-icon" [name]="'close'"></sgfidm-icon>
-    </button>
+    <sgfidm-icon-button class="pago-modal__cerrar" [ariaLabel]="'Cerrar'" (click)="cancelar.emit()">
+      <sgfidm-icon class="sgfidm-icon" name="close" />
+    </sgfidm-icon-button>
     <p class="pago-modal__subtitulo">Venta en curso · Mi negocio · CAJ-002</p>
   </header>
 
@@ -32,19 +32,12 @@
 
     <div class="pago-modal__grupo">
       <span class="pago-modal__label">MÉTODO DE PAGO</span>
-      <div class="pago-modal__metodos" role="radiogroup" aria-label="Método de pago">
-        @for (opcion of metodos; track opcion) {
-          <button
-            type="button"
-            role="radio"
-            [attr.aria-checked]="metodo() === opcion"
-            [class.pago-modal__metodo--activo]="metodo() === opcion"
-            (click)="elegir(opcion)"
-          >
-            {{ opcion }}@if (opcion === 'Efectivo') { · predeterminado }
-          </button>
-        }
-      </div>
+      <sgfidm-segmented-button
+        [options]="metodos"
+        [value]="metodo()"
+        ariaLabel="Método de pago"
+        (selectionChange)="elegir($event)"
+      />
     </div>
 
     <div class="pago-modal__grupo pago-modal__grupo--monto">

@@ -1,9 +1,14 @@
+import { SgfidmIconComponent } from './../../../../shared/components/atoms/icon/sgfidm-icon.component';
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { SgfidmPanelCardComponent } from '../../../../shared/components/molecules/panel-card/sgfidm-panel-card.component';
 import { SgfidmFormFieldComponent } from '../../../../shared/components/molecules/form-field/sgfidm-form-field.component';
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
+import { SgfidmDividerComponent } from '../../../../shared/components/atoms/divider/sgfidm-divider.component';
+import { SgfidmIconButtonComponent } from '../../../../shared/components/atoms/icon-button/sgfidm-icon-button.component';
+import { SgfidmSelectComponent } from '../../../../shared/components/molecules/select/sgfidm-select.component';
+import { SgfidmSegmentedButtonComponent } from '../../../../shared/components/molecules/segmented-button/sgfidm-segmented-button.component';
 
 interface Gasto {
   codigo: string;
@@ -19,7 +24,7 @@ interface Gasto {
 
 /**
  * FIN-08 — Finanzas: Registrar gasto (Módulo 08), drawer en modo Solo
- * (Figma 1145:85135). Se muestra sobre el listado de Gastos (FIN-03, ToDo).
+ * (Figma 1145:85135). Se muestra sobre el listado de Gastos (FIN-03).
  *
  * El shell del drawer y el control segmentado de método se construyen con
  * tokens SGFIDM: el DS no tiene molécula de drawer ni de segmented control
@@ -27,7 +32,7 @@ interface Gasto {
  */
 @Component({
   standalone: true,
-  imports: [FormsModule, SgfidmPanelCardComponent, SgfidmFormFieldComponent, SgfidmButtonComponent],
+  imports: [SgfidmIconComponent, FormsModule, SgfidmPanelCardComponent, SgfidmFormFieldComponent, SgfidmButtonComponent, SgfidmDividerComponent, SgfidmIconButtonComponent, SgfidmSegmentedButtonComponent, SgfidmSelectComponent],
   selector: 'sgfidm-registrar-gasto',
   styleUrl: './registrar-gasto.component.scss',
   templateUrl: './registrar-gasto.component.html',
@@ -48,6 +53,7 @@ export class RegistrarGastoComponent {
   readonly negocio = 'Mi negocio';
   readonly registrador = 'Ana Martínez';
   readonly metodos = ['Efectivo', 'Tarjeta', 'Transferencia', 'Otro'];
+  readonly categoriasGasto = ['Sin categoría', 'Insumos y materia prima (CATF-001)', 'Servicios básicos (CATF-002)', 'Mantenimiento (CATF-003)'];
   readonly maxConcepto = 120;
   readonly maxDescripcion = 500;
   readonly error = signal('');

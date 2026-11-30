@@ -1,4 +1,6 @@
+import { SgfidmIconComponent } from './../../../../shared/components/atoms/icon/sgfidm-icon.component';
 import { Component, inject, signal } from '@angular/core';
+import { productoMock } from '../../../../core/services/data/mock/catalogo.fixture';
 import { Router } from '@angular/router';
 import { SgfidmPanelCardComponent } from '../../../../shared/components/molecules/panel-card/sgfidm-panel-card.component';
 import { SgfidmIndicatorCardComponent } from '../../../../shared/components/molecules/indicator-card/sgfidm-indicator-card.component';
@@ -17,11 +19,12 @@ interface Movimiento {
  * INV-02 — Inventario: Detalle de existencias (Módulo 05), modo Solo.
  * Canon Figma 1045:129726 adaptado: sin sucursal ni EMP-XXX en el registro.
  *
- * ToDo: INV-03 movimientos, INV-04 historial, INV-05 ajustes y archivado.
+ * INV-03/04/05/06/07 movimientos e historial implementados. ToDo: archivado
+ * de existencias.
  */
 @Component({
   standalone: true,
-  imports: [
+  imports: [SgfidmIconComponent, 
     SgfidmPanelCardComponent,
     SgfidmIndicatorCardComponent,
     SgfidmPaginationComponent,
@@ -34,35 +37,36 @@ interface Movimiento {
 export class DetalleExistenciasComponent {
   private readonly router = inject(Router);
 
-  readonly codigo = 'PROD-018';
-  readonly nombre = 'Café de altura';
-  readonly barras = '7501031310012';
-  readonly categoria = 'Café y té';
+  readonly producto = productoMock('PROD-018');
+  readonly codigo = this.producto.codigo;
+  readonly nombre = this.producto.nombre;
+  readonly barras = this.producto.codigoBarras;
+  readonly categoria = this.producto.categoria;
   readonly pagina = signal(1);
   readonly aviso = signal('');
 
   readonly indicadores = [
-    { eyebrow: 'EXISTENCIAS', value: '12' },
-    { eyebrow: 'STOCK MÍNIMO', value: '5' },
+    { eyebrow: 'EXISTENCIAS', value: String(this.producto.existencias) },
+    { eyebrow: 'STOCK MÍNIMO', value: String(this.producto.minimo) },
     { eyebrow: 'PRECIO DE VENTA', value: '$185.00' },
     { eyebrow: 'COSTO', value: '$92.00' },
     { eyebrow: 'MARGEN BRUTO', value: '50.3%' },
   ];
 
   readonly movimientos: Movimiento[] = [
-    { fecha: 'Hoy · 11:20', tipo: 'Salida · Venta', cantidad: '−2', resultante: 12, usuario: 'Ana Martínez' },
-    { fecha: 'Ayer · 17:05', tipo: 'Entrada · Compra', cantidad: '+4', resultante: 14, usuario: 'Ana Martínez' },
-    { fecha: 'Ayer · 15:40', tipo: 'Salida · Venta', cantidad: '−6', resultante: 10, usuario: 'Ana Martínez' },
-    { fecha: '08 nov', tipo: 'Entrada · Compra', cantidad: '+10', resultante: 16, usuario: 'Ana Martínez' },
-    { fecha: '04 nov', tipo: 'Salida · Venta', cantidad: '−2', resultante: 6, usuario: 'Ana Martínez' },
-    { fecha: '31 oct', tipo: 'Entrada · Inicial', cantidad: '+8', resultante: 8, usuario: 'Ana Martínez' },
+    { fecha: 'Hoy · 11:20', tipo: 'Salida · Venta', cantidad: '−2', resultante: 18, usuario: 'Ana Martínez' },
+    { fecha: 'Ayer · 17:05', tipo: 'Entrada · Compra', cantidad: '+4', resultante: 20, usuario: 'Ana Martínez' },
+    { fecha: 'Ayer · 15:40', tipo: 'Salida · Venta', cantidad: '−6', resultante: 16, usuario: 'Ana Martínez' },
+    { fecha: '08 nov', tipo: 'Entrada · Compra', cantidad: '+10', resultante: 22, usuario: 'Ana Martínez' },
+    { fecha: '04 nov', tipo: 'Salida · Venta', cantidad: '−2', resultante: 12, usuario: 'Ana Martínez' },
+    { fecha: '31 oct', tipo: 'Entrada · Inicial', cantidad: '+8', resultante: 14, usuario: 'Ana Martínez' },
   ];
 
   verHistorial(): void {
     this.router.navigate(['/inventario/movimientos']);
   }
 
-  registrar(tipo: 'entrada' | 'salida'): void {
+  registrar(tipo: 'entrada' | 'salida' | 'ajuste' | 'transferencia'): void {
     this.router.navigate(['/inventario/movimientos/registrar'], {
       queryParams: { tipo },
     });

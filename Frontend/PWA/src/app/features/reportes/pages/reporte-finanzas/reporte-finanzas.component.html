@@ -20,10 +20,10 @@
   </div>
 
   <div class="reporte-finanzas-page__filtros">
-    <select aria-label="Rango"><option>Rango: Este mes</option></select>
-    <select aria-label="Categoría"><option>Categoría: Todas</option></select>
-    <select aria-label="Tipo"><option>Tipo: Todos</option></select>
-    <select aria-label="Estado"><option>Estado: Todos</option></select>
+    <sgfidm-select [options]="rangos" [(value)]="rango" label="Rango" />
+    <sgfidm-select [options]="categoriasFiltro()" [(value)]="categoriaFiltro" label="Categoría" />
+    <sgfidm-select [options]="tipos" [(value)]="tipoFiltro" label="Tipo" />
+    <sgfidm-select [options]="estados" [(value)]="estadoFiltro" label="Estado" />
   </div>
 
   <div class="reporte-finanzas-page__resultado">
@@ -101,7 +101,7 @@
     <div class="reporte-finanzas-page__thead reporte-finanzas-page__thead--mov">
       <span>MOVIMIENTO</span><span>TIPO</span><span>CONCEPTO</span><span>MÉTODO</span><span>ESTADO</span><span>MONTO</span>
     </div>
-    @for (m of movimientos; track m.codigo) {
+    @for (m of movimientosFiltrados(); track m.codigo) {
       <button type="button" class="reporte-finanzas-page__fila reporte-finanzas-page__fila--mov" (click)="verDetalle(m.codigo)">
         <span><strong>{{ m.codigo }}</strong><small>{{ m.fecha }}</small></span>
         <span>{{ m.tipo }}</span>
@@ -120,5 +120,17 @@
   @if (aviso()) {
     <p class="reporte-finanzas-page__aviso" role="status">{{ aviso() }}</p>
   }
-  <button type="button" class="reporte-finanzas-page__volver" (click)="volver()">Volver a Reportes</button>
+  <sgfidm-button type="tertiary" size="sm" (click)="volver()">Volver a Reportes</sgfidm-button>
+
+  @if (exportando()) {
+    <sgfidm-exportar-modal
+      codigo="REP-05"
+      reporte="Reporte de finanzas"
+      periodo="1 oct – 31 oct 2025"
+      filtros="Categoría: Todas · Estado: Todos"
+      [filas]="1284"
+      (cancelar)="cerrarExportar()"
+      (exportar)="confirmarExportar($event)"
+    />
+  }
 </div>

@@ -1,0 +1,83 @@
+// ── Select Field — §04.1.14 con tokens SGFIDM ────────────────────────────────
+:host {
+  display: block;
+  position: relative;
+  width: 100%;
+}
+
+.sgfidm-select {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sgfidm-space-1, 4px);
+  width: 100%;
+}
+
+.sgfidm-select__label {
+  font-family: var(--sgfidm-font-family);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--sgfidm-color-text-muted);
+}
+
+.sgfidm-select__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sgfidm-space-2, 8px);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--sgfidm-field-height, 44px);
+  padding: 0 var(--sgfidm-space-3, 12px);
+  border: 1px solid var(--sgfidm-color-outline);
+  border-radius: var(--sgfidm-radius-md, 6px);
+  background-color: var(--sgfidm-color-surface);
+  color: var(--sgfidm-color-text-primary);
+  font-family: var(--sgfidm-font-family);
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+
+  &:not(:disabled):hover {
+    border-color: var(--sgfidm-color-primary);
+  }
+
+  &:disabled {
+    background-color: var(--sgfidm-color-background);
+    color: var(--sgfidm-color-text-disabled);
+    cursor: not-allowed;
+  }
+}
+
+.sgfidm-select__value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &--placeholder {
+    color: var(--sgfidm-color-text-muted);
+    font-size: 13px;
+  }
+}
+
+.sgfidm-select__chevron {
+  flex-shrink: 0;
+  font-size: 16px;
+  color: var(--sgfidm-color-text-secondary);
+  transform: rotate(90deg);
+}
+
+.sgfidm-select__list {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% - var(--sgfidm-space-1, 4px));
+  left: 0;
+  right: 0;
+  max-height: 240px;
+  overflow-y: auto;
+  padding: var(--sgfidm-space-1, 4px);
+  box-sizing: border-box;
+  border: 1px solid var(--sgfidm-color-outline);
+  border-radius: var(--sgfidm-radius-md, 6px);
+  background-color: var(--sgfidm-color-surface);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}

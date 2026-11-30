@@ -32,9 +32,9 @@
 <aside class="registrar-gasto-drawer" role="dialog" aria-modal="true" aria-label="Registrar gasto">
   <header class="registrar-gasto-drawer__header">
     <h2 class="registrar-gasto-drawer__titulo">Registrar gasto</h2>
-    <button type="button" class="registrar-gasto-cerrar" aria-label="Cerrar" (click)="cerrar()">
-      <span class="material-symbols-outlined" aria-hidden="true">close</span>
-    </button>
+    <sgfidm-icon-button class="registrar-gasto-cerrar" [ariaLabel]="'Cerrar'" (click)="cerrar()">
+      <sgfidm-icon class="sgfidm-icon" name="close" />
+    </sgfidm-icon-button>
   </header>
 
   <div class="registrar-gasto-drawer__cuerpo">
@@ -74,35 +74,23 @@
       </div>
       <!-- ToDo FIN-04: cargar aquí las categorías de gasto activas (CATF-XXX). -->
       <div class="registrar-gasto-control">
-        <select id="categoria-gasto" [(ngModel)]="categoria">
-          <option>Sin categoría</option>
-          <option>Insumos y materia prima (CATF-001)</option>
-          <option>Servicios básicos (CATF-002)</option>
-          <option>Mantenimiento (CATF-003)</option>
-        </select>
+        <sgfidm-select [options]="categoriasGasto" [(value)]="categoria" ariaLabel="Categoría de gasto" />
       </div>
     </div>
 
     <div class="registrar-gasto-metodo">
       <span class="registrar-gasto-metodo__label">Método de pago *</span>
-      <div class="registrar-gasto-segmentado" role="radiogroup" aria-label="Método de pago">
-        @for (opcion of metodos; track opcion) {
-          <button
-            type="button"
-            role="radio"
-            [attr.aria-checked]="metodo() === opcion"
-            [class.registrar-gasto-segmentado__activo]="metodo() === opcion"
-            (click)="metodo.set(opcion)"
-          >
-            {{ opcion }}
-          </button>
-        }
-      </div>
+      <sgfidm-segmented-button
+        [options]="metodos"
+        [value]="metodo()"
+        ariaLabel="Método de pago"
+        (selectionChange)="metodo.set($event)"
+      />
     </div>
 
     @if (sinCaja()) {
       <div class="registrar-gasto-aviso" role="status">
-        <span class="material-symbols-outlined" aria-hidden="true">warning</span>
+        <sgfidm-icon class="sgfidm-icon" [name]="'warning'"></sgfidm-icon>
         <span>
           <strong>Efectivo sin sesión:</strong> No hay caja abierta en este negocio. El gasto se
           registrará como efectivo no vinculado a caja. No se bloquea la operación ni genera una
@@ -116,6 +104,8 @@
       [(value)]="referencia"
       placeholder="Ticket OXXO #44921 / Don Pedro Café"
     />
+
+    <sgfidm-divider />
 
     <div class="registrar-gasto-grid registrar-gasto-grid--lectura">
       <sgfidm-form-field label="Mi negocio (solo lectura)" [value]="negocio" [disabled]="true" leadingIcon="lock" />

@@ -59,6 +59,8 @@ import { SgfidmAuthCardComponent } from './components/molecules/auth-card/sgfidm
 import { SgfidmEmptyStateComponent } from './components/molecules/empty-state/sgfidm-empty-state.component';
 import { SgfidmIndicatorCardComponent } from './components/molecules/indicator-card/sgfidm-indicator-card.component';
 import { SgfidmPanelCardComponent } from './components/molecules/panel-card/sgfidm-panel-card.component';
+import { SgfidmSegmentedButtonComponent } from './components/molecules/segmented-button/sgfidm-segmented-button.component';
+import { SgfidmSelectComponent } from './components/molecules/select/sgfidm-select.component';
 import { SgfidmSidebarItemComponent } from './components/molecules/sidebar-item/sgfidm-sidebar-item.component';
 import { SgfidmDropdownItemComponent } from './components/molecules/dropdown-item/sgfidm-dropdown-item.component';
 import { SgfidmSearchBarComponent } from './components/molecules/search-bar/sgfidm-search-bar.component';
@@ -132,6 +134,8 @@ import { SgfidmTopBarComponent } from './components/molecules/top-bar/sgfidm-top
     SgfidmEmptyStateComponent,
     SgfidmIndicatorCardComponent,
     SgfidmPanelCardComponent,
+    SgfidmSegmentedButtonComponent,
+    SgfidmSelectComponent,
     SgfidmSidebarItemComponent,
     SgfidmDropdownItemComponent,
     SgfidmSearchBarComponent,
@@ -201,6 +205,8 @@ import { SgfidmTopBarComponent } from './components/molecules/top-bar/sgfidm-top
     SgfidmEmptyStateComponent,
     SgfidmIndicatorCardComponent,
     SgfidmPanelCardComponent,
+    SgfidmSegmentedButtonComponent,
+    SgfidmSelectComponent,
     SgfidmSidebarItemComponent,
     SgfidmDropdownItemComponent,
     SgfidmSearchBarComponent,

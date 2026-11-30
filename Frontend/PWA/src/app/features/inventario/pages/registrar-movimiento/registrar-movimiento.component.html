@@ -3,45 +3,23 @@
   <header class="registrar-movimiento-header">
     <h1 class="registrar-movimiento-title">Registrar movimiento</h1>
     <p class="registrar-movimiento-subtitle">
-      Entrada o salida manual · la existencia se modifica mediante movimientos
+      Entrada, salida, ajuste o transferencia manual · la existencia se modifica mediante movimientos
     </p>
   </header>
 
   <sgfidm-panel-card class="registrar-movimiento-panel">
     <h2 class="registrar-movimiento-seccion">Nuevo movimiento</h2>
 
-    <div class="registrar-movimiento-tipos" role="radiogroup" aria-label="Tipo de movimiento">
-      @for (opcion of tipos; track opcion) {
-        <button
-          type="button"
-          role="radio"
-          [attr.aria-checked]="tipo() === opcion"
-          [class.registrar-movimiento-tipo--activo]="tipo() === opcion"
-          (click)="elegirTipo(opcion)"
-        >
-          <span class="material-symbols-outlined" aria-hidden="true">check</span>
-          {{ opcion }}
-        </button>
-      }
-    </div>
+    <sgfidm-segmented-button
+      [options]="tipos"
+      [value]="tipo()"
+      ariaLabel="Tipo de movimiento"
+      (selectionChange)="elegirTipo($event)"
+    />
 
     <div class="registrar-movimiento-grid">
-      <div class="registrar-movimiento-campo">
-        <label for="producto-mov">Producto</label>
-        <select id="producto-mov" [(ngModel)]="producto">
-          @for (prod of productos; track prod) {
-            <option [value]="prod">{{ prod }}</option>
-          }
-        </select>
-      </div>
-      <div class="registrar-movimiento-campo">
-        <label for="motivo-mov">Motivo</label>
-        <select id="motivo-mov" [(ngModel)]="motivo">
-          @for (opcion of motivos(); track opcion) {
-            <option [value]="opcion">{{ opcion }}</option>
-          }
-        </select>
-      </div>
+      <sgfidm-select label="Producto" [options]="productos" [(value)]="producto" />
+      <sgfidm-select label="Motivo" [options]="motivos()" [(value)]="motivo" />
     </div>
 
     <div class="registrar-movimiento-grid registrar-movimiento-grid--cantidad">

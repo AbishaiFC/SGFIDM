@@ -45,7 +45,7 @@ describe('ComprobanteVentaComponent (POS-04 Solo)', () => {
     component.formato.set('A4');
     fixture.detectChanges();
     const activo = fixture.debugElement.nativeElement.querySelector(
-      '.comprobante-modal__formato--activo',
+      '[role="radio"][aria-checked="true"]',
     );
     expect(activo?.textContent?.trim()).toBe('A4');
   });

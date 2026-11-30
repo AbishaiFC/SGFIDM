@@ -1,30 +1,30 @@
 .sgfidm-chip {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--sgfidm-space-2);
-  height: 28px;
-  padding: 0 var(--sgfidm-space-4);
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--sgfidm-space-3, 12px);
   border: 1px solid var(--sgfidm-color-outline);
-  border-radius: 14px;
+  border-radius: var(--sgfidm-radius-full, 999px);
   background-color: var(--sgfidm-color-surface);
   color: var(--sgfidm-color-text-primary);
   font-family: var(--sgfidm-font-family);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.4px;
+  line-height: 16px;
+  letter-spacing: 0;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
   white-space: nowrap;
-
-  &:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 var(--sgfidm-focus-ring-width) var(--sgfidm-color-focus-ring);
-  }
 
   &:disabled {
     cursor: not-allowed;
-    opacity: 0.6;
   }
 
   &:hover:not(:disabled) {
@@ -37,17 +37,18 @@
     border-color: var(--sgfidm-color-primary);
 
     &:hover:not(:disabled) {
-      background-color: #1C1C1C;
+      background-color: var(--sgfidm-color-inverse-surface);
     }
   }
 
   &--disabled {
-    background-color: #EDEDED;
+    background-color: var(--sgfidm-color-background);
     border-color: var(--sgfidm-color-outline);
     color: var(--sgfidm-color-text-disabled);
+    cursor: not-allowed;
 
     &:hover {
-      background-color: #EDEDED;
+      background-color: var(--sgfidm-color-background);
     }
   }
 

@@ -1,7 +1,10 @@
-<div class="sgfidm-avatar"
-     [style.width]="dimensions()"
-     [style.height]="dimensions()"
-     [style.border-radius]="radius()"
-     [style.font-size]="fontSize()">
+<span
+  class="sgfidm-avatar"
+  [class.sgfidm-avatar--sm]="size() === 'sm'"
+  [class.sgfidm-avatar--md]="size() !== 'sm'"
+  [attr.role]="ariaLabel() ? 'img' : null"
+  [attr.aria-label]="ariaLabel() || null"
+  [attr.aria-hidden]="ariaLabel() ? null : 'true'"
+>
   {{ initials() }}
-</div>
+</span>

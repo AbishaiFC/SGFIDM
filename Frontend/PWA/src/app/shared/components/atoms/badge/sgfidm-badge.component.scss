@@ -2,13 +2,32 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 20px;
-  padding: 0 var(--sgfidm-space-2);
+  min-height: 20px;
+  box-sizing: border-box;
+  line-height: 1.2;
+  padding: 0 var(--sgfidm-space-2, 8px);
   border-radius: var(--sgfidm-radius-lg);
+  background-color: var(--sgfidm-color-inverse-surface);
+  color: var(--sgfidm-color-on-primary);
   font-family: var(--sgfidm-font-family);
-  font-size: var(--sgfidm-label-medium);
+  font-size: 12px;
   font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.4px;
   white-space: nowrap;
+
+  &--error {
+    background-color: var(--sgfidm-color-error);
+  }
+
+  &--warning {
+    background-color: var(--sgfidm-color-warning);
+  }
+
+  &--info {
+    background-color: var(--sgfidm-color-info);
+  }
+
+  &--success {
+    background-color: var(--sgfidm-color-success);
+  }
 }

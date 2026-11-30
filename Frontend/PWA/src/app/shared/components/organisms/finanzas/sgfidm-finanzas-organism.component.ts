@@ -1,7 +1,9 @@
+import { SgfidmIconComponent } from './../../atoms/icon/sgfidm-icon.component';
 import { Component, output, signal } from '@angular/core';
 import { SgfidmPanelCardComponent } from '../../molecules/panel-card/sgfidm-panel-card.component';
 import { SgfidmIndicatorCardComponent } from '../../molecules/indicator-card/sgfidm-indicator-card.component';
 import { SgfidmButtonComponent } from '../../atoms/button/sgfidm-button.component';
+import { SgfidmSegmentedButtonComponent } from '../../molecules/segmented-button/sgfidm-segmented-button.component';
 
 interface Fila {
   titulo: string;
@@ -23,13 +25,13 @@ interface Categoria {
  * Canon adaptado del prototipo Figma 1045:120710 (Con Empleados): sin sucursal
  * ni filtros por EMP-XXX. Compone PanelCard, IndicatorCard y Button del DS.
  *
- * ToDo: FIN-02..10 (ingresos, gastos, movimientos, análisis, categorías),
- * vinculación retroactiva de gastos no vinculados a caja.
+ * FIN-02..07 y FIN-09/10 están implementados como vistas del módulo.
+ * ToDo: vinculación retroactiva de gastos no vinculados a caja.
  */
 @Component({
   selector: 'sgfidm-finanzas-organism',
   standalone: true,
-  imports: [SgfidmPanelCardComponent, SgfidmIndicatorCardComponent, SgfidmButtonComponent],
+  imports: [SgfidmIconComponent, SgfidmPanelCardComponent, SgfidmIndicatorCardComponent, SgfidmButtonComponent, SgfidmSegmentedButtonComponent],
   templateUrl: './sgfidm-finanzas-organism.component.html',
   styleUrl: './sgfidm-finanzas-organism.component.scss',
 })

@@ -55,6 +55,14 @@ describe('DetalleExistenciasComponent (INV-02 Solo)', () => {
     expect(spy).toHaveBeenCalledWith(['/inventario/movimientos/registrar'], {
       queryParams: { tipo: 'entrada' },
     });
+    component.registrar('ajuste');
+    expect(spy).toHaveBeenCalledWith(['/inventario/movimientos/registrar'], {
+      queryParams: { tipo: 'ajuste' },
+    });
+    component.registrar('transferencia');
+    expect(spy).toHaveBeenCalledWith(['/inventario/movimientos/registrar'], {
+      queryParams: { tipo: 'transferencia' },
+    });
     component.registrar('salida');
     expect(spy).toHaveBeenCalledWith(['/inventario/movimientos/registrar'], {
       queryParams: { tipo: 'salida' },

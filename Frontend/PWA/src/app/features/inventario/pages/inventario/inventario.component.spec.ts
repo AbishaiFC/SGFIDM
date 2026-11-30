@@ -29,6 +29,23 @@ describe('InventarioComponent (INV-01 Solo)', () => {
     spy.mockRestore();
   });
 
+  it('should open the movement form for ajustes and entradas', async () => {
+    await TestBed.configureTestingModule({
+      imports: [InventarioComponent, RouterTestingModule],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(InventarioComponent);
+    const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+
+    fixture.componentInstance.registrar('ajuste');
+    expect(spy).toHaveBeenCalledWith(['/inventario/movimientos/registrar'], {
+      queryParams: { tipo: 'ajuste' },
+    });
+    fixture.componentInstance.registrar('entrada');
+    expect(spy).toHaveBeenCalledWith(['/inventario/movimientos/registrar'], {
+      queryParams: { tipo: 'entrada' },
+    });
+  });
+
   it('should open the stock detail from a row', async () => {
     await TestBed.configureTestingModule({
       imports: [InventarioComponent, RouterTestingModule],

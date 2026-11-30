@@ -1,9 +1,9 @@
-﻿// ── Tokens SGFIDM (CSS custom properties de _tokens.scss) ────────────────────
+// ── Tokens SGFIDM (CSS custom properties de _tokens.scss) ────────────────────
 // surface-variant: var(--sgfidm-color-surface-variant) #F5F5F5
 // off-f2f2f2     : var(--sgfidm-color-off-f2f2f2)      #F2F2F2
 // text-muted     : var(--sgfidm-color-text-muted)      #8B8B8B
 // radius-full    : var(--sgfidm-radius-full)           999px (pill)
-// focus-ring     : var(--sgfidm-focus-ring, #2a2a2a)
+// focus-ring     : var(--sgfidm-color-focus-ring) / var(--sgfidm-focus-ring-width)
 
 // ── Dimensiones (Figma 195:2821: 320×44, radio pill) ─────────────────────────
 $bar-width: 320px;
@@ -54,7 +54,7 @@ $bar-height: 44px;
   }
 
   &:focus-visible {
-    outline: 1.5px solid var(--sgfidm-focus-ring, #2a2a2a);
+    outline: var(--sgfidm-focus-ring-width, 1.5px) solid var(--sgfidm-color-focus-ring);
     outline-offset: -2px;
   }
 
@@ -76,12 +76,12 @@ $bar-height: 44px;
   border-radius: 50%;
   color: var(--sgfidm-color-text-muted, #8b8b8b);
 
-  .material-symbols-outlined {
+  .sgfidm-icon {
     font-size: 16px;
   }
 
   &:focus-visible {
-    outline: 1.5px solid var(--sgfidm-focus-ring, #2a2a2a);
+    outline: var(--sgfidm-focus-ring-width, 1.5px) solid var(--sgfidm-color-focus-ring);
     outline-offset: -2px;
   }
 }

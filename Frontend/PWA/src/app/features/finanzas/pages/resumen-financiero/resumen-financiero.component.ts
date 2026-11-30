@@ -6,8 +6,8 @@ import { SgfidmFinanzasOrganismComponent } from '../../../../shared/components/o
  * FIN-01 — Finanzas: Resumen financiero (Módulo 08), modo Solo.
  * Compone el organismo canónico del DS con las acciones disponibles.
  *
- * ToDo: FIN-02..07 (ingresos, gastos, movimientos, análisis, categorías,
- * registrar ingreso manual) y vinculación retroactiva de gastos no vinculados.
+ * FIN-02..07 ya están enlazados a sus vistas. Queda pendiente la vinculación
+ * retroactiva de gastos no vinculados a caja.
  */
 @Component({
   standalone: true,
@@ -15,12 +15,12 @@ import { SgfidmFinanzasOrganismComponent } from '../../../../shared/components/o
   selector: 'sgfidm-resumen-financiero',
   template: `
     <sgfidm-finanzas-organism
-      (verMovimientos)="pendiente('FIN-05', 'Movimientos financieros')"
+      (verMovimientos)="ir('/finanzas/movimientos')"
       (registrarGasto)="registrarGasto()"
-      (registrarIngreso)="pendiente('FIN-07', 'Registrar ingreso manual')"
-      (analisis)="pendiente('FIN-06', 'Análisis de rentabilidad')"
-      (categoriasFinancieras)="pendiente('FIN-04', 'Categorías financieras')"
-      (gestionarCategorias)="pendiente('FIN-04', 'Categorías financieras')"
+      (registrarIngreso)="ir('/finanzas/ingresos/registrar')"
+      (analisis)="ir('/finanzas/analisis')"
+      (categoriasFinancieras)="ir('/finanzas/categorias')"
+      (gestionarCategorias)="ir('/finanzas/categorias')"
     />
     @if (aviso()) {
       <p class="resumen-financiero__aviso" role="status">{{ aviso() }}</p>
@@ -43,6 +43,11 @@ export class ResumenFinancieroComponent {
   registrarGasto(): void {
     this.aviso.set('');
     this.router.navigate(['/finanzas/gastos/registrar']);
+  }
+
+  ir(ruta: string): void {
+    this.aviso.set('');
+    this.router.navigateByUrl(ruta);
   }
 
   pendiente(id: string, nombre: string): void {

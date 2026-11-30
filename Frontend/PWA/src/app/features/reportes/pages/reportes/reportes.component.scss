@@ -17,11 +17,24 @@
     flex-direction: column;
     gap: 6px;
   }
+
+  &__acciones {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+
+  &__destino {
+    font-family: var(--sgfidm-font-family);
+    font-size: 11px;
+    color: var(--sgfidm-color-text-muted, #8b8b8b);
+  }
 }
 
 .reportes-eyebrow {
   font-family: var(--sgfidm-font-family);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.8px;
   color: var(--sgfidm-color-text-muted, #8b8b8b);
@@ -59,7 +72,7 @@
   ::ng-deep .sgfidm-panel-card {
     width: 100%;
     height: 100%;
-    min-height: 280px;
+    min-height: 360px;
     box-sizing: border-box;
     padding: 20px 24px;
     border-radius: 12px;
@@ -74,7 +87,7 @@
 
   &__id {
     font-family: var(--sgfidm-font-family);
-    font-size: 10px;
+    font-size: 11px;
     color: var(--sgfidm-color-text-muted, #8b8b8b);
   }
 
@@ -102,25 +115,13 @@
 
   &__destino {
     font-family: var(--sgfidm-font-family);
-    font-size: 10px;
+    font-size: 11px;
     color: var(--sgfidm-color-text-muted, #8b8b8b);
   }
 
-  &__link {
-    align-self: flex-start;
+  // "Abrir reporte" usa sgfidm-button type="tertiary" (variante de enlace).
+  ::ng-deep sgfidm-button {
     margin-top: auto;
-    padding: 6px 0;
-    border: 0;
-    background: transparent;
-    font-family: var(--sgfidm-font-family);
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--sgfidm-color-primary, #2a2a2a);
-    cursor: pointer;
-
-    &:hover {
-      text-decoration: underline;
-    }
   }
 }
 
@@ -132,11 +133,11 @@
   border-radius: 8px;
   background: var(--sgfidm-color-info-container, #e8f0f7);
   font-family: var(--sgfidm-font-family);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 16px;
   color: var(--sgfidm-color-text-primary, #1c1c1c);
 
-  .material-symbols-outlined {
+  .sgfidm-icon {
     font-size: 18px;
     color: var(--sgfidm-color-info, #3a6a8a);
   }
@@ -156,17 +157,4 @@
   color: var(--sgfidm-color-warning, #9a6b14);
 }
 
-.reportes-volver {
-  align-self: flex-start;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  font-family: var(--sgfidm-font-family);
-  font-size: 11px;
-  color: var(--sgfidm-color-text-secondary, #575757);
-  cursor: pointer;
 
-  &:hover {
-    text-decoration: underline;
-  }
-}

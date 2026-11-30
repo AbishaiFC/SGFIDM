@@ -1,7 +1,10 @@
+import { SgfidmIconComponent } from './../../../../shared/components/atoms/icon/sgfidm-icon.component';
 import { Component, computed, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { SgfidmFormFieldComponent } from '../../../../shared/components/molecules/form-field/sgfidm-form-field.component';
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
+import { SgfidmIconButtonComponent } from '../../../../shared/components/atoms/icon-button/sgfidm-icon-button.component';
+import { SgfidmSegmentedButtonComponent } from '../../../../shared/components/molecules/segmented-button/sgfidm-segmented-button.component';
 
 export interface PagoConfirmado {
   metodo: string;
@@ -14,11 +17,12 @@ export interface PagoConfirmado {
  * POS-02 — Procesar pago (modal sobre la terminal), modo Solo (Figma 1045:147208).
  * Sin sucursal ni EMP-XXX; el cliente es texto libre opcional.
  *
- * ToDo: POS-03 confirmación, POS-04 comprobante y cálculo de cambio por denominaciones.
+ * POS-03 confirmación y POS-04 comprobante implementados. ToDo: cálculo de
+ * cambio por denominaciones.
  */
 @Component({
   standalone: true,
-  imports: [FormsModule, SgfidmFormFieldComponent, SgfidmButtonComponent],
+  imports: [SgfidmIconComponent, FormsModule, SgfidmFormFieldComponent, SgfidmButtonComponent, SgfidmIconButtonComponent, SgfidmSegmentedButtonComponent],
   selector: 'sgfidm-procesar-pago',
   templateUrl: './procesar-pago.component.html',
   styleUrl: './procesar-pago.component.scss',

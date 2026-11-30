@@ -53,4 +53,24 @@ describe('SgfidmDividerComponent', () => {
     expect(divider?.classList.contains('sgfidm-divider')).toBe(true);
     expect(divider?.tagName.toLowerCase()).toBe('div');
   });
+
+  it('no debe ser enfocable: es un átomo decorativo, no un control', () => {
+    const fixture = TestBed.createComponent(SgfidmDividerComponent);
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    const divider = compiled.querySelector('.sgfidm-divider');
+
+    expect(divider?.getAttribute('tabindex')).toBeNull();
+  });
+
+  it('debe marcar el host como vertical cuando vertical es true', () => {
+    const fixture = TestBed.createComponent(SgfidmDividerComponent);
+    fixture.componentRef.setInput('vertical', true);
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    expect(compiled.classList.contains('sgfidm-divider-host--vertical')).toBe(true);
+  });
 });

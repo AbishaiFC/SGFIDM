@@ -23,11 +23,10 @@
   </div>
 
   <div class="reporte-ventas-page__filtros">
-    <select aria-label="Rango"><option>Rango: Este mes</option></select>
-    <select aria-label="Categoría"><option>Categoría: Todas</option></select>
-    <select aria-label="Método"><option>Método: Efectivo</option></select>
-    <select aria-label="Estado"><option>Estado: Todas</option></select>
-    <select aria-label="Producto"><option>Producto: Todos</option></select>
+    <sgfidm-select [options]="rangos" [(value)]="rango" label="Rango" />
+    <sgfidm-select [options]="metodosFiltro()" [(value)]="metodoFiltro" label="Método" />
+    <sgfidm-select [options]="estados" [(value)]="estadoFiltro" label="Estado" />
+    <sgfidm-select [options]="productosFiltro()" [(value)]="productoFiltro" label="Producto" />
   </div>
 
   <div class="reporte-ventas-page__indicadores">
@@ -47,7 +46,7 @@
         <span>3 métodos</span>
       </div>
       <div class="reporte-ventas-page__thead"><span>MÉTODO</span><span>MONTO · %</span></div>
-      @for (m of metodos; track m.nombre) {
+      @for (m of metodosFiltrados(); track m.nombre) {
         <div class="reporte-ventas-page__fila">
           <span>{{ m.nombre }}</span>
           <span>{{ m.monto }} · {{ m.porcentaje }}</span>
@@ -82,7 +81,7 @@
     <div class="reporte-ventas-page__thead reporte-ventas-page__thead--producto">
       <span>PRODUCTO</span><span>UNID.</span><span>INGRESOS</span><span>%</span>
     </div>
-    @for (p of productos; track p.codigo) {
+    @for (p of productosFiltrados(); track p.codigo) {
       <div class="reporte-ventas-page__fila reporte-ventas-page__fila--producto">
         <span><strong>{{ p.nombre }}</strong><small>{{ p.codigo }}</small></span>
         <span>{{ p.unidades }}</span>
@@ -106,7 +105,7 @@
       <div class="reporte-ventas-page__thead reporte-ventas-page__thead--ventas">
         <span>CÓDIGO</span><span>FECHA</span><span>MÉTODO</span><span>TOTAL</span><span>ESTADO</span>
       </div>
-      @for (v of ventas; track v.codigo) {
+      @for (v of ventasFiltradas(); track v.codigo) {
         <div class="reporte-ventas-page__fila reporte-ventas-page__fila--ventas">
           <span>{{ v.codigo }}</span><span>{{ v.fecha }}</span><span>{{ v.metodo }}</span>
           <span>{{ v.total }}</span>
@@ -119,9 +118,21 @@
     }
   </sgfidm-panel-card>
 
-  <button type="button" class="reporte-ventas-page__volver" (click)="volver()">Volver a Reportes</button>
+  <sgfidm-button type="tertiary" size="sm" (click)="volver()">Volver a Reportes</sgfidm-button>
 
   @if (aviso()) {
     <p class="reporte-ventas-page__aviso" role="status">{{ aviso() }}</p>
+  }
+
+  @if (exportando()) {
+    <sgfidm-exportar-modal
+      codigo="REP-02"
+      reporte="Reporte de ventas"
+      periodo="1 oct – 31 oct 2025"
+      filtros="Método: Efectivo · Estado: Todas"
+      [filas]="1284"
+      (cancelar)="cerrarExportar()"
+      (exportar)="confirmarExportar($event)"
+    />
   }
 </div>

@@ -17,32 +17,36 @@ describe('SgfidmBadgeComponent', () => {
     const fixture = TestBed.createComponent(SgfidmBadgeComponent);
     const component = fixture.componentInstance;
     expect(component.variant()).toBe('neutral');
+    fixture.detectChanges();
+
+    const badge = fixture.nativeElement.querySelector('.sgfidm-badge') as HTMLElement;
+    expect(badge.classList.contains('sgfidm-badge--error')).toBe(false);
+    expect(badge.classList.contains('sgfidm-badge--warning')).toBe(false);
+    expect(badge.classList.contains('sgfidm-badge--info')).toBe(false);
+    expect(badge.classList.contains('sgfidm-badge--success')).toBe(false);
   });
 
-  it('debe calcular el color de fondo según la variante', () => {
+  it('debe aplicar una clase de variante por cada estado', () => {
     const fixture = TestBed.createComponent(SgfidmBadgeComponent);
-    const component = fixture.componentInstance;
+    const badge = fixture.nativeElement.querySelector('.sgfidm-badge') as HTMLElement;
+    const variants: Array<'error' | 'warning' | 'info' | 'success'> = [
+      'error',
+      'warning',
+      'info',
+      'success',
+    ];
 
-    fixture.componentRef.setInput('variant', 'error');
-    expect(component.fillColor()).toBe('var(--sgfidm-color-error)');
+    variants.forEach((variant) => {
+      fixture.componentRef.setInput('variant', variant);
+      fixture.detectChanges();
 
-    fixture.componentRef.setInput('variant', 'warning');
-    expect(component.fillColor()).toBe('var(--sgfidm-color-warning)');
-
-    fixture.componentRef.setInput('variant', 'info');
-    expect(component.fillColor()).toBe('var(--sgfidm-color-info)');
-
-    fixture.componentRef.setInput('variant', 'success');
-    expect(component.fillColor()).toBe('var(--sgfidm-color-success)');
-
-    fixture.componentRef.setInput('variant', 'neutral');
-    expect(component.fillColor()).toBe('var(--sgfidm-color-inverse-surface)');
-  });
-
-  it('debe calcular el color de texto siempre como on-primary', () => {
-    const fixture = TestBed.createComponent(SgfidmBadgeComponent);
-    const component = fixture.componentInstance;
-    expect(component.textColor()).toBe('var(--sgfidm-color-on-primary)');
+      expect(badge.classList.contains(`sgfidm-badge--${variant}`)).toBe(true);
+      expect(
+        variants.some(
+          (other) => other !== variant && badge.classList.contains(`sgfidm-badge--${other}`),
+        ),
+      ).toBe(false);
+    });
   });
 
   it('debe soportar todas las variantes definidas en el Design System', () => {
@@ -63,7 +67,7 @@ describe('SgfidmBadgeComponent', () => {
     });
   });
 
-  it('debe renderizar el badge con la clase y estilo correctos', () => {
+  it('debe renderizar el badge con la variante indicada', () => {
     const fixture = TestBed.createComponent(SgfidmBadgeComponent);
     fixture.componentRef.setInput('variant', 'error');
     fixture.detectChanges();
@@ -73,6 +77,6 @@ describe('SgfidmBadgeComponent', () => {
 
     expect(badge).toBeTruthy();
     expect(badge.classList.contains('sgfidm-badge')).toBe(true);
-    expect(badge.style.backgroundColor).toContain('--sgfidm-color-error');
+    expect(badge.classList.contains('sgfidm-badge--error')).toBe(true);
   });
 });

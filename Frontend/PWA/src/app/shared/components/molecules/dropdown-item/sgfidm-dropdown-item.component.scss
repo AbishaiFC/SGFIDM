@@ -28,8 +28,12 @@ $gap: var(--sgfidm-space-3); // gap 12 px (verdad System)
 
   color: var(--sgfidm-color-text-primary, #1c1c1c);
 
+  &--selected {
+    background-color: var(--sgfidm-color-surface-variant, #f5f5f5);
+  }
+
   &:focus-visible {
-    outline: 1.5px solid var(--sgfidm-focus-ring, #2a2a2a);
+    outline: var(--sgfidm-focus-ring-width, 1.5px) solid var(--sgfidm-color-focus-ring);
     outline-offset: -2px;
   }
 

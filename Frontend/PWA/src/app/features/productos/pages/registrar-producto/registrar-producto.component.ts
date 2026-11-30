@@ -1,9 +1,12 @@
+import { SgfidmIconComponent } from './../../../../shared/components/atoms/icon/sgfidm-icon.component';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { SgfidmPanelCardComponent } from '../../../../shared/components/molecules/panel-card/sgfidm-panel-card.component';
 import { SgfidmFormFieldComponent } from '../../../../shared/components/molecules/form-field/sgfidm-form-field.component';
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
+import { SgfidmDividerComponent } from '../../../../shared/components/atoms/divider/sgfidm-divider.component';
+import { SgfidmSelectComponent } from '../../../../shared/components/molecules/select/sgfidm-select.component';
 import { Producto } from '../../../../models/producto.model';
 
 /**
@@ -15,7 +18,7 @@ import { Producto } from '../../../../models/producto.model';
  */
 @Component({
   standalone: true,
-  imports: [FormsModule, SgfidmPanelCardComponent, SgfidmFormFieldComponent, SgfidmButtonComponent],
+  imports: [SgfidmIconComponent, FormsModule, SgfidmPanelCardComponent, SgfidmFormFieldComponent, SgfidmButtonComponent, SgfidmDividerComponent, SgfidmSelectComponent],
   selector: 'sgfidm-registrar-producto',
   styleUrl: './registrar-producto.component.scss',
   templateUrl: './registrar-producto.component.html',
@@ -34,6 +37,7 @@ export class RegistrarProductoComponent {
   readonly stockMinimo = signal('0');
 
   readonly unidades = ['Unidad', 'Caja', 'Paquete', 'Kilogramo', 'Litro', 'Metro'];
+  readonly categorias = ['Sin categoría'];
   readonly maxNombre = 120;
   readonly maxCodigoBarras = 50;
   readonly maxDescripcion = 500;

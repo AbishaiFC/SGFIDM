@@ -2,35 +2,38 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  box-sizing: border-box;
   gap: var(--sgfidm-space-2);
   border: none;
+  min-width: 44px;
   border-radius: var(--sgfidm-radius-full, 999px);
   cursor: pointer;
   font-family: var(--sgfidm-font-family);
   font-weight: 500;
-  font-size: var(--sgfidm-label-large);
+  font-size: 12.5px;
+  line-height: 1.25;
   letter-spacing: 0.15px;
-  transition: all 0.2s ease;
-  position: relative;
-  overflow: hidden;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease;
   white-space: nowrap;
-
-  &:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 var(--sgfidm-focus-ring-width) var(--sgfidm-color-focus-ring);
-  }
 
   &:disabled {
     cursor: not-allowed;
-    opacity: 0.6;
+  }
+
+  &:not(:disabled):active {
+    transform: translateY(1px);
   }
 
   &__spinner {
     display: inline-block;
+    flex: 0 0 auto;
     width: 16px;
     height: 16px;
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    border-top-color: var(--sgfidm-color-on-primary);
+    border: 2px solid currentColor;
+    border-top-color: transparent;
     border-radius: var(--sgfidm-radius-full);
     animation: sgfidm-spin 0.8s linear infinite;
   }
@@ -38,6 +41,18 @@
   &__label {
     font-weight: 500;
   }
+}
+
+.sgfidm-button--sm {
+  font-size: 11.5px;
+}
+
+.sgfidm-button--md {
+  font-size: 12.5px;
+}
+
+.sgfidm-button--lg {
+  font-size: 13px;
 }
 
 // Variantes de color (según Design System §04.1.1)
@@ -48,15 +63,26 @@
   &:not(:disabled):hover {
     background-color: var(--sgfidm-color-inverse-surface);
   }
+
+  &:disabled:not(.sgfidm-button--loading) {
+    background-color: var(--sgfidm-color-outline-variant);
+    color: var(--sgfidm-color-text-disabled);
+  }
 }
 
 .sgfidm-button--secondary {
   background-color: var(--sgfidm-color-surface);
   color: var(--sgfidm-color-text-primary);
-  border: 1px solid var(--sgfidm-color-outline);
+  border: 1px solid var(--sgfidm-color-primary);
 
   &:not(:disabled):hover {
     background-color: var(--sgfidm-color-surface-variant);
+  }
+
+  &:disabled:not(.sgfidm-button--loading) {
+    background-color: var(--sgfidm-color-surface);
+    border-color: var(--sgfidm-color-outline-variant);
+    color: var(--sgfidm-color-text-disabled);
   }
 }
 
@@ -67,24 +93,24 @@
   &:not(:disabled):hover {
     background-color: var(--sgfidm-color-surface-variant);
   }
+
+  &:disabled:not(.sgfidm-button--loading) {
+    background-color: transparent;
+    color: var(--sgfidm-color-text-disabled);
+  }
 }
 
 .sgfidm-button--destructive {
   background-color: var(--sgfidm-color-error);
-  color: var(--sgfidm-color-on-error);
+  color: var(--sgfidm-color-on-primary);
 
   &:not(:disabled):hover {
     background-color: var(--sgfidm-color-on-error-container);
   }
-}
 
-.sgfidm-button--disabled {
-  background-color: var(--sgfidm-color-outline-variant);
-  color: var(--sgfidm-color-text-disabled);
-  border-color: var(--sgfidm-color-outline);
-
-  &:hover {
+  &:disabled:not(.sgfidm-button--loading) {
     background-color: var(--sgfidm-color-outline-variant);
+    color: var(--sgfidm-color-text-disabled);
   }
 }
 

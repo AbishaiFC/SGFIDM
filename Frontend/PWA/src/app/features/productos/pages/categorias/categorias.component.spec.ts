@@ -47,9 +47,10 @@ describe('CategoriasComponent (PROD-05 Solo)', () => {
     spy.mockRestore();
   });
 
-  it('should show a ToDo for nueva categoria', () => {
+  it('should navigate to the new category view (PROD-05a)', () => {
+    const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     component.nueva();
-    fixture.detectChanges();
-    expect(fixture.debugElement.nativeElement.textContent).toContain('PROD-05a');
+    expect(spy).toHaveBeenCalledWith(['/productos/categorias/nueva']);
+    spy.mockRestore();
   });
 });

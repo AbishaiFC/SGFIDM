@@ -68,6 +68,21 @@ export const routes: Routes = [
     loadChildren: () => import('./features/reportes/reportes.routes').then((m) => m.reportesRoutes),
   },
   {
+    path: 'empleados',
+    loadChildren: () =>
+      import('./features/empleados/empleados.routes').then((m) => m.empleadosRoutes),
+  },
+  {
+    path: 'sucursales',
+    loadChildren: () =>
+      import('./features/sucursales/sucursales.routes').then((m) => m.sucursalesRoutes),
+  },
+  {
+    path: 'notificaciones',
+    loadChildren: () =>
+      import('./features/notificaciones/notificaciones.routes').then((m) => m.notificacionesRoutes),
+  },
+  {
     path: 'inventario',
     loadChildren: () =>
       import('./features/inventario/inventario.routes').then((m) => m.inventarioRoutes),

@@ -111,32 +111,11 @@
   }
 }
 
-.registrar-gasto-cerrar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--sgfidm-color-text-secondary, #575757);
-  cursor: pointer;
-
-  &:hover {
-    background: var(--sgfidm-color-surface-container, #f5f5f5);
-  }
-}
 
 .registrar-gasto-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
-
-  &--lectura {
-    padding-top: 8px;
-    border-top: 1px solid var(--sgfidm-color-outline-variant, #e0e0e0);
-  }
 
   @media (max-width: 640px) {
     grid-template-columns: 1fr;
@@ -164,7 +143,6 @@
     color: var(--sgfidm-color-text-secondary, #575757);
   }
 
-  select,
   textarea {
     width: 100%;
     box-sizing: border-box;
@@ -174,18 +152,6 @@
     font-family: var(--sgfidm-font-family);
     font-size: 13px;
     color: var(--sgfidm-color-text-primary, #1c1c1c);
-  }
-
-  select {
-    appearance: none;
-    cursor: pointer;
-    padding-right: 20px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23575757' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right center;
-  }
-
-  textarea {
     resize: vertical;
     min-height: 60px;
     padding-bottom: 14px;
@@ -233,32 +199,6 @@
   }
 }
 
-.registrar-gasto-segmentado {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  padding: 4px;
-  border: 1px solid var(--sgfidm-color-outline, #c6c6c6);
-  border-radius: 999px;
-
-  button {
-    padding: 8px 4px;
-    border: 0;
-    border-radius: 999px;
-    background: transparent;
-    font-family: var(--sgfidm-font-family);
-    font-size: 11px;
-    color: var(--sgfidm-color-text-secondary, #575757);
-    cursor: pointer;
-
-    &.registrar-gasto-segmentado__activo,
-    &[aria-checked='true'] {
-      background: var(--sgfidm-color-surface-container, #f0f0f0);
-      color: var(--sgfidm-color-text-primary, #1c1c1c);
-      font-weight: 600;
-    }
-  }
-}
-
 .registrar-gasto-aviso {
   display: flex;
   align-items: flex-start;
@@ -270,7 +210,7 @@
   line-height: 17px;
   color: var(--sgfidm-color-text-primary, #1c1c1c);
 
-  .material-symbols-outlined {
+  .sgfidm-icon {
     font-size: 20px;
     color: var(--sgfidm-color-warning, #9a6b14);
   }

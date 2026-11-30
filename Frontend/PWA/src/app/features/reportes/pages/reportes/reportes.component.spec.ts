@@ -36,7 +36,7 @@ describe('ReportesComponent (REP-01 Solo)', () => {
     expect(text).toContain('Caja');
     expect(text).toContain('REP-05');
     expect(text).toContain('Finanzas');
-    expect(text).toContain('Abrir reporte →');
+    expect(text).toContain('Abrir reporte');
     expect(text).toContain('reports.view para consultar');
     expect(fixture.debugElement.nativeElement.querySelectorAll('sgfidm-panel-card')).toHaveLength(4);
   });

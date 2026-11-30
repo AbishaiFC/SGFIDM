@@ -50,7 +50,7 @@ $height: 40px;
   }
 
   &:focus-visible {
-    outline: 1.5px solid var(--sgfidm-focus-ring, #2a2a2a);
+    outline: var(--sgfidm-focus-ring-width, 1.5px) solid var(--sgfidm-color-focus-ring);
     outline-offset: -2px;
   }
 
@@ -82,7 +82,7 @@ $height: 40px;
   }
 
   &:focus-visible {
-    outline: 1.5px solid var(--sgfidm-focus-ring, #2a2a2a);
+    outline: var(--sgfidm-focus-ring-width, 1.5px) solid var(--sgfidm-color-focus-ring);
     outline-offset: -2px;
   }
 }

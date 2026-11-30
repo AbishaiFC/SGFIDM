@@ -51,6 +51,17 @@ describe('CerrarCajaComponent (CAJ-03 Solo)', () => {
     expect(component.error()).toContain('Debes confirmar el conteo');
   });
 
+  it('should bind the confirmation checkbox to the closure form', () => {
+    const checkbox = fixture.nativeElement.querySelector(
+      'sgfidm-checkbox input[type="checkbox"]',
+    ) as HTMLInputElement;
+
+    checkbox.click();
+    fixture.detectChanges();
+
+    expect(component.confirmado).toBe(true);
+  });
+
   it('should save the closure and return to Caja', () => {
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     component.confirmado = true;

@@ -17,18 +17,18 @@
     </p>
     <div class="exportaciones-page__config">
       <div class="exportaciones-page__config-item">
-        <label for="formato-preferido">Formato preferido</label>
+        <span class="exportaciones-page__config-label">Formato preferido</span>
         <small>Opciones: CSV · Excel · predeterminado Excel</small>
-        <select id="formato-preferido" [(ngModel)]="formato"><option>Excel</option><option>CSV</option></select>
+        <sgfidm-select [options]="formatos" [(value)]="formato" label="Formato preferido" />
       </div>
       <div class="exportaciones-page__config-item exportaciones-page__config-item--switch">
         <span class="exportaciones-page__badge">SIEMPRE ACTIVO</span>
         <sgfidm-switch [checked]="siempreActivo()" [disabled]="true" />
       </div>
       <div class="exportaciones-page__config-item">
-        <label for="separador-csv">Separador CSV (UTF-8)</label>
+        <span class="exportaciones-page__config-label">Separador CSV (UTF-8)</span>
         <small>Opciones: coma · punto y coma · predeterminado coma</small>
-        <select id="separador-csv" [(ngModel)]="separador"><option>Coma</option><option>Punto y coma</option></select>
+        <sgfidm-select [options]="separadores" [(value)]="separador" label="Separador CSV" />
       </div>
     </div>
     <sgfidm-button type="secondary" size="md" [width]="'170px'" [height]="'44px'" [disabled]="true" (click)="guardar()">
@@ -57,7 +57,7 @@
         <span>{{ e.reporte }}</span>
         <span>{{ e.formato }}</span>
         <span class="exportaciones-page__chip" [attr.data-estado]="e.estado">{{ e.estado }}</span>
-        <button type="button" class="exportaciones-page__link" (click)="regenerar(e.id)">Volver a generar →</button>
+        <sgfidm-button type="tertiary" size="sm" (click)="regenerar(e.id)">Volver a generar</sgfidm-button>
       </div>
     }
     <p class="exportaciones-page__nota">
@@ -66,6 +66,18 @@
     </p>
     <p class="exportaciones-page__nota">Mostrando 1–5 de 37 · Pág. 1 de 1 · 50 registros por página</p>
   </sgfidm-panel-card>
+
+  @if (regenerando() !== null) {
+    <sgfidm-exportar-modal
+      codigo="REP-07"
+      [reporte]="'Exportación ' + regenerando()"
+      periodo="Filtros originales de la exportación"
+      filtros="Ver detalle en REP-06"
+      [filas]="1284"
+      (cancelar)="cerrarExportar()"
+      (exportar)="confirmarExportar($event)"
+    />
+  }
 
   <div class="exportaciones-page__aviso-info" role="status">
     Los archivos exportados no se almacenan en SGFIDM. Si necesitas el archivo de nuevo, puedes

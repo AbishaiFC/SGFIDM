@@ -46,19 +46,12 @@
 
     <div class="comprobante-modal__config">
       <span class="comprobante-modal__label">FORMATO</span>
-      <div class="comprobante-modal__formatos" role="radiogroup" aria-label="Formato del comprobante">
-        @for (opcion of formatos; track opcion) {
-          <button
-            type="button"
-            role="radio"
-            [attr.aria-checked]="formato() === opcion"
-            [class.comprobante-modal__formato--activo]="formato() === opcion"
-            (click)="formato.set(opcion)"
-          >
-            {{ opcion }}
-          </button>
-        }
-      </div>
+      <sgfidm-segmented-button
+        [options]="formatos"
+        [value]="formato()"
+        ariaLabel="Formato del comprobante"
+        (selectionChange)="elegirFormato($event)"
+      />
 
       <span class="comprobante-modal__label">VISTA PREVIA · A4</span>
       <div class="comprobante-modal__a4" aria-hidden="true">

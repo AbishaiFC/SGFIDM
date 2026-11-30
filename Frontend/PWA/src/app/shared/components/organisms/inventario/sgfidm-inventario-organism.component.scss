@@ -159,20 +159,6 @@
     }
   }
 
-  &__menu {
-    width: 28px;
-    height: 28px;
-    border: 0;
-    border-radius: var(--sgfidm-radius-sm, 4px);
-    background: transparent;
-    color: var(--sgfidm-color-text-secondary, #575757);
-    cursor: pointer;
-
-    &:hover {
-      background: var(--sgfidm-color-surface-variant, #f0f0f0);
-    }
-  }
-
   &__paginacion {
     display: flex;
     align-items: center;
@@ -203,4 +189,14 @@
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+@media (max-width: 767px) {
+  .sgfidm-inventario-organism__header {
+    flex-wrap: wrap;
+  }
+
+  .sgfidm-inventario-organism__acciones-header {
+    flex-wrap: wrap;
+  }
 }

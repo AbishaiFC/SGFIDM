@@ -29,7 +29,7 @@ describe('RegistrarMovimientoComponent (INV-03 Solo)', () => {
     const text = fixture.debugElement.nativeElement.textContent;
     expect(component).toBeTruthy();
     expect(text).toContain('Registrar movimiento');
-    expect(text).toContain('Entrada o salida manual');
+    expect(text).toContain('Entrada, salida, ajuste o transferencia manual');
     expect(text).toContain('Nuevo movimiento');
     expect(text).toContain('Café de altura · PROD-018');
     expect(text).toContain('Compra / reposición');
@@ -41,6 +41,15 @@ describe('RegistrarMovimientoComponent (INV-03 Solo)', () => {
     expect(component.resultante()).toBe(12);
     component.elegirTipo('Salida');
     expect(component.resultante()).toBe(0);
+  });
+
+  it('should support ajustes and transferencias (INV-05/06/07)', () => {
+    component.elegirTipo('Ajuste');
+    expect(component.tipo()).toBe('Ajuste');
+    expect(component.motivos()).toContain('Ajuste positivo');
+    component.elegirTipo('Transferencia');
+    expect(component.motivos()).toContain('Traslado entre ubicaciones');
+    expect(component.motivos()).toHaveLength(2);
   });
 
   it('should reject a non-positive quantity', () => {

@@ -1,12 +1,11 @@
-import { Component, computed, input, model, output } from '@angular/core';
+import { Component, input, model, output } from '@angular/core';
 
 /**
  * SgfidmCheckbox — Átomo de casilla de verificación.
- * Estilizado sobre Angular Material con tokens SGFIDM.
  *
  * Variantes (según Design System SGFIDM §04.1.3):
  *   State: default | selected | disabled
- *   Lienzo: 40×40px (hit target mínimo)
+ *   Objetivo táctil: mínimo 44×44px
  *   Caja interior: 18×18px, radio 4px, fill+stroke #2A2A2A (primary)
  *
  * Tokens: --sgfidm-color-primary, --sgfidm-color-on-primary, --sgfidm-color-surface,
@@ -24,9 +23,6 @@ export class SgfidmCheckboxComponent {
   readonly checked = model<boolean>(false);
   readonly disabled = input(false);
   readonly change = output<boolean>();
-
-  readonly isDisabled = computed(() => this.disabled());
-  readonly isChecked = computed(() => this.checked());
 
   onChange(event: Event): void {
     if (this.disabled()) {

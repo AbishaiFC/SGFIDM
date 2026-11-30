@@ -1,14 +1,23 @@
+import { SgfidmIconComponent } from './../../../../shared/components/atoms/icon/sgfidm-icon.component';
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { SgfidmPanelCardComponent } from '../../../../shared/components/molecules/panel-card/sgfidm-panel-card.component';
 import { SgfidmFormFieldComponent } from '../../../../shared/components/molecules/form-field/sgfidm-form-field.component';
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
+import { SgfidmCheckboxComponent } from '../../../../shared/components/atoms/checkbox/sgfidm-checkbox.component';
 
 /** CAJ-03 Cerrar caja con arqueo — modo Solo (Figma 1145:82530). */
 @Component({
   standalone: true,
-  imports: [FormsModule, SgfidmPanelCardComponent, SgfidmFormFieldComponent, SgfidmButtonComponent],
+  imports: [
+    SgfidmIconComponent,
+    FormsModule,
+    SgfidmPanelCardComponent,
+    SgfidmFormFieldComponent,
+    SgfidmButtonComponent,
+    SgfidmCheckboxComponent,
+  ],
   selector: 'sgfidm-cerrar-caja',
   styleUrl: './cerrar-caja.component.scss',
   templateUrl: './cerrar-caja.component.html',

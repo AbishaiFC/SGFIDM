@@ -1,20 +1,18 @@
 <div class="sgfidm-tabs">
-  <div class="sgfidm-tabs__list">
-    @for (tab of tabs(); track tab) {
+  <div class="sgfidm-tabs__list" role="tablist" [attr.aria-label]="ariaLabel()">
+    @for (tab of tabs(); track tab; let i = $index) {
       <button
         type="button"
         class="sgfidm-tabs__tab"
+        role="tab"
+        [attr.aria-selected]="isActive(tab)"
+        [attr.tabindex]="isActive(tab) ? 0 : -1"
         [class.sgfidm-tabs__tab--active]="isActive(tab)"
-        (click)="selectTab(tab)">
+        (click)="selectTab(tab)"
+        (keydown)="onKeydown($event, i)"
+      >
         {{ tab }}
       </button>
     }
   </div>
-
-  @if (tabs().length > 0) {
-    <div class="sgfidm-tabs__indicator"
-     [style.width.px]="58"
-     [style.transform]="'translateX(' + (activeTabIndex() * 90) + 'px)'">
-    </div>
-  }
 </div>

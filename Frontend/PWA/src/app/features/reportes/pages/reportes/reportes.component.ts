@@ -1,3 +1,4 @@
+import { SgfidmIconComponent } from './../../../../shared/components/atoms/icon/sgfidm-icon.component';
 import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { SgfidmPanelCardComponent } from '../../../../shared/components/molecules/panel-card/sgfidm-panel-card.component';
@@ -15,13 +16,14 @@ interface ReporteCard {
  * Los reportes son de solo consulta (spec §12.2). Las tarjetas usan PanelCard
  * (molécula) y el botón de encabezado usa Button (átomo, sin envoltorio superior).
  *
- * ToDo: REP-02..05 (pantallas de cada reporte) y REP-06 (historial de exportaciones).
+ * REP-02..05 y REP-06 están implementados y navegan desde esta pantalla.
+ * REP-07 implementado: el historial descarga CSV/XLS local y registra metadatos.
  * OTROS MODOS: reports.view / reports.export por rol; en Sucursales el reporte de
  * inventario respeta la sucursal activa.
  */
 @Component({
   standalone: true,
-  imports: [SgfidmPanelCardComponent, SgfidmButtonComponent],
+  imports: [SgfidmIconComponent, SgfidmPanelCardComponent, SgfidmButtonComponent],
   selector: 'sgfidm-reportes',
   styleUrl: './reportes.component.scss',
   templateUrl: './reportes.component.html',

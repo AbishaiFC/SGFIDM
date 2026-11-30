@@ -28,7 +28,7 @@ describe('ConfiguracionComponent (CONF-01)', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should render the canonical eight configuration rows', () => {
+  it('should render the canonical configuration rows', () => {
     const text = fixture.debugElement.nativeElement.textContent;
     expect(text).toContain('Configuración');
     expect(text).toContain('Administra tu negocio, la seguridad y los métodos de pago.');
@@ -40,12 +40,12 @@ describe('ConfiguracionComponent (CONF-01)', () => {
     expect(text).toContain('Preferencias de notificaciones');
     expect(text).toContain('Mi perfil');
     expect(text).toContain('Auditoría');
-    expect(fixture.debugElement.queryAll(By.css('.configuracion-row')).length).toBe(8);
+    expect(fixture.debugElement.queryAll(By.css('.configuracion-row')).length).toBe(10);
   });
 
   it('should render all Abrir buttons enabled', () => {
     const botones = fixture.debugElement.queryAll(By.css('sgfidm-button button'));
-    expect(botones).toHaveLength(8);
+    expect(botones).toHaveLength(10);
     expect(botones.every((b) => !b.nativeElement.disabled)).toBe(true);
   });
 
@@ -56,10 +56,24 @@ describe('ConfiguracionComponent (CONF-01)', () => {
     spy.mockRestore();
   });
 
-  it('should show a ToDo notice for destinations not yet implemented', () => {
+  it('should link Negocio to the business configuration page', () => {
+    const spy = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
     component.abrir(component.opciones[0]);
+    expect(spy).toHaveBeenCalledWith('/inicio/configurar');
+    spy.mockRestore();
+  });
+
+  it('should link Seguridad to its configuration page', () => {
+    const spy = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+    component.abrir(component.opciones[1]);
+    expect(spy).toHaveBeenCalledWith('/dashboard/configuracion/seguridad');
+    spy.mockRestore();
+  });
+
+  it('should show a ToDo notice for options without a route', () => {
+    component.abrir({ id: 'CONF-09', titulo: 'Cambiar modo', descripcion: '' });
     fixture.detectChanges();
-    expect(component.aviso()).toContain('CONF-02');
+    expect(component.aviso()).toContain('CONF-09');
     expect(fixture.debugElement.nativeElement.textContent).toContain('pendiente de implementar');
   });
 });

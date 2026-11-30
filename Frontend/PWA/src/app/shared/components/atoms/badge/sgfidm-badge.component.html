@@ -1,5 +1,9 @@
-<span class="sgfidm-badge"
-     [style.background-color]="fillColor()"
-     [style.color]="textColor()">
+<span
+  class="sgfidm-badge"
+  [class.sgfidm-badge--error]="variant() === 'error'"
+  [class.sgfidm-badge--warning]="variant() === 'warning'"
+  [class.sgfidm-badge--info]="variant() === 'info'"
+  [class.sgfidm-badge--success]="variant() === 'success'"
+>
   <ng-content />
 </span>

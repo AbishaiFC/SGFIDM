@@ -1,3 +1,6 @@
+import { SgfidmIconComponent } from './../../atoms/icon/sgfidm-icon.component';
+import { SgfidmIconButtonComponent } from '../../atoms/icon-button/sgfidm-icon-button.component';
+import { SgfidmSelectComponent } from '../../molecules/select/sgfidm-select.component';
 import { Component, computed, input, output, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -32,13 +35,13 @@ export interface ProductoInventarioDto {
  * Compone PanelCard, SearchBar, Chip, Button y Pagination del DS. El modo Solo
  * no tiene selector de sucursal (existencias del negocio).
  *
- * ToDo: ajustes, alertas y movimientos (INV-02..), y existencias por sucursal
- * cuando el negocio opere con sucursales.
+ * Ajustes, alertas y movimientos (INV-02/03/04/05/06/07/08) implementados.
+ * Quedan las existencias por sucursal (INV-09..12) para cuando exista backend.
  */
 @Component({
   selector: 'sgfidm-inventario-organism',
   standalone: true,
-  imports: [
+  imports: [SgfidmIconComponent, SgfidmIconButtonComponent, SgfidmSelectComponent,
     CommonModule,
     FormsModule,
     SgfidmPanelCardComponent,
@@ -70,6 +73,9 @@ export class SgfidmInventarioOrganismComponent {
     'Sin alerta',
   ];
   readonly porPagina = 6;
+
+  readonly categorias = ['Todas las categorías', 'Café y té', 'Panadería', 'Accesorios'];
+  readonly categoria = signal('Todas las categorías');
 
   readonly busqueda = signal('');
   readonly estadoFiltro = signal<FiltroInventario>('Todos');

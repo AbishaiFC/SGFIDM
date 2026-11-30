@@ -41,7 +41,7 @@
         <div class="cerrar-caja-diferencia__valor">
           <strong>{{ numero(diferencia()) }}</strong>
           <span>
-            <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+            <sgfidm-icon class="sgfidm-icon" [name]="'check_circle'"></sgfidm-icon>
             {{ esCuadrada ? 'Caja cuadrada' : 'Con diferencia' }}
           </span>
         </div>
@@ -59,13 +59,12 @@
         <span class="cerrar-caja-contador">{{ notasLength }} / 200</span>
       </div>
 
-      <label class="cerrar-caja-confirmacion">
-        <input type="checkbox" [(ngModel)]="confirmado" />
-        <span>
-          Confirmo que he contado el efectivo físico y que los valores ingresados son correctos
-          y definitivos.
-        </span>
-      </label>
+      <div class="cerrar-caja-confirmacion">
+        <sgfidm-checkbox
+          [(checked)]="confirmado"
+          label="Confirmo que he contado el efectivo físico y que los valores ingresados son correctos y definitivos."
+        />
+      </div>
 
       @if (error()) {
         <p class="cerrar-caja-error" role="alert">{{ error() }}</p>

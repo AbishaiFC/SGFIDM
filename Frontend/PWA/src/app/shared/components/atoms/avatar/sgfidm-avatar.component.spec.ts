@@ -20,26 +20,19 @@ describe('SgfidmAvatarComponent', () => {
     expect(component.initials()).toBe('CM');
   });
 
-  it('debe calcular dimensiones según el size', () => {
+  it('debe aplicar la variante visual según el size', () => {
     const fixture = TestBed.createComponent(SgfidmAvatarComponent);
-    const component = fixture.componentInstance;
+    const avatar = fixture.nativeElement.querySelector('.sgfidm-avatar') as HTMLElement;
 
     fixture.componentRef.setInput('size', 'sm');
-    expect(component.dimensions()).toBe('32px');
+    fixture.detectChanges();
+    expect(avatar.classList.contains('sgfidm-avatar--sm')).toBe(true);
+    expect(avatar.classList.contains('sgfidm-avatar--md')).toBe(false);
 
     fixture.componentRef.setInput('size', 'md');
-    expect(component.dimensions()).toBe('40px');
-  });
-
-  it('debe calcular el radio según el size', () => {
-    const fixture = TestBed.createComponent(SgfidmAvatarComponent);
-    const component = fixture.componentInstance;
-
-    fixture.componentRef.setInput('size', 'sm');
-    expect(component.radius()).toBe('var(--sgfidm-radius-2xl)');
-
-    fixture.componentRef.setInput('size', 'md');
-    expect(component.radius()).toBe('20px');
+    fixture.detectChanges();
+    expect(avatar.classList.contains('sgfidm-avatar--md')).toBe(true);
+    expect(avatar.classList.contains('sgfidm-avatar--sm')).toBe(false);
   });
 
   it('debe soportar ambos tamaños: sm y md', () => {
@@ -71,12 +64,31 @@ describe('SgfidmAvatarComponent', () => {
 
     const compiled = fixture.nativeElement as HTMLElement;
     const avatar = compiled.querySelector('.sgfidm-avatar') as HTMLElement;
-    const computedStyle = getComputedStyle(avatar);
 
-    // Verificar que se aplican las clases CSS correctas (jsdom no resuelve variables CSS)
     expect(avatar.classList.contains('sgfidm-avatar')).toBe(true);
-    // Verificar que el estilo inline de dimensiones se aplica
-    expect(avatar.style.width).toContain('40px');
-    expect(avatar.style.height).toContain('40px');
+    expect(avatar.classList.contains('sgfidm-avatar--md')).toBe(true);
+  });
+
+  it('debe ocultar iniciales decorativas de tecnologías de asistencia', () => {
+    const fixture = TestBed.createComponent(SgfidmAvatarComponent);
+    fixture.detectChanges();
+
+    const avatar = fixture.nativeElement.querySelector('.sgfidm-avatar') as HTMLElement;
+
+    expect(avatar.getAttribute('aria-hidden')).toBe('true');
+    expect(avatar.hasAttribute('aria-label')).toBe(false);
+    expect(avatar.hasAttribute('role')).toBe(false);
+  });
+
+  it('debe exponer el nombre accesible cuando identifica a una persona', () => {
+    const fixture = TestBed.createComponent(SgfidmAvatarComponent);
+    fixture.componentRef.setInput('ariaLabel', 'Carla Méndez');
+    fixture.detectChanges();
+
+    const avatar = fixture.nativeElement.querySelector('.sgfidm-avatar') as HTMLElement;
+
+    expect(avatar.getAttribute('role')).toBe('img');
+    expect(avatar.getAttribute('aria-label')).toBe('Carla Méndez');
+    expect(avatar.hasAttribute('aria-hidden')).toBe(false);
   });
 });

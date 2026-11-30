@@ -1,9 +1,13 @@
+import { SgfidmIconComponent } from './../../atoms/icon/sgfidm-icon.component';
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { Router } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { SgfidmIndicatorCardComponent } from '../../molecules/indicator-card/sgfidm-indicator-card.component';
 import { SgfidmPanelCardComponent } from '../../molecules/panel-card/sgfidm-panel-card.component';
 import { SgfidmButtonComponent } from '../../atoms/button/sgfidm-button.component';
 import { SgfidmEmptyStateComponent } from '../../molecules/empty-state/sgfidm-empty-state.component';
+import { SgfidmSegmentedButtonComponent } from '../../molecules/segmented-button/sgfidm-segmented-button.component';
+import { SgfidmIconButtonComponent } from '../../atoms/icon-button/sgfidm-icon-button.component';
 
 /** DTO para indicadores del dashboard (unifica la interfaz de datos). */
 export interface IndicatorDto {
@@ -21,11 +25,14 @@ export interface IndicatorDto {
 @Component({
   selector: 'sgfidm-dashboard-organism',
   standalone: true,
-  imports: [
+  imports: [SgfidmIconComponent, 
     SgfidmIndicatorCardComponent,
     SgfidmPanelCardComponent,
     SgfidmButtonComponent,
     SgfidmEmptyStateComponent,
+    SgfidmSegmentedButtonComponent,
+    SgfidmIconButtonComponent,
+    RouterLink,
   ],
   templateUrl: './sgfidm-dashboard-organism.component.html',
   styleUrl: './sgfidm-dashboard-organism.component.scss',
@@ -62,7 +69,7 @@ export class SgfidmDashboardOrganismComponent {
       ruta: '/caja',
       accion: 'Ir a Caja',
     },
-  ];
+  ].filter((alerta) => this.cajaAbierta || alerta.titulo !== 'Caja pendiente de cierre');
 
   readonly actividad = [
     { titulo: 'Venta · $340', detalle: 'Ana Martínez · 10:42' },
@@ -72,8 +79,8 @@ export class SgfidmDashboardOrganismComponent {
 
   // INICIO-06 (Solo): drawer de actividad reciente con filtros por tipo de operación.
   readonly actividadAbierta = signal(false);
-  readonly filtro = signal<'Todas' | 'Ventas' | 'Gastos' | 'Inventario' | 'Caja'>('Todas');
-  readonly filtros = ['Todas', 'Ventas', 'Gastos', 'Inventario', 'Caja'] as const;
+  readonly filtro = signal('Todas');
+  readonly filtros = ['Todas', 'Ventas', 'Gastos', 'Inventario', 'Caja'];
 
   readonly operaciones = [
     { tipo: 'VENTA', titulo: 'Venta de mostrador · 3 artículos', detalle: 'Ana Martínez · 10:42', importe: '$340' },
@@ -101,7 +108,7 @@ export class SgfidmDashboardOrganismComponent {
     this.actividadAbierta.set(false);
   }
 
-  seleccionarFiltro(filtro: (typeof this.filtros)[number]): void {
+  seleccionarFiltro(filtro: string): void {
     this.filtro.set(filtro);
   }
 

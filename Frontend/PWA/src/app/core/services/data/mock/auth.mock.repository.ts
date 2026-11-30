@@ -13,7 +13,7 @@ export class AuthMockRepository implements AuthRepository {
     // Mock: acepta cualquier correo con password válida
     const sesion: Sesion = {
       id: 'SES-001',
-      empleadoCodigo: 'EMP-001',
+      empleadoCodigo: 'EMP-003',
       rol: 'Administrador',
       sucursalActiva: 'SUC-001',
       inicio: new Date(),
@@ -22,8 +22,8 @@ export class AuthMockRepository implements AuthRepository {
     };
     this.sesionActual = sesion;
     this.usuarioActual = {
-      codigo: 'EMP-001',
-      nombre: 'Administrador',
+      codigo: 'EMP-003',
+      nombre: 'Ana López',
       rol: 'Administrador',
       correo: correo,
       telefono: '',
@@ -65,7 +65,7 @@ export class AuthMockRepository implements AuthRepository {
   crearCuenta(datos: { nombre: string; correo: string; password: string }): Observable<Sesion> {
     const sesion: Sesion = {
       id: 'SES-003',
-      empleadoCodigo: 'EMP-001',
+      empleadoCodigo: 'EMP-003',
       rol: 'Administrador',
       sucursalActiva: 'SUC-001',
       inicio: new Date(),

@@ -11,10 +11,10 @@
       <sgfidm-icon-button
         class="sgfidm-sidebar__colapsar"
         (click)="alternar.emit()"
-        aria-label="Cerrar panel de navegación"
-        title="Cerrar panel"
+        [ariaLabel]="'Cerrar panel de navegación'"
+        title="Cerrar panel de navegación"
       >
-        <span class="material-symbols-outlined" aria-hidden="true">right_panel_close</span>
+        <sgfidm-icon class="sgfidm-icon" [name]="'right_panel_close'"></sgfidm-icon>
       </sgfidm-icon-button>
     } @else {
       <!-- Cerrada: el propio logo es el control para abrir el panel. -->
@@ -33,7 +33,7 @@
   <nav class="sidebar-nav" aria-label="Secciones">
     @for (grupo of grupos(); track grupo.numero) {
       @if (grupo.divisor) {
-        <div class="sgfidm-sidebar__divisor" role="separator"></div>
+        <sgfidm-divider />
       }
       <div class="sgfidm-sidebar__grupo">
         @for (item of grupo.items; track item.id) {
@@ -54,9 +54,9 @@
        Cerrada (icon-only): mismo contenido apilado en columna. -->
   <footer class="sgfidm-sidebar__pie" [class.sgfidm-sidebar__pie--icono]="layout() === 'icon-only'">
     <div class="sgfidm-sidebar__usuario">
-      <span class="sgfidm-sidebar__avatar">{{ iniciales() }}</span>
+      <sgfidm-avatar class="sgfidm-sidebar__avatar" size="sm" [initials]="iniciales()" />
       @if (layout() === 'expanded') {
-        <span class="sgfidm-sidebar__usuario-textos">
+        <span class="sgfidm-sidebar__usuario-textos" [attr.title]="rolMostrado() + ' · ' + codigoEmpleado()">
           <strong>{{ nombreUsuario() }}</strong>
           <span>{{ rolMostrado() }} · {{ codigoEmpleado() }}</span>
         </span>
@@ -65,14 +65,14 @@
     <div class="sgfidm-sidebar__acciones">
       <sgfidm-icon-button
         class="sgfidm-sidebar__salir"
-        [attr.aria-label]="'Cerrar sesión'"
-        [attr.title]="'Cerrar sesión'"
+        [ariaLabel]="'Cerrar sesión'"
+        title="Cerrar sesión"
         (click)="cerrarSesion.emit()"
       >
-        <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+        <sgfidm-icon class="sgfidm-icon" [name]="'logout'"></sgfidm-icon>
       </sgfidm-icon-button>
-      <sgfidm-icon-button [attr.aria-label]="'Notificaciones'" [attr.title]="'Notificaciones'">
-        <span class="material-symbols-outlined" aria-hidden="true">notifications</span>
+      <sgfidm-icon-button [ariaLabel]="'Notificaciones'" title="Notificaciones" (click)="abrirNotificaciones()">
+        <sgfidm-icon class="sgfidm-icon" [name]="'notifications'"></sgfidm-icon>
         @if (notificaciones() > 0) {
           <span class="sgfidm-sidebar__badge">{{ notificaciones() }}</span>
         }

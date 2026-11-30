@@ -1,4 +1,7 @@
-import { Component, computed, inject, input, output, signal } from '@angular/core';
+import { productoMock } from '../../../../core/services/data/mock/catalogo.fixture';
+import { SgfidmIconComponent } from './../../atoms/icon/sgfidm-icon.component';
+import { SgfidmIconButtonComponent } from '../../atoms/icon-button/sgfidm-icon-button.component';
+import { Component, computed, HostListener, inject, input, output, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -35,7 +38,7 @@ interface LineaCarrito {
 @Component({
   selector: 'sgfidm-pos-terminal-organism',
   standalone: true,
-  imports: [
+  imports: [SgfidmIconComponent, SgfidmIconButtonComponent,
     CommonModule,
     FormsModule,
     SgfidmPanelCardComponent,
@@ -57,9 +60,9 @@ export class SgfidmPosTerminalOrganismComponent {
   readonly pagar = output<number>();
 
   readonly sugerencias: Producto[] = [
-    { nombre: 'Café de altura', codigo: 'PROD-018 · 7501031310012', precio: 180, stock: 12 },
-    { nombre: 'Taza térmica', codigo: 'PROD-022 · 7501031310029', precio: 320, stock: 16 },
-    { nombre: 'Pan artesanal', codigo: 'PROD-031 · 7501031310043', precio: 45, stock: 12 },
+    { nombre: productoMock('PROD-018').nombre, codigo: `${productoMock('PROD-018').codigo} · ${productoMock('PROD-018').codigoBarras}`, precio: 180, stock: productoMock('PROD-018').existencias },
+    { nombre: productoMock('PROD-022').nombre, codigo: `${productoMock('PROD-022').codigo} · ${productoMock('PROD-022').codigoBarras}`, precio: 320, stock: productoMock('PROD-022').existencias },
+    { nombre: productoMock('PROD-031').nombre, codigo: `${productoMock('PROD-031').codigo} · ${productoMock('PROD-031').codigoBarras}`, precio: 45, stock: productoMock('PROD-031').existencias },
     { nombre: 'Grano descafeinado', codigo: 'PROD-047 · 7501031310057', precio: 210, stock: 0 },
   ];
 
@@ -146,5 +149,32 @@ export class SgfidmPosTerminalOrganismComponent {
 
   ir(ruta: string): void {
     this.router.navigate([ruta]);
+  }
+
+  /** F2 buscar · F4 escanear · F9 pagar · Esc cerrar sugerencias. */
+  @HostListener('document:keydown', ['$event'])
+  onAtajo(event: KeyboardEvent): void {
+    switch (event.key) {
+      case 'F2':
+        event.preventDefault();
+        this.enfocar('#pos-buscar input');
+        break;
+      case 'F4':
+        event.preventDefault();
+        this.enfocar('#pos-escanear button, #pos-escanear');
+        break;
+      case 'F9':
+        event.preventDefault();
+        this.onPagar();
+        break;
+      case 'Escape':
+        this.query = '';
+        (document.activeElement as HTMLElement | null)?.blur();
+        break;
+    }
+  }
+
+  private enfocar(selector: string): void {
+    document.querySelector<HTMLElement>(selector)?.focus();
   }
 }

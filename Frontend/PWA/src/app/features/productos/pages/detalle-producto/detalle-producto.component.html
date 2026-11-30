@@ -1,6 +1,7 @@
 <!--
   PROD-03 en modo Solo: sin precios ni existencias por sucursal, sin EMP-XXX.
-  ToDo: PROD-04 Editar, PROD-06 Archivar, INV-02 detalle de existencias.
+  PROD-03 detalle, PROD-04 edición, PROD-05 categorías, PROD-06 archivado e
+  INV-02 vínculo de existencias implementados.
 -->
 <div class="detalle-producto-page">
   <header class="detalle-producto-header">
@@ -17,10 +18,10 @@
       <sgfidm-button type="secondary" size="md" [width]="'140px'" [height]="'44px'" (click)="volver()">
         Volver al catálogo
       </sgfidm-button>
-      <sgfidm-button type="secondary" size="md" [width]="'94px'" [height]="'44px'" (click)="pendiente('PROD-06', 'Archivar')">
+      <sgfidm-button type="secondary" size="md" [width]="'94px'" [height]="'44px'" (click)="archivar()">
         Archivar
       </sgfidm-button>
-      <sgfidm-button type="primary" size="md" [width]="'94px'" [height]="'44px'" (click)="pendiente('PROD-04', 'Editar')">
+      <sgfidm-button type="primary" size="md" [width]="'94px'" [height]="'44px'" (click)="editar()">
         Editar
       </sgfidm-button>
     </div>
@@ -55,7 +56,7 @@
           </div>
         </div>
         <div class="detalle-producto-aviso" role="status">
-          <span class="material-symbols-outlined" aria-hidden="true">info</span>
+          <sgfidm-icon class="sgfidm-icon" [name]="'info'"></sgfidm-icon>
           <span><strong>ARCHIVADO</strong> · Al archivar, el producto queda inactivo; puedes reactivarlo cuando lo necesites.</span>
         </div>
       }
@@ -70,7 +71,7 @@
           Ver en Inventario
         </sgfidm-button>
         <div class="detalle-producto-aviso" role="status">
-          <span class="material-symbols-outlined" aria-hidden="true">info</span>
+          <sgfidm-icon class="sgfidm-icon" [name]="'info'"></sgfidm-icon>
           <span><strong>MOVIMIENTOS</strong> · Las existencias nunca se editan directamente; se modifican solo mediante movimientos inmutables.</span>
         </div>
       }
@@ -117,5 +118,18 @@
 
   @if (aviso()) {
     <p class="detalle-producto-aviso-texto" role="status">{{ aviso() }}</p>
+  }
+
+  @if (confirmandoArchivar()) {
+    <div class="detalle-producto-dialog">
+      <sgfidm-dialog
+        variant="destructive"
+        title="¿Archivar este producto?"
+        [message]="nombre + ' dejará de estar disponible en el catálogo. Podrás reactivarlo cuando lo necesites.'"
+        confirmLabel="Archivar"
+        (confirm)="onArchivado()"
+        (cancel)="confirmandoArchivar.set(false)"
+      />
+    </div>
   }
 </div>

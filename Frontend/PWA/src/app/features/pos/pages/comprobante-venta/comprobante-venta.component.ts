@@ -1,5 +1,6 @@
 import { Component, input, output, signal } from '@angular/core';
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
+import { SgfidmSegmentedButtonComponent } from '../../../../shared/components/molecules/segmented-button/sgfidm-segmented-button.component';
 import { PagoConfirmado } from '../procesar-pago/procesar-pago.component';
 
 interface LineaComprobante {
@@ -18,7 +19,7 @@ interface LineaComprobante {
  */
 @Component({
   standalone: true,
-  imports: [SgfidmButtonComponent],
+  imports: [SgfidmButtonComponent, SgfidmSegmentedButtonComponent],
   selector: 'sgfidm-comprobante-venta',
   templateUrl: './comprobante-venta.component.html',
   styleUrl: './comprobante-venta.component.scss',
@@ -41,6 +42,10 @@ export class ComprobanteVentaComponent {
     { cantidad: 1, nombre: 'Taza térmica', codigo: 'PROD-022 · $320.00', precio: 320, subtotal: 320 },
     { cantidad: 4, nombre: 'Pan artesanal', codigo: 'PROD-031 · $45.00', precio: 45, subtotal: 180 },
   ];
+
+  elegirFormato(opcion: string): void {
+    this.formato.set(opcion === 'A4' ? 'A4' : 'Térmico 80 mm');
+  }
 
   monto(valor: number): string {
     return `$${valor.toLocaleString('en-US', {

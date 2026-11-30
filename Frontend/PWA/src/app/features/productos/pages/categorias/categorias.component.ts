@@ -1,3 +1,5 @@
+import { SgfidmIconComponent } from './../../../../shared/components/atoms/icon/sgfidm-icon.component';
+import { SgfidmIconButtonComponent } from '../../../../shared/components/atoms/icon-button/sgfidm-icon-button.component';
 import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { SgfidmPanelCardComponent } from '../../../../shared/components/molecules/panel-card/sgfidm-panel-card.component';
@@ -17,11 +19,12 @@ interface Categoria {
  * PROD-05 — Productos: Categorías (Módulo 04), modo Solo.
  * Canon Figma 1045:134800. Categorías opcionales, sin predefinidas.
  *
- * ToDo: PROD-05a crear/editar categoría, archivado/reactivación y menú de acciones.
+ * PROD-05a alta implementada. ToDo: editar categoría, archivado/reactivación
+ * y menú de acciones.
  */
 @Component({
   standalone: true,
-  imports: [
+  imports: [SgfidmIconComponent, SgfidmIconButtonComponent,
     SgfidmPanelCardComponent,
     SgfidmPaginationComponent,
     SgfidmTabsComponent,
@@ -58,6 +61,6 @@ export class CategoriasComponent {
   }
 
   nueva(): void {
-    this.aviso.set('ToDo PROD-05a: «Nueva categoría» pendiente de implementar.');
+    this.router.navigate(['/productos/categorias/nueva']);
   }
 }

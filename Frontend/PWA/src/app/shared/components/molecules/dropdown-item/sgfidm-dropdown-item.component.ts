@@ -1,3 +1,4 @@
+import { SgfidmIconComponent } from './../../atoms/icon/sgfidm-icon.component';
 import { Component, input, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -15,7 +16,7 @@ import { CommonModule } from '@angular/common';
 @Component({
   selector: 'sgfidm-dropdown-item',
   standalone: true,
-  imports: [CommonModule],
+  imports: [SgfidmIconComponent, CommonModule],
   templateUrl: './sgfidm-dropdown-item.component.html',
   styleUrl: './sgfidm-dropdown-item.component.scss',
 })
@@ -24,6 +25,9 @@ export class SgfidmDropdownItemComponent {
   variant = input<'default' | 'disabled'>('default');
   label = input.required<string>();
   icon = input<string>('');
+  // Opcional: permite usar el item dentro de un listbox (sgfidm-select).
+  role = input('');
+  selected = input(false);
 
   // ── Outputs ────────────────────────────────────────────────────────────────
   select = output<void>();

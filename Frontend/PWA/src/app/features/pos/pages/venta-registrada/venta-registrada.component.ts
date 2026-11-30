@@ -1,3 +1,4 @@
+import { SgfidmIconComponent } from './../../../../shared/components/atoms/icon/sgfidm-icon.component';
 import { Component, OnDestroy, OnInit, input, output, signal } from '@angular/core';
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 import { PagoConfirmado } from '../procesar-pago/procesar-pago.component';
@@ -6,11 +7,12 @@ import { PagoConfirmado } from '../procesar-pago/procesar-pago.component';
  * POS-03 — Venta registrada (modal de confirmación), modo Solo.
  * Canon Figma 1045:149650. Cierre automático a los 5 s (spec §3.8).
  *
- * ToDo: POS-04 comprobante, impresora térmica (CONF-11) y personalización del cierre.
+ * POS-04 comprobante implementado como modal. ToDo: impresora térmica
+ * (CONF-11) y personalización del cierre.
  */
 @Component({
   standalone: true,
-  imports: [SgfidmButtonComponent],
+  imports: [SgfidmIconComponent, SgfidmButtonComponent],
   selector: 'sgfidm-venta-registrada',
   templateUrl: './venta-registrada.component.html',
   styleUrl: './venta-registrada.component.scss',

@@ -21,7 +21,10 @@ export class App {
   private readonly router = inject(Router);
 
   readonly isAuthRoute = signal(false);
-  readonly estadoSidebar = signal<SidebarEstado>('expanded');
+  /** En móvil arranca como rail de 80 px; al expandirse pasa a drawer superpuesto. */
+  readonly estadoSidebar = signal<SidebarEstado>(
+    typeof window !== 'undefined' && window.innerWidth <= 767 ? 'icon-only' : 'expanded',
+  );
   readonly contexto = signal<ContextoNavegacion>(App.leerContexto());
 
   constructor() {

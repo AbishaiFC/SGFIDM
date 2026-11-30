@@ -1,5 +1,7 @@
+import { SgfidmIconComponent } from './../../atoms/icon/sgfidm-icon.component';
 import { Component, input, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { SgfidmButtonComponent } from '../../atoms/button/sgfidm-button.component';
 
 /**
  * SgfidmDialog — Molécula de diálogo del Design System SGFIDM.
@@ -19,7 +21,7 @@ import { CommonModule } from '@angular/common';
 @Component({
   selector: 'sgfidm-dialog',
   standalone: true,
-  imports: [CommonModule],
+  imports: [SgfidmIconComponent, CommonModule, SgfidmButtonComponent],
   templateUrl: './sgfidm-dialog.component.html',
   styleUrl: './sgfidm-dialog.component.scss',
 })

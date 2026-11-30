@@ -1,10 +1,11 @@
-<button type="button"
-        class="sgfidm-chip sgfidm-focus-ring"
-        [class.sgfidm-chip--selected]="isSelected()"
-        [class.sgfidm-chip--disabled]="isDisabled()"
-        [disabled]="isDisabled()"
-        (click)="onClick($event)">
-  <span class="sgfidm-chip__label">
-    <ng-content />
-  </span>
+<button
+  type="button"
+  class="sgfidm-chip sgfidm-focus-ring"
+  [class.sgfidm-chip--selected]="selected()"
+  [class.sgfidm-chip--disabled]="disabled()"
+  [attr.aria-pressed]="selected()"
+  [disabled]="disabled()"
+  (click)="onClick($event)"
+>
+  <span class="sgfidm-chip__label"><ng-content /></span>
 </button>

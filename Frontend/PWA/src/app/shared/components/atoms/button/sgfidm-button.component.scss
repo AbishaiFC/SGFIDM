@@ -16,7 +16,8 @@
   transition:
     background-color 160ms ease,
     color 160ms ease,
-    border-color 160ms ease;
+    border-color 160ms ease,
+    box-shadow 160ms ease;
   white-space: nowrap;
 
   &:disabled {
@@ -70,18 +71,27 @@
   }
 }
 
+// Outline (secondary): sin relleno. Los estados se comunican reforzando el
+// contorno y el color del texto, nunca con un fondo (canon Figma §04.1.1).
 .sgfidm-button--secondary {
-  background-color: var(--sgfidm-color-surface);
+  background-color: transparent;
   color: var(--sgfidm-color-text-primary);
-  border: 1px solid var(--sgfidm-color-primary);
+  border: 1px solid var(--sgfidm-color-outline);
 
   &:not(:disabled):hover {
-    background-color: var(--sgfidm-color-surface-variant);
+    border-color: var(--sgfidm-color-primary);
+    color: var(--sgfidm-color-primary);
+    box-shadow: inset 0 0 0 1px var(--sgfidm-color-primary);
+  }
+
+  &:not(:disabled):active {
+    box-shadow: inset 0 0 0 2px var(--sgfidm-color-primary);
   }
 
   &:disabled:not(.sgfidm-button--loading) {
-    background-color: var(--sgfidm-color-surface);
+    background-color: transparent;
     border-color: var(--sgfidm-color-outline-variant);
+    border-style: dashed;
     color: var(--sgfidm-color-text-disabled);
   }
 }

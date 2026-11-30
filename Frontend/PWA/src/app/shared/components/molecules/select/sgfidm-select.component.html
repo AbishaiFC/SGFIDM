@@ -1,0 +1,44 @@
+<div class="sgfidm-select">
+  @if (label()) {
+    <span class="sgfidm-select__label" [id]="labelId">{{ label() }}</span>
+  }
+
+  <button
+    type="button"
+    class="sgfidm-select__trigger sgfidm-focus-ring"
+    role="combobox"
+    aria-haspopup="listbox"
+    [attr.aria-label]="ariaLabel() || null"
+    [attr.aria-labelledby]="label() ? labelId : null"
+    [attr.aria-expanded]="abierto()"
+    [attr.aria-controls]="listId"
+    [disabled]="disabled()"
+    (click)="toggle()"
+    (keydown)="onTriggerKeydown($event)"
+  >
+    <span class="sgfidm-select__value" [class.sgfidm-select__value--placeholder]="!value()">
+      {{ value() || placeholder() }}
+    </span>
+    <sgfidm-icon class="sgfidm-select__chevron" name="chevron_right" />
+  </button>
+
+  @if (abierto()) {
+    <div
+      class="sgfidm-select__list"
+      role="listbox"
+      [id]="listId"
+      [attr.aria-labelledby]="label() ? labelId : null"
+    >
+      @for (opcion of options(); track opcion; let i = $index) {
+        <sgfidm-dropdown-item
+          [label]="opcion"
+          [role]="'option'"
+          [selected]="opcion === value()"
+          [icon]="opcion === value() ? 'check' : ''"
+          (select)="elegir(opcion)"
+          (keydown)="onOptionKeydown($event, i)"
+        />
+      }
+    </div>
+  }
+</div>

@@ -2,6 +2,9 @@
   type="button"
   class="sgfidm-dropdown-item"
   [class.sgfidm-dropdown-item--disabled]="variant() === 'disabled'"
+  [class.sgfidm-dropdown-item--selected]="selected()"
+  [attr.role]="role() || null"
+  [attr.aria-selected]="role() ? selected() : null"
   [attr.aria-disabled]="variant() === 'disabled' ? true : null"
   (click)="onClick()"
 >

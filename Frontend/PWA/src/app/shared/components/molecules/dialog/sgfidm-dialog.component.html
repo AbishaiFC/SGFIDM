@@ -22,17 +22,19 @@
   <div class="sgfidm-dialog__actions">
     <!-- Cancelar: siempre disponible (decisión impresa) -->
     @if (showCancel()) {
-      <button type="button" class="sgfidm-dialog__btn sgfidm-dialog__btn--secondary"
-        [attr.aria-label]="cancelLabel() || 'Cancelar'" (click)="cancel.emit()">
+      <sgfidm-button type="secondary" size="sm" [height]="'38px'" (click)="cancel.emit()">
         {{ cancelLabel() || 'Cancelar' }}
-      </button>
+      </sgfidm-button>
     }
     <!-- Confirmar / Eliminar: acción primaria/destructiva -->
-    <button type="button" class="sgfidm-dialog__btn sgfidm-dialog__btn--primary"
-      [class.sgfidm-dialog__btn--destructive]="variant() === 'destructive'"
-      (click)="confirm.emit()">
+    <sgfidm-button
+      [type]="variant() === 'destructive' ? 'destructive' : 'primary'"
+      size="sm"
+      [height]="'38px'"
+      (click)="confirm.emit()"
+    >
       {{ confirmLabel() || (variant() === 'destructive' ? 'Eliminar' : 'Confirmar') }}
-    </button>
+    </sgfidm-button>
   </div>
 </div>
 

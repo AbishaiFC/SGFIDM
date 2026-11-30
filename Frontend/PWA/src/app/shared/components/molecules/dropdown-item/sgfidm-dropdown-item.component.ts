@@ -25,6 +25,9 @@ export class SgfidmDropdownItemComponent {
   variant = input<'default' | 'disabled'>('default');
   label = input.required<string>();
   icon = input<string>('');
+  // Opcional: permite usar el item dentro de un listbox (sgfidm-select).
+  role = input('');
+  selected = input(false);
 
   // ── Outputs ────────────────────────────────────────────────────────────────
   select = output<void>();

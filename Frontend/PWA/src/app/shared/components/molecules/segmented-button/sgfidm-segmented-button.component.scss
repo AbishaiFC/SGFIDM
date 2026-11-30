@@ -1,0 +1,94 @@
+// ── Segmented button M3 con tokens SGFIDM ────────────────────────────────────
+// 2–5 opciones mutuamente excluyentes en un único control. No es un chip:
+// las opciones comparten contenedor, bordes divisorios y ancho igual.
+:host {
+  display: block;
+  width: 100%;
+}
+
+.sgfidm-segmented {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--sgfidm-hit-target, 44px);
+  border: 1px solid var(--sgfidm-color-outline);
+  border-radius: var(--sgfidm-radius-full, 999px);
+  background-color: var(--sgfidm-color-surface);
+}
+
+.sgfidm-segmented__segment {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sgfidm-space-1, 4px);
+  min-width: 0;
+  padding: 0 var(--sgfidm-space-3, 12px);
+  border: 0;
+  background: transparent;
+  color: var(--sgfidm-color-text-primary);
+  font-family: var(--sgfidm-font-family);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+
+  &:not(:first-child) {
+    border-left: 1px solid var(--sgfidm-color-outline);
+  }
+
+  &:first-child {
+    border-radius: var(--sgfidm-radius-full, 999px) 0 0 var(--sgfidm-radius-full, 999px);
+  }
+
+  &:last-child {
+    border-radius: 0 var(--sgfidm-radius-full, 999px) var(--sgfidm-radius-full, 999px) 0;
+  }
+
+  &:only-child {
+    border-left: 0;
+    border-radius: var(--sgfidm-radius-full, 999px);
+  }
+
+  &:hover:not(:disabled):not(.sgfidm-segmented__segment--selected) {
+    background-color: var(--sgfidm-color-surface-variant);
+  }
+
+  &:focus-visible {
+    z-index: 1;
+    outline: var(--sgfidm-focus-ring-width, 1.5px) solid var(--sgfidm-color-focus-ring);
+    outline-offset: -2px;
+  }
+
+  &:disabled {
+    color: var(--sgfidm-color-text-disabled);
+    cursor: not-allowed;
+  }
+
+  &--selected {
+    background-color: var(--sgfidm-color-primary);
+    color: var(--sgfidm-color-on-primary);
+
+    &:hover:not(:disabled) {
+      background-color: var(--sgfidm-color-inverse-surface);
+    }
+  }
+}
+
+.sgfidm-segmented__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sgfidm-segmented__check {
+  font-size: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sgfidm-segmented__segment {
+    transition: none;
+  }
+}

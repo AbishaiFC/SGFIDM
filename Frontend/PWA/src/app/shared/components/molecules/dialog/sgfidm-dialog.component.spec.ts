@@ -6,6 +6,8 @@ describe('SgfidmDialogComponent', () => {
   let fixture: ComponentFixture<SgfidmDialogComponent>;
   let component: SgfidmDialogComponent;
 
+  const botones = () => fixture.debugElement.queryAll(By.css('sgfidm-button'));
+
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [SgfidmDialogComponent],
@@ -23,23 +25,21 @@ describe('SgfidmDialogComponent', () => {
   });
 
   it('should render confirm button by default', () => {
-    const confirmBtn = fixture.debugElement.query(By.css('button.sgfidm-dialog__btn--primary:not(.sgfidm-dialog__btn--destructive)'));
-    expect(confirmBtn.nativeElement.textContent).toContain('Confirmar');
+    expect(botones().length).toBe(2);
+    expect(botones()[1].nativeElement.textContent).toContain('Confirmar');
   });
 
   it('should emit confirm on primary click', () => {
     let emitted = false;
     component.confirm.subscribe(() => (emitted = true));
-    const btn = fixture.debugElement.query(By.css('button.sgfidm-dialog__btn--primary'));
-    btn.triggerEventHandler('click', null);
+    botones()[1].triggerEventHandler('click', null);
     expect(emitted).toBe(true);
   });
 
   it('should emit cancel on secondary click', () => {
     let emitted = false;
     component.cancel.subscribe(() => (emitted = true));
-    const btn = fixture.debugElement.query(By.css('button.sgfidm-dialog__btn--secondary'));
-    btn.triggerEventHandler('click', null);
+    botones()[0].triggerEventHandler('click', null);
     expect(emitted).toBe(true);
   });
 
@@ -54,16 +54,13 @@ describe('SgfidmDialogComponent', () => {
     fixture.componentRef.setInput('confirmLabel', 'Hazlo');
     fixture.componentRef.setInput('cancelLabel', 'Nopes');
     fixture.detectChanges();
-    const confirmBtn = fixture.debugElement.query(By.css('button.sgfidm-dialog__btn--primary'));
-    const cancelBtn = fixture.debugElement.query(By.css('button.sgfidm-dialog__btn--secondary'));
-    expect(confirmBtn.nativeElement.textContent).toContain('Hazlo');
-    expect(cancelBtn.nativeElement.textContent).toContain('Nopes');
+    expect(botones()[1].nativeElement.textContent).toContain('Hazlo');
+    expect(botones()[0].nativeElement.textContent).toContain('Nopes');
   });
 
   it('should hide cancel when showCancel is false', () => {
     fixture.componentRef.setInput('showCancel', false);
     fixture.detectChanges();
-    const cancelBtn = fixture.debugElement.query(By.css('button.sgfidm-dialog__btn--secondary'));
-    expect(cancelBtn).toBeNull();
+    expect(botones().length).toBe(1);
   });
 });

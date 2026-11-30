@@ -88,44 +88,4 @@ $icon-circle: 44px;
   margin-top: auto;
 }
 
-.sgfidm-dialog__btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 38px;
-  padding: 0 var(--sgfidm-space-4);
-  border: none;
-  border-radius: var(--sgfidm-radius-md, 6px);
-  font-family: var(--sgfidm-font-family);
-  font-size: 12px;
-  cursor: pointer;
-
-  &--secondary {
-    // Cancelar: blanco + stroke #C6C6C6
-    background: var(--sgfidm-color-surface, #fff);
-    border: 1px solid var(--sgfidm-color-outline, #c6c6c6);
-    color: var(--sgfidm-color-text-primary, #1c1c1c);
-
-    &:focus-visible {
-      outline: 1.5px solid var(--sgfidm-focus-ring, #2a2a2a);
-      outline-offset: -2px;
-    }
-  }
-
-  &--primary {
-    // Confirmar: primary fill + texto #FFFFFF
-    background: var(--sgfidm-color-primary, #2a2a2a);
-    color: var(--sgfidm-on-primary, #fff);
-
-    // destructive: Eliminar: error fill + texto #FFFFFF
-    &.sgfidm-dialog__btn--destructive {
-      background: var(--sgfidm-color-error, #a9442e);
-    }
-
-    &:focus-visible {
-      outline: 1.5px solid var(--sgfidm-focus-ring, #2a2a2a);
-      outline-offset: -2px;
-    }
-  }
-}
 

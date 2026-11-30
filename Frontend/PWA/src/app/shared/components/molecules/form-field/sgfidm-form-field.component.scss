@@ -35,7 +35,7 @@ $transition: 200ms ease;
     border-color: var(--sgfidm-text-primary, #1c1c1c);
   }
 
-  // ── State modifiers ─────────���────────────────────────────────────────────
+  // ── State modifiers ────────────────────────────────────────────────────────
   &--focus .sgfidm-form-field__outline {
     border-color: var(--sgfidm-primary, #2a2a2a);
     border-width: $border-width-active;

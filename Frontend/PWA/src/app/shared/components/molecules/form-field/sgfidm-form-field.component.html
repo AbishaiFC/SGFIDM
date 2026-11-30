@@ -4,7 +4,9 @@
   [class.sgfidm-form-field--has-trailing]="trailingIcon()">
   <!-- Leading icon -->
   @if (leadingIcon()) {
-  <sgfidm-icon class="sgfidm-form-field__leading-icon sgfidm-icon" [name]="leadingIcon()"></sgfidm-icon>
+  <span class="sgfidm-form-field__leading-icon">
+    <sgfidm-icon class="sgfidm-icon" [name]="leadingIcon()"></sgfidm-icon>
+  </span>
   }
 
   <!-- Input wrapper -->

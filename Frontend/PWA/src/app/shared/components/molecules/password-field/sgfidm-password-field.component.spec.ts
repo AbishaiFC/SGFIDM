@@ -65,7 +65,8 @@ describe('SgfidmPasswordFieldComponent', () => {
   });
 
   it('should use lock icon as default leading icon', () => {
-    const icon = fixture.debugElement.query(By.css('.sgfidm-form-field__leading-icon'));
+    const contenedor = fixture.debugElement.query(By.css('.sgfidm-form-field__leading-icon'));
+    const icon = contenedor.query(By.directive(SgfidmIconComponent));
     expect(icon.componentInstance.name()).toBe('lock');
   });
 

@@ -23,6 +23,11 @@ $transition: 200ms ease;
 
 // ── Wrapper ─────────────────────────────────────────────────────────────────
 .sgfidm-form-field {
+  // La label se alinea con el texto del input; el hueco del borde (legend)
+  // parte de la misma posición para que el fondo de la label no deje margen.
+  --sgfidm-ff-label-left: 6px;
+  --sgfidm-ff-outline-left: 6px;
+
   position: relative;
   display: flex;
   align-items: center;
@@ -65,8 +70,13 @@ $transition: 200ms ease;
   }
 
   // ── Icon spacing ─────────────────────────────────────────────────────────
-  &--has-leading .sgfidm-form-field__input-wrap {
-    padding-left: 0;
+  &--has-leading {
+    --sgfidm-ff-label-left: 6px;
+    --sgfidm-ff-outline-left: 46px;
+
+    .sgfidm-form-field__input-wrap {
+      padding-left: 0;
+    }
   }
 
   &--has-trailing .sgfidm-form-field__input-wrap {
@@ -79,7 +89,7 @@ $transition: 200ms ease;
   position: absolute;
   inset: 0;
   margin: 0;
-  padding: 0 8px;
+  padding: 0 12px 0 var(--sgfidm-ff-outline-left);
   border: $border-width solid var(--sgfidm-outline, #c6c6c6);
   border-radius: inherit;
   pointer-events: none;
@@ -124,7 +134,7 @@ $transition: 200ms ease;
 .sgfidm-form-field__label {
   position: absolute;
   top: 50%;
-  left: 12px;
+  left: var(--sgfidm-ff-label-left);
   transform: translateY(-50%);
   font-family: 'Inter', sans-serif;
   font-size: $input-font;
@@ -159,7 +169,7 @@ $transition: 200ms ease;
 .sgfidm-form-field__input {
   width: 100%;
   height: $field-height;
-  padding: 18px 0 6px;
+  padding: 18px 6px;
   border: none;
   outline: none;
   background: transparent;

@@ -1,172 +1,189 @@
 /* PROD-03 Detalle de producto — canon Figma 1045:136701 (Solo) */
+// El template usa clases `detalle-producto-*`. Los selectores se alinean a ese
+// contrato: con `&__` bajo `.detalle-producto-page` compilaban a
+// `.detalle-producto-page__*` y ninguna regla llegaba al DOM.
+
 .detalle-producto-page {
   display: flex;
   flex-direction: column;
   gap: 16px;
   font-family: var(--sgfidm-font-family);
+}
 
-  &__header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 16px;
+.detalle-producto-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.detalle-producto-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.8px;
+  color: var(--sgfidm-color-text-muted, #8b8b8b);
+}
+
+.detalle-producto-titulo {
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -0.25px;
+  margin: 4px 0;
+}
+
+.detalle-producto-subtitulo {
+  font-size: 11px;
+  margin: 0 0 6px;
+  color: var(--sgfidm-color-text-secondary, #575757);
+}
+
+.detalle-producto-chips {
+  display: flex;
+  gap: 6px;
+}
+
+.detalle-producto-acciones {
+  display: flex;
+  gap: 8px;
+}
+
+.detalle-producto-indicadores {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+
+  @media (max-width: 1100px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.detalle-producto-pestanas {
+  // Sin border-bottom: el atomo tabs ya traza su propia linea de 1 px.
+  // Dos lineas contiguas formarian un borde doble (prohibido en el DS §07).
+  border-top: 1px solid var(--sgfidm-color-outline-variant, #e0e0e0);
+}
+
+.detalle-producto-panel {
+  width: 100%;
+
+  ::ng-deep .sgfidm-panel-card {
+    padding: 20px 24px;
+    border-radius: 12px;
   }
 
-  &__eyebrow {
-    font-size: 10px;
-    letter-spacing: 0.8px;
-    color: var(--sgfidm-color-text-muted, #8b8b8b);
+  ::ng-deep .sgfidm-panel-card__body {
+    gap: 12px;
   }
 
   &__titulo {
-    font-size: 36px;
+    font-size: 16px;
     font-weight: 600;
-    letter-spacing: -0.25px;
-    margin: 4px 0;
+    margin: 0;
   }
 
   &__subtitulo {
     font-size: 11px;
-    margin: 0 0 6px;
-    color: var(--sgfidm-color-text-secondary, #575757);
+    margin: 0;
+    color: var(--sgfidm-color-text-muted, #8b8b8b);
   }
+}
 
-  &__chips {
-    display: flex;
-    gap: 6px;
-  }
+.detalle-producto-columnas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
 
-  &__acciones {
-    display: flex;
-    gap: 8px;
-  }
+.detalle-producto-dato {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--sgfidm-color-outline-variant, #e0e0e0);
 
-  &__indicadores {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 12px;
-
-    @media (max-width: 1100px) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  &__pestanas {
-    border-top: 1px solid var(--sgfidm-color-outline-variant, #e0e0e0);
-    border-bottom: 1px solid var(--sgfidm-color-outline-variant, #e0e0e0);
-  }
-
-  &__panel {
-    width: 100%;
-
-    ::ng-deep .sgfidm-panel-card {
-      padding: 20px 24px;
-      border-radius: 12px;
-    }
-
-    ::ng-deep .sgfidm-panel-card__body {
-      gap: 12px;
-    }
-
-    &__titulo {
-      font-size: 16px;
-      font-weight: 600;
-      margin: 0;
-    }
-
-    &__subtitulo {
-      font-size: 11px;
-      margin: 0;
-      color: var(--sgfidm-color-text-muted, #8b8b8b);
-    }
-  }
-
-  &__columnas {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-  }
-
-  &__dato {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding: 8px 0;
-    border-bottom: 1px solid var(--sgfidm-color-outline-variant, #e0e0e0);
-
-    span {
-      font-size: 9px;
-      letter-spacing: 0.6px;
-      color: var(--sgfidm-color-text-muted, #8b8b8b);
-    }
-
-    strong {
-      font-size: 12px;
-      font-weight: 500;
-    }
-  }
-
-  &__tabla {
-    width: 100%;
-  }
-
-  &__thead,
-  &__fila {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 8px;
-    padding: 10px 8px;
-    font-size: 11px;
-  }
-
-  &__thead {
-    background: var(--sgfidm-color-surface-container, #fafafa);
+  span {
     font-size: 9px;
-    font-weight: 600;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.6px;
     color: var(--sgfidm-color-text-muted, #8b8b8b);
   }
 
-  &__fila {
-    border-bottom: 1px solid var(--sgfidm-color-outline-variant, #e0e0e0);
+  strong {
+    font-size: 12px;
+    font-weight: 500;
   }
+}
 
-  &__margenes-cabecera {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
+.detalle-producto-tabla {
+  width: 100%;
+}
 
-    div {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+.detalle-producto-thead,
+.detalle-producto-fila {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px 8px;
+  font-size: 11px;
+}
 
-    span {
-      font-size: 9px;
-      color: var(--sgfidm-color-text-muted, #8b8b8b);
-    }
+.detalle-producto-thead {
+  background: var(--sgfidm-color-surface-container, #fafafa);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--sgfidm-color-text-muted, #8b8b8b);
+}
 
-    strong {
-      font-size: 22px;
-    }
-  }
+.detalle-producto-fila {
+  border-bottom: 1px solid var(--sgfidm-color-outline-variant, #e0e0e0);
+}
 
-  &__aviso {
+.detalle-producto-margenes-cabecera {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+
+  div {
     display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 12px;
-    border-radius: 8px;
-    background: var(--sgfidm-color-info-container, #e8f0f7);
-    font-size: 10px;
+    flex-direction: column;
+    gap: 6px;
   }
 
-  &__aviso-texto {
-    margin: 0;
-    font-size: 11px;
-    color: var(--sgfidm-color-warning, #9a6b14);
+  span {
+    font-size: 9px;
+    color: var(--sgfidm-color-text-muted, #8b8b8b);
   }
+
+  strong {
+    font-size: 22px;
+  }
+}
+
+.detalle-producto-aviso {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--sgfidm-color-info-container, #e8f0f7);
+  font-size: 10px;
+}
+
+.detalle-producto-aviso-texto {
+  margin: 0;
+  font-size: 11px;
+  color: var(--sgfidm-color-warning, #9a6b14);
+}
+
+.detalle-producto-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.4);
 }
 
 .sgfidm-chip-estado {

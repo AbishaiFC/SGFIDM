@@ -55,9 +55,17 @@ describe('DetalleProductoComponent (PROD-03 Solo)', () => {
     spy.mockRestore();
   });
 
-  it('should show a ToDo for edit and archive actions', () => {
-    component.pendiente('PROD-04', 'Editar');
+  it('should navigate to the edit view (PROD-04)', () => {
+    const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    component.editar();
+    expect(spy).toHaveBeenCalledWith(['/productos', component.codigo, 'editar']);
+    spy.mockRestore();
+  });
+
+  it('should open the destructive archive dialog (PROD-06)', () => {
+    component.archivar();
     fixture.detectChanges();
-    expect(fixture.debugElement.nativeElement.textContent).toContain('PROD-04');
+    expect(component.confirmandoArchivar()).toBe(true);
+    expect(fixture.debugElement.nativeElement.querySelector('sgfidm-dialog')).toBeTruthy();
   });
 });

@@ -32,21 +32,19 @@
           <div class="registrar-producto-control">
             <label for="categoria">Categoría</label>
             <!-- ToDo PROD-05: cargar aquí las categorías activas y "Crear categoría…". -->
-            <select id="categoria" [(ngModel)]="categoria">
-              <option>Sin categoría</option>
-            </select>
+            <sgfidm-select label="Categoría" [options]="categorias" [(value)]="categoria" />
           </div>
           <p class="registrar-producto-ayuda">
             Opcional · solo categorías activas ·
-            <button type="button" class="registrar-producto-link" (click)="gestionarCategorias()">
-              Gestionar categorías →
-            </button>
+            <sgfidm-button type="tertiary" size="sm" (click)="gestionarCategorias()">
+              Gestionar categorías
+            </sgfidm-button>
           </p>
         </div>
       </div>
     </section>
 
-    <div class="registrar-producto-divider"></div>
+    <sgfidm-divider />
 
     <!-- Precio y costo -->
     <section class="registrar-producto-seccion">
@@ -72,7 +70,7 @@
       </div>
     </section>
 
-    <div class="registrar-producto-divider"></div>
+    <sgfidm-divider />
 
     <!-- Detalles -->
     <section class="registrar-producto-seccion">
@@ -91,14 +89,7 @@
         </div>
       </div>
       <div class="registrar-producto-grid registrar-producto-grid--detalles">
-        <div class="registrar-producto-control">
-          <label for="unidad-medida">Unidad de medida</label>
-          <select id="unidad-medida" [(ngModel)]="unidadMedida">
-            @for (unidad of unidades; track unidad) {
-              <option [value]="unidad">{{ unidad }}</option>
-            }
-          </select>
-        </div>
+        <sgfidm-select label="Unidad de medida" [options]="unidades" [(value)]="unidadMedida" />
         <sgfidm-form-field label="Stock mínimo" type="number" [(value)]="stockMinimo" />
       </div>
 

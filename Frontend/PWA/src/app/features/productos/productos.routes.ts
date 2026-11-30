@@ -20,6 +20,20 @@ export const productosRoutes: Routes = [
       import('./pages/categorias/categorias.component').then((m) => m.CategoriasComponent),
   },
   {
+    path: 'categorias/nueva',
+    loadComponent: () =>
+      import('./pages/nueva-categoria/nueva-categoria.component').then(
+        (m) => m.NuevaCategoriaComponent,
+      ),
+  },
+  {
+    path: ':codigo/editar',
+    loadComponent: () =>
+      import('./pages/editar-producto/editar-producto.component').then(
+        (m) => m.EditarProductoComponent,
+      ),
+  },
+  {
     path: ':codigo',
     loadComponent: () =>
       import('./pages/detalle-producto/detalle-producto.component').then(

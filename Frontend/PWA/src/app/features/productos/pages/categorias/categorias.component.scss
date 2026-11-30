@@ -79,15 +79,6 @@
     color: var(--sgfidm-color-text-muted, #8b8b8b);
   }
 
-  &__menu {
-    width: 28px;
-    height: 28px;
-    border: 0;
-    background: transparent;
-    color: var(--sgfidm-color-text-secondary, #575757);
-    cursor: pointer;
-  }
-
   &__paginacion {
     display: flex;
     align-items: center;

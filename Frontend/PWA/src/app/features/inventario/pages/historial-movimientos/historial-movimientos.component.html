@@ -27,30 +27,14 @@
   </div>
 
   <sgfidm-panel-card class="historial-movimientos-page__panel">
-    <table>
-      <thead>
-        <tr>
-          <th>FECHA</th>
-          <th>CÓDIGO</th>
-          <th>TIPO / MOTIVO</th>
-          <th>PRODUCTO</th>
-          <th>CANT. / STOCK</th>
-          <th>NOTAS</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (m of filtrados(); track m.codigo) {
-          <tr>
-            <td>{{ m.fecha }}</td>
-            <td>{{ m.codigo }}</td>
-            <td>{{ m.tipo }}</td>
-            <td>{{ m.producto }}</td>
-            <td>{{ m.cantidad }}</td>
-            <td>{{ m.notas }}</td>
-          </tr>
-        }
-      </tbody>
-    </table>
+    <sgfidm-table
+      [columns]="columnasTabla"
+      [rows]="filasTabla"
+      [density]="'comfortable'"
+      [trackByKey]="'codigo'"
+      [emptyMessage]="'Sin movimientos para los filtros elegidos'"
+      [ariaLabel]="'Historial de movimientos'"
+    />
   </sgfidm-panel-card>
 
   <div class="historial-movimientos-page__paginacion">

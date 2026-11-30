@@ -1,5 +1,3 @@
-import { SgfidmIconComponent } from './../../atoms/icon/sgfidm-icon.component';
-import { SgfidmIconButtonComponent } from '../../atoms/icon-button/sgfidm-icon-button.component';
 import { SgfidmSelectComponent } from '../../molecules/select/sgfidm-select.component';
 import { Component, computed, input, output, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -10,6 +8,11 @@ import { SgfidmSearchBarComponent } from '../../molecules/search-bar/sgfidm-sear
 import { SgfidmPaginationComponent } from '../../molecules/pagination/sgfidm-pagination.component';
 import { SgfidmChipComponent } from '../../atoms/chip/sgfidm-chip.component';
 import { SgfidmButtonComponent } from '../../atoms/button/sgfidm-button.component';
+import {
+  SgfidmTableComponent,
+  TableColumn,
+  TableRow,
+} from '../../molecules/table/sgfidm-table.component';
 
 export type EstadoInventario = 'Con stock' | 'Bajo stock' | 'Agotado' | 'Sin alerta';
 export type FiltroInventario = 'Todos' | 'Con stock' | 'Bajo stock' | 'Agotados' | 'Sin alerta';
@@ -41,7 +44,7 @@ export interface ProductoInventarioDto {
 @Component({
   selector: 'sgfidm-inventario-organism',
   standalone: true,
-  imports: [SgfidmIconComponent, SgfidmIconButtonComponent, SgfidmSelectComponent,
+  imports: [SgfidmSelectComponent,
     CommonModule,
     FormsModule,
     SgfidmPanelCardComponent,
@@ -50,6 +53,7 @@ export interface ProductoInventarioDto {
     SgfidmPaginationComponent,
     SgfidmChipComponent,
     SgfidmButtonComponent,
+    SgfidmTableComponent,
   ],
   templateUrl: './sgfidm-inventario-organism.component.html',
   styleUrl: './sgfidm-inventario-organism.component.scss',
@@ -114,6 +118,28 @@ export class SgfidmInventarioOrganismComponent {
     const fin = Math.min(this.pagina() * this.porPagina, this.filtrados().length);
     return `${inicio}–${fin}`;
   });
+
+  readonly columnasTabla: TableColumn[] = [
+    {
+      key: 'nombre',
+      header: 'Producto',
+      value: (fila) => String(fila['nombre']),
+      secondary: (fila) => `${fila['codigo']} · ${fila['codigoBarras'] || '—'}`,
+    },
+    { key: 'categoria', header: 'Categoría' },
+    { key: 'stock', header: 'Existencias' },
+    { key: 'stockCritico', header: 'Mínimo' },
+    { key: 'estado', header: 'Estado' },
+    { key: 'precio', header: 'Precio' },
+  ];
+
+  get filasTabla(): TableRow[] {
+    return this.paginados() as unknown as TableRow[];
+  }
+
+  onFila(fila: TableRow): void {
+    this.accion.emit(fila as unknown as ProductoInventarioDto);
+  }
 
   get totalProductos(): string {
     return String(this.totalGeneral() || this.productos().length);

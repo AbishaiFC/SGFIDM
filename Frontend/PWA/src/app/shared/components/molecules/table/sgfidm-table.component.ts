@@ -52,6 +52,7 @@ export class SgfidmTableComponent {
   readonly ariaLabel = input('Tabla de datos');
   readonly trackByKey = input<string>('id');
   readonly interactive = input(false);
+  readonly rowClass = input('');
   readonly showActions = input(false);
   readonly rowActions = input<TemplateRef<{ $implicit: TableRow; row: TableRow }> | null>(null);
 

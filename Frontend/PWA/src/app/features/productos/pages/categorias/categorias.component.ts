@@ -1,11 +1,14 @@
-import { SgfidmIconComponent } from './../../../../shared/components/atoms/icon/sgfidm-icon.component';
-import { SgfidmIconButtonComponent } from '../../../../shared/components/atoms/icon-button/sgfidm-icon-button.component';
 import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { SgfidmPanelCardComponent } from '../../../../shared/components/molecules/panel-card/sgfidm-panel-card.component';
 import { SgfidmPaginationComponent } from '../../../../shared/components/molecules/pagination/sgfidm-pagination.component';
 import { SgfidmTabsComponent } from '../../../../shared/components/atoms/tabs/sgfidm-tabs.component';
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
+import {
+  SgfidmTableComponent,
+  TableColumn,
+  TableRow,
+} from '../../../../shared/components/molecules/table/sgfidm-table.component';
 
 interface Categoria {
   codigo: string;
@@ -24,11 +27,11 @@ interface Categoria {
  */
 @Component({
   standalone: true,
-  imports: [SgfidmIconComponent, SgfidmIconButtonComponent,
-    SgfidmPanelCardComponent,
+  imports: [SgfidmPanelCardComponent,
     SgfidmPaginationComponent,
     SgfidmTabsComponent,
     SgfidmButtonComponent,
+    SgfidmTableComponent,
   ],
   selector: 'sgfidm-categorias',
   templateUrl: './categorias.component.html',
@@ -48,6 +51,21 @@ export class CategoriasComponent {
     { codigo: 'CAT-003', nombre: 'Accesorios', descripcion: 'Artículos complementarios', productos: 3 },
     { codigo: 'CAT-004', nombre: 'Temporada', descripcion: 'Productos de temporada', productos: 0 },
   ];
+
+  readonly columnasTabla: TableColumn[] = [
+    {
+      key: 'nombre',
+      header: 'Categoría',
+      value: (fila) => String(fila['nombre']),
+      secondary: (fila) => String(fila['codigo']),
+    },
+    { key: 'descripcion', header: 'Descripción' },
+    { key: 'productos', header: 'N° de productos activos' },
+  ];
+
+  get filasTabla(): TableRow[] {
+    return this.visibles() as unknown as TableRow[];
+  }
 
   readonly visibles = () =>
     this.categorias.filter((c) => (this.tab() === 'Activas' ? !c.archivada : !!c.archivada));

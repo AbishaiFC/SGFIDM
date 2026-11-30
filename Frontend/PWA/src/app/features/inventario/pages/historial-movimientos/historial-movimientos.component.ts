@@ -1,5 +1,10 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { etiquetaProductoMock } from '../../../../core/services/data/mock/catalogo.fixture';
+import {
+  SgfidmTableComponent,
+  TableColumn,
+  TableRow,
+} from '../../../../shared/components/molecules/table/sgfidm-table.component';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { SgfidmPanelCardComponent } from '../../../../shared/components/molecules/panel-card/sgfidm-panel-card.component';
@@ -37,6 +42,7 @@ interface Movimiento {
     SgfidmPaginationComponent,
     SgfidmButtonComponent,
     SgfidmSelectComponent,
+    SgfidmTableComponent,
   ],
   selector: 'sgfidm-historial-movimientos',
   templateUrl: './historial-movimientos.component.html',
@@ -62,6 +68,19 @@ export class HistorialMovimientosComponent {
     { fecha: '07 nov · 09:30', codigo: 'MOV-374', tipo: 'Entrada · Inventario inicial', producto: etiquetaProductoMock('PROD-022'), cantidad: '+4 / 9', notas: 'Apertura de inventario' },
     { fecha: '07 nov · 08:15', codigo: 'MOV-373', tipo: 'Entrada · Devolución', producto: etiquetaProductoMock('PROD-022'), cantidad: '+1 / 5', notas: 'Devolución de cliente' },
   ];
+
+  readonly columnasTabla: TableColumn[] = [
+    { key: 'fecha', header: 'Fecha' },
+    { key: 'codigo', header: 'Código' },
+    { key: 'tipo', header: 'Tipo / motivo' },
+    { key: 'producto', header: 'Producto' },
+    { key: 'cantidad', header: 'Cant. / stock' },
+    { key: 'notas', header: 'Notas' },
+  ];
+
+  get filasTabla(): TableRow[] {
+    return this.filtrados() as unknown as TableRow[];
+  }
 
   readonly filtrados = computed(() => {
     const q = this.busqueda().trim().toLowerCase();

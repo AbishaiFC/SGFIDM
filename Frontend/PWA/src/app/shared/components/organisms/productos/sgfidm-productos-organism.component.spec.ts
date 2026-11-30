@@ -37,7 +37,7 @@ describe('SgfidmProductosOrganismComponent (PROD-01 Solo)', () => {
         .querySelector('sgfidm-search-bar input')
         ?.getAttribute('placeholder'),
     ).toBe('Buscar producto o código');
-    expect(text).toContain('PRODUCTO');
+    expect(text).toContain('Producto');
     expect(text).toContain('Café de altura');
     expect(text).toContain('PROD-018');
     expect(text).toContain('Bajo stock');

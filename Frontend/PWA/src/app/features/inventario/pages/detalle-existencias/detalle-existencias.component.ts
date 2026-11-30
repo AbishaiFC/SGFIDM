@@ -6,6 +6,11 @@ import { SgfidmPanelCardComponent } from '../../../../shared/components/molecule
 import { SgfidmIndicatorCardComponent } from '../../../../shared/components/molecules/indicator-card/sgfidm-indicator-card.component';
 import { SgfidmPaginationComponent } from '../../../../shared/components/molecules/pagination/sgfidm-pagination.component';
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
+import {
+  SgfidmTableComponent,
+  TableColumn,
+  TableRow,
+} from '../../../../shared/components/molecules/table/sgfidm-table.component';
 
 interface Movimiento {
   fecha: string;
@@ -29,6 +34,7 @@ interface Movimiento {
     SgfidmIndicatorCardComponent,
     SgfidmPaginationComponent,
     SgfidmButtonComponent,
+    SgfidmTableComponent,
   ],
   selector: 'sgfidm-detalle-existencias',
   templateUrl: './detalle-existencias.component.html',
@@ -52,6 +58,18 @@ export class DetalleExistenciasComponent {
     { eyebrow: 'COSTO', value: '$92.00' },
     { eyebrow: 'MARGEN BRUTO', value: '50.3%' },
   ];
+
+  readonly columnasTabla: TableColumn[] = [
+    { key: 'fecha', header: 'Fecha' },
+    { key: 'tipo', header: 'Tipo / motivo' },
+    { key: 'cantidad', header: 'Cantidad' },
+    { key: 'resultante', header: 'Resultante' },
+    { key: 'usuario', header: 'Registrado por' },
+  ];
+
+  get filasTabla(): TableRow[] {
+    return this.movimientos as unknown as TableRow[];
+  }
 
   readonly movimientos: Movimiento[] = [
     { fecha: 'Hoy · 11:20', tipo: 'Salida · Venta', cantidad: '−2', resultante: 18, usuario: 'Ana Martínez' },

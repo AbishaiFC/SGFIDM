@@ -62,49 +62,16 @@
     />
   } @else {
     <sgfidm-panel-card class="sgfidm-inventario-organism__panel">
-      <table class="sgfidm-inventario-organism__tabla">
-        <thead>
-          <tr>
-            <th>PRODUCTO</th>
-            <th>CATEGORÍA</th>
-            <th>EXISTENCIAS</th>
-            <th>MÍNIMO</th>
-            <th>ESTADO</th>
-            <th>PRECIO</th>
-            <th><span class="sr-only">Acciones</span></th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (p of paginados(); track p.id) {
-            <tr class="sgfidm-inventario-organism__fila" (click)="onAccion(p)">
-              <td>
-                <span class="sgfidm-inventario-organism__nombre">{{ p.nombre }}</span>
-                <span class="sgfidm-inventario-organism__codigo">
-                  {{ p.codigo }} · {{ p.codigoBarras || '—' }}
-                </span>
-              </td>
-              <td>{{ p.categoria }}</td>
-              <td>{{ p.stock }}</td>
-              <td>{{ p.stockCritico }}</td>
-              <td>
-                <span class="sgfidm-inventario-organism__estado" [attr.data-estado]="p.estado">
-                  {{ p.estado }}
-                </span>
-              </td>
-              <td>{{ p.precio }}</td>
-              <td>
-                <sgfidm-icon-button
-                  class="sgfidm-inventario-organism__menu"
-                  [ariaLabel]="'Acciones del producto'"
-                  (click)="onAccion(p)"
-                >
-                  <sgfidm-icon class="sgfidm-icon" name="more_horiz" />
-                </sgfidm-icon-button>
-              </td>
-            </tr>
-          }
-        </tbody>
-      </table>
+      <sgfidm-table
+        [columns]="columnasTabla"
+        [rows]="filasTabla"
+        [density]="'comfortable'"
+        [interactive]="true"
+        [rowClass]="'sgfidm-inventario-organism__fila'"
+        [trackByKey]="'id'"
+        [ariaLabel]="'Existencias generales'"
+        (rowClick)="onFila($event)"
+      />
     </sgfidm-panel-card>
 
     <div class="sgfidm-inventario-organism__paginacion">

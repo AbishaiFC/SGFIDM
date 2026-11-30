@@ -35,6 +35,7 @@
         @for (row of rows(); track trackRow($index, row)) {
           <tr
             class="sgfidm-table__row"
+            [ngClass]="rowClass()"
             [attr.tabindex]="interactive() ? 0 : null"
             (click)="onRowClick(row)"
             (keydown)="onRowKeydown($event, row)"

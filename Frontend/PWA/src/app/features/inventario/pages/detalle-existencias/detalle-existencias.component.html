@@ -39,28 +39,12 @@
   </div>
 
   <sgfidm-panel-card class="detalle-existencias-page__panel">
-    <table>
-      <thead>
-        <tr>
-          <th>FECHA</th>
-          <th>TIPO / MOTIVO</th>
-          <th>CANTIDAD</th>
-          <th>RESULTANTE</th>
-          <th>REGISTRADO POR</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (m of movimientos; track m.fecha + m.tipo) {
-          <tr>
-            <td>{{ m.fecha }}</td>
-            <td>{{ m.tipo }}</td>
-            <td [class.detalle-existencias-page__salida]="m.cantidad.startsWith('−')">{{ m.cantidad }}</td>
-            <td>{{ m.resultante }}</td>
-            <td>{{ m.usuario }}</td>
-          </tr>
-        }
-      </tbody>
-    </table>
+    <sgfidm-table
+      [columns]="columnasTabla"
+      [rows]="filasTabla"
+      [trackByKey]="'fecha'"
+      [ariaLabel]="'Movimientos recientes'"
+    />
   </sgfidm-panel-card>
 
   <div class="detalle-existencias-page__paginacion">

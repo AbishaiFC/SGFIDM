@@ -1,5 +1,3 @@
-import { SgfidmIconComponent } from './../../atoms/icon/sgfidm-icon.component';
-import { SgfidmIconButtonComponent } from '../../atoms/icon-button/sgfidm-icon-button.component';
 import { SgfidmSelectComponent } from '../../molecules/select/sgfidm-select.component';
 import { Component, computed, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -9,6 +7,11 @@ import { SgfidmSearchBarComponent } from '../../molecules/search-bar/sgfidm-sear
 import { SgfidmPaginationComponent } from '../../molecules/pagination/sgfidm-pagination.component';
 import { SgfidmChipComponent } from '../../atoms/chip/sgfidm-chip.component';
 import { SgfidmButtonComponent } from '../../atoms/button/sgfidm-button.component';
+import {
+  SgfidmTableComponent,
+  TableColumn,
+  TableRow,
+} from '../../molecules/table/sgfidm-table.component';
 
 export interface ProductoCatalogDto {
   id: string;
@@ -36,7 +39,7 @@ export type FiltroProducto = 'Activos' | 'Todos' | 'Archivados' | 'Solo bajo sto
 @Component({
   selector: 'sgfidm-productos-organism',
   standalone: true,
-  imports: [SgfidmIconComponent, SgfidmIconButtonComponent, SgfidmSelectComponent,
+  imports: [SgfidmSelectComponent,
     FormsModule,
     SgfidmPanelCardComponent,
     SgfidmEmptyStateComponent,
@@ -44,6 +47,7 @@ export type FiltroProducto = 'Activos' | 'Todos' | 'Archivados' | 'Solo bajo sto
     SgfidmPaginationComponent,
     SgfidmChipComponent,
     SgfidmButtonComponent,
+    SgfidmTableComponent,
   ],
   templateUrl: './sgfidm-productos-organism.component.html',
   styleUrl: './sgfidm-productos-organism.component.scss',
@@ -97,6 +101,37 @@ export class SgfidmProductosOrganismComponent {
     const fin = Math.min(this.pagina() * this.porPagina, this.filtrados().length);
     return `${inicio}–${fin}`;
   });
+
+  readonly columnasTabla: TableColumn[] = [
+    {
+      key: 'nombre',
+      header: 'Producto',
+      value: (fila) => String(fila['nombre']),
+      secondary: (fila) => `${fila['codigo']} · ${fila['codigoBarras'] || '—'}`,
+    },
+    { key: 'categoria', header: 'Categoría' },
+    { key: 'precioVenta', header: 'Precio base' },
+    { key: 'costo', header: 'Costo', value: (fila) => String(fila['costo'] || '—') },
+    { key: 'existencias', header: 'Existencias' },
+    {
+      key: 'status',
+      header: 'Estado',
+      value: (fila) =>
+        fila['bajoStock']
+          ? 'Bajo stock'
+          : fila['status'] === 'activo'
+            ? 'Activo'
+            : 'Archivado',
+    },
+  ];
+
+  get filasTabla(): TableRow[] {
+    return this.paginados() as unknown as TableRow[];
+  }
+
+  onFila(fila: TableRow): void {
+    this.accion.emit(fila as unknown as ProductoCatalogDto);
+  }
 
   get totalProductos(): string {
     return String(this.totalGeneral() || this.productos().length);

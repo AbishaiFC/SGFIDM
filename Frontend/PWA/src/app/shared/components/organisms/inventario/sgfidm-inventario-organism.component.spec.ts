@@ -38,7 +38,7 @@ describe('SgfidmInventarioOrganismComponent (INV-01 Solo)', () => {
     expect(
       fixture.debugElement.nativeElement.querySelector('sgfidm-search-bar input')?.getAttribute('placeholder'),
     ).toBe('Código o nombre del producto');
-    expect(text).toContain('PRODUCTO');
+    expect(text).toContain('Producto');
     expect(text).toContain('PROD-018');
     expect(text).toContain('Café de altura');
     expect(text).toContain('Bajo stock');

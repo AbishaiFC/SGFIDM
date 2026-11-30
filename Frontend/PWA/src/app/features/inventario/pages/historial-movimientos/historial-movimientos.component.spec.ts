@@ -1,5 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { vi } from 'vitest';
 import { HistorialMovimientosComponent } from './historial-movimientos.component';
 
 describe('HistorialMovimientosComponent (INV-04 Solo)', () => {
@@ -40,9 +42,21 @@ describe('HistorialMovimientosComponent (INV-04 Solo)', () => {
     expect(component.filtrados()).toHaveLength(2);
   });
 
-  it('should show a ToDo for export', () => {
+  it('should open the movement form from the header', () => {
+    const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    component.registrar();
+    expect(spy).toHaveBeenCalledWith(['/inventario/movimientos/registrar']);
+  });
+
+  it('debe descargar y registrar la exportación (REP-07)', () => {
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+    localStorage.removeItem('sgfidm-exportaciones');
     component.exportar();
     fixture.detectChanges();
-    expect(fixture.debugElement.nativeElement.textContent).toContain('REP-07');
+    expect(component.aviso()).toContain('REP-07');
+    expect(component.aviso()).toContain('registrada en REP-06');
+    expect(localStorage.getItem('sgfidm-exportaciones')).toContain('Historial de movimientos');
+    localStorage.removeItem('sgfidm-exportaciones');
+    click.mockRestore();
   });
 });

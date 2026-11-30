@@ -42,16 +42,6 @@
     flex-wrap: wrap;
   }
 
-  &__volver {
-    padding: 8px;
-    border: 0;
-    background: transparent;
-    font-family: inherit;
-    font-size: 11px;
-    text-decoration: underline;
-    cursor: pointer;
-  }
-
   &__indicadores {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -72,15 +62,6 @@
       font-weight: 600;
       margin: 0;
     }
-  }
-
-  &__link {
-    border: 0;
-    background: transparent;
-    font-family: inherit;
-    font-size: 11px;
-    text-decoration: underline;
-    cursor: pointer;
   }
 
   &__panel {

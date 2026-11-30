@@ -31,9 +31,9 @@
           <span><strong>{{ p.nombre }}</strong><small>{{ p.codigo }}</small></span>
           <span>{{ p.minimo }}</span>
           <span>{{ p.entrada }}</span>
-          <button type="button" class="alertas-stock-page__menu" aria-label="Acciones del producto">
-            <sgfidm-icon class="sgfidm-icon" [name]="'more_horiz'"></sgfidm-icon>
-          </button>
+          <sgfidm-icon-button class="alertas-stock-page__menu" [ariaLabel]="'Acciones del producto'">
+            <sgfidm-icon class="sgfidm-icon" name="more_horiz" />
+          </sgfidm-icon-button>
         </div>
       }
     </sgfidm-panel-card>
@@ -51,9 +51,9 @@
           <span><strong>{{ p.nombre }}</strong><small>{{ p.codigo }}</small></span>
           <span>{{ p.actual }} / {{ p.minimo }}</span>
           <span>{{ p.deficit }}</span>
-          <button type="button" class="alertas-stock-page__menu" aria-label="Acciones del producto">
-            <sgfidm-icon class="sgfidm-icon" [name]="'more_horiz'"></sgfidm-icon>
-          </button>
+          <sgfidm-icon-button class="alertas-stock-page__menu" [ariaLabel]="'Acciones del producto'">
+            <sgfidm-icon class="sgfidm-icon" name="more_horiz" />
+          </sgfidm-icon-button>
         </div>
       }
     </sgfidm-panel-card>

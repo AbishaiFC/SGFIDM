@@ -15,10 +15,13 @@
       <sgfidm-button type="secondary" size="md" [width]="'130px'" [height]="'44px'" (click)="registrar('salida')">
         Registrar salida
       </sgfidm-button>
-      <sgfidm-button type="primary" size="md" [width]="'94px'" [height]="'44px'" (click)="pendiente('INV-05', 'Ajustar')">
+      <sgfidm-button type="primary" size="md" [width]="'94px'" [height]="'44px'" (click)="registrar('ajuste')">
         Ajustar
       </sgfidm-button>
-      <button type="button" class="detalle-existencias-page__volver" (click)="volver()">Volver</button>
+      <sgfidm-button type="secondary" size="md" [width]="'115px'" [height]="'44px'" (click)="registrar('transferencia')">
+        Transferir
+      </sgfidm-button>
+      <sgfidm-button type="tertiary" size="sm" (click)="volver()">Volver</sgfidm-button>
     </div>
   </header>
 
@@ -30,9 +33,9 @@
 
   <div class="detalle-existencias-page__cabecera-tabla">
     <h2>Movimientos recientes · últimos 20</h2>
-    <button type="button" class="detalle-existencias-page__link" (click)="verHistorial()">
+    <sgfidm-button type="tertiary" size="sm" (click)="verHistorial()">
       Ver historial completo
-    </button>
+    </sgfidm-button>
   </div>
 
   <sgfidm-panel-card class="detalle-existencias-page__panel">

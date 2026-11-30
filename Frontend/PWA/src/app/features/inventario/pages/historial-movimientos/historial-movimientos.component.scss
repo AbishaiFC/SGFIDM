@@ -12,6 +12,13 @@
     gap: 16px;
   }
 
+  &__acciones {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
   &__titulo {
     font-size: 36px;
     font-weight: 600;

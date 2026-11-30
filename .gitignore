@@ -20,3 +20,9 @@ npm-debug.log*
 # Kiro (sesiones y cache del agente)
 .kiro/
 MEMORY.md
+
+# Artefactos de navegación automatizada (logs, capturas y descargas)
+.playwright-mcp/
+
+# Fuentes originales de Inter (la app usa public/fonts/ optimizado)
+Frontend/PWA/Inter/

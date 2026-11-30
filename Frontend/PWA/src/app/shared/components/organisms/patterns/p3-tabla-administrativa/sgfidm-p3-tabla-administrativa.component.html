@@ -1,33 +1,22 @@
 <div class="p3-tabla-administrativa">
-  <table class="sgfidm-table">
-    <thead>
-      <tr>
-        @for (column of columns; track column) {
-          <th class="p3-tabla-administrativa__th" (click)="onSort(column)">
-            {{ column | uppercase }}
-            <span class="p3-tabla-administrativa__sort">{{ column === sortedColumn ? '▼' : '⌃' }}</span>
-          </th>
-        }
-        <th class="p3-tabla-administrativa__th">Acciones</th>
-      </tr>
-    </thead>
-    <tbody>
-      @for (row of pageRows; track row.id) {
-        <tr class="p3-tabla-administrativa__row">
-          @for (column of columns; track column) {
-            <td>{{ row[column] }}</td>
-          }
-          <td class="p3-tabla-administrativa__actions">
-            <sgfidm-button type="tertiary" size="sm" (click)="onAction(row)">Acción</sgfidm-button>
-          </td>
-        </tr>
-      }
-    </tbody>
-  </table>
+  <ng-template #acciones let-fila>
+    <sgfidm-button type="tertiary" size="sm" (click)="onAction(fila)">Acción</sgfidm-button>
+  </ng-template>
+
+  <sgfidm-table
+    [columns]="columnasTabla"
+    [rows]="pageRows"
+    [sortedColumn]="sortedColumn"
+    [showActions]="true"
+    [rowActions]="acciones"
+    [emptyMessage]="'Sin resultados'"
+    [ariaLabel]="'Tabla administrativa'"
+    (sortChange)="onSort($event)"
+  />
 
   <sgfidm-pagination
     [totalPages]="totalPages"
     [currentPage]="page"
     (pageChange)="page = $event"
-  ></sgfidm-pagination>
+  />
 </div>

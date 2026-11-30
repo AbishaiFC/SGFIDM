@@ -2,6 +2,7 @@ import { Component, Input, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SharedModule } from '../../../../shared.module';
 import { SgfidmPaginationComponent } from '../../../molecules/pagination/sgfidm-pagination.component';
+import { TableColumn, TableRow } from '../../../molecules/table/sgfidm-table.component';
 
 /** DTO para una fila de la tabla administrativa (P3). */
 export interface P3Row {
@@ -18,7 +19,7 @@ export interface P3RowAction {
  * SgfidmP3TablaAdministrativa — Patrón P3 Tabla administrativa del Design System SGFIDM.
  *
  * P3 "Tabla administrativa": Header CAPS · fila 44 px · acciones al final ·
- * orden visible · paginación `‹ n ›`.
+ * orden visible · paginación `‹ n ›`. El render lo delega en `sgfidm-table`.
  *
  * Uso:
  *   <sgfidm-p3-tabla-administrativa [columns]="['nombre','precio']" [rows]="rows"
@@ -32,11 +33,16 @@ export interface P3RowAction {
   styleUrl: './sgfidm-p3-tabla-administrativa.component.scss',
 })
 export class SgfidmP3TablaAdministrativaComponent {
-  /** Headers de las columnas (estilo almacena los nombres crudos; el header se muestra en CAPS). */
+  /** Headers de las columnas (el header se muestra en CAPS). */
   @Input() columns: string[] = [];
 
   /** Filas de datos. */
   @Input() rows: P3Row[] = [];
+
+  /** Columnas adaptadas al componente canónico sgfidm-table. */
+  get columnasTabla(): TableColumn[] {
+    return this.columns.map((column) => ({ key: column, header: column, sortable: true }));
+  }
 
   /** Número de filas por página. */
   @Input() pageSize = 10;
@@ -59,8 +65,8 @@ export class SgfidmP3TablaAdministrativaComponent {
   }
 
   /** Emite la acción asociada a una fila (acciones al final). */
-  onAction(row: P3Row): void {
-    this.action.emit({ id: row.id });
+  onAction(row: TableRow): void {
+    this.action.emit({ id: String(row['id'] ?? '') });
   }
 
   /** Emite el cambio de columna activa para orden visible (orden). */

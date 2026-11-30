@@ -30,10 +30,19 @@ describe('ResumenFinancieroComponent (FIN-01 Solo)', () => {
     spy.mockRestore();
   });
 
-  it('should show a ToDo for unimplemented destinations', () => {
+  it('should navigate to the implemented FIN-02..07 destinations', () => {
     const fixture = TestBed.createComponent(ResumenFinancieroComponent);
-    fixture.componentInstance.pendiente('FIN-07', 'Registrar ingreso manual');
-    fixture.detectChanges();
-    expect(fixture.debugElement.nativeElement.textContent).toContain('FIN-07');
+    const spy = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+
+    fixture.componentInstance.ir('/finanzas/movimientos');
+    fixture.componentInstance.ir('/finanzas/analisis');
+    fixture.componentInstance.ir('/finanzas/categorias');
+    fixture.componentInstance.ir('/finanzas/ingresos/registrar');
+
+    expect(spy).toHaveBeenCalledWith('/finanzas/movimientos');
+    expect(spy).toHaveBeenCalledWith('/finanzas/analisis');
+    expect(spy).toHaveBeenCalledWith('/finanzas/categorias');
+    expect(spy).toHaveBeenCalledWith('/finanzas/ingresos/registrar');
+    spy.mockRestore();
   });
 });

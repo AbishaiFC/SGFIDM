@@ -5,15 +5,19 @@
   [class.sgfidm-button--secondary]="type() === 'secondary'"
   [class.sgfidm-button--tertiary]="type() === 'tertiary'"
   [class.sgfidm-button--destructive]="type() === 'destructive'"
-  [class.sgfidm-button--disabled]="disabled() || loading()"
+  [class.sgfidm-button--sm]="size() === 'sm'"
+  [class.sgfidm-button--md]="size() === 'md'"
+  [class.sgfidm-button--lg]="size() === 'lg'"
+  [class.sgfidm-button--loading]="loading()"
   [style.width]="buttonWidth()"
   [style.height]="buttonHeight()"
   [style.padding-inline]="paddingX()"
+  [attr.aria-busy]="loading() ? 'true' : null"
   [disabled]="disabled() || loading()"
   (click)="onClick($event)"
 >
   @if (loading()) {
-    <span class="sgfidm-button__spinner"></span>
+    <span class="sgfidm-button__spinner" aria-hidden="true"></span>
     <span class="sgfidm-button__label">Cargando…</span>
   } @else {
     <ng-content />

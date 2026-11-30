@@ -21,15 +21,15 @@ describe('SgfidmCheckboxComponent', () => {
     expect(component.disabled()).toBe(false);
   });
 
-  it('debe calcular isChecked y isDisabled correctamente', () => {
+  it('debe reflejar el estado checked y disabled', () => {
     const fixture = TestBed.createComponent(SgfidmCheckboxComponent);
     const component = fixture.componentInstance;
 
     fixture.componentRef.setInput('checked', true);
-    expect(component.isChecked()).toBe(true);
+    expect(component.checked()).toBe(true);
 
     fixture.componentRef.setInput('disabled', true);
-    expect(component.isDisabled()).toBe(true);
+    expect(component.disabled()).toBe(true);
   });
 
   it('no debe emitir cambio si está deshabilitado', () => {
@@ -50,7 +50,9 @@ describe('SgfidmCheckboxComponent', () => {
     const component = fixture.componentInstance;
 
     let emitted = false;
-    component.change.subscribe((v) => { emitted = true; });
+    component.change.subscribe((v) => {
+      emitted = true;
+    });
 
     const inputElement = fixture.nativeElement.querySelector('input');
     inputElement.checked = true;
@@ -70,15 +72,15 @@ describe('SgfidmCheckboxComponent', () => {
     expect(input).toBeTruthy();
   });
 
-  it('debe renderizar la caja del checkbox con clase checked cuando está seleccionado', () => {
+  it('debe renderizar el input marcado cuando está seleccionado', () => {
     const fixture = TestBed.createComponent(SgfidmCheckboxComponent);
     fixture.componentRef.setInput('checked', true);
     fixture.detectChanges();
 
     const compiled = fixture.nativeElement as HTMLElement;
-    const container = compiled.querySelector('.sgfidm-checkbox');
+    const input = compiled.querySelector('input[type="checkbox"]') as HTMLInputElement;
 
-    expect(container?.classList.contains('sgfidm-checkbox--checked')).toBe(true);
+    expect(input.checked).toBe(true);
   });
 
   it('debe aplicar clase disabled cuando está deshabilitado', () => {
@@ -88,7 +90,25 @@ describe('SgfidmCheckboxComponent', () => {
 
     const compiled = fixture.nativeElement as HTMLElement;
     const container = compiled.querySelector('.sgfidm-checkbox');
+    const input = compiled.querySelector('input[type="checkbox"]') as HTMLInputElement;
 
     expect(container?.classList.contains('sgfidm-checkbox--disabled')).toBe(true);
+    expect(input.disabled).toBe(true);
+  });
+
+  it('debe mantener el input enfocable y asociado a la etiqueta visible', () => {
+    const fixture = TestBed.createComponent(SgfidmCheckboxComponent);
+    fixture.componentRef.setInput('label', 'Recordar este dispositivo');
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    const label = compiled.querySelector('label');
+    const input = compiled.querySelector('input[type="checkbox"]') as HTMLInputElement;
+    const labelText = compiled.querySelector('.sgfidm-checkbox__label');
+
+    expect(label?.contains(input)).toBe(true);
+    expect(input.tabIndex).toBe(0);
+    expect(input.getAttribute('aria-label')).toBe('Recordar este dispositivo');
+    expect(labelText?.textContent?.trim()).toBe('Recordar este dispositivo');
   });
 });

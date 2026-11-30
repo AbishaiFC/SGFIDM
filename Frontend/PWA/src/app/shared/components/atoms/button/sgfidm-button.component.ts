@@ -2,7 +2,6 @@ import { Component, computed, input, output } from '@angular/core';
 
 /**
  * SgfidmButton — Átomo base de acción.
- * Estilizado sobre Angular Material con tokens SGFIDM.
  *
  * Variantes (según Design System SGFIDM §04.1.1):
  *   Type: primary | secondary | tertiary | destructive

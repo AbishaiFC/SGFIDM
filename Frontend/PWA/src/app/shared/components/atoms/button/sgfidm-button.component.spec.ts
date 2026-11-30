@@ -146,6 +146,19 @@ describe('SgfidmButtonComponent', () => {
     });
   });
 
+  it('debe aplicar la clase del tamaño al control', () => {
+    const fixture = TestBed.createComponent(SgfidmButtonComponent);
+    const button = fixture.nativeElement.querySelector('button') as HTMLButtonElement;
+    const sizes: Array<'sm' | 'md' | 'lg'> = ['sm', 'md', 'lg'];
+
+    sizes.forEach((size) => {
+      fixture.componentRef.setInput('size', size);
+      fixture.detectChanges();
+
+      expect(button.classList.contains(`sgfidm-button--${size}`)).toBe(true);
+    });
+  });
+
   it('debe renderizar el botón con la clase de tipo primary', () => {
     const fixture = TestBed.createComponent(SgfidmButtonComponent);
     fixture.detectChanges();
@@ -162,8 +175,13 @@ describe('SgfidmButtonComponent', () => {
     fixture.detectChanges();
 
     const compiled = fixture.nativeElement as HTMLElement;
+    const button = compiled.querySelector('button') as HTMLButtonElement;
     const spinner = compiled.querySelector('.sgfidm-button__spinner');
 
     expect(spinner).toBeTruthy();
+    expect(spinner?.getAttribute('aria-hidden')).toBe('true');
+    expect(button.disabled).toBe(true);
+    expect(button.getAttribute('aria-busy')).toBe('true');
+    expect(button.classList.contains('sgfidm-button--loading')).toBe(true);
   });
 });

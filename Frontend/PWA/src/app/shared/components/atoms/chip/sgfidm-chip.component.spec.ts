@@ -21,15 +21,15 @@ describe('SgfidmChipComponent', () => {
     expect(component.disabled()).toBe(false);
   });
 
-  it('debe calcular isSelected y isDisabled correctamente', () => {
+  it('debe reflejar los estados selected y disabled', () => {
     const fixture = TestBed.createComponent(SgfidmChipComponent);
     const component = fixture.componentInstance;
 
     fixture.componentRef.setInput('selected', true);
-    expect(component.isSelected()).toBe(true);
+    expect(component.selected()).toBe(true);
 
     fixture.componentRef.setInput('disabled', true);
-    expect(component.isDisabled()).toBe(true);
+    expect(component.disabled()).toBe(true);
   });
 
   it('no debe emitir click si está deshabilitado', () => {
@@ -43,9 +43,10 @@ describe('SgfidmChipComponent', () => {
     component.onClick(new Event('click', { cancelable: true }));
 
     expect(clicked).toBe(false);
+    expect(component.selected()).toBe(false);
   });
 
-  it('debe emitir click cuando no está deshabilitado', () => {
+  it('debe alternar la selección y emitir click cuando no está deshabilitado', () => {
     const fixture = TestBed.createComponent(SgfidmChipComponent);
     const component = fixture.componentInstance;
 
@@ -56,6 +57,9 @@ describe('SgfidmChipComponent', () => {
     component.onClick(new Event('click'));
 
     expect(clicked).toBe(true);
+    expect(component.selected()).toBe(true);
+    component.onClick(new Event('click'));
+    expect(component.selected()).toBe(false);
   });
 
   it('debe prevenir el evento por defecto cuando está deshabilitado', () => {
@@ -75,11 +79,7 @@ describe('SgfidmChipComponent', () => {
     const fixture = TestBed.createComponent(SgfidmChipComponent);
     const component = fixture.componentInstance;
 
-    const variants: Array<'filter' | 'category' | 'status'> = [
-      'filter',
-      'category',
-      'status',
-    ];
+    const variants: Array<'filter' | 'category' | 'status'> = ['filter', 'category', 'status'];
 
     variants.forEach((v) => {
       fixture.componentRef.setInput('variant', v);
@@ -96,15 +96,16 @@ describe('SgfidmChipComponent', () => {
     expect(button).toBeTruthy();
   });
 
-  it('debe aplicar clase selected cuando está seleccionado', () => {
+  it('debe exponer la selección visual y accesible', () => {
     const fixture = TestBed.createComponent(SgfidmChipComponent);
     fixture.componentRef.setInput('selected', true);
     fixture.detectChanges();
 
     const compiled = fixture.nativeElement as HTMLElement;
-    const container = compiled.querySelector('.sgfidm-chip');
+    const button = compiled.querySelector('.sgfidm-chip');
 
-    expect(container?.classList.contains('sgfidm-chip--selected')).toBe(true);
+    expect(button?.classList.contains('sgfidm-chip--selected')).toBe(true);
+    expect(button?.getAttribute('aria-pressed')).toBe('true');
   });
 
   it('debe aplicar clase disabled cuando está deshabilitado', () => {

@@ -2,11 +2,29 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex: 0 0 auto;
+  overflow: hidden;
+  box-sizing: border-box;
   background-color: var(--sgfidm-color-primary);
   color: var(--sgfidm-color-on-primary);
   font-family: var(--sgfidm-font-family);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
   user-select: none;
+
+  &--sm {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--sgfidm-radius-2xl, 16px);
+    font-size: 14px;
+  }
+
+  &--md {
+    width: 40px;
+    height: 40px;
+    border-radius: 20px;
+    font-size: 16px;
+  }
 }

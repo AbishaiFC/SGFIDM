@@ -163,6 +163,9 @@ $sgfidm-color-off-ebebeb: #EBEBEB; // Tooltip texto (≈ on-inverse pero distint
   --sgfidm-pos-numpad: #{$sgfidm-pos-numpad};
   --sgfidm-hit-target: #{$sgfidm-hit-target};
 
+  // Bordes y foco
+  --sgfidm-focus-ring-width: #{$sgfidm-focus-ring-width};
+
   // Tipografía
   --sgfidm-font-family: #{$sgfidm-font-family};
 }

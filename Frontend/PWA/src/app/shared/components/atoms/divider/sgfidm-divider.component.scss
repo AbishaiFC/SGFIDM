@@ -1,13 +1,26 @@
-.sgfidm-divider {
+// ── SgfidmDivider — separador 1 px outline-variant (§04.1.8) ──────────────────
+// El host es block en horizontal e inline-block en vertical para que pueda
+// sentarse entre elementos de una fila sin romper el flujo. No es enfocable.
+:host {
+  display: block;
+}
+
+:host(.sgfidm-divider-host--vertical) {
   display: inline-block;
+  vertical-align: middle;
+}
+
+.sgfidm-divider {
+  display: block;
   width: 100%;
-  height: 1px;
-  background-color: var(--sgfidm-color-outline-variant);
-  border: none;
+  height: var(--sgfidm-divider-thickness, 1px);
   margin: 0;
+  border: 0;
+  background-color: var(--sgfidm-divider-color, var(--sgfidm-color-outline-variant));
 
   &--vertical {
-    width: 1px;
-    height: 24px;
+    display: inline-block;
+    width: var(--sgfidm-divider-thickness, 1px);
+    height: var(--sgfidm-divider-length, var(--sgfidm-space-6, 24px));
   }
 }

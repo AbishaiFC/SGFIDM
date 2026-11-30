@@ -1,16 +1,15 @@
-import { Component, computed, input, model, output } from '@angular/core';
+import { Component, input, model, output } from '@angular/core';
 
 /**
  * SgfidmTabs — Átomo de pestañas.
- * Estilizado sobre Angular Material con tokens SGFIDM.
  *
- * Variantes (según Design System SGFIDM §04.1.7):
- *   State: inactive | active
- *   90×44px, indicador 58×2px fill text-primary
- *   Etiqueta inactiva: text-muted, activa: text-primary
+ * Según Design System SGFIDM §04.1.7:
+ *   90×44 px · indicador 58×2 px fill text-primary · etiqueta 15 px
+ *   inactive: text-muted (#8B8B8B) · active: text-primary (#1C1C1C)
  *
- * Tokens: --sgfidm-color-text-primary, --sgfidm-color-text-muted,
- *         --sgfidm-space-1 (itemSpacing)
+ * Aquí sí aplica el foco: es una unidad usable e interactiva, no un adorno.
+ * Sigue el patrón roving tabindex (solo la activa entra en el orden de
+ * tabulación) y las flechas / Home / End mueven la selección.
  */
 @Component({
   standalone: true,
@@ -23,13 +22,45 @@ export class SgfidmTabsComponent {
   readonly activeTab = model<string>('');
   readonly tabs = input<string[]>([]);
   readonly tabClick = output<string>();
+  readonly ariaLabel = input('Pestañas');
 
   readonly isActive = (tabId: string) => this.activeTab() === tabId;
-
-  readonly activeTabIndex = computed(() => this.tabs().indexOf(this.activeTab()));
 
   selectTab(tabId: string): void {
     this.activeTab.set(tabId);
     this.tabClick.emit(tabId);
+  }
+
+  /** Navegación de teclado WAI-ARIA para el patrón tablist. */
+  onKeydown(event: KeyboardEvent, index: number): void {
+    const total = this.tabs().length;
+    if (!total) {
+      return;
+    }
+
+    let next: number;
+    switch (event.key) {
+      case 'ArrowRight':
+        next = (index + 1) % total;
+        break;
+      case 'ArrowLeft':
+        next = (index - 1 + total) % total;
+        break;
+      case 'Home':
+        next = 0;
+        break;
+      case 'End':
+        next = total - 1;
+        break;
+      default:
+        return;
+    }
+
+    event.preventDefault();
+    this.selectTab(this.tabs()[next]);
+
+    const botones = (event.currentTarget as HTMLElement)
+      .parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+    botones?.[next]?.focus();
   }
 }

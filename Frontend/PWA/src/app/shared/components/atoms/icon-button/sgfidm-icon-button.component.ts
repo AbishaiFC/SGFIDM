@@ -1,13 +1,17 @@
-import { Component, computed, input, output } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 
 /**
  * SgfidmIconButton — Átomo de botón de ícono.
- * Estilizado sobre Angular Material con tokens SGFIDM.
  *
- * Variantes (según Design System SGFIDM §04.1.2):
- *   Type: standard | filled
- *   State: default | disabled
- *   Dimensión: 40×40px (hit target mínimo)
+ * Según Design System SGFIDM §04.1.2:
+ *   40×40 px · radio full (999 px) · icono 20 px
+ *   standard/default: transparente · standard/disabled: background (#EDEDED)
+ *   filled/default: primary (#2A2A2A) · filled/disabled: outline-variant (#DBDBDB)
+ *
+ * El foco lo aporta la clase global `.sgfidm-focus-ring` (1.5 px, token),
+ * igual que Button y Chip: no se duplica aquí. El `ariaLabel` se enlaza al
+ * `<button>` interior y también alimenta el `title` (guideline DS:
+ * "Icon Button siempre con tooltip").
  */
 @Component({
   standalone: true,
@@ -19,10 +23,8 @@ import { Component, computed, input, output } from '@angular/core';
 export class SgfidmIconButtonComponent {
   readonly type = input<'standard' | 'filled'>('standard');
   readonly disabled = input(false);
+  readonly ariaLabel = input('');
   readonly click = output<void>();
-
-  readonly size = computed(() => 'var(--sgfidm-hit-target)');
-  readonly radius = computed(() => 'var(--sgfidm-radius-full)');
 
   onClick(event: Event): void {
     // Evita el doble disparo: output `click` + burbujeo del clic nativo al host.

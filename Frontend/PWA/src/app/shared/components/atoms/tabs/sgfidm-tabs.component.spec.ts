@@ -73,4 +73,52 @@ describe('SgfidmTabsComponent', () => {
     expect(activeTab).toBeTruthy();
     expect(activeTab?.textContent).toContain('B');
   });
+
+  it('debe nombrar el tablist para lectores de pantalla', () => {
+    const fixture = TestBed.createComponent(SgfidmTabsComponent);
+    fixture.componentRef.setInput('tabs', ['A', 'B']);
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    expect(compiled.querySelector('[role="tablist"]')?.getAttribute('aria-label')).toBe('Pestañas');
+  });
+
+  it('no debe renderizar el indicador obsoleto con medidas fijas', () => {
+    const fixture = TestBed.createComponent(SgfidmTabsComponent);
+    fixture.componentRef.setInput('tabs', ['A', 'B']);
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    expect(compiled.querySelector('.sgfidm-tabs__indicator')).toBeNull();
+  });
+
+  it('debe mover la selección con ArrowRight', () => {
+    const fixture = TestBed.createComponent(SgfidmTabsComponent);
+    fixture.componentRef.setInput('tabs', ['A', 'B', 'C']);
+    fixture.componentRef.setInput('activeTab', 'A');
+    fixture.detectChanges();
+
+    const botones = (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLButtonElement>('[role="tab"]');
+    const evento = new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true });
+    botones[0].dispatchEvent(evento);
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.activeTab()).toBe('B');
+    expect(evento.defaultPrevented).toBe(true);
+  });
+
+  it('debe envolver la selección con ArrowLeft desde la primera', () => {
+    const fixture = TestBed.createComponent(SgfidmTabsComponent);
+    fixture.componentRef.setInput('tabs', ['A', 'B', 'C']);
+    fixture.componentRef.setInput('activeTab', 'A');
+    fixture.detectChanges();
+
+    const botones = (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLButtonElement>('[role="tab"]');
+    botones[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true, cancelable: true }));
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.activeTab()).toBe('C');
+  });
 });

@@ -4,9 +4,8 @@
   [class.sgfidm-icon-button--standard]="type() === 'standard'"
   [class.sgfidm-icon-button--filled]="type() === 'filled'"
   [class.sgfidm-icon-button--disabled]="disabled()"
-  [style.width]="size()"
-  [style.height]="size()"
-  [style.border-radius]="radius()"
+  [attr.aria-label]="ariaLabel() || null"
+  [attr.title]="ariaLabel() || null"
   [disabled]="disabled()"
   (click)="onClick($event)"
 >

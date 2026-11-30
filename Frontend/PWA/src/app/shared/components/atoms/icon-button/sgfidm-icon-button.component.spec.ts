@@ -10,8 +10,7 @@ describe('SgfidmIconButtonComponent', () => {
 
   it('debe crear el componente', () => {
     const fixture = TestBed.createComponent(SgfidmIconButtonComponent);
-    const component = fixture.componentInstance;
-    expect(component).toBeTruthy();
+    expect(fixture.componentInstance).toBeTruthy();
   });
 
   it('debe tener valores por defecto correctos', () => {
@@ -21,16 +20,38 @@ describe('SgfidmIconButtonComponent', () => {
     expect(component.disabled()).toBe(false);
   });
 
-  it('debe calcular el tamaño como hit target (40px)', () => {
+  it('debe soportar ambos tipos: standard y filled', () => {
     const fixture = TestBed.createComponent(SgfidmIconButtonComponent);
     const component = fixture.componentInstance;
-    expect(component.size()).toBe('var(--sgfidm-hit-target)');
+
+    fixture.componentRef.setInput('type', 'standard');
+    expect(component.type()).toBe('standard');
+
+    fixture.componentRef.setInput('type', 'filled');
+    expect(component.type()).toBe('filled');
   });
 
-  it('debe calcular el radio como radius-full', () => {
+  it('debe aplicar la clase de foco compartida y las clases de tipo', () => {
     const fixture = TestBed.createComponent(SgfidmIconButtonComponent);
-    const component = fixture.componentInstance;
-    expect(component.radius()).toBe('var(--sgfidm-radius-full)');
+    fixture.componentRef.setInput('type', 'filled');
+    fixture.detectChanges();
+
+    const button = (fixture.nativeElement as HTMLElement).querySelector('button');
+
+    expect(button?.classList.contains('sgfidm-focus-ring')).toBe(true);
+    expect(button?.classList.contains('sgfidm-icon-button--filled')).toBe(true);
+    expect(button?.style.width).toBe('');
+  });
+
+  it('debe enlazar aria-label y title al botón interior', () => {
+    const fixture = TestBed.createComponent(SgfidmIconButtonComponent);
+    fixture.componentRef.setInput('ariaLabel', 'Cerrar sesión');
+    fixture.detectChanges();
+
+    const button = (fixture.nativeElement as HTMLElement).querySelector('button');
+
+    expect(button?.getAttribute('aria-label')).toBe('Cerrar sesión');
+    expect(button?.getAttribute('title')).toBe('Cerrar sesión');
   });
 
   it('no debe emitir click si está deshabilitado', () => {
@@ -70,26 +91,5 @@ describe('SgfidmIconButtonComponent', () => {
     component.onClick(event);
 
     expect(preventDefaultSpy).toHaveBeenCalled();
-  });
-
-  it('debe soportar ambos tipos: standard y filled', () => {
-    const fixture = TestBed.createComponent(SgfidmIconButtonComponent);
-    const component = fixture.componentInstance;
-
-    fixture.componentRef.setInput('type', 'standard');
-    expect(component.type()).toBe('standard');
-
-    fixture.componentRef.setInput('type', 'filled');
-    expect(component.type()).toBe('filled');
-  });
-
-  it('debe renderizar el botón con el tamaño de hit target', () => {
-    const fixture = TestBed.createComponent(SgfidmIconButtonComponent);
-    fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    const button = compiled.querySelector('button');
-
-    expect(button).toBeTruthy();
-    expect(button?.style.width).toBe('var(--sgfidm-hit-target)');
   });
 });

@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 /**
  * SgfidmAvatar — Átomo de avatar.
@@ -20,28 +20,5 @@ import { Component, computed, input } from '@angular/core';
 export class SgfidmAvatarComponent {
   readonly size = input<'sm' | 'md'>('md');
   readonly initials = input('CM');
-
-  readonly dimensions = computed(() => {
-    const map: Record<string, string> = {
-      sm: '32px',
-      md: '40px',
-    };
-    return map[this.size()] ?? map['md'];
-  });
-
-  readonly radius = computed(() => {
-    const map: Record<string, string> = {
-      sm: 'var(--sgfidm-radius-2xl)',
-      md: '20px',
-    };
-    return map[this.size()] ?? map['md'];
-  });
-
-  readonly fontSize = computed(() => {
-    const map: Record<string, string> = {
-      sm: '14px',
-      md: '16px',
-    };
-    return map[this.size()] ?? map['md'];
-  });
+  readonly ariaLabel = input('');
 }

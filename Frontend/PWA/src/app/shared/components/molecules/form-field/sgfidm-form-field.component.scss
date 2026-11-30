@@ -25,8 +25,8 @@ $transition: 200ms ease;
 .sgfidm-form-field {
   // La label se alinea con el texto del input; el hueco del borde (legend)
   // parte de la misma posición para que el fondo de la label no deje margen.
-  --sgfidm-ff-label-left: 6px;
-  --sgfidm-ff-outline-left: 6px;
+  --sgfidm-ff-label-left: 10px;
+  --sgfidm-ff-outline-left: 10px;
 
   position: relative;
   display: flex;

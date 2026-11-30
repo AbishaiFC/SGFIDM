@@ -89,9 +89,27 @@ describe('SgfidmFormFieldComponent', () => {
   it('should render leading icon when provided', () => {
     fixture.componentRef.setInput('leadingIcon', 'email');
     fixture.detectChanges();
-    const icon = fixture.debugElement.query(By.css('.sgfidm-form-field__leading-icon'));
+    const contenedor = fixture.debugElement.query(By.css('.sgfidm-form-field__leading-icon'));
+    const icon = contenedor.query(By.directive(SgfidmIconComponent));
     expect(icon).toBeTruthy();
     expect(icon.componentInstance.name()).toBe('email');
+  });
+
+  it('debe usar el mismo atomo icono para leading y trailing', () => {
+    fixture.componentRef.setInput('leadingIcon', 'lock');
+    fixture.componentRef.setInput('trailingIcon', 'visibility');
+    fixture.detectChanges();
+    const leading = fixture.debugElement.query(By.css('.sgfidm-form-field__leading-icon sgfidm-icon'));
+    const trailing = fixture.debugElement.query(By.css('.sgfidm-form-field__trailing-icon sgfidm-icon'));
+    expect(leading.nativeElement.tagName).toBe('SGFIDM-ICON');
+    expect(trailing.nativeElement.tagName).toBe('SGFIDM-ICON');
+  });
+
+  it('debe alinear la label con el input cuando hay icono leading', () => {
+    fixture.componentRef.setInput('leadingIcon', 'lock');
+    fixture.detectChanges();
+    const label = fixture.debugElement.query(By.css('.sgfidm-form-field__label'));
+    expect(getComputedStyle(label.nativeElement).left).toBe('6px');
   });
 
   it('should render trailing icon button when provided', () => {

@@ -65,6 +65,7 @@ import { SgfidmSidebarItemComponent } from './components/molecules/sidebar-item/
 import { SgfidmDropdownItemComponent } from './components/molecules/dropdown-item/sgfidm-dropdown-item.component';
 import { SgfidmSearchBarComponent } from './components/molecules/search-bar/sgfidm-search-bar.component';
 import { SgfidmPaginationComponent } from './components/molecules/pagination/sgfidm-pagination.component';
+import { SgfidmTableComponent } from './components/molecules/table/sgfidm-table.component';
 import { SgfidmWidgetComponent } from './components/molecules/widget/sgfidm-widget.component';
 import { SgfidmTicketComponent } from './components/molecules/ticket/sgfidm-ticket.component';
 import { SgfidmDialogComponent } from './components/molecules/dialog/sgfidm-dialog.component';
@@ -140,6 +141,7 @@ import { SgfidmTopBarComponent } from './components/molecules/top-bar/sgfidm-top
     SgfidmDropdownItemComponent,
     SgfidmSearchBarComponent,
     SgfidmPaginationComponent,
+    SgfidmTableComponent,
     SgfidmWidgetComponent,
     SgfidmTicketComponent,
     SgfidmDialogComponent,
@@ -211,6 +213,7 @@ import { SgfidmTopBarComponent } from './components/molecules/top-bar/sgfidm-top
     SgfidmDropdownItemComponent,
     SgfidmSearchBarComponent,
     SgfidmPaginationComponent,
+    SgfidmTableComponent,
     SgfidmWidgetComponent,
     SgfidmTicketComponent,
     SgfidmDialogComponent,

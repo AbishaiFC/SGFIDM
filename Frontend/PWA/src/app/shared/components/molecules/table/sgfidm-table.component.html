@@ -1,0 +1,77 @@
+<div
+  class="sgfidm-table"
+  [class.sgfidm-table--comfortable]="density() === 'comfortable'"
+  [class.sgfidm-table--interactive]="interactive()"
+>
+  <div class="sgfidm-table__scroll">
+    <table>
+      <caption class="sgfidm-table__caption">{{ ariaLabel() }}</caption>
+      <thead>
+        <tr>
+          @for (column of columns(); track column.key) {
+            <th
+              scope="col"
+              [attr.aria-sort]="ariaSortFor(column)"
+              [class.sgfidm-table__th--sortable]="column.sortable"
+              [class.sgfidm-table__th--center]="column.align === 'center'"
+              [class.sgfidm-table__th--right]="column.align === 'right'"
+              [style.width]="column.width || null"
+              (click)="onSort(column)"
+            >
+              {{ column.header }}
+              @if (column.sortable) {
+                <span class="sgfidm-table__sort" aria-hidden="true">{{
+                  columnaOrdenada() === column.key ? '▼' : '⌃'
+                }}</span>
+              }
+            </th>
+          }
+          @if (showActions()) {
+            <th scope="col" class="sgfidm-table__th--actions">Acciones</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track trackRow($index, row)) {
+          <tr
+            class="sgfidm-table__row"
+            [attr.tabindex]="interactive() ? 0 : null"
+            (click)="onRowClick(row)"
+            (keydown)="onRowKeydown($event, row)"
+          >
+            @for (column of columns(); track column.key) {
+              <td
+                [class.sgfidm-table__td--center]="column.align === 'center'"
+                [class.sgfidm-table__td--right]="column.align === 'right'"
+              >
+                @if (column.cellTemplate) {
+                  <ng-container
+                    *ngTemplateOutlet="column.cellTemplate; context: { $implicit: row, row: row, column: column }"
+                  />
+                } @else {
+                  <span class="sgfidm-table__valor">{{ valueFor(column, row) }}</span>
+                  @if (density() === 'comfortable' && secondaryFor(column, row)) {
+                    <span class="sgfidm-table__secundario">{{ secondaryFor(column, row) }}</span>
+                  }
+                }
+              </td>
+            }
+            @if (showActions() && rowActions()) {
+              <td class="sgfidm-table__td--actions">
+                <ng-container
+                  *ngTemplateOutlet="rowActions()!; context: { $implicit: row, row: row }"
+                />
+              </td>
+            }
+          </tr>
+        } @empty {
+          <tr class="sgfidm-table__row--empty">
+            <td [attr.colspan]="columns().length + (showActions() ? 1 : 0)">
+              {{ emptyMessage() }}
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

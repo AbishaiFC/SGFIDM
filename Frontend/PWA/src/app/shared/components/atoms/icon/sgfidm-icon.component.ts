@@ -48,6 +48,15 @@ import {
   provideLucideIcons,
 } from '@lucide/angular';
 
+/** Nombres canónicos de iconos del DS (evita literales repetidos en las vistas). */
+export const SGFIDM_ICONS = {
+  search: 'search',
+  close: 'close',
+  lock: 'lock',
+  visibility: 'visibility',
+  visibilityOff: 'visibility_off',
+} as const;
+
 const LEGACY_ICON_NAMES: Record<string, string> = {
   home: 'house',
   shopping_bag: 'shopping-bag',

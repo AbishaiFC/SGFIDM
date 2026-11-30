@@ -1,19 +1,44 @@
-<div class="sgfidm-text-field" [class.sgfidm-text-field--error]="hasError()" [class.sgfidm-text-field--disabled]="disabled()">
+<div
+  class="sgfidm-text-field"
+  [class.sgfidm-text-field--error]="hasError()"
+  [class.sgfidm-text-field--disabled]="disabled()"
+  [class.sgfidm-text-field--has-leading]="leadingIcon()"
+  [class.sgfidm-text-field--has-trailing]="trailingIcon()"
+>
   <label class="sgfidm-text-field__label" *ngIf="label()" [for]="inputId">{{ label() }}</label>
 
-  <input
-    class="sgfidm-text-field__input sgfidm-focus-ring"
-    [id]="inputId"
-    [type]="type()"
-    [placeholder]="placeholder()"
-    [value]="value()"
-    [disabled]="disabled()"
-    [attr.autocomplete]="autocomplete()"
-    [attr.aria-invalid]="hasError()"
-    [attr.aria-describedby]="hasError() ? inputId + '-error' : null"
-    [style.height]="fieldHeight()"
-    (input)="onInput($event)"
-  />
+  <div class="sgfidm-text-field__control">
+    @if (leadingIcon()) {
+      <sgfidm-icon class="sgfidm-text-field__leading-icon sgfidm-icon" [name]="leadingIcon()" />
+    }
+
+    <input
+      class="sgfidm-text-field__input sgfidm-focus-ring"
+      [id]="inputId"
+      [type]="type()"
+      [placeholder]="placeholder()"
+      [value]="value()"
+      [disabled]="disabled()"
+      [attr.autocomplete]="autocomplete()"
+      [attr.aria-invalid]="hasError()"
+      [attr.aria-describedby]="hasError() ? inputId + '-error' : null"
+      [style.height]="fieldHeight()"
+      (input)="onInput($event)"
+      (keydown)="onKeydown($event)"
+    />
+
+    @if (trailingIcon()) {
+      <button
+        type="button"
+        class="sgfidm-text-field__trailing-icon"
+        [attr.aria-label]="trailingActionLabel()"
+        [title]="trailingActionLabel()"
+        (click)="trailingIconClicked.emit()"
+      >
+        <sgfidm-icon class="sgfidm-icon" [name]="trailingIcon()" />
+      </button>
+    }
+  </div>
 
   @if (hasError()) {
     <span class="sgfidm-text-field__error" [id]="inputId + '-error'" role="alert">{{ error() }}</span>

@@ -1,6 +1,7 @@
 import { Component, input, output, model } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SgfidmFormFieldComponent } from '../form-field/sgfidm-form-field.component';
+import { SGFIDM_ICONS } from '../../atoms/icon/sgfidm-icon.component';
 
 /**
  * SgfidmPasswordField — Molecula de campo de contrasena del Design System SGFIDM.
@@ -31,7 +32,7 @@ import { SgfidmFormFieldComponent } from '../form-field/sgfidm-form-field.compon
       [disabled]="disabled()"
       [required]="required()"
       [leadingIcon]="leadingIcon()"
-      [trailingIcon]="visible ? 'visibility_off' : 'visibility'"
+      [trailingIcon]="visible ? iconos.visibilityOff : iconos.visibility"
       [trailingActionLabel]="visible ? 'Ocultar contraseña' : 'Mostrar contraseña'"
       [autocomplete]="autocomplete()"
       [inputId]="inputId()"
@@ -49,7 +50,9 @@ export class SgfidmPasswordFieldComponent {
   helperText   = input<string>('');
   disabled     = input<boolean>(false);
   required     = input<boolean>(false);
-  leadingIcon  = input<string>('lock');
+  readonly iconos = SGFIDM_ICONS;
+
+  leadingIcon  = input<string>(SGFIDM_ICONS.lock);
   inputId      = input<string>(`sgfidm-pf-${Math.random().toString(36).slice(2, 7)}`);
   autocomplete = input<string>('current-password');
 

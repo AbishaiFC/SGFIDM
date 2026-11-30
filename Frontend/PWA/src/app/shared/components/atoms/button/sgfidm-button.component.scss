@@ -71,8 +71,9 @@
   }
 }
 
-// Outline (secondary): sin relleno. Los estados se comunican reforzando el
-// contorno y el color del texto, nunca con un fondo (canon Figma §04.1.1).
+// Outline (secondary): sin relleno. Los estados se comunican con el color del
+// borde/texto y el desplazamiento al pulsar; el anillo de foco es el unico
+// contorno adicional y mide 1.5 px (canon Figma §04.1.1).
 .sgfidm-button--secondary {
   background-color: transparent;
   color: var(--sgfidm-color-text-primary);
@@ -81,11 +82,12 @@
   &:not(:disabled):hover {
     border-color: var(--sgfidm-color-primary);
     color: var(--sgfidm-color-primary);
-    box-shadow: inset 0 0 0 1px var(--sgfidm-color-primary);
   }
 
+  // El estado pulsado se comunica con el desplazamiento base (1 px);
+  // el anillo de foco global aporta el unico contorno de 1.5 px.
   &:not(:disabled):active {
-    box-shadow: inset 0 0 0 2px var(--sgfidm-color-primary);
+    border-color: var(--sgfidm-color-primary);
   }
 
   &:disabled:not(.sgfidm-button--loading) {

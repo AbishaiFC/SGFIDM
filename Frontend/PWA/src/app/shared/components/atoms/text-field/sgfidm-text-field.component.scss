@@ -13,6 +13,13 @@
     letter-spacing: 0;
   }
 
+  &__control {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+  }
+
   &__input {
     width: 100%;
     height: var(--sgfidm-field-height);
@@ -27,8 +34,8 @@
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
     &:focus-visible {
-      outline: 3px solid var(--sgfidm-color-focus-ring);
-      outline-offset: 2px;
+      // El anillo de 1.5 px lo aporta `.sgfidm-focus-ring`; aqui solo se
+      // refuerza el borde, sin duplicar contornos.
       border-color: var(--sgfidm-color-focus-ring);
     }
 
@@ -40,6 +47,47 @@
 
     &::placeholder {
       color: #626262;
+    }
+  }
+
+  &--has-leading &__input {
+    padding-left: 40px;
+  }
+
+  &--has-trailing &__input {
+    padding-right: 40px;
+  }
+
+  &__leading-icon {
+    position: absolute;
+    left: var(--sgfidm-space-4);
+    font-size: 20px;
+    color: var(--sgfidm-color-text-muted, #8b8b8b);
+    pointer-events: none;
+  }
+
+  &__trailing-icon {
+    position: absolute;
+    right: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--sgfidm-radius-full, 999px);
+    background: transparent;
+    color: var(--sgfidm-color-text-muted, #8b8b8b);
+    cursor: pointer;
+
+    .sgfidm-icon {
+      font-size: 16px;
+    }
+
+    &:focus-visible {
+      outline: var(--sgfidm-focus-ring-width, 1.5px) solid var(--sgfidm-color-focus-ring);
+      outline-offset: -2px;
     }
   }
 

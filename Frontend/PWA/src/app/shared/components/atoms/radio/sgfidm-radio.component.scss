@@ -36,8 +36,7 @@
     transition: all 0.2s ease;
 
     .sgfidm-radio__input:focus-visible + & {
-      outline: 3px solid var(--sgfidm-color-focus-ring);
-      outline-offset: 3px;
+      box-shadow: 0 0 0 var(--sgfidm-focus-ring-width, 1.5px) var(--sgfidm-color-focus-ring);
     }
 
     .sgfidm-radio--selected & {

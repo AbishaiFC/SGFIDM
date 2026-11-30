@@ -1,24 +1,14 @@
 <div class="sgfidm-search-bar" role="search">
-  <sgfidm-icon class="sgfidm-search-bar__icon sgfidm-icon" [name]="'search'"></sgfidm-icon>
-  <input
-    class="sgfidm-search-bar__input"
+  <sgfidm-text-field
     type="search"
-    [attr.placeholder]="placeholder()"
-    [attr.disabled]="disabled() ? true : null"
+    [placeholder]="placeholder()"
     [value]="value"
-    (input)="onInput($event)"
-    (blur)="onBlur()"
-    (keydown)="onSearchKeyDown($event)"
+    [disabled]="disabled()"
+    [leadingIcon]="searchIcon"
+    [trailingIcon]="hasValue() ? clearIcon : ''"
+    [trailingActionLabel]="'Borrar búsqueda'"
+    (change)="onChange($event)"
+    (enter)="search.emit()"
+    (trailingIconClicked)="onClear()"
   />
-  @if (hasValue()) {
-    <button
-      type="button"
-      class="sgfidm-search-bar__clear"
-      aria-label="Borrar búsqueda"
-      (click)="onClear()"
-    >
-      <sgfidm-icon class="sgfidm-icon" [name]="'close'"></sgfidm-icon>
-    </button>
-  }
 </div>
-

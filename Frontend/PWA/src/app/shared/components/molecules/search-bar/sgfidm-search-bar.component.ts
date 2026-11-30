@@ -1,14 +1,15 @@
-import { SgfidmIconComponent } from './../../atoms/icon/sgfidm-icon.component';
 import { Component, input, output, forwardRef } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule, ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { SgfidmTextFieldComponent } from '../../atoms/text-field/sgfidm-text-field.component';
+import { SGFIDM_ICONS } from '../../atoms/icon/sgfidm-icon.component';
 
 /**
  * SgfidmSearchBar — Molécula de barra de búsqueda del Design System SGFIDM.
  *
- * Campo de búsqueda simple (320×44 px) sobre superficie-variant #F5F5F5.
- * Anatomía (Figma `SGFIDM/Search bar` 195:2821): placeholder "Buscar productos,
- * ventas, empleados…" en text-muted #8B8B8B.
+ * Campo de búsqueda simple (320×44 px) que compone `sgfidm-text-field`,
+ * consumiendo su estilo outlined del DS (borde outline, radio-md, superficie
+ * y foco con ring) en lugar de redefinir estilos propios. Añade icono de
+ * búsqueda y acción de borrar.
  *
  * Uso:
  *   <sgfidm-search-bar [(ngModel)]="query" (search)="onSearch()" />
@@ -16,7 +17,7 @@ import { FormsModule, ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/f
 @Component({
   selector: 'sgfidm-search-bar',
   standalone: true,
-  imports: [SgfidmIconComponent, CommonModule, FormsModule],
+  imports: [SgfidmTextFieldComponent],
   templateUrl: './sgfidm-search-bar.component.html',
   styleUrl: './sgfidm-search-bar.component.scss',
   providers: [
@@ -30,6 +31,10 @@ export class SgfidmSearchBarComponent implements ControlValueAccessor {
 
   // ── Outputs ────────────────────────────────────────────────────────────────
   search = output<void>();
+
+  /** Iconos del canon DS, no literales en la plantilla. */
+  readonly searchIcon = SGFIDM_ICONS.search;
+  readonly clearIcon = SGFIDM_ICONS.close;
 
   // ── Value (ControlValueAccessor) ──────────────────────────────────────────
   private _value = '';
@@ -63,9 +68,8 @@ export class SgfidmSearchBarComponent implements ControlValueAccessor {
 
   private _disabled = false;
 
-  onInput(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    this._value = input.value;
+  onChange(valor: string): void {
+    this._value = valor;
     this._onChange?.(this._value);
   }
 

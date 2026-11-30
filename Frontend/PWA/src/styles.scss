@@ -57,9 +57,11 @@ input,
 select,
 textarea,
 [tabindex]:not([tabindex='-1']) {
+  // Unico anillo de foco del sistema: 1.5 px sobre superficie, sin duplicar
+  // contornos dentro de los componentes.
   &:focus-visible {
-    outline: 3px solid var(--sgfidm-color-focus-ring);
-    outline-offset: 3px;
+    outline: none;
+    box-shadow: 0 0 0 var(--sgfidm-focus-ring-width, 1.5px) var(--sgfidm-color-focus-ring);
   }
 }
 

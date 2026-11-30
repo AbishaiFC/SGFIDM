@@ -1,5 +1,6 @@
 import { Component, computed, input, model, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { SgfidmIconComponent } from '../../atoms/icon/sgfidm-icon.component';
 
 /**
  * SgfidmTextField — Átomo de campo de texto.
@@ -16,7 +17,7 @@ import { CommonModule } from '@angular/common';
 @Component({
   standalone: true,
   selector: 'sgfidm-text-field',
-  imports: [CommonModule],
+  imports: [CommonModule, SgfidmIconComponent],
   templateUrl: './sgfidm-text-field.component.html',
   styleUrl: './sgfidm-text-field.component.scss',
 })
@@ -28,9 +29,15 @@ export class SgfidmTextFieldComponent {
   readonly value = model('');
   readonly disabled = input(false);
   readonly error = input<string | null>(null);
-  readonly type = input<'text' | 'email' | 'password' | 'number'>('text');
+  readonly type = input<'text' | 'search' | 'email' | 'password' | 'number'>('text');
   readonly autocomplete = input<string | null>(null);
+  readonly leadingIcon = input('');
+  readonly trailingIcon = input('');
+  readonly trailingActionLabel = input('Acción de campo');
+
   readonly change = output<string>();
+  readonly trailingIconClicked = output<void>();
+  readonly enter = output<void>();
 
   readonly hasError = computed(() => !!this.error());
   readonly fieldHeight = computed(() => 'var(--sgfidm-field-height)');
@@ -39,5 +46,11 @@ export class SgfidmTextFieldComponent {
     const target = event.target as HTMLInputElement;
     this.value.set(target.value);
     this.change.emit(target.value);
+  }
+
+  onKeydown(event: KeyboardEvent): void {
+    if (event.key === 'Enter') {
+      this.enter.emit();
+    }
   }
 }

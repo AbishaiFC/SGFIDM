@@ -234,6 +234,13 @@ Inter es una **variable font**; el archivo usa `variationSettings` (`wght`, `sln
 - — El texto nunca depende solo del color: el contraste mínimo es 4.5:1 (texto normal) y 3:1 (texto grande/negrita).
 - — Las etiquetas de sección son CAPS con tracking (`SGFIDM/label/small`) — nunca versalitas de otra fuente.
 
+**Implementación del canon (2026-11-30):** `sgfidm-table`
+(`shared/components/molecules/table/`) materializa `SGFIDM/Table` con columnas
+tipadas, orden accesible (`aria-sort`), estado vacío, plantillas de celda y
+scroll horizontal interno. Dos densidades: `compact` (44 px) y `comfortable`
+(64 px con título 13 px y secundario 10.5 px). El patrón P3 compone este
+componente; P2 se eliminó por falta de consumidores.
+
 **Anomalías respecto a la escala documentada (ver §07):** los botones usan tamaños 11.5 / 12.5 / 13 px Medium que **no corresponden a ningún estilo** (`label/large` es 12.5 pero con tracking +0.15 y los sm=11.5 no existe); los estilos `SGFIDM/*` **no están aplicados** a ningún nodo del archivo (`textStyleId` vacío en todas las secciones inspeccionadas); los componentes usan formato crudo.
 
 ### 02.5 Elevación — estilos locales `SGFIDM/elevation/*` (3 estilos)

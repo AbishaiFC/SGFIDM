@@ -79,19 +79,6 @@ a {
   color: var(--sgfidm-color-on-primary);
 }
 
-/* En móvil las tablas se desplazan dentro de su panel; no toda la página. */
-@media (max-width: 767px) {
-  sgfidm-panel-card,
-  sgfidm-p3-tabla-administrativa,
-  sgfidm-p2-tabla-paginada {
-    display: block;
-    max-width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

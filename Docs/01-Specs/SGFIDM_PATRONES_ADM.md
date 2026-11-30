@@ -25,7 +25,10 @@
 - Biblioteca: `Library Component`.
 - Sidebar: `SGFIDM/Sidebar — Wireframe`.
 - Campos: `SGFIDM/Text Field`.
-- Tablas: `SGFIDM/Table`.
+- Tablas: `SGFIDM/Table` → implementado como `sgfidm-table` en
+  `shared/components/molecules/table/`, con densidades `compact` (44 px) y
+  `comfortable` (64 px, celda con título y secundario). P3 delega en él y P2
+  se eliminó por falta de consumidores.
 - Botones: `Button - elevated`, `Button - outline`, `Button - text`.
 - Avisos: `SGFIDM/Contextual — Aviso`.
 - Badges: `SGFIDM/StatusBadge`.

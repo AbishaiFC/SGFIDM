@@ -31,16 +31,7 @@
 .configuracion-panel {
   width: 100%;
 
-  ::ng-deep .sgfidm-panel-card {
-    width: 100%;
-    height: auto;
-    padding: 0;
-    border-radius: 24px;
-  }
 
-  ::ng-deep .sgfidm-panel-card__body {
-    gap: 0;
-  }
 }
 
 .configuracion-row {

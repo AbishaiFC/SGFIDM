@@ -42,16 +42,7 @@
 .cerrar-caja-panel {
   width: 100%;
 
-  ::ng-deep .sgfidm-panel-card {
-    width: 100%;
-    height: auto;
-    padding: 20px 24px;
-    border-radius: 16px;
-  }
 
-  ::ng-deep .sgfidm-panel-card__body {
-    gap: 12px;
-  }
 }
 
 .cerrar-caja-eyebrow {

@@ -24,16 +24,7 @@
 .registrar-producto-panel {
   width: 100%;
 
-  ::ng-deep .sgfidm-panel-card {
-    width: 100%;
-    height: auto;
-    padding: 28px 32px;
-    border-radius: 16px;
-  }
 
-  ::ng-deep .sgfidm-panel-card__body {
-    gap: 20px;
-  }
 }
 
 .registrar-producto-seccion {

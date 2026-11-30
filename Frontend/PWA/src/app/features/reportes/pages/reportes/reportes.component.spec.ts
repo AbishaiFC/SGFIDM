@@ -27,7 +27,7 @@ describe('ReportesComponent (REP-01 Solo)', () => {
     expect(text).toContain('PANTALLA REP-01 · CENTRO DE REPORTES');
     expect(text).toContain('Reportes');
     expect(text).toContain('Consulta y exporta la información de tu negocio.');
-    expect(text).toContain('Historial de exportaciones →');
+    expect(text).toContain('Historial de exportaciones');
     expect(text).toContain('REP-02');
     expect(text).toContain('Ventas');
     expect(text).toContain('REP-03');

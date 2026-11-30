@@ -11,23 +11,24 @@
     </div>
     <div class="reportes-header__acciones">
       <sgfidm-button type="secondary" size="md" [width]="'210px'" [height]="'44px'" (click)="historial()">
-        Historial de exportaciones →
+        Historial de exportaciones
       </sgfidm-button>
-      <small class="reportes-header__destino">Lleva a REP-06</small>
     </div>
   </header>
 
   <div class="reportes-grid">
     @for (reporte of reportes; track reporte.id) {
-    <sgfidm-panel-card class="reportes-card">
+    <sgfidm-panel-card spacing="comfortable" radius="lg" bodyGap="sm" [fill]="true" class="reportes-card">
       <span class="reportes-card__id">{{ reporte.id }}</span>
       <h2 class="reportes-card__titulo">{{ reporte.titulo }}</h2>
       <p class="reportes-card__descripcion">{{ reporte.descripcion }}</p>
       <div class="reportes-card__divisor"></div>
       <span class="reportes-card__destino">Destino: {{ reporte.id }}</span>
-      <sgfidm-button type="tertiary" size="sm" (click)="abrir(reporte.id)">
-        Abrir reporte
-      </sgfidm-button>
+      <div class="reportes-card__accion">
+        <sgfidm-button type="tertiary" size="sm" (click)="abrir(reporte.id)">
+          Abrir reporte
+        </sgfidm-button>
+      </div>
     </sgfidm-panel-card>
     }
   </div>

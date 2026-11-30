@@ -16,7 +16,7 @@
 
   <sgfidm-tabs [tabs]="tabs" [activeTab]="tab()" (tabClick)="tab.set($event)" />
 
-  <sgfidm-panel-card class="categorias-page__panel">
+  <sgfidm-panel-card spacing="none" radius="lg" class="categorias-page__panel">
     @if (visibles().length === 0) {
       <p class="categorias-page__vacio">No hay categorías archivadas.</p>
     } @else {

@@ -37,7 +37,7 @@
     <sgfidm-tabs [tabs]="tabs" [activeTab]="tab()" (tabClick)="tab.set($event)" />
   </div>
 
-  <sgfidm-panel-card class="detalle-producto-panel">
+  <sgfidm-panel-card spacing="comfortable" radius="lg" bodyGap="md" class="detalle-producto-panel">
     @switch (tab()) {
       @case ('Información general') {
         <h2 class="detalle-producto-panel__titulo">Información general</h2>

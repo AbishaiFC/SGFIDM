@@ -144,12 +144,9 @@
 }
 
 .perfil-acciones {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
   gap: 10px;
-
-  ::ng-deep sgfidm-button {
-    flex: 1;
-  }
 }
 
 .perfil-fila {

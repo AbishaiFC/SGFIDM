@@ -1,8 +1,14 @@
-<div class="sgfidm-panel-card">
+<div
+  class="sgfidm-panel-card"
+  [class.sgfidm-panel-card--flush]="spacing() === 'none'"
+  [class.sgfidm-panel-card--fill]="fill()"
+  [attr.data-spacing]="spacing()"
+  [attr.data-radius]="radius()"
+>
   @if (eyebrow()) {
     <span class="sgfidm-panel-card__eyebrow">{{ eyebrow() }}</span>
   }
-  <div class="sgfidm-panel-card__body">
+  <div class="sgfidm-panel-card__body" [attr.data-gap]="bodyGap()">
     <ng-content />
   </div>
 </div>

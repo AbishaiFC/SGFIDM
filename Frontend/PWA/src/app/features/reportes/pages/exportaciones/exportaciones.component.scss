@@ -35,14 +35,7 @@
   &__panel {
     width: 100%;
 
-    ::ng-deep .sgfidm-panel-card {
-      padding: 20px 24px;
-      border-radius: 12px;
-    }
 
-    ::ng-deep .sgfidm-panel-card__body {
-      gap: 12px;
-    }
   }
 
   &__seccion {

@@ -55,17 +55,7 @@
 .pasos-panel {
   width: 100%;
 
-  ::ng-deep .sgfidm-panel-card {
-    width: 100%;
-    height: auto;
-    padding: 0;
-    border-radius: 24px;
-  }
 
-  ::ng-deep .sgfidm-panel-card__body {
-    gap: 0;
-    padding: 20px 24px;
-  }
 }
 
 .pasos-panel__header {

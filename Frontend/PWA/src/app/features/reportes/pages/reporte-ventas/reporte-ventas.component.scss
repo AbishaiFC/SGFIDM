@@ -95,14 +95,7 @@
   &__panel {
     width: 100%;
 
-    ::ng-deep .sgfidm-panel-card {
-      padding: 16px 20px;
-      border-radius: 12px;
-    }
 
-    ::ng-deep .sgfidm-panel-card__body {
-      gap: 8px;
-    }
 
     &--ancho {
       grid-column: 1 / -1;

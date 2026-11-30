@@ -26,7 +26,7 @@
     <sgfidm-select class="historial-movimientos-page__select" [options]="periodos" [(value)]="periodo" ariaLabel="Periodo" />
   </div>
 
-  <sgfidm-panel-card class="historial-movimientos-page__panel">
+  <sgfidm-panel-card spacing="none" radius="lg" class="historial-movimientos-page__panel">
     <sgfidm-table
       [columns]="columnasTabla"
       [rows]="filasTabla"

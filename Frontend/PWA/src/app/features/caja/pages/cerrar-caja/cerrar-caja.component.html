@@ -13,7 +13,7 @@
   </header>
 
   <div class="cerrar-caja-columnas">
-    <sgfidm-panel-card class="cerrar-caja-panel">
+    <sgfidm-panel-card spacing="comfortable" radius="xl" bodyGap="md" class="cerrar-caja-panel">
       <span class="cerrar-caja-eyebrow">RESUMEN CALCULADO POR EL SISTEMA (SOLO LECTURA)</span>
       @for (linea of resumen; track linea.label) {
         <div class="cerrar-caja-linea" [class.cerrar-caja-linea--info]="linea.info">

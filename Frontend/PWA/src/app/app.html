@@ -11,6 +11,14 @@
       (alternar)="alternarSidebar()"
       (cerrarSesion)="cerrarSesion()"
     />
+    @if (estadoSidebar() === 'expanded') {
+      <button
+        type="button"
+        class="sidebar-backdrop"
+        aria-label="Cerrar panel de navegación"
+        (click)="alternarSidebar()"
+      ></button>
+    }
   }
 
   <!-- Contenido principal -->

@@ -4,6 +4,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { SgfidmSidebarItemComponent } from '../../molecules/sidebar-item/sgfidm-sidebar-item.component';
 import { SgfidmIconButtonComponent } from '../../atoms/icon-button/sgfidm-icon-button.component';
+import { SgfidmAvatarComponent } from '../../atoms/avatar/sgfidm-avatar.component';
+import { SgfidmDividerComponent } from '../../atoms/divider/sgfidm-divider.component';
 
 export type SidebarRol = 'Empleado' | 'Almacenista' | 'Supervisor' | 'Administrador';
 export type SidebarModo = 'solo' | 'empleados' | 'sucursales';
@@ -27,13 +29,13 @@ interface NavItem {
  * Visibilidad: la definen el ROL (cuatro roles de la ficha) y el MODO de operación
  * (solo | empleados | sucursales). En modo Solo se ocultan Sucursales y Empleados.
  *
- * ToDo: ruta de Empleados cuando se implemente (EMP-01). Finanzas apunta a
- * FIN-01 (con FIN-08 desde sus acciones), Reportes a REP-01 e Inventario a INV-01.
+ * Finanzas apunta a FIN-01 (con FIN-08 desde sus acciones), Reportes a REP-01,
+ * Inventario a INV-01, Empleados a EMP-01 y Sucursales a SUC-01.
  */
 @Component({
   selector: 'sgfidm-sidebar',
   standalone: true,
-  imports: [SgfidmIconComponent, SgfidmSidebarItemComponent, SgfidmIconButtonComponent],
+  imports: [SgfidmIconComponent, SgfidmSidebarItemComponent, SgfidmIconButtonComponent, SgfidmDividerComponent, SgfidmAvatarComponent],
   templateUrl: './sgfidm-sidebar.component.html',
   styleUrl: './sgfidm-sidebar.component.scss',
   host: {
@@ -64,9 +66,8 @@ export class SgfidmSidebarComponent {
     { id: 'caja', label: 'Caja', icon: 'payments', route: '/caja', grupo: 1 },
     { id: 'reportes', label: 'Reportes', icon: 'bar_chart', route: '/reportes', grupo: 2 },
     { id: 'finanzas', label: 'Finanzas', icon: 'attach_money', route: '/finanzas', grupo: 2 },
-    { id: 'sucursales', label: 'Sucursales', icon: 'storefront', route: '/dashboard/select-branch', grupo: 3 },
-    // ToDo EMP-01: gestión de empleados.
-    { id: 'empleados', label: 'Empleados', icon: 'groups', route: '', grupo: 3 },
+    { id: 'sucursales', label: 'Sucursales', icon: 'storefront', route: '/sucursales', grupo: 3 },
+    { id: 'empleados', label: 'Empleados', icon: 'groups', route: '/empleados', grupo: 3 },
     { id: 'configuracion', label: 'Configuración', icon: 'settings', route: '/dashboard/configuracion', grupo: 3 },
   ];
 
@@ -127,9 +128,12 @@ export class SgfidmSidebarComponent {
   }
 
   navegar(route: string | undefined): void {
-    // ToDo: las secciones sin pantalla implementada no navegan todavía.
     if (route) {
       this.router.navigate([route]);
     }
+  }
+
+  abrirNotificaciones(): void {
+    this.router.navigate(['/notificaciones']);
   }
 }

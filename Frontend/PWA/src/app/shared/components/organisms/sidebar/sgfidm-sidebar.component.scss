@@ -53,7 +53,7 @@
     }
 
     &:focus-visible {
-      outline: 1.5px solid var(--sgfidm-focus-ring, #2a2a2a);
+      outline: var(--sgfidm-focus-ring-width, 1.5px) solid var(--sgfidm-color-focus-ring);
       outline-offset: 2px;
     }
   }
@@ -80,10 +80,10 @@
     text-overflow: ellipsis;
   }
 
-  &__divisor {
-    height: 1px;
+  // Separador entre grupos de navegación: el atomo aporta el 1 px y el color,
+  // el sidebar solo controla la posición.
+  sgfidm-divider {
     margin: 12px 16px;
-    background: var(--sgfidm-color-outline-variant, #e0e0e0);
     flex-shrink: 0;
   }
 
@@ -119,18 +119,9 @@
     min-width: 0;
   }
 
+  // El avatar es el átomo SgfidmAvatar: aquí solo se fija su posición en la fila.
   &__avatar {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
     flex-shrink: 0;
-    border-radius: var(--sgfidm-radius-sm, 4px);
-    background: var(--sgfidm-color-surface-variant, #f0f0f0);
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--sgfidm-color-text-primary, #1c1c1c);
   }
 
   &__usuario-textos {

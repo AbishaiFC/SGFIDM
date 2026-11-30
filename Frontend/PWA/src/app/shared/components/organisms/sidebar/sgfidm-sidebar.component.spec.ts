@@ -82,7 +82,7 @@ describe('SgfidmSidebarComponent (Ficha 366:15636)', () => {
     let emitido = false;
     component.cerrarSesion.subscribe(() => (emitido = true));
     const raiz = fixture.debugElement.nativeElement as HTMLElement;
-    expect(raiz.querySelector('.sgfidm-sidebar__salir')?.getAttribute('aria-label')).toBe('Cerrar sesión');
+    expect(raiz.querySelector('.sgfidm-sidebar__salir button')?.getAttribute('aria-label')).toBe('Cerrar sesión');
     (raiz.querySelector('.sgfidm-sidebar__salir button') as HTMLButtonElement).click();
     expect(emitido).toBe(true);
   });

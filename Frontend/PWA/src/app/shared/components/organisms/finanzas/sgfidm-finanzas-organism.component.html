@@ -7,15 +7,13 @@
       </p>
     </div>
     <div class="sgfidm-finanzas-organism__header-acciones">
-      <div class="sgfidm-finanzas-organism__periodos" role="group" aria-label="Periodo">
-        @for (opcion of periodos; track opcion) {
-          <button
-            type="button"
-            [class.sgfidm-finanzas-organism__periodo--activo]="periodo() === opcion"
-            (click)="seleccionar(opcion)"
-          >{{ opcion }}</button>
-        }
-      </div>
+      <sgfidm-segmented-button
+        class="sgfidm-finanzas-organism__periodos"
+        [options]="periodos"
+        [value]="periodo()"
+        ariaLabel="Periodo"
+        (selectionChange)="seleccionar($event)"
+      />
       <sgfidm-button type="secondary" size="sm" [width]="'140px'" [height]="'44px'" (click)="verMovimientos.emit()">
         Ver movimientos →
       </sgfidm-button>
@@ -71,9 +69,9 @@
     <sgfidm-panel-card class="sgfidm-finanzas-organism__panel">
       <div class="sgfidm-finanzas-organism__cabecera">
         <h2 class="sgfidm-finanzas-organism__eyebrow">DESGLOSE DE GASTOS POR CATEGORÍA</h2>
-        <button type="button" class="sgfidm-finanzas-organism__link" (click)="gestionarCategorias.emit()">
-          Gestionar categorías →
-        </button>
+        <sgfidm-button type="tertiary" size="sm" (click)="gestionarCategorias.emit()">
+          Gestionar categorías
+        </sgfidm-button>
       </div>
       @for (cat of categorias; track cat.nombre) {
         <div class="sgfidm-finanzas-organism__categoria">

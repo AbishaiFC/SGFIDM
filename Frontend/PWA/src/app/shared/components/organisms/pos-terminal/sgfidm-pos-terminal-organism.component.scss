@@ -226,13 +226,9 @@
     align-items: center;
     gap: 6px;
 
-    button {
-      width: 24px;
-      height: 24px;
-      border: 1px solid var(--sgfidm-color-outline, #c6c6c6);
-      border-radius: 6px;
-      background: var(--sgfidm-color-surface, #fff);
-      cursor: pointer;
+    // Geometría y foco los aporta el átomo sgfidm-icon-button.
+    sgfidm-icon-button {
+      font-size: 14px;
     }
   }
 

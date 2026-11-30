@@ -23,11 +23,12 @@
       placeholder="Buscar producto o código"
       [(ngModel)]="busqueda"
     />
-    <select class="sgfidm-productos-organism__categoria" [(ngModel)]="categoria" aria-label="Categoría">
-      @for (cat of categoriasDisponibles(); track cat) {
-        <option>{{ cat }}</option>
-      }
-    </select>
+    <sgfidm-select
+      class="sgfidm-productos-organism__categoria"
+      [options]="categoriasDisponibles()"
+      [(value)]="categoria"
+      ariaLabel="Categoría"
+    />
     <div class="sgfidm-productos-organism__filtros" role="group" aria-label="Filtrar productos">
       @for (opcion of filtros; track opcion) {
         <sgfidm-chip variant="filter" [selected]="filtro() === opcion" (click)="seleccionar(opcion)">
@@ -76,9 +77,9 @@
                 </span>
               </td>
               <td>
-                <button type="button" class="sgfidm-productos-organism__menu" aria-label="Acciones del producto">
-                  <sgfidm-icon class="sgfidm-icon" [name]="'more_horiz'"></sgfidm-icon>
-                </button>
+                <sgfidm-icon-button class="sgfidm-productos-organism__menu" [ariaLabel]="'Acciones del producto'">
+                  <sgfidm-icon class="sgfidm-icon" name="more_horiz" />
+                </sgfidm-icon-button>
               </td>
             </tr>
           }

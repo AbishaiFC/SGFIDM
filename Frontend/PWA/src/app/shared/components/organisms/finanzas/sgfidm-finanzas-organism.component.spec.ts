@@ -39,7 +39,7 @@ describe('SgfidmFinanzasOrganismComponent (FIN-01 Solo)', () => {
     fixture.detectChanges();
     expect(component.periodo()).toBe('Hoy');
     const activo = fixture.debugElement.nativeElement.querySelector(
-      '.sgfidm-finanzas-organism__periodo--activo',
+      '[role="radio"][aria-checked="true"]',
     );
     expect(activo?.textContent?.trim()).toBe('Hoy');
   });

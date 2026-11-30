@@ -1,4 +1,6 @@
 import { SgfidmIconComponent } from './../../atoms/icon/sgfidm-icon.component';
+import { SgfidmIconButtonComponent } from '../../atoms/icon-button/sgfidm-icon-button.component';
+import { SgfidmSelectComponent } from '../../molecules/select/sgfidm-select.component';
 import { Component, computed, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { SgfidmPanelCardComponent } from '../../molecules/panel-card/sgfidm-panel-card.component';
@@ -28,12 +30,13 @@ export type FiltroProducto = 'Activos' | 'Todos' | 'Archivados' | 'Solo bajo sto
  * Canon Figma 1045:138457 adaptado: sin sucursal ni precios por sucursal.
  * Compone PanelCard, SearchBar, Chip, Button y Pagination del DS.
  *
- * ToDo: PROD-03/04/05/06 (detalle, edición, categorías, archivar) y menú de acciones.
+ * Las filas enlazan a PROD-03 y el encabezado a PROD-02/PROD-05; PROD-04 y
+ * PROD-06 se resuelven en la vista de detalle. Menú de acciones por definir.
  */
 @Component({
   selector: 'sgfidm-productos-organism',
   standalone: true,
-  imports: [SgfidmIconComponent, 
+  imports: [SgfidmIconComponent, SgfidmIconButtonComponent, SgfidmSelectComponent,
     FormsModule,
     SgfidmPanelCardComponent,
     SgfidmEmptyStateComponent,

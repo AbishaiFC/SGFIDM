@@ -32,8 +32,8 @@ describe('SgfidmP4ConfirmacionDestructivaComponent', () => {
     let confirmed = false;
     component.confirm.subscribe(() => (confirmed = true));
     const dialog = fixture.debugElement.query(By.css('.sgfidm-dialog'));
-    const confirmBtn = dialog.nativeElement.querySelector('.sgfidm-dialog__btn--primary');
-    confirmBtn.click();
+    const confirmBtn = dialog.nativeElement.querySelectorAll('sgfidm-button')[1];
+    confirmBtn.dispatchEvent(new Event('click', { bubbles: true }));
     fixture.detectChanges();
     expect(confirmed).toBeTruthy();
   });

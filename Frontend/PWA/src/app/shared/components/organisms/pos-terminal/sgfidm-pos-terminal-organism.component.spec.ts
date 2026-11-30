@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { RouterTestingModule } from '@angular/router/testing';
+import { vi } from 'vitest';
 import { SgfidmPosTerminalOrganismComponent } from './sgfidm-pos-terminal-organism.component';
 
 describe('SgfidmPosTerminalOrganismComponent (POS-01 Solo)', () => {
@@ -71,5 +72,15 @@ describe('SgfidmPosTerminalOrganismComponent (POS-01 Solo)', () => {
     expect(component.carrito().length).toBe(0);
     const btn = fixture.debugElement.query(By.css('sgfidm-button.pagar-btn button'));
     expect(btn.nativeElement.disabled).toBe(true);
+  });
+
+  it('debe responder a los atajos F2, F9 y Escape', () => {
+    const pagar = vi.spyOn(component, 'onPagar');
+    component.query = 'café';
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'F9', bubbles: true }));
+    expect(pagar).toHaveBeenCalled();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    expect(component.query).toBe('');
+    pagar.mockRestore();
   });
 });

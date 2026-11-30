@@ -3,7 +3,7 @@
   OTROS MODOS (anotación, no implementado):
     - Con Empleados: filtro fijo por EMP-XXX en el historial (B3).
     - Con Sucursales: selector de sucursal activa en la cabecera.
-    - Los atajos de teclado (F2/F4/F9/Esc) se enlazarán con el lock de terminal (AUTH-16).
+    - Atajos F2/F4/F9/Esc implementados en el organismo (no requieren AUTH-16).
 -->
 <div class="sgfidm-pos-terminal-organism">
   <header class="sgfidm-pos-terminal-organism__topbar">
@@ -21,7 +21,7 @@
       </span>
     </div>
     <div class="sgfidm-pos-terminal-organism__top-actions">
-      <sgfidm-button type="secondary" size="sm" [width]="'110px'" [height]="'44px'" (click)="ir('/caja')">Historial</sgfidm-button>
+      <sgfidm-button type="secondary" size="sm" [width]="'110px'" [height]="'44px'" (click)="ir('/pos/historial')">Historial</sgfidm-button>
       <sgfidm-button type="secondary" size="sm" [width]="'120px'" [height]="'44px'" (click)="ir('/caja')">Cerrar caja</sgfidm-button>
       <sgfidm-button type="primary" size="sm" [width]="'120px'" [height]="'44px'" (click)="ir('/dashboard')">Salir del POS</sgfidm-button>
     </div>
@@ -31,10 +31,11 @@
     <div class="sgfidm-pos-terminal-organism__main-column">
       <div class="sgfidm-pos-terminal-organism__busqueda">
         <sgfidm-search-bar
+          id="pos-buscar"
           [(ngModel)]="query"
           placeholder="Escanea un código de barras o busca por nombre, PROD-XXX"
         />
-        <sgfidm-button type="primary" size="md" [width]="'120px'" [height]="'44px'" (click)="ir('/pos')">
+        <sgfidm-button id="pos-escanear" type="primary" size="md" [width]="'120px'" [height]="'44px'" (click)="ir('/pos')">
           <sgfidm-icon class="sgfidm-icon" [name]="'barcode_scanner'"></sgfidm-icon>
           Escanear
         </sgfidm-button>
@@ -88,9 +89,9 @@
               <span class="sgfidm-pos-terminal-organism__cart-stock">Stock disponible: {{ linea.producto.stock }}</span>
             </div>
             <div class="sgfidm-pos-terminal-organism__cantidad">
-              <button type="button" aria-label="Restar" (click)="cambiarCantidad(linea.producto, -1)">−</button>
+              <sgfidm-icon-button [ariaLabel]="'Restar'" (click)="cambiarCantidad(linea.producto, -1)">−</sgfidm-icon-button>
               <span>{{ linea.cantidad }}</span>
-              <button type="button" aria-label="Sumar" (click)="cambiarCantidad(linea.producto, 1)">+</button>
+              <sgfidm-icon-button [ariaLabel]="'Sumar'" (click)="cambiarCantidad(linea.producto, 1)">+</sgfidm-icon-button>
             </div>
             <span>{{ monto(linea.producto.precio) }}</span>
             <span class="sgfidm-pos-terminal-organism__cart-subtotal">{{ subtotalLinea(linea) }}</span>

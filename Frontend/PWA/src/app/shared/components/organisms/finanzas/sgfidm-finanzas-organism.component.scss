@@ -27,25 +27,15 @@
   }
 
   &__header-acciones,
-  &__periodos,
   &__acciones-duo {
     display: flex;
     gap: 8px;
   }
 
-  &__periodos button {
-    padding: 10px 14px;
-    border: 1px solid var(--sgfidm-color-outline-variant, #e0e0e0);
-    background: var(--sgfidm-color-surface, #fff);
-    border-radius: 999px;
-    font-family: inherit;
-    font-size: 11px;
-    cursor: pointer;
-
-    &.--activo {
-      background: var(--sgfidm-color-primary, #2a2a2a);
-      color: #fff;
-    }
+  // El selector de periodo es la molécula SgfidmSegmentedButton: aquí solo
+  // se limita el ancho dentro del encabezado.
+  &__periodos {
+    width: min(420px, 100%);
   }
 
   &__indicadores {
@@ -93,15 +83,6 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-  }
-
-  &__link {
-    border: 0;
-    background: transparent;
-    font-family: inherit;
-    font-size: 10px;
-    color: var(--sgfidm-color-primary, #2a2a2a);
-    cursor: pointer;
   }
 
   &__fila {
@@ -189,5 +170,15 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
+  }
+}
+
+@media (max-width: 767px) {
+  .sgfidm-finanzas-organism__header {
+    flex-wrap: wrap;
+  }
+
+  .sgfidm-finanzas-organism__header-acciones {
+    flex-wrap: wrap;
   }
 }

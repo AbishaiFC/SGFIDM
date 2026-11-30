@@ -127,15 +127,6 @@
     }
   }
 
-  &__menu {
-    width: 28px;
-    height: 28px;
-    border: 0;
-    background: transparent;
-    cursor: pointer;
-    color: var(--sgfidm-color-text-secondary, #575757);
-  }
-
   &__paginacion {
     display: flex;
     align-items: center;
@@ -156,4 +147,14 @@
   height: 1px;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
+}
+
+@media (max-width: 767px) {
+  .sgfidm-productos-organism__header {
+    flex-wrap: wrap;
+  }
+
+  .sgfidm-productos-organism__header-acciones {
+    flex-wrap: wrap;
+  }
 }

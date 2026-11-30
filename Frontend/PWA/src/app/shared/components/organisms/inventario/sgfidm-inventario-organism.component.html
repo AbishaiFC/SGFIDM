@@ -33,12 +33,12 @@
       [(ngModel)]="busqueda"
     />
     <!-- ToDo INV-01: cargar las categorías activas desde el catálogo. -->
-    <select class="sgfidm-inventario-organism__categoria" aria-label="Categoría">
-      <option>Todas las categorías</option>
-      <option>Café y té</option>
-      <option>Panadería</option>
-      <option>Accesorios</option>
-    </select>
+    <sgfidm-select
+      class="sgfidm-inventario-organism__categoria"
+      [options]="categorias"
+      [(value)]="categoria"
+      ariaLabel="Categoría"
+    />
     <div class="sgfidm-inventario-organism__filtros" role="group" aria-label="Filtrar por estado">
       @for (filtro of filtros; track filtro) {
         <sgfidm-chip
@@ -93,14 +93,13 @@
               </td>
               <td>{{ p.precio }}</td>
               <td>
-                <button
-                  type="button"
+                <sgfidm-icon-button
                   class="sgfidm-inventario-organism__menu"
-                  aria-label="Acciones del producto"
-                  (click)="$event.stopPropagation(); onAccion(p)"
+                  [ariaLabel]="'Acciones del producto'"
+                  (click)="onAccion(p)"
                 >
-                  <sgfidm-icon class="sgfidm-icon" [name]="'more_horiz'"></sgfidm-icon>
-                </button>
+                  <sgfidm-icon class="sgfidm-icon" name="more_horiz" />
+                </sgfidm-icon-button>
               </td>
             </tr>
           }

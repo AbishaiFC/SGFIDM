@@ -81,7 +81,7 @@
           (action)="ir('/productos/registrar')"
         />
       } @else {
-        <p class="sgfidm-dashboard-organism__panel-subtitulo">3 alertas · ordenadas por criticidad</p>
+        <p class="sgfidm-dashboard-organism__panel-subtitulo">{{ alertas.length }} alertas · ordenadas por criticidad</p>
         @for (alerta of alertas; track alerta.titulo) {
           <div class="sgfidm-dashboard-organism__fila">
             <span class="sgfidm-dashboard-organism__punto" aria-hidden="true"></span>
@@ -100,7 +100,7 @@
       <div class="sgfidm-dashboard-organism__panel-header">
         <h2 class="sgfidm-dashboard-organism__panel-titulo">Actividad reciente</h2>
         @if (!estadoVacio()) {
-          <button type="button" class="sgfidm-dashboard-organism__panel-link" (click)="abrirActividad()">Abrir panel</button>
+          <sgfidm-button class="sgfidm-dashboard-organism__panel-action" type="tertiary" size="sm" (click)="abrirActividad()">Abrir panel</sgfidm-button>
         }
       </div>
       @if (estadoVacio()) {
@@ -121,7 +121,7 @@
             </div>
           </div>
         }
-        <button type="button" class="sgfidm-dashboard-organism__panel-link" (click)="abrirActividad()">Ver historial completo</button>
+        <sgfidm-button class="sgfidm-dashboard-organism__panel-action" type="tertiary" size="sm" (click)="abrirActividad()">Ver historial completo</sgfidm-button>
       }
     </sgfidm-panel-card>
   </div>
@@ -168,25 +168,22 @@
             <h2 class="sgfidm-dashboard-organism__drawer-titulo">Actividad reciente</h2>
             <p class="sgfidm-dashboard-organism__drawer-subtitulo">Últimas operaciones de Mi negocio.</p>
           </div>
-          <button type="button" class="sgfidm-dashboard-organism__drawer-cerrar" aria-label="Cerrar panel" (click)="cerrarActividad()">
-            <sgfidm-icon class="sgfidm-icon" [name]="'close'"></sgfidm-icon>
-          </button>
+          <sgfidm-icon-button
+            class="sgfidm-dashboard-organism__drawer-cerrar"
+            [ariaLabel]="'Cerrar panel'"
+            (click)="cerrarActividad()"
+          >
+            <sgfidm-icon class="sgfidm-icon" name="close" />
+          </sgfidm-icon-button>
         </header>
 
-        <div class="sgfidm-dashboard-organism__filtros" role="tablist" aria-label="Filtrar actividad">
-          @for (opcion of filtros; track opcion) {
-            <button
-              type="button"
-              role="tab"
-              class="sgfidm-dashboard-organism__filtro"
-              [class.sgfidm-dashboard-organism__filtro--activo]="filtro() === opcion"
-              [attr.aria-selected]="filtro() === opcion"
-              (click)="seleccionarFiltro(opcion)"
-            >
-              {{ opcion }}
-            </button>
-          }
-        </div>
+        <sgfidm-segmented-button
+          class="sgfidm-dashboard-organism__filtros"
+          [options]="filtros"
+          [value]="filtro()"
+          ariaLabel="Filtrar actividad"
+          (selectionChange)="seleccionarFiltro($event)"
+        />
 
         <div class="sgfidm-dashboard-organism__drawer-tabla">
           <div class="sgfidm-dashboard-organism__drawer-thead">
@@ -206,7 +203,7 @@
         </div>
 
         <footer class="sgfidm-dashboard-organism__drawer-footer">
-          <button type="button" class="sgfidm-dashboard-organism__panel-link" (click)="cerrarActividad()">Cerrar actividad</button>
+          <sgfidm-button class="sgfidm-dashboard-organism__panel-action" type="tertiary" size="sm" (click)="cerrarActividad()">Cerrar actividad</sgfidm-button>
           <span>Últimas 15 operaciones · Solo lectura</span>
         </footer>
       </aside>

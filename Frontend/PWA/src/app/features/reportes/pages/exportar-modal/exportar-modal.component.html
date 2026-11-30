@@ -9,9 +9,9 @@
         Los filtros y el formato de esta exportación se guardarán en el historial.
       </p>
     </div>
-    <button type="button" class="exportar-modal__cerrar" aria-label="Cerrar" (click)="cancelar.emit()">
-      <sgfidm-icon class="sgfidm-icon" [name]="'close'"></sgfidm-icon>
-    </button>
+    <sgfidm-icon-button class="exportar-modal__cerrar" [ariaLabel]="'Cerrar'" (click)="cancelar.emit()">
+      <sgfidm-icon class="sgfidm-icon" name="close" />
+    </sgfidm-icon-button>
   </header>
 
   <div class="exportar-modal__cuerpo">
@@ -36,11 +36,8 @@
       </label>
       @if (formato() === 'CSV') {
       <div class="exportar-modal__separador">
-        <label for="separador-export">SEPARADOR CSV</label>
-        <select id="separador-export" [(ngModel)]="separador">
-          <option>Coma (predeterminado)</option>
-          <option>Punto y coma</option>
-        </select>
+        <span class="exportar-modal__label">SEPARADOR CSV</span>
+        <sgfidm-select [options]="separadores" [(value)]="separador" label="Separador CSV" />
       </div>
       } @else {
       <p class="exportar-modal__nota">
@@ -58,13 +55,10 @@
       </div>
       <div class="exportar-modal__opcion">
         <span><strong>Incluir filas de totales</strong><small>Opcional · solo totales</small></span>
-        <select [(ngModel)]="incluirTotales" aria-label="Incluir filas de totales">
-          <option>Sí</option>
-          <option>No</option>
-        </select>
+        <sgfidm-select [options]="opcionesSiNo" [(value)]="incluirTotales" label="Incluir filas de totales" />
       </div>
       <span class="exportar-modal__label">INCLUIR DETALLE (predeterminado: ambos)</span>
-      @for (opcion of ['Ambos (indicadores + detalle)', 'Solo indicadores', 'Solo detalle (tabla)']; track opcion) {
+      @for (opcion of incluirOpciones; track opcion) {
       <label class="exportar-modal__radio">
         <input type="radio" name="detalle" [checked]="detalle() === opcion" (change)="detalle.set(opcion)" />
         <span>{{ opcion }}</span>

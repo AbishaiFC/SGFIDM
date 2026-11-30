@@ -37,10 +37,11 @@ describe('ReporteCajaComponent (REP-04 Solo)', () => {
     expect(fixture.debugElement.nativeElement.querySelectorAll('sgfidm-indicator-card')).toHaveLength(7);
   });
 
-  it('should show a ToDo when opening a session', () => {
+  it('should navigate to the session detail (CAJ-08)', () => {
+    const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     component.verSesion('CAJ-018');
-    fixture.detectChanges();
-    expect(fixture.debugElement.nativeElement.textContent).toContain('CAJ-08');
+    expect(spy).toHaveBeenCalledWith(['/caja/sesiones', 'CAJ-018']);
+    spy.mockRestore();
   });
 
   it('should return to the reports center', () => {

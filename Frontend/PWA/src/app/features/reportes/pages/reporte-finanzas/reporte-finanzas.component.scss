@@ -13,7 +13,7 @@
   }
 
   &__eyebrow {
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.8px;
     color: var(--sgfidm-color-text-muted, #8b8b8b);
@@ -38,10 +38,10 @@
     padding: 10px 14px;
     border-radius: 8px;
     background: var(--sgfidm-color-surface-variant, #f5f5f5);
-    font-size: 10px;
+    font-size: 11px;
 
     strong {
-      font-size: 9px;
+      font-size: 11px;
       letter-spacing: 0.6px;
       color: var(--sgfidm-color-text-muted, #8b8b8b);
     }
@@ -72,7 +72,7 @@
 
     p {
       margin: 10px 0 0;
-      font-size: 9px;
+      font-size: 11px;
       opacity: 0.8;
     }
   }
@@ -93,12 +93,12 @@
     gap: 12px;
 
     strong {
-      font-size: 10px;
+      font-size: 11px;
       letter-spacing: 0.6px;
     }
 
     span {
-      font-size: 9px;
+      font-size: 11px;
       opacity: 0.8;
     }
   }
@@ -117,7 +117,7 @@
     }
 
     span {
-      font-size: 9px;
+      font-size: 11px;
       opacity: 0.8;
     }
 
@@ -143,7 +143,7 @@
     padding: 10px 14px;
     border-radius: 8px;
     background: var(--sgfidm-color-warning-container, #f5e8c8);
-    font-size: 10px;
+    font-size: 11px;
     color: #5c4413;
   }
 
@@ -186,7 +186,7 @@
     }
 
     span {
-      font-size: 9px;
+      font-size: 11px;
       color: var(--sgfidm-color-text-muted, #8b8b8b);
     }
   }
@@ -197,7 +197,7 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
     padding: 8px;
-    font-size: 10px;
+    font-size: 11px;
 
     &--mov {
       grid-template-columns: 110px 80px minmax(0, 2fr) 90px 90px 90px;
@@ -207,7 +207,7 @@
   &__thead {
     border-radius: 6px;
     background: var(--sgfidm-color-surface-container, #fafafa);
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 600;
     color: var(--sgfidm-color-text-muted, #8b8b8b);
   }
@@ -222,7 +222,7 @@
 
     small {
       display: block;
-      font-size: 9px;
+      font-size: 11px;
       color: var(--sgfidm-color-text-muted, #8b8b8b);
     }
 
@@ -241,7 +241,7 @@
     background: var(--sgfidm-color-success-container, #e1ede5);
     color: var(--sgfidm-color-on-success-container, #24402f);
     text-align: center;
-    font-size: 9px;
+    font-size: 11px;
 
     &[data-estado='Anulado'] {
       background: var(--sgfidm-color-error-container, #f6ded9);
@@ -251,7 +251,7 @@
 
   &__nota {
     margin: 0;
-    font-size: 9px;
+    font-size: 11px;
     color: var(--sgfidm-color-text-muted, #8b8b8b);
   }
 
@@ -259,15 +259,5 @@
     margin: 0;
     font-size: 11px;
     color: var(--sgfidm-color-warning, #9a6b14);
-  }
-
-  &__volver {
-    align-self: flex-start;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    font-size: 11px;
-    text-decoration: underline;
-    cursor: pointer;
   }
 }

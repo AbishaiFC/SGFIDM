@@ -37,10 +37,19 @@ describe('ReporteFinanzasComponent (REP-05 Solo)', () => {
     expect(text).toContain('GAS-00048');
   });
 
-  it('should show a ToDo when opening a movement', () => {
+  it('debe navegar al detalle de la venta POS (POS-06)', () => {
+    const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     component.verDetalle('VTA-00231');
-    fixture.detectChanges();
-    expect(fixture.debugElement.nativeElement.textContent).toContain('POS-06');
+    expect(spy).toHaveBeenCalledWith(['/pos/ventas', 'VTA-00231']);
+    expect(component.aviso()).toBe('');
+    spy.mockRestore();
+  });
+
+  it('debe navegar al detalle del movimiento financiero (FIN-09)', () => {
+    const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    component.verDetalle('GAS-00048');
+    expect(spy).toHaveBeenCalledWith(['/finanzas/movimientos', 'GAS-00048']);
+    spy.mockRestore();
   });
 
   it('should return to the reports center', () => {

@@ -7,6 +7,8 @@ describe('ExportarModalComponent (REP-07 Solo)', () => {
   let component: ExportarModalComponent;
 
   beforeEach(async () => {
+    // jsdom no implementa la navegación del <a download> usado por REP-07.
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
     await TestBed.configureTestingModule({
       imports: [ExportarModalComponent, FormsModule],
     }).compileComponents();
@@ -15,6 +17,8 @@ describe('ExportarModalComponent (REP-07 Solo)', () => {
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
+
+  afterEach(() => vi.restoreAllMocks());
 
   it('should render the shared export modal', () => {
     const text = fixture.debugElement.nativeElement.textContent;
@@ -29,10 +33,13 @@ describe('ExportarModalComponent (REP-07 Solo)', () => {
   });
 
   it('should show the CSV separator only for CSV', () => {
-    expect(fixture.debugElement.nativeElement.querySelector('#separador-export')).toBeNull();
+    const separador = () =>
+      [...(fixture.debugElement.nativeElement as HTMLElement).querySelectorAll('sgfidm-select')]
+        .find((s) => s.textContent?.includes('Coma'));
+    expect(separador()).toBeUndefined();
     component.formato.set('CSV');
     fixture.detectChanges();
-    expect(fixture.debugElement.nativeElement.querySelector('#separador-export')).toBeTruthy();
+    expect(separador()).toBeTruthy();
   });
 
   it('should emit the export request', () => {

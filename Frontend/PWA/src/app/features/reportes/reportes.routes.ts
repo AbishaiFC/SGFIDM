@@ -32,6 +32,11 @@ export const reportesRoutes: Routes = [
       ),
   },
   {
+    path: 'caja/:codigo',
+    loadComponent: () =>
+      import('./pages/resumen-cierre/resumen-cierre.component').then((m) => m.ResumenCierreComponent),
+  },
+  {
     path: 'ventas',
     loadComponent: () =>
       import('./pages/reporte-ventas/reporte-ventas.component').then((m) => m.ReporteVentasComponent),

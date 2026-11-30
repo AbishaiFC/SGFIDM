@@ -13,7 +13,7 @@
   }
 
   &__eyebrow {
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.8px;
     color: var(--sgfidm-color-text-muted, #8b8b8b);
@@ -46,7 +46,7 @@
   }
 
   &__seccion {
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.6px;
     margin: 0;
@@ -59,14 +59,14 @@
     justify-content: space-between;
 
     span {
-      font-size: 9px;
+      font-size: 11px;
       color: var(--sgfidm-color-text-muted, #8b8b8b);
     }
   }
 
   &__nota {
     margin: 0;
-    font-size: 9px;
+    font-size: 11px;
     color: var(--sgfidm-color-text-muted, #8b8b8b);
   }
 
@@ -85,25 +85,18 @@
       flex-direction: column;
       gap: 4px;
 
-      label {
+      .exportaciones-page__config-label {
         font-size: 11px;
         font-weight: 600;
       }
 
       small {
-        font-size: 9px;
+        font-size: 11px;
         color: var(--sgfidm-color-text-muted, #8b8b8b);
       }
 
-      select {
-        width: 150px;
-        height: 36px;
-        padding: 0 10px;
-        border: 1px solid var(--sgfidm-color-outline, #c6c6c6);
-        border-radius: 6px;
-        background: var(--sgfidm-color-surface, #fff);
-        font-family: inherit;
-        font-size: 11px;
+      sgfidm-select {
+        max-width: 150px;
       }
 
       &--switch {
@@ -117,7 +110,7 @@
     border-radius: 999px;
     background: var(--sgfidm-color-success-container, #e1ede5);
     color: var(--sgfidm-color-on-success-container, #24402f);
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 600;
   }
 
@@ -127,13 +120,13 @@
     grid-template-columns: minmax(0, 2fr) 70px 90px 70px 110px 130px;
     gap: 8px;
     padding: 10px 8px;
-    font-size: 10px;
+    font-size: 11px;
   }
 
   &__thead {
     border-radius: 6px;
     background: var(--sgfidm-color-surface-container, #fafafa);
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 600;
     color: var(--sgfidm-color-text-muted, #8b8b8b);
   }
@@ -147,7 +140,7 @@
     }
 
     small {
-      font-size: 9px;
+      font-size: 11px;
       color: var(--sgfidm-color-text-muted, #8b8b8b);
     }
   }
@@ -158,7 +151,7 @@
     background: var(--sgfidm-color-success-container, #e1ede5);
     color: var(--sgfidm-color-on-success-container, #24402f);
     text-align: center;
-    font-size: 9px;
+    font-size: 11px;
 
     &[data-estado='FALLIDA'] {
       background: var(--sgfidm-color-error-container, #f6ded9);
@@ -171,23 +164,12 @@
     }
   }
 
-  &__link {
-    padding: 0;
-    border: 0;
-    background: transparent;
-    font-family: inherit;
-    font-size: 10px;
-    text-decoration: underline;
-    cursor: pointer;
-    text-align: left;
-  }
-
   &__aviso-info {
     padding: 12px 16px;
     border: 1px solid var(--sgfidm-color-info, #3a6a8a);
     border-radius: 8px;
     background: var(--sgfidm-color-info-container, #e8f0f7);
-    font-size: 10px;
+    font-size: 11px;
     line-height: 15px;
   }
 

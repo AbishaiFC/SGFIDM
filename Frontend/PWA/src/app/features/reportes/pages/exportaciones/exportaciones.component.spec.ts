@@ -32,7 +32,7 @@ describe('ExportacionesComponent (REP-06 Solo)', () => {
     expect(text).toContain('SIEMPRE ACTIVO');
     expect(text).toContain('HISTORIAL DE EXPORTACIONES');
     expect(text).toContain('EXP-014');
-    expect(text).toContain('Volver a generar →');
+    expect(text).toContain('Volver a generar');
     expect(text).toContain('Los archivos exportados no se almacenan en SGFIDM');
     expect(fixture.debugElement.nativeElement.querySelectorAll('.exportaciones-page__fila')).toHaveLength(5);
   });

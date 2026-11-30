@@ -20,9 +20,9 @@
   </div>
 
   <div class="reporte-caja-page__filtros">
-    <select aria-label="Rango"><option>Rango: Este mes</option></select>
-    <select aria-label="Resultado"><option>Resultado: Todas</option></select>
-    <select aria-label="Estado sesión"><option>Estado sesión: Todas</option></select>
+    <sgfidm-select [options]="rangos" [(value)]="rango" label="Rango" />
+    <sgfidm-select [options]="resultados" [(value)]="resultadoFiltro" label="Resultado" />
+    <sgfidm-select [options]="estadosSesion" [(value)]="estadoSesion" label="Estado sesión" />
   </div>
 
   <div class="reporte-caja-page__indicadores">
@@ -79,7 +79,7 @@
     <div class="reporte-caja-page__thead reporte-caja-page__thead--sesiones">
       <span>SESIÓN</span><span>ESPERADO</span><span>CONTADO</span><span>DIF.</span><span>ESTADO</span>
     </div>
-    @for (s of sesiones; track s.codigo) {
+    @for (s of sesionesFiltradas(); track s.codigo) {
       <button type="button" class="reporte-caja-page__fila reporte-caja-page__fila--sesiones" (click)="verSesion(s.codigo)">
         <span><strong>{{ s.codigo }}</strong><small>{{ s.fecha }}</small></span>
         <span>{{ s.esperado }}</span>
@@ -116,7 +116,7 @@
   @if (aviso()) {
     <p class="reporte-caja-page__aviso" role="status">{{ aviso() }}</p>
   }
-  <button type="button" class="reporte-caja-page__volver" (click)="volver()">Volver a Reportes</button>
+  <sgfidm-button type="tertiary" size="sm" (click)="volver()">Volver a Reportes</sgfidm-button>
 
   @if (exportando()) {
     <sgfidm-exportar-modal

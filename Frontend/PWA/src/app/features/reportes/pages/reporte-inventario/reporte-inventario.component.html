@@ -20,11 +20,11 @@
   </div>
 
   <div class="reporte-inventario-page__filtros">
-    <select aria-label="Rango"><option>Rango: Este mes</option></select>
-    <select aria-label="Producto"><option>Producto: Todos</option></select>
-    <select aria-label="Categoría"><option>Categoría: Todas</option></select>
-    <select aria-label="Tipo"><option>Tipo: Todos</option></select>
-    <select aria-label="Estado"><option>Estado: Activos</option></select>
+    <sgfidm-select [options]="rangos" [(value)]="rango" label="Rango" />
+    <sgfidm-select [options]="productosFiltro()" [(value)]="productoFiltro" label="Producto" />
+    <sgfidm-select [options]="categoriasFiltro()" [(value)]="categoriaFiltro" label="Categoría" />
+    <sgfidm-select [options]="tipos" [(value)]="tipoFiltro" label="Tipo" />
+    <sgfidm-select [options]="estados" [(value)]="estadoFiltro" label="Estado" />
   </div>
 
   <div class="reporte-inventario-page__indicadores">
@@ -81,7 +81,7 @@
     <div class="reporte-inventario-page__thead reporte-inventario-page__thead--producto">
       <span>PRODUCTO</span><span>DISPONIBLES</span><span>MÍN</span><span>ESTADO</span>
     </div>
-    @for (p of productos; track p.codigo) {
+    @for (p of productosFiltrados(); track p.codigo) {
       <div class="reporte-inventario-page__fila reporte-inventario-page__fila--producto">
         <span><strong>{{ p.nombre }}</strong><small>{{ p.codigo }}</small></span>
         <span>{{ p.disponibles }}</span>
@@ -98,7 +98,7 @@
     <div class="reporte-inventario-page__thead reporte-inventario-page__thead--mov">
       <span>MOVIMIENTO</span><span>TIPO</span><span>MOTIVO · PRODUCTO</span><span>CANT.</span>
     </div>
-    @for (m of movimientos; track m.codigo) {
+    @for (m of movimientosFiltrados(); track m.codigo) {
       <div class="reporte-inventario-page__fila reporte-inventario-page__fila--mov">
         <span><strong>{{ m.codigo }}</strong><small>{{ m.fecha }}</small></span>
         <span>{{ m.tipo }}</span>
@@ -114,7 +114,7 @@
   @if (aviso()) {
     <p class="reporte-inventario-page__aviso" role="status">{{ aviso() }}</p>
   }
-  <button type="button" class="reporte-inventario-page__volver" (click)="volver()">Volver a Reportes</button>
+  <sgfidm-button type="tertiary" size="sm" (click)="volver()">Volver a Reportes</sgfidm-button>
 
   @if (exportando()) {
     <sgfidm-exportar-modal

@@ -7,7 +7,7 @@
   </header>
 
   <sgfidm-panel-card class="configuracion-panel">
-    @for (opcion of opciones; track opcion.titulo) {
+    @for (opcion of opciones; track opcion.titulo; let last = $last) {
       <div class="configuracion-row">
         <div class="configuracion-row__info">
           <h2 class="configuracion-row__title">{{ opcion.titulo }}</h2>
@@ -28,6 +28,9 @@
           </sgfidm-button>
         </div>
       </div>
+      @if (!last) {
+        <sgfidm-divider />
+      }
     }
   </sgfidm-panel-card>
 

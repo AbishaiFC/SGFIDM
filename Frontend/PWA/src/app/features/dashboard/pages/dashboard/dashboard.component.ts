@@ -1,7 +1,5 @@
-import { SgfidmIconComponent } from './../../../../shared/components/atoms/icon/sgfidm-icon.component';
 import { Component, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { SgfidmDashboardOrganismComponent, IndicatorDto } from '../../../../shared/components/organisms/dashboard/sgfidm-dashboard-organism.component';
 
 const DEFAULT_INDICATORS: IndicatorDto[] = [
@@ -23,7 +21,7 @@ const DEFAULT_INDICATORS: IndicatorDto[] = [
  */
 @Component({
   standalone: true,
-  imports: [SgfidmIconComponent, CommonModule, RouterLink, SgfidmDashboardOrganismComponent],
+  imports: [SgfidmDashboardOrganismComponent],
   selector: 'sgfidm-dashboard',
   styleUrl: './dashboard.component.scss',
   templateUrl: './dashboard.component.html',

@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { SgfidmPanelCardComponent } from '../../../../shared/components/molecules/panel-card/sgfidm-panel-card.component';
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
+import { SgfidmDividerComponent } from '../../../../shared/components/atoms/divider/sgfidm-divider.component';
 
 interface ConfiguracionOpcion {
   id: string;
@@ -14,21 +15,23 @@ interface ConfiguracionOpcion {
 /**
  * CONF-01 — Configuración (hub), canon Figma 1145:86760 en modo Solo.
  *
- * Las ocho filas del prototipo se conservan. Solo "Mi perfil" (AUTH-06) tiene
- * destino implementado; el resto queda como ToDo con aviso en pantalla para
- * no crear enlaces muertos.
+ * Las 8 filas del prototipo Solo se amplían con CONF-07 y CONF-11. Todas tienen
+ * destino implementado; "Mi perfil" (AUTH-06) ya no figura como pendiente.
+ * CONF-09 queda fuera del hub: el cambio de modo no aplica en Solo.
  *
- * OTROS MODOS (ToDo): CONF-02..09, PROD-05, FIN-04, NOT-03, CONF-05/06.
+ * OTROS MODOS (ToDo): CONF-06, CONF-08 y CONF-09. EMP-01..12 ya están
+ * implementados con mocks en /empleados.
  */
 @Component({
   standalone: true,
-  imports: [SgfidmPanelCardComponent, SgfidmButtonComponent],
+  imports: [SgfidmPanelCardComponent, SgfidmButtonComponent, SgfidmDividerComponent],
   selector: 'sgfidm-configuracion',
   styleUrl: './configuracion.component.scss',
   templateUrl: './configuracion.component.html',
 })
 export class ConfiguracionComponent {
   private readonly router = inject(Router);
+  private readonly modo = ConfiguracionComponent.leerModo();
 
   readonly aviso = signal('');
 
@@ -37,7 +40,7 @@ export class ConfiguracionComponent {
       id: 'CONF-02',
       titulo: 'Negocio',
       descripcion: 'Nombre, moneda, modo de operación y datos de contacto.',
-      meta: 'Mi negocio · Con empleados',
+      meta: `Mi negocio · ${this.modo === 'solo' ? 'Solo' : this.modo === 'empleados' ? 'Con empleados' : 'Con sucursales'}`,
       ruta: '/inicio/configurar',
     },
     {
@@ -45,12 +48,14 @@ export class ConfiguracionComponent {
       titulo: 'Seguridad',
       descripcion: 'Contraseñas, bloqueo y sesiones activas.',
       meta: 'Políticas predeterminadas',
+      ruta: '/dashboard/configuracion/seguridad',
     },
     {
       id: 'CONF-03',
       titulo: 'Métodos de pago',
       descripcion: 'Métodos disponibles en el punto de venta.',
       meta: '3 métodos activos',
+      ruta: '/dashboard/configuracion/metodos-pago',
     },
     {
       id: 'PROD-05',
@@ -62,17 +67,19 @@ export class ConfiguracionComponent {
       id: 'FIN-04',
       titulo: 'Categorías financieras',
       descripcion: 'Agrupa tus ingresos y gastos.',
+      ruta: '/finanzas/categorias',
     },
     {
       id: 'NOT-03',
       titulo: 'Preferencias de notificaciones',
       descripcion: 'Configura qué alertas recibes y cuándo.',
+      ruta: '/dashboard/configuracion/notificaciones',
     },
     {
       id: 'AUTH-06',
       titulo: 'Mi perfil',
       descripcion: 'Tu cuenta, correo y teléfono vinculado.',
-      meta: 'AUTH-06 · Destino pendiente',
+      meta: 'AUTH-06 · Implementado',
       ruta: '/dashboard/configuracion/mi-perfil',
     },
     {
@@ -80,8 +87,29 @@ export class ConfiguracionComponent {
       titulo: 'Auditoría',
       descripcion: 'Historial de operaciones sensibles.',
       meta: 'Permiso: audit.view',
+      ruta: '/dashboard/configuracion/auditoria',
+    },
+    {
+      id: 'CONF-07',
+      titulo: 'Sesiones activas',
+      descripcion: 'Terminales con sesión vigente.',
+      ruta: '/dashboard/configuracion/sesiones',
+    },
+    {
+      id: 'CONF-11',
+      titulo: 'Comprobantes e impresión',
+      descripcion: 'Papel, formato e impresión automática.',
+      ruta: '/dashboard/configuracion/comprobantes',
     },
   ];
+
+  private static leerModo(): string {
+    try {
+      return JSON.parse(localStorage.getItem('sgfidm-negocio') || '{}').modo || 'solo';
+    } catch {
+      return 'solo';
+    }
+  }
 
   abrir(opcion: ConfiguracionOpcion): void {
     if (opcion.ruta) {

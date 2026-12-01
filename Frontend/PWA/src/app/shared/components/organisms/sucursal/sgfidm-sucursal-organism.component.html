@@ -7,28 +7,28 @@
 
   <!-- Indicadores -->
   <div class="sgfidm-sucursal-organism__indicators">
-    <sgfidm-indicator-card eyebrow="TOTAL DE SUCURSALES" [value]="totalSucursales"
+    <sgfidm-indicator-card eyebrow="TOTAL DE SUCURSALES" [value]="totalBranches"
       delta="Abre para ver detalle" />
-    <sgfidm-indicator-card eyebrow="ACTIVAS" [value]="activasCount" [delta]="deltaActivas" />
+    <sgfidm-indicator-card eyebrow="ACTIVAS" [value]="activeCount" [delta]="deltaActives" />
   </div>
 
   <!-- Listado -->
   <sgfidm-panel-card eyebrow="LISTA DE SUCURSALES" class="sgfidm-sucursal-organism__panel">
     <div class="sgfidm-sucursal-organism__list">
-      @if (sucursales().length === 0) {
+      @if (branches().length === 0) {
         <div class="sgfidm-sucursal-organism__empty">
           Sin sucursales registradas
         </div>
       } @else {
-        @for (s of sucursales(); track s.id) {
+        @for (s of branches(); track s.id) {
           <div class="sgfidm-sucursal-organism__item" role="button" tabindex="0"
             [class.sgfidm-sucursal-organism__item--archivada]="s.status === 'archivada'"
-            (click)="accion.emit({sucursal: s, tipo: 'detalle'})"
-            (keydown.enter)="accion.emit({sucursal: s, tipo: 'detalle'})">
+            (click)="action.emit({branch: s, actionType: 'detalle'})"
+            (keydown.enter)="action.emit({branch: s, actionType: 'detalle'})">
             <div class="sgfidm-sucursal-organism__info">
-              <span class="sgfidm-sucursal-organism__name">{{ s.nombre }}</span>
-              @if (s.direccion) {
-                <span class="sgfidm-sucursal-organism__sub">{{ s.direccion }}</span>
+              <span class="sgfidm-sucursal-organism__name">{{ s.name }}</span>
+              @if (s.address) {
+                <span class="sgfidm-sucursal-organism__sub">{{ s.address }}</span>
               }
             </div>
             <span class="sgfidm-sucursal-organism__status">

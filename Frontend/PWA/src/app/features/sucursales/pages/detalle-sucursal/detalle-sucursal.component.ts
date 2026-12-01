@@ -6,7 +6,7 @@ import { SgfidmDialogComponent } from '../../../../shared/components/molecules/d
 import { SgfidmTabsComponent } from '../../../../shared/components/atoms/tabs/sgfidm-tabs.component';
 import { SgfidmSwitchComponent } from '../../../../shared/components/atoms/switch/sgfidm-switch.component';
 
-/** SUC-03/05 — Detalle y configuración de sucursal (SUC-04/06/07). */
+/** SUC-03/05 — Branch detail and configuration (SUC-04/06/07). */
 @Component({
   selector: 'sgfidm-detalle-sucursal',
   standalone: true,

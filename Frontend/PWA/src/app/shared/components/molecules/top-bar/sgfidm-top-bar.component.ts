@@ -3,13 +3,13 @@ import { CommonModule } from '@angular/common';
 import { SgfidmSearchBarComponent } from '../search-bar/sgfidm-search-bar.component';
 
 /**
- * SgfidmTopBar — Molécula de barra superior del Design System SGFIDM.
+ * SgfidmTopBar — Top bar molecule of the SGFIDM Design System.
  *
- * Barra de navegación superior (1112×64 px, fill surface #FFFFFF, sin sombra).
- * Anatomía (Figma `SGFIDM/Top bar` 195:2863): migas "SGFIDM / Módulo / Vista"
- * (#575757 text-secondary / #8B8B8B text-muted) + campo "Buscar…".
+ * Top navigation bar (1112×64 px, surface #FFFFFF fill, no shadow).
+ * Anatomy (Figma `SGFIDM/Top bar` 195:2863): breadcrumbs "SGFIDM / Module / View"
+ * (#575757 text-secondary / #8B8B8B text-muted) + "Search…" field.
  *
- * Uso:
+ * Usage:
  *   <sgfidm-top-bar breadcrumbs="['SGFIDM', 'POS', 'Terminal']" [showSearch]="false" />
  */
 @Component({
@@ -21,10 +21,10 @@ import { SgfidmSearchBarComponent } from '../search-bar/sgfidm-search-bar.compon
 })
 export class SgfidmTopBarComponent {
   // ── Inputs ─────────────────────────────────────────────────────────────────
-  /** Migas de navegación, separadas por "/". Por defecto: ['SGFIDM']. */
+  /** Navigation breadcrumbs, separated by "/". Default: ['SGFIDM']. */
   breadcrumbs = input<string[]>(['SGFIDM']);
-  /** Buscador habilitado (por defecto true). */
+  /** Search enabled (default true). */
   showSearch = input(true);
-  /** Texto del campo de búsqueda (por defecto "Buscar…"). */
+  /** Search field text (default "Search…"). */
   searchPlaceholder = input('Buscar…');
 }

@@ -30,7 +30,7 @@ export class SgfidmTicketComponent {
   // ── Inputs ─────────────────────────────────────────────────────────────────
   company = input<string>('');
   branch = input<string>('');
-  folio = input<string>('');
+  receiptNumber = input<string>('');
   total = input.required<string>();
   /** Muestra la línea de total con puntos huecos (⋅⋅⋅) y leyenda obligatoria. */
   showFooter = input(true);

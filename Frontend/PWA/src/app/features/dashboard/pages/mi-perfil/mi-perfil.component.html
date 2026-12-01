@@ -51,11 +51,11 @@
 
         @if (!editandoPin()) {
           <div class="perfil-acciones">
-            <sgfidm-button type="primary" size="md" [fullWidth]="true" [height]="'56px'" (click)="onEditarPin()">
+            <sgfidm-button type="primary" size="md" [fullWidth]="true" [height]="'56px'" (click)="onEditPin()">
               {{ pinConfigurado() ? 'Cambiar PIN' : 'Configurar PIN' }}
             </sgfidm-button>
             @if (pinConfigurado()) {
-              <sgfidm-button type="secondary" size="md" [fullWidth]="true" [height]="'56px'" (click)="onEliminarPin()">
+              <sgfidm-button type="secondary" size="md" [fullWidth]="true" [height]="'56px'" (click)="onDeletePin()">
                 Eliminar PIN
               </sgfidm-button>
             }
@@ -68,10 +68,10 @@
               <p class="perfil-pin-error" role="alert">{{ errorPin() }}</p>
             }
             <div class="perfil-acciones">
-              <sgfidm-button type="primary" size="md" [fullWidth]="true" [height]="'56px'" (click)="onGuardarPin()">
+              <sgfidm-button type="primary" size="md" [fullWidth]="true" [height]="'56px'" (click)="onSavePin()">
                 Guardar PIN
               </sgfidm-button>
-              <sgfidm-button type="secondary" size="md" [fullWidth]="true" [height]="'56px'" (click)="onCancelarEdicion()">
+              <sgfidm-button type="secondary" size="md" [fullWidth]="true" [height]="'56px'" (click)="onCancelEdit()">
                 Cancelar
               </sgfidm-button>
             </div>
@@ -83,15 +83,15 @@
           desbloqueo automático.
         </p>
 
-        @if (confirmandoEliminacion()) {
+        @if (confirmingDeletion()) {
           <div class="perfil-dialog-overlay">
             <sgfidm-dialog
               variant="destructive"
               title="¿Eliminar PIN de acceso rápido?"
               message="La terminal POS dejará de desbloquearse con PIN. Podrás configurarlo de nuevo desde aquí."
               confirmLabel="Eliminar PIN"
-              (confirm)="onConfirmarEliminacion()"
-              (cancel)="onCancelarEliminacion()"
+              (confirm)="onConfirmDeletion()"
+              (cancel)="onCancelDelete()"
             />
           </div>
         }
@@ -135,7 +135,7 @@
         </div>
 
         <div class="perfil-cerrar">
-          <sgfidm-button type="primary" size="md" [width]="'245px'" [height]="'56px'" (click)="onCerrarSesion()">
+          <sgfidm-button type="primary" size="md" [width]="'245px'" [height]="'56px'" (click)="onLogout()">
             Cerrar sesión
           </sgfidm-button>
         </div>

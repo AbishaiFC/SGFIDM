@@ -21,7 +21,7 @@
   flex-direction: column;
   gap: 24px;
 
-  // En pantallas muy pequeñas: sin sombra, sin padding lateral
+  // On very small screens: no shadow, no lateral padding
   @media (max-width: 400px) {
     max-width: 100%;
     box-shadow: none;
@@ -82,7 +82,7 @@
     gap: 16px;
   }
 
-  // Variante Figma AUTH: tarjeta de 560px con borde y tipografía de pantalla.
+  // Figma AUTH variant: 560px card with border and screen typography.
   &--wide {
     box-sizing: border-box;
     max-width: 560px;

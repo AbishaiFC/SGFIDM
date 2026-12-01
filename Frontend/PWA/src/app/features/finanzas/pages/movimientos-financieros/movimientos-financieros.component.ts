@@ -7,7 +7,7 @@ import {
   SgfidmP3TablaAdministrativaComponent,
 } from '../../../../shared/components/organisms/patterns/p3-tabla-administrativa/sgfidm-p3-tabla-administrativa.component';
 
-/** FIN-05 — Movimientos financieros (modo Solo). */
+/** FIN-05 — Financial movements (Solo mode). */
 @Component({
   selector: 'sgfidm-movimientos-financieros',
   standalone: true,

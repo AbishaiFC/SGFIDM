@@ -41,7 +41,7 @@ describe('SgfidmCajaOrganismComponent (CAJ-01 Solo)', () => {
   });
 
   it('should render the last five closures', () => {
-    expect(component.cierres.length).toBe(5);
+    expect(component.closures.length).toBe(5);
     const text = fixture.debugElement.nativeElement.textContent;
     expect(text).toContain('ÚLTIMOS 5 CIERRES');
     expect(text).toContain('Cuadrada');
@@ -52,9 +52,9 @@ describe('SgfidmCajaOrganismComponent (CAJ-01 Solo)', () => {
 
   it('should navigate to POS and dashboard', () => {
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
-    component.ir('/pos');
+    component.navigate('/pos');
     expect(spy).toHaveBeenCalledWith(['/pos']);
-    component.ir('/dashboard');
+    component.navigate('/dashboard');
     expect(spy).toHaveBeenCalledWith(['/dashboard']);
     spy.mockRestore();
   });

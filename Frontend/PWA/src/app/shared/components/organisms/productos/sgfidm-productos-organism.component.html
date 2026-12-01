@@ -3,15 +3,15 @@
     <div>
       <h1 class="sgfidm-productos-organism__title">Productos</h1>
       <p class="sgfidm-productos-organism__subtitle">
-        {{ totalProductos }} productos · {{ totalActivosTexto }} activos ·
-        {{ totalBajoStock() }} con bajo stock
+        {{ totalProducts }} productos · {{ totalActiveText }} activos ·
+        {{ totalLowStock() }} con bajo stock
       </p>
     </div>
     <div class="sgfidm-productos-organism__header-acciones">
-      <sgfidm-button type="secondary" size="md" [width]="'130px'" [height]="'44px'" (click)="categorias.emit()">
+      <sgfidm-button type="secondary" size="md" [width]="'130px'" [height]="'44px'" (click)="categories.emit()">
         Categorías
       </sgfidm-button>
-      <sgfidm-button type="primary" size="md" [width]="'170px'" [height]="'44px'" (click)="agregarProducto.emit()">
+      <sgfidm-button type="primary" size="md" [width]="'170px'" [height]="'44px'" (click)="addProduct.emit()">
         Agregar producto
       </sgfidm-button>
     </div>
@@ -21,50 +21,50 @@
     <sgfidm-search-bar
       class="sgfidm-productos-organism__buscar"
       placeholder="Buscar producto o código"
-      [(ngModel)]="busqueda"
+      [(ngModel)]="search"
     />
     <sgfidm-select
       class="sgfidm-productos-organism__categoria"
-      [options]="categoriasDisponibles()"
-      [(value)]="categoria"
+      [options]="availableCategories()"
+      [(value)]="category"
       ariaLabel="Categoría"
     />
     <div class="sgfidm-productos-organism__filtros" role="group" aria-label="Filtrar productos">
-      @for (opcion of filtros; track opcion) {
-        <sgfidm-chip variant="filter" [selected]="filtro() === opcion" (click)="seleccionar(opcion)">
-          {{ opcion }}
+      @for (option of filters; track option) {
+        <sgfidm-chip variant="filter" [selected]="filter() === option" (click)="select(option)">
+          {{ option }}
         </sgfidm-chip>
       }
     </div>
   </div>
 
-  @if (filtrados().length === 0) {
+  @if (filtered().length === 0) {
     <sgfidm-empty-state
       icon="inventory_2"
       title="Sin productos"
       message="Agrega el primer producto para comenzar a operar"
       actionLabel="Agregar producto"
-      (action)="agregarProducto.emit()"
+      (action)="addProduct.emit()"
     />
   } @else {
     <sgfidm-panel-card class="sgfidm-productos-organism__panel">
       <sgfidm-table
-        [columns]="columnasTabla"
-        [rows]="filasTabla"
+        [columns]="tableColumns"
+        [rows]="tableRows"
         [density]="'comfortable'"
         [interactive]="true"
         [trackByKey]="'id'"
         [ariaLabel]="'Catálogo de productos'"
-        (rowClick)="onFila($event)"
+        (rowClick)="onRow($event)"
       />
     </sgfidm-panel-card>
 
     <div class="sgfidm-productos-organism__paginacion">
-      <span>50 por página · {{ rango() }} de {{ totalProductos }}</span>
+      <span>50 por página · {{ range() }} de {{ totalProducts }}</span>
       <sgfidm-pagination
-        [totalPages]="totalPaginas()"
-        [currentPage]="pagina()"
-        (pageChange)="cambiarPagina($event)"
+        [totalPages]="totalPages()"
+        [currentPage]="page()"
+        (pageChange)="changePage($event)"
       />
     </div>
   }

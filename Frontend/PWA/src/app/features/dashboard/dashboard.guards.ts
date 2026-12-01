@@ -12,7 +12,7 @@ export const soloModeGuard: CanActivateFn = () => {
   try {
     modo = JSON.parse(localStorage.getItem('sgfidm-negocio') || '{}').modo || 'solo';
   } catch {
-    // Sin almacenamiento: se aplica el modo más restrictivo.
+    // No storage: the most restrictive mode is applied.
   }
 
   return modo === 'solo' ? router.createUrlTree(['/dashboard/configuracion']) : true;

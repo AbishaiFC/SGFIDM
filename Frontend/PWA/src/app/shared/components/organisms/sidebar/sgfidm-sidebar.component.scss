@@ -20,7 +20,7 @@
     align-items: center;
     gap: 12px;
     height: 72px;
-    // El borde derecho del toggle se alinea con el borde de los ítems (13 px).
+    // The right border of the toggle aligns with the items border (13 px).
     padding: 0 13px 0 20px;
     flex-shrink: 0;
   }
@@ -119,7 +119,7 @@
     min-width: 0;
   }
 
-  // El avatar es el átomo SgfidmAvatar: aquí solo se fija su posición en la fila.
+  // The avatar is the SgfidmAvatar atom: here only its position in the row is set.
   &__avatar {
     flex-shrink: 0;
   }

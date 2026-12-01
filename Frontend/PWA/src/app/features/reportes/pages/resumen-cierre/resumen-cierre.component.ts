@@ -3,7 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { SgfidmPanelCardComponent } from '../../../../shared/components/molecules/panel-card/sgfidm-panel-card.component';
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 
-/** CAJ-06 — Resumen de cierre de una sesión (modo Solo). */
+/** CAJ-06 — Session closing summary (Solo mode). */
 @Component({
   selector: 'sgfidm-resumen-cierre',
   standalone: true,

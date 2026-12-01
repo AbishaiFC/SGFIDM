@@ -59,8 +59,8 @@ export class SgfidmTabsComponent {
     event.preventDefault();
     this.selectTab(this.tabs()[next]);
 
-    const botones = (event.currentTarget as HTMLElement)
+    const buttons = (event.currentTarget as HTMLElement)
       .parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]');
-    botones?.[next]?.focus();
+    buttons?.[next]?.focus();
   }
 }

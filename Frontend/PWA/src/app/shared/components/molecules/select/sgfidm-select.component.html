@@ -10,7 +10,7 @@
     aria-haspopup="listbox"
     [attr.aria-label]="ariaLabel() || null"
     [attr.aria-labelledby]="label() ? labelId : null"
-    [attr.aria-expanded]="abierto()"
+    [attr.aria-expanded]="isOpen()"
     [attr.aria-controls]="listId"
     [disabled]="disabled()"
     (click)="toggle()"
@@ -22,20 +22,20 @@
     <sgfidm-icon class="sgfidm-select__chevron" name="chevron_right" />
   </button>
 
-  @if (abierto()) {
+  @if (isOpen()) {
     <div
       class="sgfidm-select__list"
       role="listbox"
       [id]="listId"
       [attr.aria-labelledby]="label() ? labelId : null"
     >
-      @for (opcion of options(); track opcion; let i = $index) {
+      @for (option of options(); track option; let i = $index) {
         <sgfidm-dropdown-item
-          [label]="opcion"
+          [label]="option"
           [role]="'option'"
-          [selected]="opcion === value()"
-          [icon]="opcion === value() ? 'check' : ''"
-          (select)="elegir(opcion)"
+          [selected]="option === value()"
+          [icon]="option === value() ? 'check' : ''"
+          (select)="select(option)"
           (keydown)="onOptionKeydown($event, i)"
         />
       }

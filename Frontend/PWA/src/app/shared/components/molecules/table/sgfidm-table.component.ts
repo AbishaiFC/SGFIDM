@@ -1,40 +1,40 @@
 import { CommonModule } from '@angular/common';
 import { Component, TemplateRef, input, output, signal } from '@angular/core';
 
-/** Fila genérica de la tabla del DS. */
+/** Generic row of the DS table. */
 export interface TableRow {
   [key: string]: unknown;
 }
 
-/** Contexto expuesto a las plantillas de celda. */
+/** Context exposed to cell templates. */
 export interface TableCellContext {
   $implicit: TableRow;
   row: TableRow;
   column: TableColumn;
 }
 
-/** Definición de una columna de `sgfidm-table`. */
+/** Definition of a column of `sgfidm-table`. */
 export interface TableColumn {
   key: string;
   header: string;
   align?: 'left' | 'center' | 'right';
   width?: string;
   sortable?: boolean;
-  /** Valor principal; si no se da, se usa `row[key]`. */
+  /** Main value; if not given, `row[key]` is used. */
   value?: (row: TableRow) => string;
-  /** Segunda línea que solo se muestra en densidad `comfortable`. */
+  /** Second line shown only in `comfortable` density. */
   secondary?: (row: TableRow) => string;
-  /** Plantilla personalizada para celdas ricas (badges, iconos, acciones…). */
+  /** Custom template for rich cells (badges, icons, actions…). */
   cellTemplate?: TemplateRef<TableCellContext>;
 }
 
 /**
- * SgfidmTable — Tabla canónica del DS SGFIDM (`SGFIDM/Table`).
+ * SgfidmTable — Canonical table of the SGFIDM DS (`SGFIDM/Table`).
  *
- * Dos densidades: `compact` (44 px, filas simples) y `comfortable`
- * (64 px, celda con título y secondary). La tabla es semántica, soporta
- * orden visible, estado vacío, plantillas de celda y scroll horizontal
- * interno para móvil.
+ * Two densities: `compact` (44 px, simple rows) and `comfortable`
+ * (64 px, cell with title and secondary). The table is semantic, supports
+ * visible sorting, empty state, cell templates and internal horizontal
+ * scroll for mobile.
  */
 @Component({
   selector: 'sgfidm-table',
@@ -59,19 +59,19 @@ export class SgfidmTableComponent {
   readonly rowClick = output<TableRow>();
   readonly sortChange = output<string>();
 
-  /** Orden interno de respaldo cuando el consumidor no controla `sortedColumn`. */
-  readonly sortedInterno = signal('');
+  /** Internal backup ordering when the consumer does not control `sortedColumn`. */
+  readonly sortedInternal = signal('');
 
-  columnaOrdenada(): string {
-    return this.sortedColumn() || this.sortedInterno();
+  activeSortColumn(): string {
+    return this.sortedColumn() || this.sortedInternal();
   }
 
   valueFor(column: TableColumn, row: TableRow): string {
     if (column.value) {
       return column.value(row);
     }
-    const valor = row[column.key];
-    return valor === null || valor === undefined ? '' : String(valor);
+    const value = row[column.key];
+    return value === null || value === undefined ? '' : String(value);
   }
 
   secondaryFor(column: TableColumn, row: TableRow): string {
@@ -79,19 +79,19 @@ export class SgfidmTableComponent {
   }
 
   ariaSortFor(column: TableColumn): string | null {
-    if (!column.sortable || this.columnaOrdenada() !== column.key) {
+    if (!column.sortable || this.activeSortColumn() !== column.key) {
       return null;
     }
     return 'ascending';
   }
 
-  trackRow = (_: number, fila: TableRow): unknown => fila[this.trackByKey()] ?? _;
+  trackRow = (_: number, row: TableRow): unknown => row[this.trackByKey()] ?? _;
 
   onSort(column: TableColumn): void {
     if (!column.sortable) {
       return;
     }
-    this.sortedInterno.set(column.key);
+    this.sortedInternal.set(column.key);
     this.sortChange.emit(column.key);
   }
 

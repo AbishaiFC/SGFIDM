@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { SgfidmCajaOrganismComponent } from '../../../../shared/components/organisms/caja/sgfidm-caja-organism.component';
 
-/** CajaPage — compone el organismo CAJ-01 en modo Solo. */
+/** CajaPage — composes CAJ-01 organism in Solo mode. */
 @Component({
   standalone: true,
   imports: [SgfidmCajaOrganismComponent],

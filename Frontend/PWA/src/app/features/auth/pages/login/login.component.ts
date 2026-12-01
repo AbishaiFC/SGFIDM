@@ -7,7 +7,6 @@ import {
   SgfidmLoginOrganismComponent,
 } from '../../../../shared/components/organisms/login/sgfidm-login-organism.component';
 
-/** LoginPage — compone el organismo SgfidmLoginOrganism y proyecta los enlaces AUTH-01. */
 @Component({
   standalone: true,
   imports: [CommonModule, RouterLink, SgfidmLoginOrganismComponent],
@@ -27,18 +26,17 @@ export class LoginComponent {
     this.errorMessage.set('');
 
     this.auth.login(datos.email, datos.password).subscribe({
-      next: (sesion) => {
-        // Persistimos la sesión para que la Sidebar resuelva rol y empleado (Ficha 366:15636).
+      next: (session) => {
         try {
-          localStorage.setItem('sgfidm-sesion', JSON.stringify(sesion));
+          localStorage.setItem('sgfidm-sesion', JSON.stringify(session));
         } catch {
-          // Sin almacenamiento: la navegación continúa con el estado en memoria.
+          // No storage: navigation continues with in-memory state.
         }
-        this.auth.obtenerUsuarioActual().subscribe((usuario) => {
+        this.auth.getCurrentUser().subscribe((user) => {
           try {
-            localStorage.setItem('sgfidm-usuario', JSON.stringify(usuario ?? {}));
+            localStorage.setItem('sgfidm-usuario', JSON.stringify(user ?? {}));
           } catch {
-            // Sin almacenamiento: se mantiene el usuario en memoria.
+            // No storage: user is kept in memory.
           }
         });
         this.isLoading.set(false);

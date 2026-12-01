@@ -100,10 +100,10 @@ export class RegistrarGastoComponent {
     try {
       const existentes: Gasto[] = JSON.parse(localStorage.getItem('sgfidm-gastos') || '[]');
       localStorage.setItem('sgfidm-gastos', JSON.stringify([...existentes, gasto]));
-      // INICIO-02: el primer gasto completa el ítem del checklist.
+      // INICIO-02: the first expense completes the checklist item.
       localStorage.setItem('sgfidm-primer-gasto', 'true');
     } catch {
-      // Sin almacenamiento: el drawer conserva los valores en memoria.
+      // No storage: the drawer keeps values in memory.
     }
     this.cerrar();
   }

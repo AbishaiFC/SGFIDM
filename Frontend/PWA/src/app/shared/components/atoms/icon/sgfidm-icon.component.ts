@@ -48,7 +48,7 @@ import {
   provideLucideIcons,
 } from '@lucide/angular';
 
-/** Nombres canónicos de iconos del DS (evita literales repetidos en las vistas). */
+/** Canonical icon names of the DS (avoids repeated literals in views). */
 export const SGFIDM_ICONS = {
   search: 'search',
   close: 'close',
@@ -105,7 +105,7 @@ const LEGACY_ICON_NAMES: Record<string, string> = {
   visibility_off: 'eye-off',
 };
 
-/** Catálogo local de iconos para que el átomo funcione también en tests unitarios. */
+/** Local icon catalog so the atom also works in unit tests. */
 const ICONS = [
   LucideHouse, LucideShoppingBag, LucidePackage2, LucideMonitor,
   LucideChartNoAxesColumnIncreasing, LucideUsersRound, LucideCircleQuestionMark,

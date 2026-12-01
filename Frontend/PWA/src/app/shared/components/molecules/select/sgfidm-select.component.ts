@@ -2,7 +2,7 @@ import { Component, ElementRef, HostListener, inject, input, model, output, sign
 import { SgfidmIconComponent } from '../../atoms/icon/sgfidm-icon.component';
 import { SgfidmDropdownItemComponent } from '../dropdown-item/sgfidm-dropdown-item.component';
 
-let siguienteId = 0;
+let nextId = 0;
 
 /**
  * SgfidmSelect — Select Field del DS (§04.1.14) sin control nativo del
@@ -22,7 +22,7 @@ let siguienteId = 0;
 })
 export class SgfidmSelectComponent {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
-  private readonly id = ++siguienteId;
+  private readonly id = ++nextId;
 
   readonly options = input<string[]>([]);
   readonly value = model<string>('');
@@ -32,7 +32,7 @@ export class SgfidmSelectComponent {
   readonly disabled = input(false);
   readonly selectionChange = output<string>();
 
-  readonly abierto = signal(false);
+  readonly isOpen = signal(false);
   readonly listId = `sgfidm-select-list-${this.id}`;
   readonly labelId = `sgfidm-select-label-${this.id}`;
 
@@ -40,20 +40,20 @@ export class SgfidmSelectComponent {
     if (this.disabled()) {
       return;
     }
-    if (this.abierto()) {
-      this.cerrar();
+    if (this.isOpen()) {
+      this.close();
     } else {
-      this.abrir();
+      this.open();
     }
   }
 
-  elegir(opcion: string): void {
-    if (this.disabled() || !this.options().includes(opcion)) {
+  select(option: string): void {
+    if (this.disabled() || !this.options().includes(option)) {
       return;
     }
-    this.value.set(opcion);
-    this.selectionChange.emit(opcion);
-    this.cerrar();
+    this.value.set(option);
+    this.selectionChange.emit(option);
+    this.close();
   }
 
   onTriggerKeydown(event: KeyboardEvent): void {
@@ -62,9 +62,9 @@ export class SgfidmSelectComponent {
     }
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp' || event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
-      this.abrir(event.key === 'ArrowUp' ? this.options().length - 1 : this.indiceActual());
+      this.open(event.key === 'ArrowUp' ? this.options().length - 1 : this.currentIndex());
     } else if (event.key === 'Escape') {
-      this.cerrar();
+      this.close();
     }
   }
 
@@ -80,55 +80,55 @@ export class SgfidmSelectComponent {
       case 'Enter':
       case ' ':
         event.preventDefault();
-        this.elegir(this.options()[index]);
-        this.enfoqueDisparador();
+        this.select(this.options()[index]);
+        this.focusTrigger();
         return;
       case 'Escape':
         event.preventDefault();
-        this.cerrar();
-        this.enfoqueDisparador();
+        this.close();
+        this.focusTrigger();
         return;
       case 'Tab':
-        this.cerrar();
+        this.close();
         return;
       default:
         return;
     }
 
     event.preventDefault();
-    this.enfoqueOpcion(destino);
+    this.focusOption(destino);
   }
 
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: Event): void {
-    if (this.abierto() && !this.host.nativeElement.contains(event.target as Node)) {
-      this.cerrar();
+    if (this.isOpen() && !this.host.nativeElement.contains(event.target as Node)) {
+      this.close();
     }
   }
 
-  private indiceActual(): number {
+  private currentIndex(): number {
     const i = this.options().indexOf(this.value());
     return i === -1 ? 0 : i;
   }
 
-  private abrir(indice = this.indiceActual()): void {
-    this.abierto.set(true);
-    queueMicrotask(() => this.enfoqueOpcion(indice));
+  private open(index = this.currentIndex()): void {
+    this.isOpen.set(true);
+    queueMicrotask(() => this.focusOption(index));
   }
 
-  private cerrar(): void {
-    this.abierto.set(false);
+  private close(): void {
+    this.isOpen.set(false);
   }
 
-  private opciones(): HTMLElement[] {
+  private optionElements(): HTMLElement[] {
     return [...this.host.nativeElement.querySelectorAll<HTMLElement>('[role="option"]')];
   }
 
-  private enfoqueOpcion(indice: number): void {
-    this.opciones()[indice]?.focus();
+  private focusOption(index: number): void {
+    this.optionElements()[index]?.focus();
   }
 
-  private enfoqueDisparador(): void {
+  private focusTrigger(): void {
     this.host.nativeElement.querySelector<HTMLButtonElement>('[role="combobox"]')?.focus();
   }
 }

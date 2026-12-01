@@ -35,9 +35,9 @@ describe('SgfidmFinanzasOrganismComponent (FIN-01 Solo)', () => {
   });
 
   it('should switch the period selection', () => {
-    component.seleccionar('Hoy');
+    component.select('Hoy');
     fixture.detectChanges();
-    expect(component.periodo()).toBe('Hoy');
+    expect(component.period()).toBe('Hoy');
     const activo = fixture.debugElement.nativeElement.querySelector(
       '[role="radio"][aria-checked="true"]',
     );
@@ -46,7 +46,7 @@ describe('SgfidmFinanzasOrganismComponent (FIN-01 Solo)', () => {
 
   it('should emit registrarGasto from the quick actions', () => {
     let emitido = false;
-    component.registrarGasto.subscribe(() => (emitido = true));
+    component.registerExpense.subscribe(() => (emitido = true));
     const botones: HTMLButtonElement[] = Array.from(
       fixture.debugElement.nativeElement.querySelectorAll('.sgfidm-finanzas-organism__acciones button'),
     );

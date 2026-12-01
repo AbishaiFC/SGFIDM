@@ -96,7 +96,7 @@ describe('SgfidmDashboardOrganismComponent', () => {
   });
 
   it('should render the INICIO-03 empty-state variant', () => {
-    fixture.componentRef.setInput('estadoVacio', true);
+    fixture.componentRef.setInput('emptyState', true);
     fixture.detectChanges();
     const texto = fixture.debugElement.nativeElement.textContent;
     expect(texto).toContain('Sin alertas por ahora');
@@ -110,7 +110,7 @@ describe('SgfidmDashboardOrganismComponent', () => {
 
   it('should offer a way out of the empty states', () => {
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
-    fixture.componentRef.setInput('estadoVacio', true);
+    fixture.componentRef.setInput('emptyState', true);
     fixture.detectChanges();
     const botones: HTMLButtonElement[] = Array.from(
       fixture.debugElement.nativeElement.querySelectorAll('sgfidm-empty-state button'),
@@ -128,7 +128,7 @@ describe('SgfidmDashboardOrganismComponent', () => {
   });
 
   it('should open the recent activity drawer with filters (INICIO-06)', () => {
-    component.abrirActividad();
+    component.openActivity();
     fixture.detectChanges();
 
     const drawer = fixture.debugElement.query(By.css('.sgfidm-dashboard-organism__drawer'));
@@ -141,11 +141,11 @@ describe('SgfidmDashboardOrganismComponent', () => {
   });
 
   it('should filter the activity drawer by operation type', () => {
-    component.abrirActividad();
-    component.seleccionarFiltro('Gastos');
+    component.openActivity();
+    component.selectFilter('Gastos');
     fixture.detectChanges();
 
-    expect(component.operacionesFiltradas().length).toBe(1);
+    expect(component.filteredOperations().length).toBe(1);
     expect(fixture.debugElement.nativeElement.textContent).toContain('Compra de bolsas y empaque');
     expect(fixture.debugElement.nativeElement.textContent).not.toContain('Venta de mostrador · 3 artículos');
   });

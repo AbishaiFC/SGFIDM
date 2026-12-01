@@ -1,9 +1,9 @@
-export interface Sesion {
+export interface Session {
   id: string; // SES-XXX
-  empleadoCodigo: string; // EMP-XXX
-  rol: string;
-  sucursalActiva: string; // SUC-XXX
-  inicio: Date;
-  expiracion: Date;
-  activa: boolean;
+  employeeCode: string; // EMP-XXX
+  role: string;
+  activeBranch: string; // SUC-XXX
+  start: Date;
+  expiration: Date;
+  active: boolean;
 }

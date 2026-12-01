@@ -25,7 +25,7 @@ export class MiPerfilComponent {
 
   readonly pinConfigurado = signal(MiPerfilComponent.leerPinGuardado() !== null);
   readonly editandoPin = signal(false);
-  readonly confirmandoEliminacion = signal(false);
+  readonly confirmingDeletion = signal(false);
   readonly errorPin = signal('');
   readonly nuevoPin = signal('');
   readonly confirmarPin = signal('');
@@ -34,20 +34,20 @@ export class MiPerfilComponent {
     this.router.navigate(['/dashboard/configuracion']);
   }
 
-  onCerrarSesion(): void {
-    this.auth.cerrarSesion().subscribe({
+  onLogout(): void {
+    this.auth.logout().subscribe({
       next: () => this.router.navigate(['/auth/login']),
     });
   }
 
-  onEditarPin(): void {
+  onEditPin(): void {
     this.errorPin.set('');
     this.nuevoPin.set('');
     this.confirmarPin.set('');
     this.editandoPin.set(true);
   }
 
-  onGuardarPin(): void {
+  onSavePin(): void {
     const nuevo = this.nuevoPin();
     const confirmar = this.confirmarPin();
 
@@ -60,39 +60,39 @@ export class MiPerfilComponent {
       return;
     }
 
-    // Sin backend: se simula el almacenamiento con hash seguro.
+    // No backend: storage is simulated with secure hash.
     try {
       localStorage.setItem('sgfidm-pin', nuevo);
     } catch {
-      // Almacenamiento no disponible: el estado en memoria sigue siendo válido.
+      // Storage not available: in-memory state is still valid.
     }
     this.pinConfigurado.set(true);
     this.editandoPin.set(false);
     this.errorPin.set('');
   }
 
-  onCancelarEdicion(): void {
+  onCancelEdit(): void {
     this.editandoPin.set(false);
     this.errorPin.set('');
   }
 
-  onEliminarPin(): void {
-    this.confirmandoEliminacion.set(true);
+  onDeletePin(): void {
+    this.confirmingDeletion.set(true);
   }
 
-  onConfirmarEliminacion(): void {
+  onConfirmDeletion(): void {
     try {
       localStorage.removeItem('sgfidm-pin');
     } catch {
-      // Almacenamiento no disponible.
+      // Storage not available.
     }
     this.pinConfigurado.set(false);
-    this.confirmandoEliminacion.set(false);
+    this.confirmingDeletion.set(false);
     this.editandoPin.set(false);
   }
 
-  onCancelarEliminacion(): void {
-    this.confirmandoEliminacion.set(false);
+  onCancelDelete(): void {
+    this.confirmingDeletion.set(false);
   }
 
   private static leerPinGuardado(): string | null {

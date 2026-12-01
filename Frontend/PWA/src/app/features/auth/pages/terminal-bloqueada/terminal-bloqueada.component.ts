@@ -5,7 +5,7 @@ import { SgfidmAuthCardComponent } from '../../../../shared/components/molecules
 import { SgfidmPinFieldComponent } from '../../../../shared/components/molecules/pin-field/sgfidm-pin-field.component';
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 
-/** AUTH-16 — Terminal POS bloqueada por inactividad; se desbloquea con el PIN de AUTH-15. */
+/** AUTH-16 — POS terminal blocked by inactivity; unlocked with AUTH-15 PIN. */
 @Component({
   standalone: true,
   imports: [SgfidmIconComponent, SgfidmAuthCardComponent, SgfidmPinFieldComponent, SgfidmButtonComponent],

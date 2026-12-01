@@ -25,7 +25,7 @@
   box-shadow: 0 0 0 var(--sgfidm-focus-ring-width) var(--sgfidm-color-focus-ring);
 }
 
-// Estados disabled: valores crudos de Figma (sin tokens propios)
+// Disabled states: raw Figma values (no own tokens)
 .sgfidm-disabled {
   background-color: #EDEDED;
   color: #A3A3A3;
@@ -34,7 +34,7 @@
   opacity: 0.6;
 }
 
-// Feedback: siempre con texto o icono, nunca solo color
+// Feedback: always with text or icon, never color alone
 .sgfidm-feedback-error {
   border-color: var(--sgfidm-color-error);
   color: var(--sgfidm-color-error);

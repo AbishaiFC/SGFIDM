@@ -6,7 +6,7 @@ import { SgfidmPanelCardComponent } from '../../../../shared/components/molecule
 import { SgfidmFormFieldComponent } from '../../../../shared/components/molecules/form-field/sgfidm-form-field.component';
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 
-/** CAJ-02 Abrir caja — nueva sesión de caja en modo Solo (Figma 1145:86450). */
+/** CAJ-02 Open cash drawer — new cash session in Solo mode (Figma 1145:86450). */
 @Component({
   standalone: true,
   imports: [SgfidmIconComponent, FormsModule, SgfidmPanelCardComponent, SgfidmFormFieldComponent, SgfidmButtonComponent],
@@ -46,7 +46,7 @@ export class AbrirCajaComponent {
         JSON.stringify({ fondo: Number(this.fondo.replace(/,/g, '')), notas: this.notas }),
       );
     } catch {
-      // Sin almacenamiento: la navegación continúa con el estado en memoria.
+      // No storage: navigation continues with in-memory state.
     }
     this.router.navigate(['/caja']);
   }

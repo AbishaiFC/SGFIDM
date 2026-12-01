@@ -3,8 +3,8 @@ import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 import { provideServiceWorker } from '@angular/service-worker';
 import { provideHttpClient } from '@angular/common/http';
-import { ProductoRepository } from './core/services/data/repositories/producto.repository';
-import { ProductoMockRepository } from './core/services/data/mock/producto.mock.repository';
+import { ProductRepository } from './core/services/data/repositories/producto.repository';
+import { ProductMockRepository } from './core/services/data/mock/producto.mock.repository';
 import { AuthRepository } from './core/services/data/repositories/auth.repository';
 import { AuthMockRepository } from './core/services/data/mock/auth.mock.repository';
 import { environment } from '../environments/environment';
@@ -82,8 +82,8 @@ export const appConfig: ApplicationConfig = {
       enabled: !isDevMode() && environment.pwaEnabled,
       registrationStrategy: 'registerWhenStable:30000',
     }),
-    // Capa de datos: mock por defecto, fácil de cambiar a API real
-    { provide: ProductoRepository, useClass: ProductoMockRepository },
+    // Data layer: mock by default, easy to change to real API
+    { provide: ProductRepository, useClass: ProductMockRepository },
     { provide: AuthRepository, useClass: AuthMockRepository },
   ],
 };

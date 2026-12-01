@@ -34,8 +34,6 @@
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
     &:focus-visible {
-      // El anillo de 1.5 px lo aporta `.sgfidm-focus-ring`; aqui solo se
-      // refuerza el borde, sin duplicar contornos.
       border-color: var(--sgfidm-color-focus-ring);
     }
 

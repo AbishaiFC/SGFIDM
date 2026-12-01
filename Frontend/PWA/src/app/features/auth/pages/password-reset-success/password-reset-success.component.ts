@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { SgfidmAuthCardComponent } from '../../../../shared/components/molecules/auth-card/sgfidm-auth-card.component';
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 
-/** AUTH-05 — Contraseña restablecida: confirmación y acceso a login (Figma 1130:77870). */
+/** AUTH-05 — Password reset: confirmation and login access (Figma 1130:77870). */
 @Component({
   standalone: true,
   imports: [SgfidmIconComponent, SgfidmAuthCardComponent, SgfidmButtonComponent],

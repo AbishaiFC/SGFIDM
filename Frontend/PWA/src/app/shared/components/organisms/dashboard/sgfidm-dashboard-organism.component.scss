@@ -238,7 +238,7 @@
     cursor: pointer;
   }
 
-  // El <a> conserva su estilo de enlace; las acciones usan sgfidm-button.
+  // The <a> keeps its link style; actions use sgfidm-button.
   &__panel-link,
   &__panel-action {
     margin-top: 12px;
@@ -260,7 +260,7 @@
     }
   }
 
-  // INICIO-06: drawer lateral de actividad reciente (modo Solo).
+  // INICIO-06: side drawer of recent activity (Solo mode).
   &__drawer-overlay {
     position: fixed;
     inset: 0;
@@ -303,7 +303,7 @@
   }
 
 
-  // Filtros de actividad: molécula SgfidmSegmentedButton (5 opciones máx.).
+  // Activity filters: SgfidmSegmentedButton molecule (5 options max).
   &__filtros {
     width: 100%;
   }

@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-/** Módulo 10 — Reportes. Solo se registra REP-01 (centro de reportes, modo Solo). */
+/** Module 10 — Reports. Only REP-01 is registered (reports center, Solo mode). */
 export const reportesRoutes: Routes = [
   {
     path: '',

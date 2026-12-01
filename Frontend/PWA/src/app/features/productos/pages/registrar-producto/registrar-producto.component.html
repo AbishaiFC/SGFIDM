@@ -16,27 +16,27 @@
     <section class="registrar-producto-seccion">
       <h2 class="registrar-producto-seccion__titulo">Identificación</h2>
       <div class="registrar-producto-grid">
-        <sgfidm-form-field label="Código de producto" [(value)]="codigo" />
+        <sgfidm-form-field label="Código de producto" [(value)]="code" />
         <sgfidm-form-field
           label="Nombre"
           [required]="true"
-          [(value)]="nombre"
+          [(value)]="name"
           placeholder="Nombre del producto · máx. 120 caracteres"
         />
         <sgfidm-form-field
           label="Código de barras"
-          [(value)]="codigoBarras"
+          [(value)]="barcode"
           placeholder="Opcional · máximo 50 caracteres"
         />
         <div class="registrar-producto-campo">
           <div class="registrar-producto-control">
             <label for="categoria">Categoría</label>
             <!-- ToDo PROD-05: cargar aquí las categorías activas y "Crear categoría…". -->
-            <sgfidm-select label="Categoría" [options]="categorias" [(value)]="categoria" />
+            <sgfidm-select label="Categoría" [options]="categorias" [(value)]="category" />
           </div>
           <p class="registrar-producto-ayuda">
             Opcional · solo categorías activas ·
-            <sgfidm-button type="tertiary" size="sm" (click)="gestionarCategorias()">
+            <sgfidm-button type="tertiary" size="sm" (click)="manageCategories()">
               Gestionar categorías
             </sgfidm-button>
           </p>
@@ -54,7 +54,7 @@
           <sgfidm-form-field
             label="Precio de venta base"
             [required]="true"
-            [(value)]="precio"
+            [(value)]="price"
             placeholder="$ 0.00 · moneda del negocio"
           />
           <p class="registrar-producto-ayuda">Precio que se usa en el POS. Puedes sobrescribirlo más adelante.</p>
@@ -62,7 +62,7 @@
         <div class="registrar-producto-grupo">
           <sgfidm-form-field
             label="Costo de adquisición"
-            [(value)]="costo"
+            [(value)]="cost"
             placeholder="$ 0.00 · opcional"
           />
           <p class="registrar-producto-ayuda">Sin costo, el análisis de rentabilidad quedará incompleto.</p>
@@ -80,17 +80,17 @@
           <label for="descripcion">Descripción</label>
           <textarea
             id="descripcion"
-            [(ngModel)]="descripcion"
+            [(ngModel)]="description"
             rows="3"
-            [attr.maxlength]="maxDescripcion"
+            [attr.maxlength]="maxDescription"
             placeholder="Descripción del producto · máximo 500 caracteres"
           ></textarea>
-          <span class="registrar-producto-contador">{{ descripcionLength }} / {{ maxDescripcion }}</span>
+          <span class="registrar-producto-contador">{{ descriptionLength }} / {{ maxDescription }}</span>
         </div>
       </div>
       <div class="registrar-producto-grid registrar-producto-grid--detalles">
-        <sgfidm-select label="Unidad de medida" [options]="unidades" [(value)]="unidadMedida" />
-        <sgfidm-form-field label="Stock mínimo" type="number" [(value)]="stockMinimo" />
+        <sgfidm-select label="Unidad de medida" [options]="unidades" [(value)]="unitOfMeasure" />
+        <sgfidm-form-field label="Stock mínimo" type="number" [(value)]="minStock" />
       </div>
 
       <div class="registrar-producto-info" role="status">
@@ -110,10 +110,10 @@
     </section>
 
     <footer class="registrar-producto-acciones">
-      <sgfidm-button type="secondary" size="md" [width]="'140px'" [height]="'44px'" (click)="onCancelar()">
+      <sgfidm-button type="secondary" size="md" [width]="'140px'" [height]="'44px'" (click)="onCancel()">
         Cancelar
       </sgfidm-button>
-      <sgfidm-button type="primary" size="md" [width]="'190px'" [height]="'44px'" (click)="onRegistrar()">
+      <sgfidm-button type="primary" size="md" [width]="'190px'" [height]="'44px'" (click)="onRegister()">
         Registrar producto
       </sgfidm-button>
     </footer>

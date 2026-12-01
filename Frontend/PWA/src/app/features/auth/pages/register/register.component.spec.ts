@@ -49,12 +49,12 @@ describe('RegisterComponent', () => {
   });
 
   it('should call crearCuenta on valid register', () => {
-    component.nombre = 'Ana Martínez';
+    component.name = 'Ana Martínez';
     component.email = 'a@b.com';
     component.password = 'Abc12345';
     component.confirmPassword = 'Abc12345';
     const auth = TestBed.inject(AuthRepository) as AuthRepository;
-    const spy = vi.spyOn(auth, 'crearCuenta').mockReturnValue({ subscribe: () => ({}) } as never);
+    const spy = vi.spyOn(auth, 'createAccount').mockReturnValue({ subscribe: () => ({}) } as never);
     component.onRegister();
     expect(spy).toHaveBeenCalled();
     spy.mockRestore();

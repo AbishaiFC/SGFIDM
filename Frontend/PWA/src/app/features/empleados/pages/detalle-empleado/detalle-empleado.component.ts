@@ -5,7 +5,7 @@ import { SgfidmButtonComponent } from '../../../../shared/components/atoms/butto
 import { SgfidmDialogComponent } from '../../../../shared/components/molecules/dialog/sgfidm-dialog.component';
 import { SgfidmTabsComponent } from '../../../../shared/components/atoms/tabs/sgfidm-tabs.component';
 
-/** EMP-03/05 — Detalle y gestión del empleado (EMP-08..12). */
+/** EMP-03/05 — Employee detail and management (EMP-08..12). */
 @Component({
   selector: 'sgfidm-detalle-empleado',
   standalone: true,

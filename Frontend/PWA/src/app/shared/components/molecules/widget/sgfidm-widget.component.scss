@@ -6,7 +6,7 @@
 // text-secondary: var(--sgfidm-color-text-secondary) #575757
 // radius-lg    : var(--sgfidm-radius-lg)          10px
 
-// ── Dimensiones (Figma 195:2853: 268×150, radio 10) ──────────────────────────
+// ── Dimensions (Figma 195:2853: 268×150, radius 10) ──────────────────────────
 $widget-width: 268px;
 $widget-height: 150px;
 $gap: var(--sgfidm-space-2);
@@ -27,7 +27,7 @@ $gap: var(--sgfidm-space-2);
   border: 1px solid var(--sgfidm-color-outline, #c6c6c6);
   border-radius: var(--sgfidm-radius-lg, 10px);
 
-  // Arrastrable (arrastrar para reordenar — INICIO-08)
+  // Draggable (drag to reorder — INICIO-08)
   cursor: grab;
   &:active {
     cursor: grabbing;
@@ -49,7 +49,7 @@ $gap: var(--sgfidm-space-2);
   color: var(--sgfidm-color-text-muted, #8b8b8b);
 }
 
-// ── Zona de cuerpo (valor principal y metadatos) ───────────────────────────
+// ── Body zone (main value and metadata) ───────────────────────────
 .sgfidm-widget__body {
   flex: 1;
   min-width: 0;

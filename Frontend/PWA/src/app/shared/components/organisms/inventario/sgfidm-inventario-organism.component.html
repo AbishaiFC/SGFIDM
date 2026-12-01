@@ -3,15 +3,15 @@
     <div class="sgfidm-inventario-organism__textos">
       <h1 class="sgfidm-inventario-organism__title">Inventario</h1>
       <p class="sgfidm-inventario-organism__subtitle">
-        {{ totalProductos }} productos · {{ totalStockCritico }} con bajo stock ·
-        {{ totalAgotados() }} agotados
+        {{ totalProducts }} productos · {{ totalCriticalStock }} con bajo stock ·
+        {{ totalOutOfStock() }} agotados
       </p>
     </div>
     <div class="sgfidm-inventario-organism__acciones-header">
-      <sgfidm-button type="secondary" size="md" [width]="'94px'" [height]="'44px'" (click)="ajustar.emit()">
+      <sgfidm-button type="secondary" size="md" [width]="'94px'" [height]="'44px'" (click)="adjust.emit()">
         Ajustar
       </sgfidm-button>
-      <sgfidm-button type="secondary" size="md" [width]="'94px'" [height]="'44px'" (click)="alertas.emit()">
+      <sgfidm-button type="secondary" size="md" [width]="'94px'" [height]="'44px'" (click)="alerts.emit()">
         Alertas
       </sgfidm-button>
       <sgfidm-button
@@ -19,7 +19,7 @@
         size="md"
         [width]="'180px'"
         [height]="'44px'"
-        (click)="registrarMovimiento.emit()"
+        (click)="registerMovement.emit()"
       >
         Registrar movimiento
       </sgfidm-button>
@@ -30,56 +30,56 @@
     <sgfidm-search-bar
       class="sgfidm-inventario-organism__buscar"
       placeholder="Código o nombre del producto"
-      [(ngModel)]="busqueda"
+      [(ngModel)]="search"
     />
     <!-- ToDo INV-01: cargar las categorías activas desde el catálogo. -->
     <sgfidm-select
       class="sgfidm-inventario-organism__categoria"
-      [options]="categorias"
-      [(value)]="categoria"
+      [options]="categories"
+      [(value)]="category"
       ariaLabel="Categoría"
     />
     <div class="sgfidm-inventario-organism__filtros" role="group" aria-label="Filtrar por estado">
-      @for (filtro of filtros; track filtro) {
+      @for (filter of filters; track filter) {
         <sgfidm-chip
           variant="filter"
-          [selected]="estadoFiltro() === filtro"
-          (click)="seleccionarFiltro(filtro)"
+          [selected]="statusFilter() === filter"
+          (click)="selectFilter(filter)"
         >
-          {{ filtro }}
+          {{ filter }}
         </sgfidm-chip>
       }
     </div>
   </div>
 
-  @if (mostrarEmptyState()) {
+  @if (showEmptyState()) {
     <sgfidm-empty-state
       icon="folder_off"
       title="Sin productos"
       message="Agrega el primer producto para comenzar a operar"
       actionLabel="Nuevo producto"
-      (action)="accion.emit({ id: '', codigo: '', nombre: '', categoria: '', costo: '$0.00', precio: '$0.00', stock: 0, stockCritico: 0, estado: 'Sin alerta' })"
+      (action)="action.emit({ id: '', code: '', name: '', category: '', cost: '$0.00', price: '$0.00', stock: 0, criticalStock: 0, status: 'Sin alerta' })"
     />
   } @else {
     <sgfidm-panel-card class="sgfidm-inventario-organism__panel">
       <sgfidm-table
-        [columns]="columnasTabla"
-        [rows]="filasTabla"
+        [columns]="tableColumns"
+        [rows]="tableRows"
         [density]="'comfortable'"
         [interactive]="true"
         [rowClass]="'sgfidm-inventario-organism__fila'"
         [trackByKey]="'id'"
         [ariaLabel]="'Existencias generales'"
-        (rowClick)="onFila($event)"
+        (rowClick)="onRow($event)"
       />
     </sgfidm-panel-card>
 
     <div class="sgfidm-inventario-organism__paginacion">
-      <span>{{ porPagina }} por página · {{ rango() }} de {{ totalProductos }}</span>
+      <span>{{ itemsPerPage }} por página · {{ range() }} de {{ totalProducts }}</span>
       <sgfidm-pagination
-        [totalPages]="totalPaginas()"
-        [currentPage]="pagina()"
-        (pageChange)="cambiarPagina($event)"
+        [totalPages]="totalPages()"
+        [currentPage]="page()"
+        (pageChange)="changePage($event)"
       />
     </div>
   }

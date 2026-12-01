@@ -56,8 +56,8 @@ describe('SgfidmSidebarComponent (Ficha 366:15636)', () => {
 
   it('should hide the panel icon and use the logo as the toggle when collapsed', () => {
     let emitido = false;
-    component.alternar.subscribe(() => (emitido = true));
-    fixture.componentRef.setInput('estado', 'icon-only');
+    component.toggle.subscribe(() => (emitido = true));
+    fixture.componentRef.setInput('state', 'icon-only');
     fixture.detectChanges();
     const raiz = fixture.debugElement.nativeElement as HTMLElement;
     expect(raiz.querySelector('.sgfidm-sidebar__colapsar')).toBeNull();
@@ -73,14 +73,14 @@ describe('SgfidmSidebarComponent (Ficha 366:15636)', () => {
       '.sgfidm-sidebar__pie',
     );
     expect(pie?.classList.contains('sgfidm-sidebar__pie--icono')).toBe(false);
-    fixture.componentRef.setInput('estado', 'icon-only');
+    fixture.componentRef.setInput('state', 'icon-only');
     fixture.detectChanges();
     expect(pie?.classList.contains('sgfidm-sidebar__pie--icono')).toBe(true);
   });
 
   it('should expose a logout button that emits cerrarSesion', () => {
     let emitido = false;
-    component.cerrarSesion.subscribe(() => (emitido = true));
+    component.logout.subscribe(() => (emitido = true));
     const raiz = fixture.debugElement.nativeElement as HTMLElement;
     expect(raiz.querySelector('.sgfidm-sidebar__salir button')?.getAttribute('aria-label')).toBe('Cerrar sesión');
     (raiz.querySelector('.sgfidm-sidebar__salir button') as HTMLButtonElement).click();
@@ -101,34 +101,34 @@ describe('SgfidmSidebarComponent (Ficha 366:15636)', () => {
   });
 
   it('should show Empleados but not Sucursales in Empleados mode', () => {
-    fixture.componentRef.setInput('modo', 'empleados');
+    fixture.componentRef.setInput('mode', 'employees');
     fixture.detectChanges();
     expect(etiquetas()).toContain('Empleados');
     expect(etiquetas()).not.toContain('Sucursales');
   });
 
   it('should show Sucursales and Empleados in Sucursales mode', () => {
-    fixture.componentRef.setInput('modo', 'sucursales');
+    fixture.componentRef.setInput('mode', 'branches');
     fixture.detectChanges();
     expect(etiquetas()).toContain('Sucursales');
     expect(etiquetas()).toContain('Empleados');
   });
 
   it('should show only the operational group for Empleado', () => {
-    fixture.componentRef.setInput('rol', 'Empleado');
+    fixture.componentRef.setInput('role', 'Empleado');
     fixture.detectChanges();
     expect(etiquetas()).toEqual(['Inicio', 'Productos', 'Inventario', 'POS', 'Caja']);
     expect(fixture.debugElement.nativeElement.querySelectorAll('[role="separator"]')).toHaveLength(0);
   });
 
   it('should show only three items for Almacenista', () => {
-    fixture.componentRef.setInput('rol', 'Almacenista');
+    fixture.componentRef.setInput('role', 'Almacenista');
     fixture.detectChanges();
     expect(etiquetas()).toEqual(['Inicio', 'Productos', 'Inventario']);
   });
 
   it('should show analysis items and one divider for Supervisor', () => {
-    fixture.componentRef.setInput('rol', 'Supervisor');
+    fixture.componentRef.setInput('role', 'Supervisor');
     fixture.detectChanges();
     expect(etiquetas()).toEqual([
       'Inicio',
@@ -143,7 +143,7 @@ describe('SgfidmSidebarComponent (Ficha 366:15636)', () => {
   });
 
   it('should collapse to icon-only without labels', () => {
-    fixture.componentRef.setInput('estado', 'icon-only');
+    fixture.componentRef.setInput('state', 'icon-only');
     fixture.detectChanges();
     expect(fixture.debugElement.nativeElement.querySelector('.sgfidm-sidebar-item__label')).toBeNull();
     expect(fixture.nativeElement.classList.contains('sgfidm-sidebar--icono')).toBe(true);

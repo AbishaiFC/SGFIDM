@@ -7,7 +7,7 @@ import {
   SgfidmP3TablaAdministrativaComponent,
 } from '../../../../shared/components/organisms/patterns/p3-tabla-administrativa/sgfidm-p3-tabla-administrativa.component';
 
-/** CONF-05 — Auditoría de operaciones sensibles (modo Solo). */
+/** CONF-05 — Audit of sensitive operations (Solo mode). */
 @Component({
   selector: 'sgfidm-auditoria-config',
   standalone: true,

@@ -7,30 +7,30 @@ import { SgfidmIconButtonComponent } from '../../atoms/icon-button/sgfidm-icon-b
 import { SgfidmAvatarComponent } from '../../atoms/avatar/sgfidm-avatar.component';
 import { SgfidmDividerComponent } from '../../atoms/divider/sgfidm-divider.component';
 
-export type SidebarRol = 'Empleado' | 'Almacenista' | 'Supervisor' | 'Administrador';
-export type SidebarModo = 'solo' | 'empleados' | 'sucursales';
-export type SidebarEstado = 'expanded' | 'icon-only';
+export type SidebarRole = 'Empleado' | 'Almacenista' | 'Supervisor' | 'Administrador';
+export type SidebarMode = 'solo' | 'employees' | 'branches';
+export type SidebarState = 'expanded' | 'icon-only';
 
 interface NavItem {
   id: string;
   label: string;
   icon: string;
   route: string;
-  grupo: number;
+  group: number;
 }
 
 /**
- * SgfidmSidebar — Organismo de navegación lateral del backoffice (Ficha 366:15636).
+ * SgfidmSidebar — Backoffice lateral navigation organism (Ficha 366:15636).
  *
- * Canónico: 248 px expandida / 80 px icon-only · INKO + nombre del negocio ·
- * tres grupos separados por divisores · pie con avatar, rol y notificaciones.
- * Los ítems son el molécula SgfidmSidebarItemComponent.
+ * Canonical: 248 px expanded / 80 px icon-only · INKO + business name ·
+ * three groups separated by dividers · footer with avatar, role and notifications.
+ * Items are the SgfidmSidebarItemComponent molecule.
  *
- * Visibilidad: la definen el ROL (cuatro roles de la ficha) y el MODO de operación
- * (solo | empleados | sucursales). En modo Solo se ocultan Sucursales y Empleados.
+ * Visibility: defined by ROLE (four roles from the fiche) and OPERATION MODE
+ * (solo | employees | branches). In Solo mode, Branches and Employees are hidden.
  *
- * Finanzas apunta a FIN-01 (con FIN-08 desde sus acciones), Reportes a REP-01,
- * Inventario a INV-01, Empleados a EMP-01 y Sucursales a SUC-01.
+ * Finance points to FIN-01 (with FIN-08 from its actions), Reports to REP-01,
+ * Inventory to INV-01, Employees to EMP-01 and Branches to SUC-01.
  */
 @Component({
   selector: 'sgfidm-sidebar',
@@ -39,86 +39,86 @@ interface NavItem {
   templateUrl: './sgfidm-sidebar.component.html',
   styleUrl: './sgfidm-sidebar.component.scss',
   host: {
-    '[class.sgfidm-sidebar--icono]': "estado() === 'icon-only'",
-    '[style.width.px]': "estado() === 'icon-only' ? 80 : 248",
+    '[class.sgfidm-sidebar--icono]': "state() === 'icon-only'",
+    '[style.width.px]': "state() === 'icon-only' ? 80 : 248",
   },
 })
 export class SgfidmSidebarComponent {
   private readonly router = inject(Router);
 
-  rol = input<SidebarRol | string>('Administrador');
-  modo = input<SidebarModo | string>('solo');
-  nombreNegocio = input('Mi negocio');
-  nombreUsuario = input('Ana López');
-  codigoEmpleado = input('EMP-003');
-  estado = input<SidebarEstado>('expanded');
-  notificaciones = input(7);
+  role = input<SidebarRole | string>('Administrador');
+  mode = input<SidebarMode | string>('solo');
+  businessName = input('Mi negocio');
+  userName = input('Ana López');
+  employeeCode = input('EMP-003');
+  state = input<SidebarState>('expanded');
+  notifications = input(7);
 
-  readonly alternar = output<void>();
-  readonly cerrarSesion = output<void>();
+  readonly toggle = output<void>();
+  readonly logout = output<void>();
   readonly url = signal(this.router.url);
 
   private readonly items: NavItem[] = [
-    { id: 'inicio', label: 'Inicio', icon: 'home', route: '/dashboard', grupo: 1 },
-    { id: 'productos', label: 'Productos', icon: 'shopping_bag', route: '/productos', grupo: 1 },
-    { id: 'inventario', label: 'Inventario', icon: 'inventory_2', route: '/inventario', grupo: 1 },
-    { id: 'pos', label: 'POS', icon: 'point_of_sale', route: '/pos', grupo: 1 },
-    { id: 'caja', label: 'Caja', icon: 'payments', route: '/caja', grupo: 1 },
-    { id: 'reportes', label: 'Reportes', icon: 'bar_chart', route: '/reportes', grupo: 2 },
-    { id: 'finanzas', label: 'Finanzas', icon: 'attach_money', route: '/finanzas', grupo: 2 },
-    { id: 'sucursales', label: 'Sucursales', icon: 'storefront', route: '/sucursales', grupo: 3 },
-    { id: 'empleados', label: 'Empleados', icon: 'groups', route: '/empleados', grupo: 3 },
-    { id: 'configuracion', label: 'Configuración', icon: 'settings', route: '/dashboard/configuracion', grupo: 3 },
+    { id: 'home', label: 'Inicio', icon: 'home', route: '/dashboard', group: 1 },
+    { id: 'products', label: 'Productos', icon: 'shopping_bag', route: '/productos', group: 1 },
+    { id: 'inventory', label: 'Inventario', icon: 'inventory_2', route: '/inventario', group: 1 },
+    { id: 'pos', label: 'POS', icon: 'point_of_sale', route: '/pos', group: 1 },
+    { id: 'cash', label: 'Caja', icon: 'payments', route: '/caja', group: 1 },
+    { id: 'reports', label: 'Reportes', icon: 'bar_chart', route: '/reportes', group: 2 },
+    { id: 'finance', label: 'Finanzas', icon: 'attach_money', route: '/finanzas', group: 2 },
+    { id: 'branches', label: 'Sucursales', icon: 'storefront', route: '/sucursales', group: 3 },
+    { id: 'employees', label: 'Empleados', icon: 'groups', route: '/empleados', group: 3 },
+    { id: 'settings', label: 'Configuración', icon: 'settings', route: '/dashboard/configuracion', group: 3 },
   ];
 
-  /** Visibilidad por rol según la ficha de Figma (28 variantes). */
+  /** Visibility by role according to Figma fiche (28 variants). */
   private readonly porRol: Record<string, string[]> = {
-    Empleado: ['inicio', 'productos', 'inventario', 'pos', 'caja'],
-    Almacenista: ['inicio', 'productos', 'inventario'],
-    Supervisor: ['inicio', 'productos', 'inventario', 'pos', 'caja', 'reportes', 'finanzas'],
+    Empleado: ['home', 'products', 'inventory', 'pos', 'cash'],
+    Almacenista: ['home', 'products', 'inventory'],
+    Supervisor: ['home', 'products', 'inventory', 'pos', 'cash', 'reports', 'finance'],
     Administrador: this.items.map((i) => i.id),
   };
 
-  /** Visibilidad por modo: Solo no tiene empleados ni sucursales. */
+  /** Visibility by mode: Solo has no employees or branches. */
   private readonly ocultosPorModo: Record<string, string[]> = {
-    solo: ['sucursales', 'empleados'],
-    empleados: ['sucursales'],
-    sucursales: [],
+    solo: ['branches', 'employees'],
+    employees: ['branches'],
+    branches: [],
   };
 
   readonly visibles = computed(() => {
-    const permitidos = this.porRol[this.rol()] ?? this.porRol['Empleado'];
-    const ocultos = this.ocultosPorModo[this.modo()] ?? [];
+    const permitidos = this.porRol[this.role()] ?? this.porRol['Empleado'];
+    const ocultos = this.ocultosPorModo[this.mode()] ?? [];
     return this.items.filter((i) => permitidos.includes(i.id) && !ocultos.includes(i.id));
   });
 
   readonly grupos = computed(() => {
     const visibles = this.visibles();
     return [1, 2, 3]
-      .map((numero) => ({ numero, items: visibles.filter((i) => i.grupo === numero) }))
+      .map((numero) => ({ numero, items: visibles.filter((i) => i.group === numero) }))
       .filter((grupo) => grupo.items.length > 0)
       .map((grupo, indice) => ({ ...grupo, divisor: indice > 0 }));
   });
 
-  readonly layout = computed<SidebarEstado>(() => this.estado());
-  readonly iniciales = computed(() =>
-    this.nombreUsuario()
+  readonly layout = computed<SidebarState>(() => this.state());
+  readonly initials = computed(() =>
+    this.userName()
       .split(' ')
       .map((parte) => parte[0])
       .join('')
       .slice(0, 2)
       .toUpperCase(),
   );
-  readonly rolMostrado = computed(() => {
-    const rol = this.rol();
-    return rol === 'Empleado' ? 'Empleado' : rol;
+  readonly roleDisplayed = computed(() => {
+    const role = this.role();
+    return role === 'Empleado' ? 'Empleado' : role;
   });
 
   constructor() {
     this.router.events.pipe(takeUntilDestroyed()).subscribe(() => this.url.set(this.router.url));
   }
 
-  activo(item: NavItem): boolean {
+  isActive(item: NavItem): boolean {
     if (!item.route) return false;
     const url = this.url();
     if (item.route === '/dashboard') {
@@ -127,13 +127,13 @@ export class SgfidmSidebarComponent {
     return url === item.route || url.startsWith(`${item.route}/`);
   }
 
-  navegar(route: string | undefined): void {
+  navigate(route: string | undefined): void {
     if (route) {
       this.router.navigate([route]);
     }
   }
 
-  abrirNotificaciones(): void {
+  openNotifications(): void {
     this.router.navigate(['/notificaciones']);
   }
 }

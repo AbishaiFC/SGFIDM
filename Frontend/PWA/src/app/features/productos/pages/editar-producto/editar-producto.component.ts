@@ -5,7 +5,7 @@ import { SgfidmFormFieldComponent } from '../../../../shared/components/molecule
 import { SgfidmSelectComponent } from '../../../../shared/components/molecules/select/sgfidm-select.component';
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 
-/** PROD-04 — Edición de producto (modo Solo). */
+/** PROD-04 — Product editing (Solo mode). */
 @Component({
   selector: 'sgfidm-editar-producto',
   standalone: true,

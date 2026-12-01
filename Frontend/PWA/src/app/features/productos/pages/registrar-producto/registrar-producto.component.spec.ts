@@ -46,30 +46,30 @@ describe('RegistrarProductoComponent (PROD-02 Solo)', () => {
   });
 
   it('should require the product name', () => {
-    component.onRegistrar();
+    component.onRegister();
     expect(component.error()).toContain('obligatorio');
   });
 
   it('should require a valid sale price', () => {
-    component.nombre.set('Harina de Trigo');
-    component.onRegistrar();
+    component.name.set('Harina de Trigo');
+    component.onRegister();
     expect(component.error()).toContain('precio de venta válido');
   });
 
   it('should save the product, complete INICIO-02 and return to the dashboard', () => {
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
-    component.nombre.set('Harina de Trigo 1kg');
-    component.precio.set('28.50');
-    component.costo.set('18.00');
-    component.stockMinimo.set('10');
-    component.onRegistrar();
+    component.name.set('Harina de Trigo 1kg');
+    component.price.set('28.50');
+    component.cost.set('18.00');
+    component.minStock.set('10');
+    component.onRegister();
 
     const productos = JSON.parse(localStorage.getItem('sgfidm-productos') || '[]');
     expect(productos).toHaveLength(1);
-    expect(productos[0].codigo).toBe('PROD-129');
-    expect(productos[0].nombre).toBe('Harina de Trigo 1kg');
-    expect(productos[0].precioVenta).toBe(28.5);
-    expect(productos[0].stockActual).toBe(0);
+    expect(productos[0].code).toBe('PROD-129');
+    expect(productos[0].name).toBe('Harina de Trigo 1kg');
+    expect(productos[0].salePrice).toBe(28.5);
+    expect(productos[0].currentStock).toBe(0);
     expect(localStorage.getItem('sgfidm-primer-producto')).toBe('true');
     expect(spy).toHaveBeenCalledWith(['/dashboard']);
     spy.mockRestore();
@@ -77,8 +77,8 @@ describe('RegistrarProductoComponent (PROD-02 Solo)', () => {
 
   it('should submit only once per real button click', () => {
     localStorage.removeItem('sgfidm-productos');
-    component.nombre.set('Producto único');
-    component.precio.set('10');
+    component.name.set('Producto único');
+    component.price.set('10');
     const botones: HTMLButtonElement[] = Array.from(
       fixture.debugElement.nativeElement.querySelectorAll('sgfidm-button button'),
     );
@@ -90,14 +90,14 @@ describe('RegistrarProductoComponent (PROD-02 Solo)', () => {
 
   it('should open the categories hub from Gestionar categorías', () => {
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
-    component.gestionarCategorias();
+    component.manageCategories();
     expect(spy).toHaveBeenCalledWith(['/productos/categorias']);
     spy.mockRestore();
   });
 
   it('should cancel back to the dashboard', () => {
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
-    component.onCancelar();
+    component.onCancel();
     expect(spy).toHaveBeenCalledWith(['/dashboard']);
     spy.mockRestore();
   });

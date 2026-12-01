@@ -7,7 +7,7 @@ import {
   SgfidmP3TablaAdministrativaComponent,
 } from '../../../../shared/components/organisms/patterns/p3-tabla-administrativa/sgfidm-p3-tabla-administrativa.component';
 
-/** POS-05 — Historial de ventas (modo Solo). */
+/** POS-05 — Sales history (Solo mode). */
 @Component({
   selector: 'sgfidm-historial-ventas',
   standalone: true,

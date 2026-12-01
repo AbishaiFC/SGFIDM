@@ -1,9 +1,9 @@
 import { Component, computed, input, output } from '@angular/core';
 
 /**
- * SgfidmButton — Átomo base de acción.
+ * SgfidmButton — Base action atom.
  *
- * Variantes (según Design System SGFIDM §04.1.1):
+ * Variants (according to Design System SGFIDM §04.1.1):
  *   Type: primary | secondary | tertiary | destructive
  *   Size: sm (32px) | md (40px) | lg (48px)
  *   State: default | disabled | loading
@@ -25,7 +25,7 @@ export class SgfidmButtonComponent {
   readonly loading = input(false);
   readonly click = output<void>();
 
-  /** Ancho/alto explícitos para las vistas (evita ::ng-deep repetido). */
+  /** Explicit width/height for views (avoids repeated ::ng-deep). */
   readonly fullWidth = input(false);
   readonly width = input<string>('');
   readonly height = input<string>('');
@@ -50,9 +50,9 @@ export class SgfidmButtonComponent {
   });
 
   onClick(event: Event): void {
-    // Evita que el clic nativo del <button> burbujee al host <sgfidm-button>:
-    // de lo contrario, un solo clic dispara dos veces el (click) del consumidor
-    // (una vez por el output y otra por el evento DOM nativo).
+    // Prevents the native <button> click from bubbling to the <sgfidm-button> host:
+    // otherwise, a single click fires the consumer's (click) twice
+    // (once by the output and once by the native DOM event).
     event?.stopPropagation();
     if (this.disabled() || this.loading()) {
       event?.preventDefault();

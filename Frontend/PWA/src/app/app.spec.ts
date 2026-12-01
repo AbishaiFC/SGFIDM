@@ -37,7 +37,7 @@ describe('App', () => {
     localStorage.setItem('sgfidm-usuario', '{"nombre":"Ana López"}');
     const fixture = TestBed.createComponent(App);
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
-    fixture.componentInstance.cerrarSesion();
+    fixture.componentInstance.logout();
     expect(localStorage.getItem('sgfidm-sesion')).toBeNull();
     expect(localStorage.getItem('sgfidm-usuario')).toBeNull();
     expect(spy).toHaveBeenCalledWith(['/auth/login']);

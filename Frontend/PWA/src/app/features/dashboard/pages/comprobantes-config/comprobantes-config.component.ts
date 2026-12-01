@@ -5,7 +5,7 @@ import { SgfidmSelectComponent } from '../../../../shared/components/molecules/s
 import { SgfidmSwitchComponent } from '../../../../shared/components/atoms/switch/sgfidm-switch.component';
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 
-/** CONF-11 — Comprobantes e impresión (modo Solo). */
+/** CONF-11 — Receipts and printing (Solo mode). */
 @Component({
   selector: 'sgfidm-comprobantes-config',
   standalone: true,

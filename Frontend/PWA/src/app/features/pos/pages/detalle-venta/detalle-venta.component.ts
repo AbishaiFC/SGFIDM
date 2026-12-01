@@ -4,7 +4,7 @@ import { SgfidmPanelCardComponent } from '../../../../shared/components/molecule
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 import { SgfidmDialogComponent } from '../../../../shared/components/molecules/dialog/sgfidm-dialog.component';
 
-/** POS-06..11 — Detalle de venta y acciones sobre la venta (modo Solo). */
+/** POS-06..11 — Sale detail and actions on the sale (Solo mode). */
 @Component({
   selector: 'sgfidm-detalle-venta',
   standalone: true,

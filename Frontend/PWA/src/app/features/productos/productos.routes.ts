@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-/** Módulo 04 — Productos. Solo se registra PROD-02 (modo Solo). */
+/** Module 04 — Products. Only PROD-02 is registered (Solo mode). */
 export const productosRoutes: Routes = [
   {
     path: '',

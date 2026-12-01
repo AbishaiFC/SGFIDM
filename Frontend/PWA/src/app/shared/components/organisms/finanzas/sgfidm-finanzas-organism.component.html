@@ -9,19 +9,19 @@
     <div class="sgfidm-finanzas-organism__header-acciones">
       <sgfidm-segmented-button
         class="sgfidm-finanzas-organism__periodos"
-        [options]="periodos"
-        [value]="periodo()"
+        [options]="periods"
+        [value]="period()"
         ariaLabel="Periodo"
-        (selectionChange)="seleccionar($event)"
+        (selectionChange)="select($event)"
       />
-      <sgfidm-button type="secondary" size="sm" [width]="'140px'" [height]="'44px'" (click)="verMovimientos.emit()">
+      <sgfidm-button type="secondary" size="sm" [width]="'140px'" [height]="'44px'" (click)="viewMovements.emit()">
         Ver movimientos →
       </sgfidm-button>
     </div>
   </header>
 
   <div class="sgfidm-finanzas-organism__indicadores">
-    @for (ind of indicadores; track ind.eyebrow) {
+    @for (ind of indicators; track ind.eyebrow) {
       <sgfidm-indicator-card [eyebrow]="ind.eyebrow" [value]="ind.value" [delta]="ind.delta" />
     }
   </div>
@@ -29,13 +29,13 @@
   <div class="sgfidm-finanzas-organism__paneles">
     <sgfidm-panel-card class="sgfidm-finanzas-organism__panel">
       <h2 class="sgfidm-finanzas-organism__eyebrow">DESGLOSE COMERCIAL (RESULTADO DEL NEGOCIO)</h2>
-      @for (f of comercial; track f.titulo) {
+      @for (f of commercial; track f.title) {
         <div class="sgfidm-finanzas-organism__fila" [class.--total]="f.total">
           <div>
-            <span class="sgfidm-finanzas-organism__fila-titulo">{{ f.titulo }}</span>
-            <span class="sgfidm-finanzas-organism__fila-detalle">{{ f.detalle }}</span>
+            <span class="sgfidm-finanzas-organism__fila-titulo">{{ f.title }}</span>
+            <span class="sgfidm-finanzas-organism__fila-detalle">{{ f.detail }}</span>
           </div>
-          <span [class.--negativo]="f.negativo">{{ f.valor }}</span>
+          <span [class.--negativo]="f.negative">{{ f.value }}</span>
         </div>
       }
       <p class="sgfidm-finanzas-organism__nota">
@@ -46,13 +46,13 @@
     <sgfidm-panel-card class="sgfidm-finanzas-organism__panel">
       <h2 class="sgfidm-finanzas-organism__eyebrow">DESGLOSE DE FLUJO DE EFECTIVO (MOVIMIENTOS DE CAJA)</h2>
       <span class="sgfidm-finanzas-organism__ayudas">Dinero físico en gaveta</span>
-      @for (f of efectivo; track f.titulo) {
+      @for (f of cashFlow; track f.title) {
         <div class="sgfidm-finanzas-organism__fila" [class.--total]="f.total">
           <div>
-            <span class="sgfidm-finanzas-organism__fila-titulo">{{ f.titulo }}</span>
-            <span class="sgfidm-finanzas-organism__fila-detalle">{{ f.detalle }}</span>
+            <span class="sgfidm-finanzas-organism__fila-titulo">{{ f.title }}</span>
+            <span class="sgfidm-finanzas-organism__fila-detalle">{{ f.detail }}</span>
           </div>
-          <span [class.--negativo]="f.negativo">{{ f.valor }}</span>
+          <span [class.--negativo]="f.negative">{{ f.value }}</span>
         </div>
       }
       <div class="sgfidm-finanzas-organism__aviso" role="status">
@@ -69,16 +69,16 @@
     <sgfidm-panel-card class="sgfidm-finanzas-organism__panel">
       <div class="sgfidm-finanzas-organism__cabecera">
         <h2 class="sgfidm-finanzas-organism__eyebrow">DESGLOSE DE GASTOS POR CATEGORÍA</h2>
-        <sgfidm-button type="tertiary" size="sm" (click)="gestionarCategorias.emit()">
+        <sgfidm-button type="tertiary" size="sm" (click)="manageCategories.emit()">
           Gestionar categorías
         </sgfidm-button>
       </div>
-      @for (cat of categorias; track cat.nombre) {
+      @for (cat of categories; track cat.name) {
         <div class="sgfidm-finanzas-organism__categoria">
-          <span>{{ cat.nombre }}</span>
-          <span class="sgfidm-finanzas-organism__barra"><i [style.width.%]="cat.ancho"></i></span>
-          <span>{{ cat.monto }}</span>
-          <span>{{ cat.porcentaje }}</span>
+          <span>{{ cat.name }}</span>
+          <span class="sgfidm-finanzas-organism__barra"><i [style.width.%]="cat.width"></i></span>
+          <span>{{ cat.amount }}</span>
+          <span>{{ cat.percentage }}</span>
         </div>
       }
     </sgfidm-panel-card>
@@ -86,15 +86,15 @@
     <sgfidm-panel-card class="sgfidm-finanzas-organism__panel">
       <h2 class="sgfidm-finanzas-organism__eyebrow">ACCIONES RÁPIDAS</h2>
       <div class="sgfidm-finanzas-organism__acciones">
-        <sgfidm-button type="primary" size="md" [fullWidth]="true" [height]="'44px'" (click)="registrarGasto.emit()">
+        <sgfidm-button type="primary" size="md" [fullWidth]="true" [height]="'44px'" (click)="registerExpense.emit()">
           Registrar gasto
         </sgfidm-button>
-        <sgfidm-button type="secondary" size="md" [fullWidth]="true" [height]="'44px'" (click)="registrarIngreso.emit()">
+        <sgfidm-button type="secondary" size="md" [fullWidth]="true" [height]="'44px'" (click)="registerIncome.emit()">
           Registrar ingreso manual
         </sgfidm-button>
         <div class="sgfidm-finanzas-organism__acciones-duo">
-          <sgfidm-button type="secondary" size="md" [fullWidth]="true" [height]="'44px'" (click)="analisis.emit()">Análisis</sgfidm-button>
-          <sgfidm-button type="secondary" size="md" [fullWidth]="true" [height]="'44px'" (click)="categoriasFinancieras.emit()">Categorías</sgfidm-button>
+          <sgfidm-button type="secondary" size="md" [fullWidth]="true" [height]="'44px'" (click)="analysis.emit()">Análisis</sgfidm-button>
+          <sgfidm-button type="secondary" size="md" [fullWidth]="true" [height]="'44px'" (click)="financialCategories.emit()">Categorías</sgfidm-button>
         </div>
       </div>
     </sgfidm-panel-card>

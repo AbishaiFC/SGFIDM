@@ -23,7 +23,7 @@ describe('MiPerfilComponent (AUTH-06)', () => {
           { path: 'auth/login', component: MiPerfilComponent },
         ]),
       ],
-      providers: [{ provide: AuthRepository, useValue: { cerrarSesion: vi.fn() } }],
+      providers: [{ provide: AuthRepository, useValue: { logout: vi.fn() } }],
     }).compileComponents();
 
     fixture = TestBed.createComponent(MiPerfilComponent);
@@ -66,14 +66,14 @@ describe('MiPerfilComponent (AUTH-06)', () => {
   });
 
   it('should open the PIN editor and save a valid 6-digit PIN', () => {
-    component.onEditarPin();
+    component.onEditPin();
     fixture.detectChanges();
     expect(component.editandoPin()).toBe(true);
     expect(fixture.debugElement.queryAll(By.css('sgfidm-pin-field')).length).toBe(2);
 
     component.nuevoPin.set('123456');
     component.confirmarPin.set('123456');
-    component.onGuardarPin();
+    component.onSavePin();
     fixture.detectChanges();
 
     expect(component.pinConfigurado()).toBe(true);
@@ -81,32 +81,32 @@ describe('MiPerfilComponent (AUTH-06)', () => {
   });
 
   it('should reject mismatched PINs', () => {
-    component.onEditarPin();
+    component.onEditPin();
     component.nuevoPin.set('123456');
     component.confirmarPin.set('654321');
-    component.onGuardarPin();
+    component.onSavePin();
     expect(component.errorPin()).toBe('Los PIN no coinciden.');
   });
 
   it('should require a destructive confirmation before deleting the PIN', () => {
-    component.onEliminarPin();
+    component.onDeletePin();
     fixture.detectChanges();
-    expect(component.confirmandoEliminacion()).toBe(true);
+    expect(component.confirmingDeletion()).toBe(true);
     expect(fixture.debugElement.query(By.css('sgfidm-dialog'))).toBeTruthy();
 
-    component.onConfirmarEliminacion();
+    component.onConfirmDeletion();
     fixture.detectChanges();
     expect(component.pinConfigurado()).toBe(false);
     expect(fixture.debugElement.nativeElement.textContent).toContain('Sin PIN configurado');
   });
 
   it('should close the session and navigate to login', () => {
-    vi.spyOn(auth, 'cerrarSesion').mockReturnValue(of(undefined));
+    vi.spyOn(auth, 'logout').mockReturnValue(of(undefined));
     const spy = vi.spyOn(router, 'navigate').mockResolvedValue(true);
 
-    component.onCerrarSesion();
+    component.onLogout();
 
-    expect(auth.cerrarSesion).toHaveBeenCalled();
+    expect(auth.logout).toHaveBeenCalled();
     expect(spy).toHaveBeenCalledWith(['/auth/login']);
     spy.mockRestore();
   });

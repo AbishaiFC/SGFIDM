@@ -7,7 +7,7 @@ import {
   SgfidmP3TablaAdministrativaComponent,
 } from '../../../../shared/components/organisms/patterns/p3-tabla-administrativa/sgfidm-p3-tabla-administrativa.component';
 
-/** FIN-02 — Listado de ingresos (modo Solo). */
+/** FIN-02 — Income list (Solo mode). */
 @Component({
   selector: 'sgfidm-ingresos',
   standalone: true,

@@ -7,28 +7,28 @@
 
   <!-- Indicadores -->
   <div class="sgfidm-alertas-organism__indicators">
-    <sgfidm-indicator-card eyebrow="ALERTAS ACTIVAS" [value]="totalAlertas" delta="Ver detalle" />
-    <sgfidm-indicator-card eyebrow="CRÍTICAS" [value]="altasCount" [delta]="altasDelta" />
+    <sgfidm-indicator-card eyebrow="ALERTAS ACTIVAS" [value]="totalAlerts" delta="Ver detalle" />
+    <sgfidm-indicator-card eyebrow="CRÍTICAS" [value]="highCount" [delta]="highDelta" />
   </div>
 
   <!-- Lista de alertas -->
   <sgfidm-panel-card eyebrow="ALERTAS" class="sgfidm-alertas-organism__panel">
     <div class="sgfidm-alertas-organism__list">
-      @if (alertas().length === 0) {
+      @if (alerts().length === 0) {
         <div class="sgfidm-alertas-organism__empty">Sin alertas activas</div>
       } @else {
-        @for (a of alertas(); track a.id) {
+        @for (a of alerts(); track a.id) {
           <div class="sgfidm-alertas-organism__item" role="button" tabindex="0"
-            [attr.aria-label]="'Ver detalle de alerta ' + a.id" (click)="onDetalle(a)" (keydown.enter)="onDetalle(a)">
+            [attr.aria-label]="'Ver detalle de alerta ' + a.id" (click)="onDetail(a)" (keydown.enter)="onDetail(a)">
             <!-- Notification (molécula con variantes) -->
             <sgfidm-notification
-              [variant]="a.estado"
-              [eyebrow]="'Alerta · ' + a.estado.toUpperCase()"
-              [message]="a.mensaje"
+              [variant]="a.status"
+              [eyebrow]="'Alerta · ' + a.status.toUpperCase()"
+              [message]="a.message"
               class="sgfidm-alertas-organism__notification"
             />
             <sgfidm-badge [variant]="badgeVariant(a)" class="sgfidm-alertas-organism__badge">
-              {{ a.estado.toUpperCase() }}
+              {{ a.status.toUpperCase() }}
             </sgfidm-badge>
           </div>
         }

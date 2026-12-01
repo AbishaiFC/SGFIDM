@@ -6,11 +6,11 @@ import { SgfidmIndicatorCardComponent } from '../../molecules/indicator-card/sgf
 /**
  * DTO para una sucursal en el organismo Sucursal.
  */
-export interface SucursalDto {
+export interface BranchDto {
   id: string;
-  nombre: string;
-  direccion?: string;
-  telefono?: string;
+  name: string;
+  address?: string;
+  phone?: string;
   status?: 'activa' | 'archivada' | 'inactiva';
 }
 
@@ -32,28 +32,28 @@ export interface SucursalDto {
 })
 export class SgfidmSucursalOrganismComponent {
   // ── Inputs ─────────────────────────────────────────────────────────────────
-  sucursales = input<SucursalDto[]>([]);
+  branches = input<BranchDto[]>([]);
 
   // ── Outputs ────────────────────────────────────────────────────────────────
   /** Emite la sucursal seleccionada con la acción a ejecutar (detalle, editar, archivar, reactivar). */
-  accion = output<{ sucursal: SucursalDto; tipo: 'detalle' | 'editar' | 'archivar' | 'reactivar' }>();
+  action = output<{ branch: BranchDto; actionType: 'detalle' | 'editar' | 'archivar' | 'reactivar' }>();
 
   // ── Computed ──────────────────────────────────────────────────────────────
   /** Total de sucursales (eyebrow de IndicatorCard). */
-  get totalSucursales(): string {
-    return String(this.sucursales().length);
+  get totalBranches(): string {
+    return String(this.branches().length);
   }
 
   /** Sucursales activas. */
-  get sucursalesActivas(): SucursalDto[] {
-    return this.sucursales().filter((s) => (s.status ?? 'activa') === 'activa');
+  get activeBranches(): BranchDto[] {
+    return this.branches().filter((s) => (s.status ?? 'activa') === 'activa');
   }
 
   /** Getters para plantilla (valores string). */
-  get activasCount(): string {
-    return String(this.sucursalesActivas.length);
+  get activeCount(): string {
+    return String(this.activeBranches.length);
   }
-  get deltaActivas(): string {
-    return this.sucursalesActivas.length === 1 ? '1 activa' : `${this.sucursalesActivas.length} activas`;
+  get deltaActives(): string {
+    return this.activeBranches.length === 1 ? '1 activa' : `${this.activeBranches.length} activas`;
   }
 }

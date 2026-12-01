@@ -4,7 +4,7 @@ import { SgfidmPanelCardComponent } from '../../../../shared/components/molecule
 import { SgfidmIndicatorCardComponent } from '../../../../shared/components/molecules/indicator-card/sgfidm-indicator-card.component';
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 
-/** FIN-06 — Análisis de rentabilidad (modo Solo). */
+/** FIN-06 — Profitability analysis (Solo mode). */
 @Component({
   selector: 'sgfidm-analisis-rentabilidad',
   standalone: true,

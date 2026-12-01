@@ -9,7 +9,7 @@ import { SgfidmPasswordFieldComponent } from '../../../../shared/components/mole
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 import { SgfidmAuthCardComponent } from '../../../../shared/components/molecules/auth-card/sgfidm-auth-card.component';
 
-/** AUTH-07 — Acceso de empleado con código EMP-XXX y contraseña (Figma EMP / Inicio de sesión). */
+/** AUTH-07 — Employee access with EMP-XXX code and password (Figma EMP / Login). */
 @Component({
   standalone: true,
   imports: [SgfidmIconComponent, 
@@ -29,7 +29,7 @@ export class EmployeeLoginComponent {
   private readonly auth = inject(AuthRepository);
   private readonly router = inject(Router);
 
-  codigo = '';
+  code = '';
   password = '';
   errorMessage = '';
   isLoading = false;
@@ -37,11 +37,11 @@ export class EmployeeLoginComponent {
   onLogin(): void {
     this.errorMessage = '';
     this.isLoading = true;
-    this.auth.loginEmpleado(this.codigo, this.password).subscribe({
+    this.auth.loginEmployee(this.code, this.password).subscribe({
       next: () => {
         this.isLoading = false;
         this.router.navigate(['/auth/employee/verify-phone'], {
-          state: { codigo: this.codigo },
+          state: { code: this.code },
         });
       },
       error: () => {

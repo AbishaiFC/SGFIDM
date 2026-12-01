@@ -7,7 +7,7 @@ import { SgfidmFormFieldComponent } from '../../../../shared/components/molecule
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 import { SgfidmCheckboxComponent } from '../../../../shared/components/atoms/checkbox/sgfidm-checkbox.component';
 
-/** CAJ-03 Cerrar caja con arqueo — modo Solo (Figma 1145:82530). */
+/** CAJ-03 Close cash drawer with count — Solo mode (Figma 1145:82530). */
 @Component({
   standalone: true,
   imports: [
@@ -84,7 +84,7 @@ export class CerrarCajaComponent {
       );
       localStorage.removeItem('sgfidm-caja-abierta');
     } catch {
-      // Sin almacenamiento: se mantiene el estado en memoria.
+      // No storage: state is kept in memory.
     }
     this.router.navigate(['/caja']);
   }

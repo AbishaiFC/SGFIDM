@@ -11,8 +11,8 @@
       <p class="sgfidm-caja-organism__subtitle">Mi negocio · 1 sesión activa · Actualizado hoy 10:42 AM</p>
     </div>
     <div class="sgfidm-caja-organism__acciones">
-      <sgfidm-button type="secondary" size="md" [width]="'120px'" [height]="'44px'" (click)="ir('/dashboard')">Historial</sgfidm-button>
-      <sgfidm-button type="primary" size="md" [width]="'120px'" [height]="'44px'" (click)="ir('/pos')">Ir al POS</sgfidm-button>
+      <sgfidm-button type="secondary" size="md" [width]="'120px'" [height]="'44px'" (click)="navigate('/dashboard')">Historial</sgfidm-button>
+      <sgfidm-button type="primary" size="md" [width]="'120px'" [height]="'44px'" (click)="navigate('/pos')">Ir al POS</sgfidm-button>
     </div>
   </header>
 
@@ -45,15 +45,15 @@
       </div>
     </div>
     <div class="sgfidm-caja-organism__sesion-acciones">
-      <sgfidm-button type="primary" size="md" [width]="'180px'" [height]="'56px'" (click)="ir('/dashboard')">Ver sesión</sgfidm-button>
-      <sgfidm-button type="secondary" size="md" [width]="'180px'" [height]="'56px'" (click)="ir('/caja/cerrar')">Cerrar caja</sgfidm-button>
+      <sgfidm-button type="primary" size="md" [width]="'180px'" [height]="'56px'" (click)="navigate('/dashboard')">Ver sesión</sgfidm-button>
+      <sgfidm-button type="secondary" size="md" [width]="'180px'" [height]="'56px'" (click)="navigate('/caja/cerrar')">Cerrar caja</sgfidm-button>
     </div>
   </sgfidm-panel-card>
 
   <sgfidm-panel-card class="sgfidm-caja-organism__historial">
     <div class="sgfidm-caja-organism__historial-header">
       <h2 class="sgfidm-caja-organism__historial-titulo">ÚLTIMOS 5 CIERRES</h2>
-      <a class="sgfidm-caja-organism__link" (click)="ir('/dashboard')">Ver historial completo →</a>
+      <a class="sgfidm-caja-organism__link" (click)="navigate('/dashboard')">Ver historial completo →</a>
     </div>
     <div class="sgfidm-caja-organism__tabla-head">
       <span>SESIÓN</span>
@@ -64,14 +64,14 @@
       <span>DIFERENCIA</span>
       <span></span>
     </div>
-    @for (cierre of cierres; track cierre.id) {
+    @for (closure of closures; track closure.id) {
       <div class="sgfidm-caja-organism__fila">
-        <span class="sgfidm-caja-organism__id">{{ cierre.id }}<small>{{ cierre.empleado }}</small></span>
-        <span>{{ cierre.fecha }}</span>
-        <span>{{ cierre.esperado }}</span>
-        <span>{{ cierre.contado }}</span>
-        <span class="sgfidm-caja-organism__resultado" [attr.data-resultado]="cierre.resultado">{{ cierre.resultado }}</span>
-        <span>{{ cierre.diferencia }}</span>
+        <span class="sgfidm-caja-organism__id">{{ closure.id }}<small>{{ closure.employee }}</small></span>
+        <span>{{ closure.date }}</span>
+        <span>{{ closure.expected }}</span>
+        <span>{{ closure.counted }}</span>
+        <span class="sgfidm-caja-organism__resultado" [attr.data-result]="closure.result">{{ closure.result }}</span>
+        <span>{{ closure.difference }}</span>
         <span class="sgfidm-caja-organism__menu">•••</span>
       </div>
     }

@@ -4,14 +4,14 @@ import { CommonModule } from '@angular/common';
 import { SgfidmButtonComponent } from '../../atoms/button/sgfidm-button.component';
 
 /**
- * SgfidmDialog — Molécula de diálogo del Design System SGFIDM.
+ * SgfidmDialog — Dialog molecule of the SGFIDM Design System.
  *
- * COMPONENT_SET 195:2761 con 2 variantes: confirm y destructive.
- * Anatomía (Figma): círculo-icono, título, cuerpo, acciones (Cancelar + Confirmar/Eliminar).
- * Decisión impresa: "Dialog: siempre con acción secundaria clara y foco inicial
- * en Cancelar en destructivos." (No aplica elevation/dialog — fills/strokes planos.)
+ * COMPONENT_SET 195:2761 with 2 variants: confirm and destructive.
+ * Anatomy (Figma): icon-circle, title, body, actions (Cancel + Confirm/Delete).
+ * Design decision: "Dialog: always with clear secondary action and initial focus
+ * on Cancel in destructives." (No elevation/dialog — flat fills/strokes.)
  *
- * Uso:
+ * Usage:
  *   <sgfidm-dialog variant="confirm"
  *     title="¿Confirmar acción?"
  *     message="Esta operación se registrará en el historial…"

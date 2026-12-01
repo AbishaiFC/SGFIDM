@@ -2,103 +2,103 @@ import { inject } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { delay } from 'rxjs/operators';
 import { AuthRepository } from '../repositories/auth.repository';
-import { Usuario } from '../../../../models/usuario.model';
-import { Sesion } from '../../../../models/sesion.model';
+import { User } from '../../../../models/usuario.model';
+import { Session } from '../../../../models/sesion.model';
 
 export class AuthMockRepository implements AuthRepository {
-  private sesionActual: Sesion | null = null;
-  private usuarioActual: Usuario | null = null;
+  private currentSession: Session | null = null;
+  private currentUser: User | null = null;
 
-  login(correo: string, password: string): Observable<Sesion> {
-    // Mock: acepta cualquier correo con password válida
-    const sesion: Sesion = {
+  login(email: string, password: string): Observable<Session> {
+    // Mock: accepts any email with valid password
+    const session: Session = {
       id: 'SES-001',
-      empleadoCodigo: 'EMP-003',
-      rol: 'Administrador',
-      sucursalActiva: 'SUC-001',
-      inicio: new Date(),
-      expiracion: new Date(Date.now() + 30 * 60 * 1000),
-      activa: true,
+      employeeCode: 'EMP-003',
+      role: 'Administrador',
+      activeBranch: 'SUC-001',
+      start: new Date(),
+      expiration: new Date(Date.now() + 30 * 60 * 1000),
+      active: true,
     };
-    this.sesionActual = sesion;
-    this.usuarioActual = {
-      codigo: 'EMP-003',
-      nombre: 'Ana López',
-      rol: 'Administrador',
-      correo: correo,
-      telefono: '',
-      sucursales: ['SUC-001'],
-      cuentaBloqueada: false,
-      intentosFallidos: 0,
+    this.currentSession = session;
+    this.currentUser = {
+      code: 'EMP-003',
+      name: 'Ana López',
+      role: 'Administrador',
+      email: email,
+      phone: '',
+      branches: ['SUC-001'],
+      accountBlocked: false,
+      failedAttempts: 0,
     };
-    return of(sesion).pipe(delay(600));
+    return of(session).pipe(delay(600));
   }
 
-  loginEmpleado(codigo: string, password: string): Observable<Sesion> {
-    const sesion: Sesion = {
+  loginEmployee(code: string, password: string): Observable<Session> {
+    const session: Session = {
       id: 'SES-002',
-      empleadoCodigo: codigo,
-      rol: 'Cajero',
-      sucursalActiva: 'SUC-001',
-      inicio: new Date(),
-      expiracion: new Date(Date.now() + 30 * 60 * 1000),
-      activa: true,
+      employeeCode: code,
+      role: 'Cajero',
+      activeBranch: 'SUC-001',
+      start: new Date(),
+      expiration: new Date(Date.now() + 30 * 60 * 1000),
+      active: true,
     };
-    this.sesionActual = sesion;
-    this.usuarioActual = {
-      codigo,
-      nombre: 'Cajero',
-      rol: 'Cajero',
-      correo: '',
-      telefono: '',
-      sucursales: ['SUC-001'],
-      cuentaBloqueada: false,
-      intentosFallidos: 0,
+    this.currentSession = session;
+    this.currentUser = {
+      code,
+      name: 'Cajero',
+      role: 'Cajero',
+      email: '',
+      phone: '',
+      branches: ['SUC-001'],
+      accountBlocked: false,
+      failedAttempts: 0,
     };
-    return of(sesion).pipe(delay(600));
+    return of(session).pipe(delay(600));
   }
 
-  verificarOTP(codigo: string, otp: string): Observable<Sesion> {
-    return of(this.sesionActual!).pipe(delay(400));
+  verifyOTP(code: string, otp: string): Observable<Session> {
+    return of(this.currentSession!).pipe(delay(400));
   }
 
-  crearCuenta(datos: { nombre: string; correo: string; password: string }): Observable<Sesion> {
-    const sesion: Sesion = {
+  createAccount(data: { name: string; email: string; password: string }): Observable<Session> {
+    const session: Session = {
       id: 'SES-003',
-      empleadoCodigo: 'EMP-003',
-      rol: 'Administrador',
-      sucursalActiva: 'SUC-001',
-      inicio: new Date(),
-      expiracion: new Date(Date.now() + 30 * 60 * 1000),
-      activa: true,
+      employeeCode: 'EMP-003',
+      role: 'Administrador',
+      activeBranch: 'SUC-001',
+      start: new Date(),
+      expiration: new Date(Date.now() + 30 * 60 * 1000),
+      active: true,
     };
-    this.sesionActual = sesion;
-    return of(sesion).pipe(delay(800));
+    this.currentSession = session;
+    return of(session).pipe(delay(800));
   }
 
-  recuperarContrasena(correo: string): Observable<void> {
+  recoverPassword(email: string): Observable<void> {
     return of(undefined).pipe(delay(500));
   }
 
-  restablecerContrasena(token: string, nuevaPassword: string): Observable<void> {
+  resetPassword(token: string, newPassword: string): Observable<void> {
     return of(undefined).pipe(delay(500));
   }
 
-  cerrarSesion(): Observable<void> {
-    this.sesionActual = null;
-    this.usuarioActual = null;
+  logout(): Observable<void> {
+    this.currentSession = null;
+    this.currentUser = null;
     return of(undefined).pipe(delay(300));
   }
 
-  obtenerUsuarioActual(): Observable<Usuario | null> {
-    return of(this.usuarioActual);
+  getCurrentUser(): Observable<User | null> {
+    return of(this.currentUser);
   }
 
-  obtenerSesionActual(): Observable<Sesion | null> {
-    return of(this.sesionActual);
+  getCurrentSession(): Observable<Session | null> {
+    return of(this.currentSession);
   }
 
-  estaAutenticado(): Observable<boolean> {
-    return of(!!this.sesionActual);
+  isAuthenticated(): Observable<boolean> {
+    return of(!!this.currentSession);
   }
 }

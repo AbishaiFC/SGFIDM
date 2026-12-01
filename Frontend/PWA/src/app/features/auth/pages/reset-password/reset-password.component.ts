@@ -25,33 +25,33 @@ export class ResetPasswordComponent {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
 
-  /** Token de un solo uso recibido en el enlace del correo. */
+  /** Single-use token received from the email link. */
   readonly token = this.route.snapshot.queryParamMap.get('token') ?? '';
 
-  nuevaPassword = '';
-  confirmarPassword = '';
+  newPassword = '';
+  confirmPassword = '';
   errorMessage = '';
   errorEyebrow = '';
   confirmError = '';
   isLoading = false;
 
-  get enlaceInvalido(): boolean {
+  get invalidLink(): boolean {
     return !this.token;
   }
 
-  onGuardar(): void {
+  onSave(): void {
     this.errorMessage = '';
     this.errorEyebrow = '';
     this.confirmError = '';
 
-    if (this.nuevaPassword !== this.confirmarPassword) {
+    if (this.newPassword !== this.confirmPassword) {
       this.errorEyebrow = 'CONTRASEÑAS NO COINCIDEN';
       this.errorMessage = 'Las contraseñas no coinciden. Inténtalo de nuevo.';
       this.confirmError = 'Las contraseñas no coinciden.';
       return;
     }
 
-    if (!this.esPasswordValida(this.nuevaPassword)) {
+    if (!this.isPasswordValid(this.newPassword)) {
       this.errorEyebrow = 'CONTRASEÑA NO VÁLIDA';
       this.errorMessage =
         'La contraseña debe incluir al menos 8 caracteres, 1 letra mayúscula y 1 número.';
@@ -59,7 +59,7 @@ export class ResetPasswordComponent {
     }
 
     this.isLoading = true;
-    this.auth.restablecerContrasena(this.token, this.nuevaPassword).subscribe({
+    this.auth.resetPassword(this.token, this.newPassword).subscribe({
       next: () => {
         this.isLoading = false;
         this.router.navigate(['/auth/password-reset-success']);
@@ -72,11 +72,11 @@ export class ResetPasswordComponent {
     });
   }
 
-  onSolicitarNuevoEnlace(): void {
+  requestNewLink(): void {
     this.router.navigate(['/auth/recover-account']);
   }
 
-  private esPasswordValida(password: string): boolean {
+  private isPasswordValid(password: string): boolean {
     return password.length >= 8 && /[A-Z]/.test(password) && /\d/.test(password);
   }
 }

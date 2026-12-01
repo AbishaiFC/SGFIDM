@@ -21,13 +21,13 @@ describe('ProductosComponent (PROD-01 Solo)', () => {
     fixture.detectChanges();
     const texto = fixture.debugElement.nativeElement.textContent;
     expect(texto).toContain('128 productos · 114 activos · 3 con bajo stock');
-    expect(fixture.componentInstance.productos).toHaveLength(6);
+    expect(fixture.componentInstance.products).toHaveLength(6);
   });
 
   it('should open the product detail from a row', () => {
     const fixture = TestBed.createComponent(ProductosComponent);
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
-    fixture.componentInstance.onAccion(fixture.componentInstance.productos[0]);
+    fixture.componentInstance.openProduct(fixture.componentInstance.products[0]);
     expect(spy).toHaveBeenCalledWith(['/productos', 'PROD-018']);
     spy.mockRestore();
   });
@@ -35,7 +35,7 @@ describe('ProductosComponent (PROD-01 Solo)', () => {
   it('should open the registrar producto view', () => {
     const fixture = TestBed.createComponent(ProductosComponent);
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
-    fixture.componentInstance.agregarProducto();
+    fixture.componentInstance.addProduct();
     expect(spy).toHaveBeenCalledWith(['/productos/registrar']);
     spy.mockRestore();
   });

@@ -56,7 +56,7 @@
   font-size: 13px;
 }
 
-// Variantes de color (según Design System §04.1.1)
+// Color variants (according to Design System §04.1.1)
 .sgfidm-button--primary {
   background-color: var(--sgfidm-color-primary);
   color: var(--sgfidm-color-on-primary);
@@ -71,9 +71,9 @@
   }
 }
 
-// Outline (secondary): sin relleno. Los estados se comunican con el color del
-// borde/texto y el desplazamiento al pulsar; el anillo de foco es el unico
-// contorno adicional y mide 1.5 px (canon Figma §04.1.1).
+// Outline (secondary): no fill. States are communicated with border/text
+// color and press displacement; the focus ring is the only additional
+// contour and measures 1.5 px (canon Figma §04.1.1).
 .sgfidm-button--secondary {
   background-color: transparent;
   color: var(--sgfidm-color-text-primary);
@@ -84,8 +84,8 @@
     color: var(--sgfidm-color-primary);
   }
 
-  // El estado pulsado se comunica con el desplazamiento base (1 px);
-  // el anillo de foco global aporta el unico contorno de 1.5 px.
+  // The pressed state is communicated with base displacement (1 px);
+  // the global focus ring provides the only 1.5 px contour.
   &:not(:disabled):active {
     border-color: var(--sgfidm-color-primary);
   }

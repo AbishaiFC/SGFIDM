@@ -50,21 +50,6 @@
     width: 280px;
   }
 
-  &__categoria {
-    height: 44px;
-    padding: 0 32px 0 12px;
-    border: 1px solid var(--sgfidm-color-outline, #c6c6c6);
-    border-radius: var(--sgfidm-radius-md, 6px);
-    background: var(--sgfidm-color-surface, #fff);
-    font-family: var(--sgfidm-font-family);
-    font-size: 12px;
-    color: var(--sgfidm-color-text-primary, #1c1c1c);
-    appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23575757' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 10px center;
-  }
-
   &__filtros {
     display: flex;
     gap: 6px;

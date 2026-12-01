@@ -7,7 +7,7 @@ import {
   SgfidmP3TablaAdministrativaComponent,
 } from '../../../../shared/components/organisms/patterns/p3-tabla-administrativa/sgfidm-p3-tabla-administrativa.component';
 
-/** FIN-03 — Listado de gastos (modo Solo). */
+/** FIN-03 — Expense list (Solo mode). */
 @Component({
   selector: 'sgfidm-gastos',
   standalone: true,

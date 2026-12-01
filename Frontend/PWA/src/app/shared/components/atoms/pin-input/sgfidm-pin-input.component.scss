@@ -10,11 +10,6 @@
   box-sizing: border-box;
   font-family: var(--sgfidm-font-family);
 
-  &:focus-within {
-    border-color: var(--sgfidm-color-focus-ring);
-    box-shadow: 0 0 0 var(--sgfidm-focus-ring-width) var(--sgfidm-color-focus-ring);
-  }
-
   &.sgfidm-pin-input--error {
     border-color: var(--sgfidm-color-error);
   }
@@ -42,6 +37,7 @@
   }
 
   &__digits {
+    padding: 12px 0px;
     display: flex;
     gap: var(--sgfidm-space-2);
     justify-content: center;

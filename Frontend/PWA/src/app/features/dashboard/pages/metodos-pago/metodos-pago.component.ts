@@ -4,7 +4,7 @@ import { SgfidmPanelCardComponent } from '../../../../shared/components/molecule
 import { SgfidmSwitchComponent } from '../../../../shared/components/atoms/switch/sgfidm-switch.component';
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 
-/** CONF-03 — Métodos de pago disponibles en el POS (modo Solo). */
+/** CONF-03 — Payment methods available in POS (Solo mode). */
 @Component({
   selector: 'sgfidm-metodos-pago-config',
   standalone: true,

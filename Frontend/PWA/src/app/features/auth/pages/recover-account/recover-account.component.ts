@@ -6,10 +6,6 @@ import { SgfidmButtonComponent } from '../../../../shared/components/atoms/butto
 import { SgfidmFormFieldComponent } from '../../../../shared/components/molecules/form-field/sgfidm-form-field.component';
 import { SgfidmAuthCardComponent } from '../../../../shared/components/molecules/auth-card/sgfidm-auth-card.component';
 
-/**
- * RecoverAccountPage — Pantalla AUTH-02 "Recuperar cuenta" (ADM / Recuperar cuenta).
- * Solicitar recuperación por correo: escribe el correo con el que te registraste.
- */
 @Component({
   standalone: true,
   imports: [CommonModule, FormsModule, SgfidmFormFieldComponent, SgfidmAuthCardComponent, SgfidmButtonComponent],
@@ -29,7 +25,6 @@ export class RecoverAccountComponent {
     }
 
     this.isLoading = true;
-    // AUTH-03: el correo viaja en navigation state, nunca en la URL.
     this.router.navigate(['/auth/recovery-sent'], { state: { email: this.email } });
   }
 

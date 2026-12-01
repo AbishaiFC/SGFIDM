@@ -1,9 +1,9 @@
 import { ExportacionSolicitud } from './exportar-modal.component';
 
 /**
- * REP-07 — Genera y descarga el archivo de la exportación.
- * CSV usa el separador elegido; Excel genera una tabla HTML compatible que
- * se abre directamente en Excel (no hay dependencia de librería XLSX).
+ * REP-07 — Generates and downloads the export file.
+ * CSV uses the chosen separator; Excel generates an HTML-compatible table that
+ * opens directly in Excel (no XLSX library dependency).
  */
 export function descargarExportacion(solicitud: ExportacionSolicitud): void {
   const columnas = ['reporte', 'formato', 'separador', 'filas', 'incluirTotales', 'detalle'];
@@ -36,11 +36,11 @@ export function descargarExportacion(solicitud: ExportacionSolicitud): void {
     enlace.remove();
     URL.revokeObjectURL(url);
   } catch {
-    // Entornos sin descarga (tests/SSR): la solicitud ya quedó registrada.
+    // Environments without download (tests/SSR): the request was already registered.
   }
 }
 
-/** Registra los metadatos de la exportación para REP-06 (sin almacenar archivos). */
+/** Registers export metadata for REP-06 (without storing files). */
 export function registrarExportacion(solicitud: ExportacionSolicitud): void {
   try {
     const historial = JSON.parse(localStorage.getItem('sgfidm-exportaciones') || '[]');
@@ -60,6 +60,6 @@ export function registrarExportacion(solicitud: ExportacionSolicitud): void {
       ]),
     );
   } catch {
-    // Sin almacenamiento: la exportación queda solo en memoria.
+    // No storage: export stays in memory only.
   }
 }

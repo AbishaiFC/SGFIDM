@@ -17,7 +17,8 @@
   font-display: swap;
 }
 
-html, body {
+html,
+body {
   height: 100%;
   margin: 0;
 }
@@ -51,26 +52,10 @@ textarea {
   font: inherit;
 }
 
-button,
-a,
-input,
-select,
-textarea,
-[tabindex]:not([tabindex='-1']) {
-  // Unico anillo de foco del sistema: 1.5 px sobre superficie, sin duplicar
-  // contornos dentro de los componentes.
-  &:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 var(--sgfidm-focus-ring-width, 1.5px) var(--sgfidm-color-focus-ring);
-  }
-}
-
 a {
   color: inherit;
 }
 
-/* Evita que el texto solo para lectores de pantalla expanda el scroll del documento
-   cuando vive dentro de una tabla con scroll horizontal. */
 .sr-only {
   left: 0;
   top: 0;
@@ -82,6 +67,7 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {

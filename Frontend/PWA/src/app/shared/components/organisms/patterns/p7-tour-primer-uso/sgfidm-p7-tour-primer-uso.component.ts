@@ -2,18 +2,18 @@ import { Component, input, output, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SgfidmButtonComponent } from '../../../atoms/button/sgfidm-button.component';
 
-/** DTO de paso del tour (P7). */
+/** DTO of tour step (P7). */
 export interface P7StepDto {
   title: string;
   message: string;
 }
 
 /**
- * SgfidmP7TourPrimerUso — Patrón P7 Tour de primer uso del Design System SGFIDM.
+ * SgfidmP7TourPrimerUso — P7 First Use Tour pattern of the SGFIDM Design System.
  *
- * P7 "Tour de primer uso": 4 pasos · "Saltar tour" siempre visible · ligado al Usuario, no al dispositivo.
+ * P7 "First Use Tour": 4 steps · "Skip tour" always visible · linked to User, not device.
  *
- * Uso:
+ * Usage:
  *   <sgfidm-p7-tour-primer-uso [steps]="steps" (finish)="onFinish()" />
  */
 @Component({
@@ -24,30 +24,30 @@ export interface P7StepDto {
   styleUrl: './sgfidm-p7-tour-primer-uso.component.scss',
 })
 export class SgfidmP7TourPrimerUsoComponent {
-  /** Pasos del tour. */
+  /** Tour steps. */
   steps = input<P7StepDto[]>([]);
 
-  /** Índice del paso actual. */
+  /** Current step index. */
   step = signal(0);
 
-  /** Emite al avanzar al siguiente paso. */
+  /** Emits when advancing to the next step. */
   nextStep = output<number>();
 
-  /** Emite al retroceder un paso. */
+  /** Emits when going back one step. */
   prevStep = output<number>();
 
-  /** Emite al saltar el tour ("Saltar tour" siempre visible). */
+  /** Emits when skipping the tour ("Skip tour" always visible). */
   skipTour = output<void>();
 
-  /** Emite al finalizar el tour (último paso). */
+  /** Emits when finishing the tour (last step). */
   finishTour = output<void>();
 
-  /** true si es el último paso. */
+  /** true if it is the last step. */
   get isLastStep(): boolean {
     return this.step() >= this.steps().length - 1;
   }
 
-  /** Paso actual (de la lista). */
+  /** Current step (from the list). */
   get currentStep(): P7StepDto | undefined {
     return this.steps()[this.step()];
   }

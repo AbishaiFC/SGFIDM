@@ -7,10 +7,10 @@ import { SgfidmAuthCardComponent } from '../../molecules/auth-card/sgfidm-auth-c
 import { SgfidmButtonComponent } from '../../atoms/button/sgfidm-button.component';
 
 /**
- * SgfidmLoginOrganism — Organismo de la pantalla de Login del Design System SGFIDM.
+ * SgfidmLoginOrganism — Organism of the Login screen of the SGFIDM Design System.
  *
- * Compone AuthCard (variante ancha AUTH) + FormField + PasswordField + SgfidmButton.
- * Los enlaces de la pantalla se proyectan por ng-content desde la página.
+ * Composes AuthCard (wide AUTH variant) + FormField + PasswordField + SgfidmButton.
+ * Page links are projected via ng-content from the page.
  */
 @Component({
   selector: 'sgfidm-login-organism',
@@ -39,7 +39,7 @@ export class SgfidmLoginOrganismComponent {
   emailPlaceholder = input<string>('');
   passwordPlaceholder = input<string>('');
 
-  /** Estado local de carga (compatibilidad con usos previos). */
+  /** Local loading state (compatibility with previous uses). */
   readonly isLoading = signal(false);
   readonly busy = computed(() => this.loading() || this.isLoading());
 
@@ -56,7 +56,7 @@ export class SgfidmLoginOrganismComponent {
   readonly submit = output<LoginSubmitDto>();
 }
 
-/** DTO emitido por submit del organismo Login. */
+/** DTO emitted by Login organism submit. */
 export interface LoginSubmitDto {
   email: string;
   password: string;

@@ -37,8 +37,8 @@ $gap: var(--sgfidm-space-3); // gap 12 px (verdad System)
     outline-offset: -2px;
   }
 
-  // ── Disabled: texto #A3A3F3 (disabled) ────────────────────────────────────
-  // Nota: "Opción no disponible"
+  // ── Disabled: text #A3A3F3 (disabled) ────────────────────────────────────
+  // Note: "Option not available"
   &--disabled {
     color: var(--sgfidm-color-text-disabled, #a3a3a3);
     cursor: not-allowed;

@@ -4,7 +4,7 @@ import { SgfidmPanelCardComponent } from '../../../../shared/components/molecule
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 import { SgfidmDialogComponent } from '../../../../shared/components/molecules/dialog/sgfidm-dialog.component';
 
-/** CONF-07 — Sesiones activas (modo Solo). */
+/** CONF-07 — Active sessions (Solo mode). */
 @Component({
   selector: 'sgfidm-sesiones-activas',
   standalone: true,

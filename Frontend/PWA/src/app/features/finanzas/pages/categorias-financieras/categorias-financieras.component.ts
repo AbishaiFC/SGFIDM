@@ -7,7 +7,7 @@ import {
   SgfidmP3TablaAdministrativaComponent,
 } from '../../../../shared/components/organisms/patterns/p3-tabla-administrativa/sgfidm-p3-tabla-administrativa.component';
 
-/** FIN-04 — Categorías financieras (modo Solo). */
+/** FIN-04 — Financial categories (Solo mode). */
 @Component({
   selector: 'sgfidm-categorias-financieras',
   standalone: true,

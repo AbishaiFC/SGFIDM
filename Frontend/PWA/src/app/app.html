@@ -1,27 +1,27 @@
 <div class="sgfidm-theme root-layout">
-  <!-- Auth, configuración inicial y POS son pantallas a todo ancho, sin Sidebar -->
+  <!-- Auth, initial configuration and POS are full-screen flows, without Sidebar -->
   @if (!isAuthRoute()) {
     <sgfidm-sidebar
-      [rol]="contexto().rol"
-      [modo]="contexto().modo"
-      [nombreNegocio]="contexto().nombreNegocio"
-      [nombreUsuario]="contexto().nombreUsuario"
-      [codigoEmpleado]="contexto().codigoEmpleado"
-      [estado]="estadoSidebar()"
-      (alternar)="alternarSidebar()"
-      (cerrarSesion)="cerrarSesion()"
+      [role]="context().role"
+      [mode]="context().mode"
+      [businessName]="context().businessName"
+      [userName]="context().userName"
+      [employeeCode]="context().employeeCode"
+      [state]="sidebarState()"
+      (toggle)="toggleSidebar()"
+      (logout)="logout()"
     />
-    @if (estadoSidebar() === 'expanded') {
+    @if (sidebarState() === 'expanded') {
       <button
         type="button"
         class="sidebar-backdrop"
         aria-label="Cerrar panel de navegación"
-        (click)="alternarSidebar()"
+        (click)="toggleSidebar()"
       ></button>
     }
   }
 
-  <!-- Contenido principal -->
+  <!-- Main content -->
   <main class="contenido" id="contenido-principal" tabindex="-1">
     <router-outlet />
   </main>

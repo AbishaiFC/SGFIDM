@@ -11,7 +11,7 @@
   cursor: pointer;
   transition: background-color 160ms ease, color 160ms ease;
 
-  // El foco lo define `.sgfidm-focus-ring` en estilos globales (1.5 px).
+  // Focus is defined by `.sgfidm-focus-ring` in global styles (1.5 px).
 
   svg,
   mat-icon {
@@ -38,8 +38,8 @@
     }
   }
 
-  // Sin opacity: el disabled usa los valores crudos del DS para conservar
-  // contraste. Standard y filled tienen fondos distintos (§04.1.2).
+  // No opacity: disabled uses raw DS values to preserve
+  // contrast. Standard and filled have different backgrounds (§04.1.2).
   &--disabled {
     color: var(--sgfidm-color-text-disabled);
     cursor: not-allowed;

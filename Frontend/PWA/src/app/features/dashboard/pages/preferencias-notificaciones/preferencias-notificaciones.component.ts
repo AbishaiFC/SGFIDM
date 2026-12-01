@@ -4,7 +4,7 @@ import { SgfidmPanelCardComponent } from '../../../../shared/components/molecule
 import { SgfidmSwitchComponent } from '../../../../shared/components/atoms/switch/sgfidm-switch.component';
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 
-/** NOT-03 — Preferencias de notificaciones (modo Solo). */
+/** NOT-03 — Notification preferences (Solo mode). */
 @Component({
   selector: 'sgfidm-preferencias-notificaciones',
   standalone: true,

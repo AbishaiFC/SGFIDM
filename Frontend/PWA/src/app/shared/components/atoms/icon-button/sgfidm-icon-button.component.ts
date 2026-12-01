@@ -27,7 +27,7 @@ export class SgfidmIconButtonComponent {
   readonly click = output<void>();
 
   onClick(event: Event): void {
-    // Evita el doble disparo: output `click` + burbujeo del clic nativo al host.
+    // Prevents double firing: output `click` + native click bubbling to host.
     event?.stopPropagation();
     if (this.disabled()) {
       event?.preventDefault();

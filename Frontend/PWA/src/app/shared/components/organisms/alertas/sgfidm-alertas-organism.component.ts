@@ -8,10 +8,10 @@ import { SgfidmIndicatorCardComponent } from '../../molecules/indicator-card/sgf
 /**
  * DTO para una alerta operativa.
  */
-export interface AlertaDto {
+export interface AlertDto {
   id: string;
-  estado: 'alta' | 'media' | 'baja' | 'exito';
-  mensaje: string;
+  status: 'alta' | 'media' | 'baja' | 'exito';
+  message: string;
   href?: string;
   readonly?: boolean;
 }
@@ -34,40 +34,40 @@ export interface AlertaDto {
 })
 export class SgfidmAlertasOrganismComponent {
   // ── Inputs ─────────────────────────────────────────────────────────────────
-  alertas = input<AlertaDto[]>([]);
+  alerts = input<AlertDto[]>([]);
 
   // ── Outputs ────────────────────────────────────────────────────────────────
   /** Emite la alerta seleccionada para detalle. */
-  detalle = output<AlertaDto>();
+  detail = output<AlertDto>();
 
   /** Alertas por prioridad (para IndicatorCard de warning level). */
-  get alertasAltas(): AlertaDto[] {
-    return this.alertas().filter((a) => a.estado === 'alta' || a.estado === 'media');
+  get highAlerts(): AlertDto[] {
+    return this.alerts().filter((a) => a.status === 'alta' || a.status === 'media');
   }
 
   /** Getters para plantilla. */
-  get totalAlertas(): string {
-    return String(this.alertas().length);
+  get totalAlerts(): string {
+    return String(this.alerts().length);
   }
-  get altasCount(): string {
-    return String(this.alertasAltas.length);
+  get highCount(): string {
+    return String(this.highAlerts.length);
   }
-  get altasDelta(): string {
-    return this.alertasAltas.length === 0 ? 'Sin críticas' : `${this.alertasAltas.length} requieren acción`;
+  get highDelta(): string {
+    return this.highAlerts.length === 0 ? 'Sin críticas' : `${this.highAlerts.length} requieren acción`;
   }
 
   /** Badge variant para una alerta. */
-  badgeVariant(a: AlertaDto): 'error' | 'warning' | 'info' | 'success' | 'neutral' {
-    const map: Record<AlertaDto['estado'], 'error' | 'warning' | 'info' | 'success' | 'neutral'> = {
+  badgeVariant(a: AlertDto): 'error' | 'warning' | 'info' | 'success' | 'neutral' {
+    const map: Record<AlertDto['status'], 'error' | 'warning' | 'info' | 'success' | 'neutral'> = {
       alta: 'error',
       media: 'warning',
       baja: 'info',
       exito: 'success',
     };
-    return map[a.estado];
+    return map[a.status];
   }
 
-  onDetalle(a: AlertaDto): void {
-    this.detalle.emit(a);
+  onDetail(a: AlertDto): void {
+    this.detail.emit(a);
   }
 }

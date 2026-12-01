@@ -8,24 +8,20 @@
     </header>
 
     @if (errorNombre()) {
-      <div class="bienvenida-aviso" role="alert">
-        <sgfidm-icon class="sgfidm-icon bienvenida-aviso__icono" [name]="'error_outline'"></sgfidm-icon>
-        <div>
-          <span class="bienvenida-aviso__eyebrow">REVISE EL NOMBRE</span>
-          <span>{{ errorNombre() }}</span>
-        </div>
+    <div class="bienvenida-aviso" role="alert">
+      <sgfidm-icon class="sgfidm-icon bienvenida-aviso__icono" [name]="'error_outline'"></sgfidm-icon>
+      <div>
+        <span class="bienvenida-aviso__eyebrow">REVISE EL NOMBRE</span>
+        <span>{{ errorNombre() }}</span>
       </div>
+    </div>
     }
 
     <div class="bienvenida-campos">
       <div class="bienvenida-campo">
-        <sgfidm-form-field
-          label="Nombre del negocio"
-          placeholder="Ej. Mi negocio"
+        <sgfidm-form-field label="Nombre del negocio" placeholder="Ej. Mi negocio"
           helperText="Obligatorio · máximo 60 caracteres."
-          [errorMessage]="errorNombre() ? 'Este campo es obligatorio.' : ''"
-          [(value)]="nombre"
-        />
+          [errorMessage]="errorNombre() ? 'Este campo es obligatorio.' : ''" [(value)]="nombre" />
       </div>
 
       <div class="bienvenida-campo">
@@ -43,17 +39,12 @@
       <span class="bienvenida-modos__titulo">Modo de operación</span>
       <div class="bienvenida-modos__lista">
         @for (opcion of modos; track opcion.id) {
-          <button
-            type="button"
-            class="bienvenida-modo"
-            [class.bienvenida-modo--activo]="modo() === opcion.id"
-            [attr.aria-pressed]="modo() === opcion.id"
-            (click)="seleccionarModo(opcion.id)"
-          >
-            <sgfidm-icon class="sgfidm-icon bienvenida-modo__icono" [name]="opcion.icono"></sgfidm-icon>
-            <span class="bienvenida-modo__titulo">{{ opcion.titulo }}</span>
-            <span class="bienvenida-modo__descripcion">{{ opcion.descripcion }}</span>
-          </button>
+        <button type="button" class="bienvenida-modo" [class.bienvenida-modo--activo]="modo() === opcion.id"
+          [attr.aria-pressed]="modo() === opcion.id" (click)="seleccionarModo(opcion.id)">
+          <sgfidm-icon class="sgfidm-icon bienvenida-modo__icono" [name]="opcion.icono"></sgfidm-icon>
+          <span class="bienvenida-modo__titulo">{{ opcion.titulo }}</span>
+          <span class="bienvenida-modo__descripcion">{{ opcion.descripcion }}</span>
+        </button>
         }
       </div>
       <p class="bienvenida-modos__nota">
@@ -63,18 +54,12 @@
     </div>
 
     <div class="bienvenida-acciones">
-      <sgfidm-button type="secondary" size="md" [width]="'320px'" [height]="'56px'" (click)="onOmitir()">
+      <sgfidm-button type="secondary" size="md" [fullWidth]="true" [height]="'56px'" (click)="onOmitir()">
         <sgfidm-icon class="sgfidm-icon bienvenida-flecha" [name]="'skip_next'"></sgfidm-icon>
         Omitir por ahora
       </sgfidm-button>
-      <sgfidm-button
-        type="primary"
-        size="md"
-        [width]="'320px'"
-        [height]="'56px'"
-        [disabled]="!nombreValido"
-        (click)="onGuardar()"
-      >
+      <sgfidm-button type="primary" size="md" [fullWidth]="true" [height]="'56px'" [disabled]="!nombreValido"
+        (click)="onGuardar()">
         <sgfidm-icon class="sgfidm-icon bienvenida-flecha" [name]="'arrow_forward'"></sgfidm-icon>
         Guardar y continuar
       </sgfidm-button>

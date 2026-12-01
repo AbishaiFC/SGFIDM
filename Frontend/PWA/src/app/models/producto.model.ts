@@ -1,15 +1,15 @@
-export interface Producto {
-  codigo: string; // PROD-XXX, inmutable
-  nombre: string;
-  codigoBarras?: string;
-  categoria?: string; // CAT-XXX
-  descripcion?: string; // Descripción opcional (PROD-02)
-  precioVenta: number;
-  costoAdquisicion?: number;
-  stockMinimo?: number;
-  stockActual: number;
-  unidadMedida?: string;
-  activo: boolean;
-  fechaCreacion: Date;
-  fechaActualizacion?: Date;
+export interface Product {
+  code: string; // PROD-XXX, immutable
+  name: string;
+  barcode?: string;
+  category?: string; // CAT-XXX
+  description?: string; // Optional description (PROD-02)
+  salePrice: number;
+  acquisitionCost?: number;
+  minStock?: number;
+  currentStock: number;
+  unitOfMeasure?: string;
+  active: boolean;
+  createdAt: Date;
+  updatedAt?: Date;
 }

@@ -6,7 +6,7 @@ import { SgfidmFormFieldComponent } from '../../../../shared/components/molecule
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 import { SgfidmAuthCardComponent } from '../../../../shared/components/molecules/auth-card/sgfidm-auth-card.component';
 
-/** AUTH-10 — Verificación OTP: alta del número de teléfono del empleado (Figma EMP / Vincular teléfono). */
+/** AUTH-10 — OTP verification: employee phone number registration (Figma EMP / Link phone). */
 @Component({
   standalone: true,
   imports: [SgfidmIconComponent, FormsModule, SgfidmAuthCardComponent, SgfidmFormFieldComponent, SgfidmButtonComponent],

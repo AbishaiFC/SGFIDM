@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { SgfidmPanelCardComponent } from '../../../../shared/components/molecules/panel-card/sgfidm-panel-card.component';
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 
-/** NOT-01 — Centro de notificaciones (modo Solo). */
+/** NOT-01 — Notifications center (Solo mode). */
 @Component({
   selector: 'sgfidm-notificaciones',
   standalone: true,

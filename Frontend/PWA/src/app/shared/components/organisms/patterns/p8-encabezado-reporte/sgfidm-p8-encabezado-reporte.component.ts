@@ -2,7 +2,7 @@ import { Component, input, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SgfidmButtonComponent } from '../../../atoms/button/sgfidm-button.component';
 
-/** DTO de un filtro del encabezado de reporte (P8). */
+/** DTO of a report header filter (P8). */
 export interface P8FilterDto {
   key: string;
   label: string;
@@ -10,12 +10,12 @@ export interface P8FilterDto {
 }
 
 /**
- * SgfidmP8EncabezadoReporte — Patrón P8 Encabezado de reporte (T20) del Design System SGFIDM.
+ * SgfidmP8EncabezadoReporte — P8 Report Header pattern (T20) of the SGFIDM Design System.
  *
- * T20 Encabezado de reporte: Periodo · sucursal · filtros · fecha/hora · usuario · moneda
- * — visible y exportado.
+ * T20 Report Header: Period · branch · filters · date/time · user · currency
+ * — visible and exported.
  *
- * Uso:
+ * Usage:
  *   <sgfidm-p8-encabezado-reporte
  *     title="Historial de movimientos"
  *     periodo="2026-11-01 a 2026-11-24"
@@ -34,25 +34,25 @@ export interface P8FilterDto {
   styleUrl: './sgfidm-p8-encabezado-reporte.component.scss',
 })
 export class SgfidmP8EncabezadoReporteComponent {
-  /** Título del reporte. */
+  /** Report title. */
   title = input.required<string>();
 
-  /** Filtro de periodo del reporte. */
+  /** Report period filter. */
   periodo = input('');
 
-  /** Filtro de sucursal del reporte. */
+  /** Report branch filter. */
   sucursal = input('');
 
-  /** Filtros adicionales (listado de pares clave-etiqueta). */
+  /** Additional filters (list of key-label pairs). */
   filters = input<P8FilterDto[]>([]);
 
-  /** Usuario generador del reporte. */
+  /** Report generating user. */
   usuario = input('');
 
-  /** Moneda del reporte. */
+  /** Report currency. */
   moneda = input('');
 
-  /** Emite al exportar el reporte (encabezado visible y exportado). */
+  /** Emits when exporting the report (visible and exported header). */
   export = output<void>();
 
   onExport(): void {

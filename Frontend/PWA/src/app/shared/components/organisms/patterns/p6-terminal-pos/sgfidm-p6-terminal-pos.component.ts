@@ -4,7 +4,7 @@ import { SgfidmSearchBarComponent } from '../../../molecules/search-bar/sgfidm-s
 import { SgfidmButtonComponent } from '../../../atoms/button/sgfidm-button.component';
 import { FormsModule } from '@angular/forms';
 
-/** DTO de fila del carrito (P6). */
+/** DTO of cart row (P6). */
 export interface P6CartRow {
   id: string;
   name: string;
@@ -13,11 +13,11 @@ export interface P6CartRow {
 }
 
 /**
- * SgfidmP6TerminalPos — Patrón P6 Terminal POS del Design System SGFIDM.
+ * SgfidmP6TerminalPos — P6 Terminal POS pattern of the SGFIDM Design System.
  *
- * P6 "Terminal POS": Búsqueda unificada + carrito + cobro; caja abierta requerida; =48 px/acción.
+ * P6 "Terminal POS": Unified search + cart + payment; open drawer required; =48 px/action.
  *
- * Uso:
+ * Usage:
  *   <sgfidm-p6-terminal-pos [rows]="cart" (pay)="onPay()" (addRow)="onAdd()" />
  */
 @Component({
@@ -28,21 +28,21 @@ export interface P6CartRow {
   styleUrl: './sgfidm-p6-terminal-pos.component.scss',
 })
 export class SgfidmP6TerminalPosComponent {
-  /** Filas del carrito. */
+  /** Cart rows. */
   rows: P6CartRow[] = [];
 
-  /** Filtro de búsqueda unificada. */
+  /** Unified search filter. */
   query = '';
 
-  /** Total del carrito. */
+  /** Cart total. */
   get total(): string {
     const toNumber = (value: string): number => parseFloat(value.replace(/[^0-9.-]/g, '')) || 0;
     return this.rows.reduce((sum, r) => sum + toNumber(r.unitPrice) * r.quantity, 0).toFixed(2);
   }
 
-  /** Emite al cobrar el carrito. */
+  /** Emits when paying the cart. */
   pay = output();
 
-  /** Emite al agregar una fila al carrito. */
+  /** Emits when adding a row to the cart. */
   addRow = output();
 }

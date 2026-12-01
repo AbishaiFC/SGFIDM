@@ -7,7 +7,7 @@ import { SgfidmFormFieldComponent } from '../../../../shared/components/molecule
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 import { SgfidmDividerComponent } from '../../../../shared/components/atoms/divider/sgfidm-divider.component';
 import { SgfidmSelectComponent } from '../../../../shared/components/molecules/select/sgfidm-select.component';
-import { Producto } from '../../../../models/producto.model';
+import { Product } from '../../../../models/producto.model';
 
 /**
  * PROD-02 — Productos: Registrar (Módulo 04), en modo Solo (Figma 1145:84769).
@@ -26,76 +26,76 @@ import { Producto } from '../../../../models/producto.model';
 export class RegistrarProductoComponent {
   private readonly router = inject(Router);
 
-  readonly codigo = signal('PROD-129');
-  readonly nombre = signal('');
-  readonly codigoBarras = signal('');
-  readonly categoria = signal('Sin categoría');
-  readonly precio = signal('');
-  readonly costo = signal('');
-  readonly descripcion = signal('');
-  readonly unidadMedida = signal('Unidad');
-  readonly stockMinimo = signal('0');
+  readonly code = signal('PROD-129');
+  readonly name = signal('');
+  readonly barcode = signal('');
+  readonly category = signal('Sin categoría');
+  readonly price = signal('');
+  readonly cost = signal('');
+  readonly description = signal('');
+  readonly unitOfMeasure = signal('Unidad');
+  readonly minStock = signal('0');
 
   readonly unidades = ['Unidad', 'Caja', 'Paquete', 'Kilogramo', 'Litro', 'Metro'];
   readonly categorias = ['Sin categoría'];
-  readonly maxNombre = 120;
-  readonly maxCodigoBarras = 50;
-  readonly maxDescripcion = 500;
+  readonly maxName = 120;
+  readonly maxBarcode = 50;
+  readonly maxDescription = 500;
 
   readonly error = signal('');
 
-  get descripcionLength(): number {
-    return this.descripcion().length;
+  get descriptionLength(): number {
+    return this.description().length;
   }
 
-  onRegistrar(): void {
-    const nombre = this.nombre().trim();
-    if (!nombre) {
+  onRegister(): void {
+    const name = this.name().trim();
+    if (!name) {
       this.error.set('El nombre del producto es obligatorio.');
       return;
     }
-    if (nombre.length > this.maxNombre) {
-      this.error.set(`El nombre no puede superar los ${this.maxNombre} caracteres.`);
+    if (name.length > this.maxName) {
+      this.error.set(`El nombre no puede superar los ${this.maxName} caracteres.`);
       return;
     }
 
-    const precioTexto = this.precio().trim();
-    const precio = Number(precioTexto.replace(/,/g, ''));
-    if (!precioTexto || !Number.isFinite(precio) || precio < 0) {
+    const priceTexto = this.price().trim();
+    const price = Number(priceTexto.replace(/,/g, ''));
+    if (!priceTexto || !Number.isFinite(price) || price < 0) {
       this.error.set('Ingresa un precio de venta válido.');
       return;
     }
 
-    const costoTexto = this.costo().trim();
-    const costo = costoTexto ? Number(costoTexto.replace(/,/g, '')) : undefined;
-    if (costo !== undefined && (!Number.isFinite(costo) || costo < 0)) {
+    const costTexto = this.cost().trim();
+    const cost = costTexto ? Number(costTexto.replace(/,/g, '')) : undefined;
+    if (cost !== undefined && (!Number.isFinite(cost) || cost < 0)) {
       this.error.set('Ingresa un costo de adquisición válido.');
       return;
     }
 
-    const stock = Number(this.stockMinimo());
+    const stock = Number(this.minStock());
     if (!Number.isFinite(stock) || stock < 0) {
       this.error.set('Ingresa un stock mínimo válido.');
       return;
     }
 
-    const producto: Producto = {
-      codigo: this.codigo().trim() || 'PROD-129',
-      nombre,
-      codigoBarras: this.codigoBarras().trim() || undefined,
-      categoria: this.categoria() === 'Sin categoría' ? undefined : this.categoria(),
-      precioVenta: precio,
-      costoAdquisicion: costo,
-      descripcion: this.descripcion().trim() || undefined,
-      stockMinimo: stock,
-      stockActual: 0,
-      unidadMedida: this.unidadMedida(),
-      activo: true,
-      fechaCreacion: new Date(),
+    const producto: Product = {
+      code: this.code().trim() || 'PROD-129',
+      name: this.name(),
+      barcode: this.barcode().trim() || undefined,
+      category: this.category() === 'Sin categoría' ? undefined : this.category(),
+      salePrice: price,
+      acquisitionCost: cost,
+      description: this.description().trim() || undefined,
+      minStock: stock,
+      currentStock: 0,
+      unitOfMeasure: this.unitOfMeasure(),
+      active: true,
+      createdAt: new Date(),
     };
 
     try {
-      const existentes: Producto[] = JSON.parse(localStorage.getItem('sgfidm-productos') || '[]');
+      const existentes: Product[] = JSON.parse(localStorage.getItem('sgfidm-productos') || '[]');
       localStorage.setItem('sgfidm-productos', JSON.stringify([...existentes, producto]));
       // INICIO-02: el primer producto completa el ítem del checklist.
       localStorage.setItem('sgfidm-primer-producto', 'true');
@@ -105,11 +105,11 @@ export class RegistrarProductoComponent {
     this.router.navigate(['/dashboard']);
   }
 
-  gestionarCategorias(): void {
+  manageCategories(): void {
     this.router.navigate(['/productos/categorias']);
   }
 
-  onCancelar(): void {
+  onCancel(): void {
     this.router.navigate(['/dashboard']);
   }
 }

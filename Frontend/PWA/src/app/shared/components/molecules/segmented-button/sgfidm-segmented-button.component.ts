@@ -72,8 +72,8 @@ export class SgfidmSegmentedButtonComponent {
     event.preventDefault();
     this.select(this.options()[next]);
 
-    const botones = (event.currentTarget as HTMLElement)
+    const buttons = (event.currentTarget as HTMLElement)
       .parentElement?.querySelectorAll<HTMLButtonElement>('[role="radio"]');
-    botones?.[next]?.focus();
+    buttons?.[next]?.focus();
   }
 }

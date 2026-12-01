@@ -4,13 +4,6 @@ import { RouterLink } from '@angular/router';
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 import { SgfidmAuthCardComponent } from '../../../../shared/components/molecules/auth-card/sgfidm-auth-card.component';
 
-/**
- * RecoverySentPage — Pantalla AUTH-03 "Recuperación enviada" (ADM / Recuperación enviada).
- *
- * Confirmación genérica tras solicitar la recuperación: muestra el correo
- * ingresado de forma parcialmente enmascarada, permite reenviar las
- * instrucciones y volver al inicio de sesión.
- */
 @Component({
   standalone: true,
   imports: [SgfidmIconComponent, RouterLink, SgfidmAuthCardComponent, SgfidmButtonComponent],
@@ -23,7 +16,6 @@ export class RecoverySentComponent {
   readonly email = RecoverySentComponent.readEmailFromState();
   isSending = false;
 
-  /** Enmascaramiento del correo, p. ej. a•••••@empresa.com (según Figma). */
   get maskedEmail(): string {
     if (!this.email) {
       return 'a•••••@empresa.com';
@@ -43,7 +35,6 @@ export class RecoverySentComponent {
     }
 
     this.isSending = true;
-    // Sin backend: se simula el reenvío y se restaura el botón.
     setTimeout(() => {
       this.isSending = false;
     }, 800);

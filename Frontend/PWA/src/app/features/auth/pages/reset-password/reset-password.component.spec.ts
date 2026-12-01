@@ -61,9 +61,9 @@ describe('ResetPasswordComponent (AUTH-04)', () => {
   });
 
   it('should show the Figma mismatch warning when passwords differ', () => {
-    component.nuevaPassword = 'Abc12345';
-    component.confirmarPassword = 'Abc12346';
-    component.onGuardar();
+    component.newPassword = 'Abc12345';
+    component.confirmPassword = 'Abc12346';
+    component.onSave();
     fixture.detectChanges();
 
     const aviso = fixture.debugElement.query(By.css('.reset-password-aviso'));
@@ -74,13 +74,13 @@ describe('ResetPasswordComponent (AUTH-04)', () => {
 
   it('should save with the token from the link and navigate to login', async () => {
     const auth = TestBed.inject(AuthRepository);
-    const saveSpy = vi.spyOn(auth, 'restablecerContrasena').mockReturnValue(of(undefined));
+    const saveSpy = vi.spyOn(auth, 'resetPassword').mockReturnValue(of(undefined));
     const router = TestBed.inject(Router);
     const navSpy = vi.spyOn(router, 'navigate').mockResolvedValue(true);
 
-    component.nuevaPassword = 'Abc12345';
-    component.confirmarPassword = 'Abc12345';
-    component.onGuardar();
+    component.newPassword = 'Abc12345';
+    component.confirmPassword = 'Abc12345';
+    component.onSave();
 
     expect(saveSpy).toHaveBeenCalledWith('token-demo', 'Abc12345');
     expect(navSpy).toHaveBeenCalledWith(['/auth/password-reset-success']);
@@ -90,11 +90,11 @@ describe('ResetPasswordComponent (AUTH-04)', () => {
 
   it('should reject a password without uppercase or number', () => {
     const auth = TestBed.inject(AuthRepository);
-    const saveSpy = vi.spyOn(auth, 'restablecerContrasena').mockReturnValue(of(undefined));
+    const saveSpy = vi.spyOn(auth, 'resetPassword').mockReturnValue(of(undefined));
 
-    component.nuevaPassword = 'abc12345';
-    component.confirmarPassword = 'abc12345';
-    component.onGuardar();
+    component.newPassword = 'abc12345';
+    component.confirmPassword = 'abc12345';
+    component.onSave();
 
     expect(saveSpy).not.toHaveBeenCalled();
     expect(component.errorEyebrow).toBe('CONTRASEÑA NO VÁLIDA');
@@ -123,7 +123,7 @@ describe('ResetPasswordComponent sin token', () => {
     const router = TestBed.inject(Router);
     const spy = vi.spyOn(router, 'navigate').mockResolvedValue(true);
 
-    component.onSolicitarNuevoEnlace();
+    component.requestNewLink();
 
     expect(spy).toHaveBeenCalledWith(['/auth/recover-account']);
     spy.mockRestore();

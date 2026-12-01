@@ -37,7 +37,7 @@ export class SgfidmSeguridadOrganismComponent {
   params = input<SeguridadParamDto[]>([]);
 
   // ── Outputs ────────────────────────────────────────────────────────────────
-  /** Emite el parámetro con la acción: toggle o detalle. */
+  /** Emits the parameter with the action: toggle or detail. */
   accion = output<{ param: SeguridadParamDto; accion: 'toggle' | 'detalle' }>();
 
   // ── Computed ──────────────────────────────────────────────────────────────

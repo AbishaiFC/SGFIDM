@@ -9,7 +9,7 @@ import { SgfidmEmptyStateComponent } from '../../molecules/empty-state/sgfidm-em
 import { SgfidmSegmentedButtonComponent } from '../../molecules/segmented-button/sgfidm-segmented-button.component';
 import { SgfidmIconButtonComponent } from '../../atoms/icon-button/sgfidm-icon-button.component';
 
-/** DTO para indicadores del dashboard (unifica la interfaz de datos). */
+/** DTO for dashboard indicators (unifies data interface). */
 export interface IndicatorDto {
   eyebrow: string;
   value: string;
@@ -17,10 +17,10 @@ export interface IndicatorDto {
 }
 
 /**
- * SgfidmDashboardOrganism — Dashboard operativo (INICIO-03, Figma 1045:123202).
+ * SgfidmDashboardOrganism — Operational dashboard (INICIO-03, Figma 1045:123202).
  *
- * Compone estado de caja, indicadores, alertas "Requiere tu atención",
- * actividad reciente y acciones rápidas usando moléculas del Design System.
+ * Composes cash drawer status, indicators, "Requires your attention" alerts,
+ * recent activity and quick actions using Design System molecules.
  */
 @Component({
   selector: 'sgfidm-dashboard-organism',
@@ -42,90 +42,90 @@ export class SgfidmDashboardOrganismComponent {
 
   indicators = input<IndicatorDto[]>([]);
 
-  /** Variante INICIO-03 «estado vacío» (Figma 1145:81907): sin alertas ni actividad. */
-  estadoVacio = input(false);
+  /** INICIO-03 'empty state' variant (Figma 1145:81907): no alerts or activity. */
+  emptyState = input(false);
 
-  readonly modo = SgfidmDashboardOrganismComponent.leerModo();
+  readonly mode = SgfidmDashboardOrganismComponent.readMode();
 
-  /** La tarjeta principal reacciona a la sesión de caja (CAJ-02 / CAJ-03). */
-  readonly cajaAbierta = SgfidmDashboardOrganismComponent.leerCajaAbierta();
+  /** Main card reacts to cash session (CAJ-02 / CAJ-03). */
+  readonly cashOpen = SgfidmDashboardOrganismComponent.isCashOpen();
 
-  readonly alertas = [
+  readonly alerts = [
     {
-      titulo: 'Productos con bajo stock',
-      detalle: '8 productos por debajo del mínimo',
-      ruta: '/inventario/alertas',
+      title: 'Productos con bajo stock',
+      detail: '8 productos por debajo del mínimo',
+      route: '/inventario/alertas',
       accion: 'Ir a Inventario',
     },
     {
-      titulo: 'Productos agotados',
-      detalle: '3 productos sin existencias',
-      ruta: '/inventario/alertas',
+      title: 'Productos agotados',
+      detail: '3 productos sin existencias',
+      route: '/inventario/alertas',
       accion: 'Ir a Inventario',
     },
     {
-      titulo: 'Caja pendiente de cierre',
-      detalle: 'La caja de ayer sigue abierta',
-      ruta: '/caja',
+      title: 'Caja pendiente de cierre',
+      detail: 'La caja de ayer sigue abierta',
+      route: '/caja',
       accion: 'Ir a Caja',
     },
-  ].filter((alerta) => this.cajaAbierta || alerta.titulo !== 'Caja pendiente de cierre');
+  ].filter((alerta) => this.cashOpen || alerta.title !== 'Caja pendiente de cierre');
 
-  readonly actividad = [
-    { titulo: 'Venta · $340', detalle: 'Ana Martínez · 10:42' },
-    { titulo: 'Gasto · $120', detalle: 'Ana Martínez · 09:58' },
-    { titulo: 'Inventario · Entrada', detalle: 'Ana Martínez · 09:30' },
+  readonly activity = [
+    { title: 'Venta · $340', detail: 'Ana Martínez · 10:42' },
+    { title: 'Gasto · $120', detail: 'Ana Martínez · 09:58' },
+    { title: 'Inventario · Entrada', detail: 'Ana Martínez · 09:30' },
   ];
 
-  // INICIO-06 (Solo): drawer de actividad reciente con filtros por tipo de operación.
-  readonly actividadAbierta = signal(false);
-  readonly filtro = signal('Todas');
-  readonly filtros = ['Todas', 'Ventas', 'Gastos', 'Inventario', 'Caja'];
+  // INICIO-06 (Solo): recent activity drawer with filters by operation type.
+  readonly activityOpen = signal(false);
+  readonly filter = signal('Todas');
+  readonly filters = ['Todas', 'Ventas', 'Gastos', 'Inventario', 'Caja'];
 
-  readonly operaciones = [
-    { tipo: 'VENTA', titulo: 'Venta de mostrador · 3 artículos', detalle: 'Ana Martínez · 10:42', importe: '$340' },
-    { tipo: 'GASTO', titulo: 'Compra de bolsas y empaque', detalle: 'Ana Martínez · 09:58', importe: '−$120' },
-    { tipo: 'INVENTARIO', titulo: 'Entrada de 24 unidades · Café molido', detalle: 'Ana Martínez · 09:30', importe: '—' },
-    { tipo: 'CAJA', titulo: 'Apertura de caja · Fondo inicial', detalle: 'Ana Martínez · 09:00', importe: '$500' },
-    { tipo: 'VENTA', titulo: 'Venta de mostrador · 2 artículos', detalle: 'Ana Martínez · Ayer, 18:12', importe: '$180' },
-    { tipo: 'CAJA', titulo: 'Cierre de caja · Sin diferencia', detalle: 'Ana Martínez · Ayer, 20:05', importe: '$0' },
+  readonly operations = [
+    { type: 'VENTA', title: 'Venta de mostrador · 3 artículos', detail: 'Ana Martínez · 10:42', importe: '$340' },
+    { type: 'GASTO', title: 'Compra de bolsas y empaque', detail: 'Ana Martínez · 09:58', importe: '−$120' },
+    { type: 'INVENTARIO', title: 'Entrada de 24 unidades · Café molido', detail: 'Ana Martínez · 09:30', importe: '—' },
+    { type: 'CAJA', title: 'Apertura de caja · Fondo inicial', detail: 'Ana Martínez · 09:00', importe: '$500' },
+    { type: 'VENTA', title: 'Venta de mostrador · 2 artículos', detail: 'Ana Martínez · Ayer, 18:12', importe: '$180' },
+    { type: 'CAJA', title: 'Cierre de caja · Sin diferencia', detail: 'Ana Martínez · Ayer, 20:05', importe: '$0' },
   ];
 
-  readonly operacionesFiltradas = computed(() => {
-    const filtro = this.filtro();
-    if (filtro === 'Todas') {
-      return this.operaciones;
+  readonly filteredOperations = computed(() => {
+    const filter = this.filter();
+    if (filter === 'Todas') {
+      return this.operations;
     }
-    const tipo = filtro.endsWith('s') ? filtro.slice(0, -1) : filtro;
-    return this.operaciones.filter((op) => op.tipo === tipo.toUpperCase());
+    const type = filter.endsWith('s') ? filter.slice(0, -1) : filter;
+    return this.operations.filter((op) => op.type === type.toUpperCase());
   });
 
-  abrirActividad(): void {
-    this.actividadAbierta.set(true);
+  openActivity(): void {
+    this.activityOpen.set(true);
   }
 
-  cerrarActividad(): void {
-    this.actividadAbierta.set(false);
+  closeActivity(): void {
+    this.activityOpen.set(false);
   }
 
-  seleccionarFiltro(filtro: string): void {
-    this.filtro.set(filtro);
+  selectFilter(filter: string): void {
+    this.filter.set(filter);
   }
 
-  ir(ruta: string): void {
-    this.router.navigate([ruta]);
+  navigate(route: string): void {
+    this.router.navigate([route]);
   }
 
-  private static leerModo(): string {
+  private static readMode(): string {
     try {
-      const negocio = JSON.parse(localStorage.getItem('sgfidm-negocio') || '{}');
-      return negocio.modo === 'solo' ? 'Modo Solo' : 'Modo Con Empleados';
+      const business = JSON.parse(localStorage.getItem('sgfidm-negocio') || '{}');
+      return business.mode === 'solo' ? 'Modo Solo' : 'Modo Con Empleados';
     } catch {
       return 'Modo Con Empleados';
     }
   }
 
-  private static leerCajaAbierta(): boolean {
+  private static isCashOpen(): boolean {
     try {
       return !!localStorage.getItem('sgfidm-caja-abierta');
     } catch {

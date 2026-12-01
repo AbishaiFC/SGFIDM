@@ -17,13 +17,13 @@ export type FormFieldType = 'text' | 'email' | 'password' | 'number' | 'tel';
 export type FormFieldState = 'default' | 'focus' | 'filled' | 'error' | 'disabled';
 
 /**
- * SgfidmFormField — Molecula de campo de formulario del Design System SGFIDM.
+ * SgfidmFormField — Form field molecule of the SGFIDM Design System.
  *
- * Combina label flotante, input nativo con tokens SGFIDM, icono leading/trailing
- * opcional y mensaje de error/ayuda. Cubre todos los estados del spec:
+ * Combines floating label, native input with SGFIDM tokens, optional leading/trailing
+ * icon and error/help message. Covers all spec states:
  * default · focus · filled · error · disabled.
  *
- * Uso:
+ * Usage:
  *   <sgfidm-form-field
  *     label="Correo electrónico"
  *     type="email"

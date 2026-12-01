@@ -1,6 +1,6 @@
 // ── SgfidmDivider — separador 1 px outline-variant (§04.1.8) ──────────────────
-// El host es block en horizontal e inline-block en vertical para que pueda
-// sentarse entre elementos de una fila sin romper el flujo. No es enfocable.
+// The host is block in horizontal and inline-block in vertical so it can
+// sit between row elements without breaking the flow. Not focusable.
 :host {
   display: block;
 }

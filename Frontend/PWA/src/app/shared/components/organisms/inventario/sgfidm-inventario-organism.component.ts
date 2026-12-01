@@ -14,21 +14,21 @@ import {
   TableRow,
 } from '../../molecules/table/sgfidm-table.component';
 
-export type EstadoInventario = 'Con stock' | 'Bajo stock' | 'Agotado' | 'Sin alerta';
-export type FiltroInventario = 'Todos' | 'Con stock' | 'Bajo stock' | 'Agotados' | 'Sin alerta';
+export type InventoryStatus = 'Con stock' | 'Bajo stock' | 'Agotado' | 'Sin alerta';
+export type InventoryFilter = 'Todos' | 'Con stock' | 'Bajo stock' | 'Agotados' | 'Sin alerta';
 
 /** DTO de una fila de existencias generales (INV-01). */
-export interface ProductoInventarioDto {
+export interface InventoryProductDto {
   id: string;
-  codigo: string;
-  codigoBarras?: string;
-  nombre: string;
-  categoria: string;
-  costo: string;
-  precio: string;
+  code: string;
+  barcode?: string;
+  name: string;
+  category: string;
+  cost: string;
+  price: string;
   stock: number;
-  stockCritico: number;
-  estado: EstadoInventario;
+  criticalStock: number;
+  status: InventoryStatus;
 }
 
 /**
@@ -59,105 +59,105 @@ export interface ProductoInventarioDto {
   styleUrl: './sgfidm-inventario-organism.component.scss',
 })
 export class SgfidmInventarioOrganismComponent {
-  productos = input<ProductoInventarioDto[]>([]);
-  totalGeneral = input<number>(0);
-  totalBajoStock = input<number>(0);
-  totalAgotados = input<number>(0);
+  products = input<InventoryProductDto[]>([]);
+  total = input<number>(0);
+  totalLowStock = input<number>(0);
+  totalOutOfStock = input<number>(0);
 
-  readonly accion = output<ProductoInventarioDto>();
-  readonly registrarMovimiento = output<void>();
-  readonly ajustar = output<void>();
-  readonly alertas = output<void>();
+  readonly action = output<InventoryProductDto>();
+  readonly registerMovement = output<void>();
+  readonly adjust = output<void>();
+  readonly alerts = output<void>();
 
-  readonly filtros: FiltroInventario[] = [
+  readonly filters: InventoryFilter[] = [
     'Todos',
     'Con stock',
     'Bajo stock',
     'Agotados',
     'Sin alerta',
   ];
-  readonly porPagina = 6;
+  readonly itemsPerPage = 6;
 
-  readonly categorias = ['Todas las categorías', 'Café y té', 'Panadería', 'Accesorios'];
-  readonly categoria = signal('Todas las categorías');
+  readonly categories = ['Todas las categorías', 'Café y té', 'Panadería', 'Accesorios'];
+  readonly category = signal('Todas las categorías');
 
-  readonly busqueda = signal('');
-  readonly estadoFiltro = signal<FiltroInventario>('Todos');
-  readonly pagina = signal(1);
+  readonly search = signal('');
+  readonly statusFilter = signal<InventoryFilter>('Todos');
+  readonly page = signal(1);
 
-  readonly stockCritico = computed(() =>
-    this.productos().filter((p) => p.estado === 'Bajo stock' || p.estado === 'Agotado'),
+  readonly criticalStock = computed(() =>
+    this.products().filter((p) => p.status === 'Bajo stock' || p.status === 'Agotado'),
   );
-  readonly mostrarEmptyState = computed(() => this.productos().length === 0);
+  readonly showEmptyState = computed(() => this.products().length === 0);
 
-  readonly filtrados = computed(() => {
-    const q = this.busqueda().trim().toLowerCase();
-    const filtro = this.estadoFiltro();
-    return this.productos().filter((p) => {
-      const coincide =
+  readonly filtered = computed(() => {
+    const q = this.search().trim().toLowerCase();
+    const filter = this.statusFilter();
+    return this.products().filter((p) => {
+      const match =
         !q ||
-        p.nombre.toLowerCase().includes(q) ||
-        p.codigo.toLowerCase().includes(q) ||
-        (p.codigoBarras ?? '').includes(q);
-      const porEstado =
-        filtro === 'Todos' ||
-        (filtro === 'Agotados' ? p.estado === 'Agotado' : p.estado === filtro);
-      return coincide && porEstado;
+        p.name.toLowerCase().includes(q) ||
+        p.code.toLowerCase().includes(q) ||
+        (p.barcode ?? '').includes(q);
+      const matchesStatus =
+        filter === 'Todos' ||
+        (filter === 'Agotados' ? p.status === 'Agotado' : p.status === filter);
+      return match && matchesStatus;
     });
   });
 
-  readonly totalPaginas = computed(() =>
-    Math.max(1, Math.ceil(this.filtrados().length / this.porPagina)),
+  readonly totalPages = computed(() =>
+    Math.max(1, Math.ceil(this.filtered().length / this.itemsPerPage)),
   );
-  readonly paginados = computed(() => {
-    const inicio = (this.pagina() - 1) * this.porPagina;
-    return this.filtrados().slice(inicio, inicio + this.porPagina);
+  readonly paginated = computed(() => {
+    const start = (this.page() - 1) * this.itemsPerPage;
+    return this.filtered().slice(start, start + this.itemsPerPage);
   });
-  readonly rango = computed(() => {
-    const inicio = (this.pagina() - 1) * this.porPagina + 1;
-    const fin = Math.min(this.pagina() * this.porPagina, this.filtrados().length);
-    return `${inicio}–${fin}`;
+  readonly range = computed(() => {
+    const start = (this.page() - 1) * this.itemsPerPage + 1;
+    const end = Math.min(this.page() * this.itemsPerPage, this.filtered().length);
+    return `${start}–${end}`;
   });
 
-  readonly columnasTabla: TableColumn[] = [
+  readonly tableColumns: TableColumn[] = [
     {
-      key: 'nombre',
+      key: 'name',
       header: 'Producto',
-      value: (fila) => String(fila['nombre']),
-      secondary: (fila) => `${fila['codigo']} · ${fila['codigoBarras'] || '—'}`,
+      value: (fila) => String(fila['name']),
+      secondary: (fila) => `${fila['code']} · ${fila['barcode'] || '—'}`,
     },
-    { key: 'categoria', header: 'Categoría' },
+    { key: 'category', header: 'Categoría' },
     { key: 'stock', header: 'Existencias' },
-    { key: 'stockCritico', header: 'Mínimo' },
-    { key: 'estado', header: 'Estado' },
-    { key: 'precio', header: 'Precio' },
+    { key: 'criticalStock', header: 'Mínimo' },
+    { key: 'status', header: 'Estado' },
+    { key: 'price', header: 'Precio' },
   ];
 
-  get filasTabla(): TableRow[] {
-    return this.paginados() as unknown as TableRow[];
+  get tableRows(): TableRow[] {
+    return this.paginated() as unknown as TableRow[];
   }
 
-  onFila(fila: TableRow): void {
-    this.accion.emit(fila as unknown as ProductoInventarioDto);
+  onRow(fila: TableRow): void {
+    this.action.emit(fila as unknown as InventoryProductDto);
   }
 
-  get totalProductos(): string {
-    return String(this.totalGeneral() || this.productos().length);
+  get totalProducts(): string {
+    return String(this.total() || this.products().length);
   }
-  get totalStockCritico(): string {
-    return String(this.totalBajoStock() || this.stockCritico().length);
-  }
-
-  seleccionarFiltro(filtro: FiltroInventario): void {
-    this.estadoFiltro.set(filtro);
-    this.pagina.set(1);
+  get totalCriticalStock(): string {
+    return String(this.totalLowStock() || this.criticalStock().length);
   }
 
-  cambiarPagina(pagina: number): void {
-    this.pagina.set(pagina);
+  selectFilter(filter: InventoryFilter): void {
+    this.statusFilter.set(filter);
+    this.page.set(1);
   }
 
-  onAccion(prod: ProductoInventarioDto): void {
-    this.accion.emit(prod);
+  changePage(page: number): void {
+    this.page.set(page);
+  }
+
+  onAction(prod: InventoryProductDto): void {
+    this.action.emit(prod);
   }
 }

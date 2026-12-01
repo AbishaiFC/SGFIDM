@@ -1,5 +1,5 @@
-// Entorno por defecto (desarrollo con mocks).
-// Para usar API real, cambiar el import en app.config.ts a environment.prod
+// Default environment (development with mocks).
+// To use real API, change the import in app.config.ts to environment.prod
 export const environment = {
   production: false,
   useMockData: true,

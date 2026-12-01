@@ -68,8 +68,8 @@ export class SgfidmSearchBarComponent implements ControlValueAccessor {
 
   private _disabled = false;
 
-  onChange(valor: string): void {
-    this._value = valor;
+  onChange(value: string): void {
+    this._value = value;
     this._onChange?.(this._value);
   }
 

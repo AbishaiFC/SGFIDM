@@ -1,15 +1,14 @@
 import { SgfidmIconComponent } from './../../../../shared/components/atoms/icon/sgfidm-icon.component';
 import { Component, inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthRepository } from '../../../../../app/core/services/data/repositories/auth.repository';
 import { SgfidmPinFieldComponent } from '../../../../shared/components/molecules/pin-field/sgfidm-pin-field.component';
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 import { SgfidmAuthCardComponent } from '../../../../shared/components/molecules/auth-card/sgfidm-auth-card.component';
 
-/** AUTH-08 — Verificación por teléfono con código OTP de 6 dígitos (Figma EMP / Verificación por teléfono). */
 @Component({
   standalone: true,
-  imports: [SgfidmIconComponent, SgfidmAuthCardComponent, SgfidmPinFieldComponent, SgfidmButtonComponent],
+  imports: [RouterLink, SgfidmIconComponent, SgfidmAuthCardComponent, SgfidmPinFieldComponent, SgfidmButtonComponent],
   selector: 'sgfidm-employee-verify-phone',
   styleUrl: './employee-verify-phone.component.scss',
   templateUrl: './employee-verify-phone.component.html',
@@ -23,7 +22,7 @@ export class EmployeeVerifyPhoneComponent {
   errorMessage = '';
   isLoading = false;
 
-  onVerificar(otp: string): void {
+  verify(otp: string): void {
     this.otp = otp;
     this.errorMessage = '';
     if (otp.length !== 6) {
@@ -32,7 +31,7 @@ export class EmployeeVerifyPhoneComponent {
     }
 
     this.isLoading = true;
-    this.auth.verificarOTP(this.codigo, otp).subscribe({
+    this.auth.verifyOTP(this.codigo, otp).subscribe({
       next: () => {
         this.isLoading = false;
         this.router.navigate(['/auth/employee/access-setup']);
@@ -44,7 +43,7 @@ export class EmployeeVerifyPhoneComponent {
     });
   }
 
-  onReenviar(): void {
+  resend(): void {
     this.errorMessage = '';
     this.otp = '';
   }

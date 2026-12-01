@@ -1,11 +1,13 @@
-/* La tarjeta y el formulario viven en SgfidmLoginOrganism; aquí solo los enlaces AUTH-01. */
 .login-page {
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 100dvh;
-  background-color: var(--sgfidm-color-background, #ededed);
+  min-height: 100%;
   padding: var(--sgfidm-space-8);
+}
+
+.login-card {
+  width: 100%;
 }
 
 .login-links {

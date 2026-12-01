@@ -59,6 +59,6 @@ export class ComprobanteVentaComponent {
   }
 
   descargar(): void {
-    // ToDo POS-04: generar el PDF real del comprobante.
+    // ToDo POS-04: generate the real receipt PDF.
   }
 }

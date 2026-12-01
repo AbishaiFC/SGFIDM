@@ -1,42 +1,74 @@
 import { Routes } from '@angular/router';
-import { LoginComponent } from './features/auth/pages/login/login.component';
-import { RegisterComponent } from './features/auth/pages/register/register.component';
-import { VerifyEmailComponent } from './features/auth/pages/verify-email/verify-email.component';
-import { RecoverAccountComponent } from './features/auth/pages/recover-account/recover-account.component';
-import { RecoverySentComponent } from './features/auth/pages/recovery-sent/recovery-sent.component';
-import { ResetPasswordComponent } from './features/auth/pages/reset-password/reset-password.component';
-import { EmployeeLoginComponent } from './features/auth/pages/employee-login/employee-login.component';
-import { EmployeeVerifyPhoneComponent } from './features/auth/pages/employee-verify-phone/employee-verify-phone.component';
-import { EmployeeAccessSetupComponent } from './features/auth/pages/employee-access-setup/employee-access-setup.component';
-import { EmployeeLinkPhoneComponent } from './features/auth/pages/employee-link-phone/employee-link-phone.component';
-import { EmployeeSetPasswordComponent } from './features/auth/pages/employee-set-password/employee-set-password.component';
-import { EmployeeAcceptInvitationComponent } from './features/auth/pages/employee-accept-invitation/employee-accept-invitation.component';
-import { CajaPendienteComponent } from './features/auth/pages/caja-pendiente/caja-pendiente.component';
-import { TerminalBloqueadaComponent } from './features/auth/pages/terminal-bloqueada/terminal-bloqueada.component';
-import { SesionRevocadaComponent } from './features/auth/pages/sesion-revocada/sesion-revocada.component';
-import { PasswordResetSuccessComponent } from './features/auth/pages/password-reset-success/password-reset-success.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: '/auth/login', pathMatch: 'full' },
   {
     path: 'auth',
     children: [
-      { path: 'login', component: LoginComponent },
-      { path: 'register', component: RegisterComponent },
-      { path: 'verify-email', component: VerifyEmailComponent },
-      { path: 'recover-account', component: RecoverAccountComponent },
-      { path: 'recovery-sent', component: RecoverySentComponent },
-      { path: 'reset-password', component: ResetPasswordComponent },
-      { path: 'employee/login', component: EmployeeLoginComponent },
-      { path: 'employee/verify-phone', component: EmployeeVerifyPhoneComponent },
-      { path: 'employee/access-setup', component: EmployeeAccessSetupComponent },
-      { path: 'employee/link-phone', component: EmployeeLinkPhoneComponent },
-      { path: 'employee/set-password', component: EmployeeSetPasswordComponent },
-      { path: 'employee/accept-invitation', component: EmployeeAcceptInvitationComponent },
-      { path: 'caja-pendiente', component: CajaPendienteComponent },
-      { path: 'terminal-bloqueada', component: TerminalBloqueadaComponent },
-      { path: 'sesion-revocada', component: SesionRevocadaComponent },
-      { path: 'password-reset-success', component: PasswordResetSuccessComponent },
+      {
+        path: 'login',
+        loadComponent: () => import('./features/auth/pages/login/login.component').then((m) => m.LoginComponent),
+      },
+      {
+        path: 'register',
+        loadComponent: () => import('./features/auth/pages/register/register.component').then((m) => m.RegisterComponent),
+      },
+      {
+        path: 'verify-email',
+        loadComponent: () => import('./features/auth/pages/verify-email/verify-email.component').then((m) => m.VerifyEmailComponent),
+      },
+      {
+        path: 'recover-account',
+        loadComponent: () => import('./features/auth/pages/recover-account/recover-account.component').then((m) => m.RecoverAccountComponent),
+      },
+      {
+        path: 'recovery-sent',
+        loadComponent: () => import('./features/auth/pages/recovery-sent/recovery-sent.component').then((m) => m.RecoverySentComponent),
+      },
+      {
+        path: 'reset-password',
+        loadComponent: () => import('./features/auth/pages/reset-password/reset-password.component').then((m) => m.ResetPasswordComponent),
+      },
+      {
+        path: 'employee/login',
+        loadComponent: () => import('./features/auth/pages/employee-login/employee-login.component').then((m) => m.EmployeeLoginComponent),
+      },
+      {
+        path: 'employee/verify-phone',
+        loadComponent: () => import('./features/auth/pages/employee-verify-phone/employee-verify-phone.component').then((m) => m.EmployeeVerifyPhoneComponent),
+      },
+      {
+        path: 'employee/access-setup',
+        loadComponent: () => import('./features/auth/pages/employee-access-setup/employee-access-setup.component').then((m) => m.EmployeeAccessSetupComponent),
+      },
+      {
+        path: 'employee/link-phone',
+        loadComponent: () => import('./features/auth/pages/employee-link-phone/employee-link-phone.component').then((m) => m.EmployeeLinkPhoneComponent),
+      },
+      {
+        path: 'employee/set-password',
+        loadComponent: () => import('./features/auth/pages/employee-set-password/employee-set-password.component').then((m) => m.EmployeeSetPasswordComponent),
+      },
+      {
+        path: 'employee/accept-invitation',
+        loadComponent: () => import('./features/auth/pages/employee-accept-invitation/employee-accept-invitation.component').then((m) => m.EmployeeAcceptInvitationComponent),
+      },
+      {
+        path: 'caja-pendiente',
+        loadComponent: () => import('./features/auth/pages/caja-pendiente/caja-pendiente.component').then((m) => m.CajaPendienteComponent),
+      },
+      {
+        path: 'terminal-bloqueada',
+        loadComponent: () => import('./features/auth/pages/terminal-bloqueada/terminal-bloqueada.component').then((m) => m.TerminalBloqueadaComponent),
+      },
+      {
+        path: 'sesion-revocada',
+        loadComponent: () => import('./features/auth/pages/sesion-revocada/sesion-revocada.component').then((m) => m.SesionRevocadaComponent),
+      },
+      {
+        path: 'password-reset-success',
+        loadComponent: () => import('./features/auth/pages/password-reset-success/password-reset-success.component').then((m) => m.PasswordResetSuccessComponent),
+      },
     ],
   },
   {

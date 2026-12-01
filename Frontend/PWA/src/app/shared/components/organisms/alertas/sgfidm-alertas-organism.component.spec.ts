@@ -1,15 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { SgfidmAlertasOrganismComponent, AlertaDto } from './sgfidm-alertas-organism.component';
+import {
+  AlertDto,
+  SgfidmAlertasOrganismComponent,
+} from './sgfidm-alertas-organism.component';
 
 describe('SgfidmAlertasOrganismComponent', () => {
   let fixture: ComponentFixture<SgfidmAlertasOrganismComponent>;
   let component: SgfidmAlertasOrganismComponent;
 
-  const sample: AlertaDto[] = [
-    { id: 'AL-001', estado: 'alta', mensaje: 'Caja con diferencia en el cierre (-$120).' },
-    { id: 'AL-002', estado: 'media', mensaje: 'Tu invitación de empleado expira en 24 h.' },
-    { id: 'AL-003', estado: 'baja', mensaje: '2 productos sin costo registrado.' },
+  const alerts: AlertDto[] = [
+    { id: 'AL-001', status: 'alta', message: 'Caja con diferencia en el cierre (-$120).' },
+    { id: 'AL-002', status: 'media', message: 'Tu invitación de empleado expira en 24 h.' },
+    { id: 'AL-003', status: 'baja', message: '2 productos sin costo registrado.' },
   ];
 
   beforeEach(async () => {
@@ -19,7 +22,7 @@ describe('SgfidmAlertasOrganismComponent', () => {
 
     fixture = TestBed.createComponent(SgfidmAlertasOrganismComponent);
     component = fixture.componentInstance;
-    fixture.componentRef.setInput('alertas', sample);
+    fixture.componentRef.setInput('alerts', alerts);
     fixture.detectChanges();
   });
 
@@ -28,25 +31,25 @@ describe('SgfidmAlertasOrganismComponent', () => {
     expect(title.nativeElement.textContent).toContain('Alertas');
   });
 
-  it('should render notifications (one per alerta)', () => {
-    const notifs = fixture.debugElement.queryAll(By.css('sgfidm-notification'));
-    expect(notifs.length).toBe(3);
+  it('should render one notification per alert', () => {
+    const notifications = fixture.debugElement.queryAll(By.css('sgfidm-notification'));
+    expect(notifications.length).toBe(3);
   });
 
-  it('should count alertas altas correctly', () => {
-    expect(component.alertasAltas.length).toBe(2); // alta + media
+  it('should count high-priority alerts correctly', () => {
+    expect(component.highAlerts.length).toBe(2);
   });
 
-  it('should emit detalle on notification area click', () => {
-    let emitted: AlertaDto | undefined;
-    component.detalle.subscribe((a) => (emitted = a));
+  it('should emit the selected alert on notification click', () => {
+    let selectedAlert: AlertDto | undefined;
+    component.detail.subscribe((alert) => (selectedAlert = alert));
     const items = fixture.debugElement.queryAll(By.css('.sgfidm-alertas-organism__item'));
     items[0].triggerEventHandler('click', null);
-    expect(emitted?.id).toBe('AL-001');
+    expect(selectedAlert?.id).toBe('AL-001');
   });
 
-  it('should render empty state when no alertas', () => {
-    fixture.componentRef.setInput('alertas', []);
+  it('should show empty state when there are no alerts', () => {
+    fixture.componentRef.setInput('alerts', []);
     fixture.detectChanges();
     const empty = fixture.debugElement.query(By.css('.sgfidm-alertas-organism__empty'));
     expect(empty).toBeTruthy();

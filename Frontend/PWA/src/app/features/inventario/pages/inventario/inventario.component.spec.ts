@@ -11,7 +11,7 @@ describe('InventarioComponent (INV-01 Solo)', () => {
     }).compileComponents();
     const fixture = TestBed.createComponent(InventarioComponent);
     fixture.detectChanges();
-    expect(fixture.componentInstance.productos).toHaveLength(8);
+    expect(fixture.componentInstance.products).toHaveLength(8);
     const texto = fixture.debugElement.nativeElement.textContent;
     expect(texto).toContain('Inventario');
     expect(texto).toContain('58 productos · 6 con bajo stock · 2 agotados');
@@ -24,7 +24,7 @@ describe('InventarioComponent (INV-01 Solo)', () => {
     }).compileComponents();
     const fixture = TestBed.createComponent(InventarioComponent);
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
-    fixture.componentInstance.verAlertas();
+    fixture.componentInstance.viewAlerts();
     expect(spy).toHaveBeenCalledWith(['/inventario/alertas']);
     spy.mockRestore();
   });
@@ -36,11 +36,11 @@ describe('InventarioComponent (INV-01 Solo)', () => {
     const fixture = TestBed.createComponent(InventarioComponent);
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
 
-    fixture.componentInstance.registrar('ajuste');
+    fixture.componentInstance.register('ajuste');
     expect(spy).toHaveBeenCalledWith(['/inventario/movimientos/registrar'], {
       queryParams: { tipo: 'ajuste' },
     });
-    fixture.componentInstance.registrar('entrada');
+    fixture.componentInstance.register('entrada');
     expect(spy).toHaveBeenCalledWith(['/inventario/movimientos/registrar'], {
       queryParams: { tipo: 'entrada' },
     });
@@ -52,7 +52,7 @@ describe('InventarioComponent (INV-01 Solo)', () => {
     }).compileComponents();
     const fixture = TestBed.createComponent(InventarioComponent);
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
-    fixture.componentInstance.onAccion(fixture.componentInstance.productos[0]);
+    fixture.componentInstance.openProduct(fixture.componentInstance.products[0]);
     expect(spy).toHaveBeenCalledWith(['/inventario', 'PROD-018']);
     spy.mockRestore();
   });

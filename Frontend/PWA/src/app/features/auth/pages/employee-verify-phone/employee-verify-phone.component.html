@@ -1,32 +1,34 @@
 <div class="emp-page">
-  <sgfidm-auth-card
-    title="Código de verificación"
-    subtitle="Enviamos un código de 6 dígitos al teléfono terminado en ******6677"
-    [showLogo]="false"
-    [wide]="true"
-  >
+  <sgfidm-auth-card title="Código de verificación"
+    subtitle="Enviamos un código de 6 dígitos al teléfono terminado en ******6677" [showLogo]="false" [wide]="true">
     <div class="emp-otp">
-      <sgfidm-pin-field title="" subtitle="" (pinComplete)="onVerificar($event)" />
+      <sgfidm-pin-field title="" subtitle="" (pinComplete)="verify($event)" />
     </div>
 
     <div class="emp-otp-footer">
       <p class="emp-warning">El código expira en 05:00</p>
       @if (errorMessage) {
-        <p class="emp-error" role="alert">{{ errorMessage }}</p>
+      <p class="emp-error" role="alert">{{ errorMessage }}</p>
       }
     </div>
 
     <div class="emp-actions">
-      <sgfidm-button type="primary" size="md" [fullWidth]="true" [height]="'56px'" [loading]="isLoading" [disabled]="isLoading" (click)="onVerificar(otp)">
+      <sgfidm-button type="primary" size="md" [fullWidth]="true" [height]="'56px'" [loading]="isLoading"
+        [disabled]="isLoading" (click)="verify(otp)">
         <sgfidm-icon class="sgfidm-icon emp-icon" [name]="'check'"></sgfidm-icon>
         Verificar
       </sgfidm-button>
     </div>
 
-    <a class="emp-link emp-link--reenviar" (click)="onReenviar()">
-      <sgfidm-icon class="sgfidm-icon emp-icon" [name]="'send'"></sgfidm-icon>
-      Reenviar código
-    </a>
+    <div class="emp-links">
+      <a class="emp-link" routerLink="/auth/employee/login">
+        Volver
+      </a>
+
+      <a class="emp-link emp-link--reenviar" (click)="resend()">
+        Reenviar código
+      </a>
+    </div>
 
     <p class="emp-helper">
       Si no recibes el código, verifica que el teléfono sea correcto o contacta a tu administrador.

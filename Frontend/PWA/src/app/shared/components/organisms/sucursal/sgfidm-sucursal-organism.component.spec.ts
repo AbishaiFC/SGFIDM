@@ -1,15 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { SgfidmSucursalOrganismComponent, SucursalDto } from './sgfidm-sucursal-organism.component';
+import {
+  BranchDto,
+  SgfidmSucursalOrganismComponent,
+} from './sgfidm-sucursal-organism.component';
 
 describe('SgfidmSucursalOrganismComponent', () => {
   let fixture: ComponentFixture<SgfidmSucursalOrganismComponent>;
   let component: SgfidmSucursalOrganismComponent;
 
-  const sample: SucursalDto[] = [
-    { id: 'S-001', nombre: 'Sucursal Centro', direccion: 'Calle Feria 123', status: 'activa' },
-    { id: 'S-002', nombre: 'Sucursal Sur', direccion: 'Avenida Sol' },
-    { id: 'S-003', nombre: 'Sucursal Norte', status: 'archivada' },
+  const branches: BranchDto[] = [
+    { id: 'S-001', name: 'Sucursal Centro', address: 'Calle Feria 123', status: 'activa' },
+    { id: 'S-002', name: 'Sucursal Sur', address: 'Avenida Sol' },
+    { id: 'S-003', name: 'Sucursal Norte', status: 'archivada' },
   ];
 
   beforeEach(async () => {
@@ -19,7 +22,7 @@ describe('SgfidmSucursalOrganismComponent', () => {
 
     fixture = TestBed.createComponent(SgfidmSucursalOrganismComponent);
     component = fixture.componentInstance;
-    fixture.componentRef.setInput('sucursales', sample);
+    fixture.componentRef.setInput('branches', branches);
     fixture.detectChanges();
   });
 
@@ -34,26 +37,26 @@ describe('SgfidmSucursalOrganismComponent', () => {
     expect(cards[0].nativeElement.textContent).toContain('TOTAL DE SUCURSALES');
   });
 
-  it('should count activas correctly (default status)', () => {
-    expect(component.sucursalesActivas.length).toBe(2); // Sucursal Centro + Sucursal Sur
+  it('should count active branches correctly (default status)', () => {
+    expect(component.activeBranches.length).toBe(2);
   });
 
-  it('should render sucursal items', () => {
+  it('should render branch items', () => {
     const items = fixture.debugElement.queryAll(By.css('.sgfidm-sucursal-organism__item'));
     expect(items.length).toBe(3);
   });
 
-  it('should emit accion detalle on click', () => {
-    let emitted: { sucursal: SucursalDto; tipo: string } | undefined;
-    component.accion.subscribe((e) => (emitted = e));
+  it('should emit the branch detail action on click', () => {
+    let emitted: { branch: BranchDto; actionType: string } | undefined;
+    component.action.subscribe((event) => (emitted = event));
     const items = fixture.debugElement.queryAll(By.css('.sgfidm-sucursal-organism__item'));
     items[0].triggerEventHandler('click', null);
-    expect(emitted?.tipo).toBe('detalle');
-    expect(emitted?.sucursal.id).toBe('S-001');
+    expect(emitted?.actionType).toBe('detalle');
+    expect(emitted?.branch.id).toBe('S-001');
   });
 
-  it('should show empty state when no sucursales', () => {
-    fixture.componentRef.setInput('sucursales', []);
+  it('should show empty state when there are no branches', () => {
+    fixture.componentRef.setInput('branches', []);
     fixture.detectChanges();
     const empty = fixture.debugElement.query(By.css('.sgfidm-sucursal-organism__empty'));
     expect(empty).toBeTruthy();

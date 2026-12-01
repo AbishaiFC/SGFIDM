@@ -9,7 +9,7 @@ import { SgfidmPanelCardComponent } from '../../molecules/panel-card/sgfidm-pane
 import { SgfidmSearchBarComponent } from '../../molecules/search-bar/sgfidm-search-bar.component';
 import { SgfidmButtonComponent } from '../../atoms/button/sgfidm-button.component';
 
-/** DTO de línea de totales del organismo POS (compatibilidad con usos previos). */
+/** DTO of totals line of POS organism (compatibility with previous uses). */
 export interface PosTotalsLineDto {
   label: string;
   value: string;
@@ -30,10 +30,10 @@ interface LineaCarrito {
 }
 
 /**
- * SgfidmPosTerminalOrganism — Terminal POS-01 en modo Solo (Figma 1145:82203).
+ * SgfidmPosTerminalOrganism — POS-01 terminal in Solo mode (Figma 1145:82203).
  *
- * Sucursal implícita (SUC-001), sin filtro por empleado. El carrito, el
- * descuento global y los totales se calculan localmente con datos mock.
+ * Implicit branch (SUC-001), no employee filter. Cart, global discount and
+ * totals are calculated locally with mock data.
  */
 @Component({
   selector: 'sgfidm-pos-terminal-organism',
@@ -51,12 +51,12 @@ interface LineaCarrito {
 export class SgfidmPosTerminalOrganismComponent {
   private readonly router = inject(Router);
 
-  // Entradas conservadas por compatibilidad; la vista Solo usa el estado local.
+  // Inputs preserved for compatibility; Solo view uses local state.
   cartLines = input<{ label: string; empty?: boolean }[]>([]);
   totals = input<PosTotalsLineDto[]>([]);
   pagarDisabled = input(false);
 
-  /** Abre el modal POS-02 con el total actual del carrito. */
+  /** Opens POS-02 modal with current cart total. */
   readonly pagar = output<number>();
 
   readonly sugerencias: Producto[] = [
@@ -151,7 +151,7 @@ export class SgfidmPosTerminalOrganismComponent {
     this.router.navigate([ruta]);
   }
 
-  /** F2 buscar · F4 escanear · F9 pagar · Esc cerrar sugerencias. */
+  /** F2 search · F4 scan · F9 pay · Esc close suggestions. */
   @HostListener('document:keydown', ['$event'])
   onAtajo(event: KeyboardEvent): void {
     switch (event.key) {

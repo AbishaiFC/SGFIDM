@@ -115,7 +115,7 @@ export class ReporteFinanzasComponent {
 
   verDetalle(codigo: string): void {
     this.aviso.set('');
-    // Las ventas POS tienen detalle propio; el resto son movimientos financieros.
+    // POS sales have their own detail; the rest are financial movements.
     if (codigo.startsWith('VTA-')) {
       this.router.navigate(['/pos/ventas', codigo]);
       return;

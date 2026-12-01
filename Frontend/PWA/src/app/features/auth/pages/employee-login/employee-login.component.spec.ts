@@ -20,7 +20,7 @@ describe('EmployeeLoginComponent (AUTH-07)', () => {
           { path: 'auth/employee/verify-phone', component: EmployeeLoginComponent },
         ]),
       ],
-      providers: [{ provide: AuthRepository, useValue: { loginEmpleado: vi.fn() } }],
+      providers: [{ provide: AuthRepository, useValue: { loginEmployee: vi.fn() } }],
     }).compileComponents();
 
     fixture = TestBed.createComponent(EmployeeLoginComponent);
@@ -39,21 +39,21 @@ describe('EmployeeLoginComponent (AUTH-07)', () => {
   });
 
   it('should login and navigate to OTP passing the employee code', () => {
-    vi.spyOn(TestBed.inject(AuthRepository), 'loginEmpleado').mockReturnValue(of({} as any));
+    vi.spyOn(TestBed.inject(AuthRepository), 'loginEmployee').mockReturnValue(of({} as any));
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
-    component.codigo = 'EMP-001';
+    component.code = 'EMP-001';
     component.password = 'Abc12345';
 
     component.onLogin();
 
     expect(spy).toHaveBeenCalledWith(['/auth/employee/verify-phone'], {
-      state: { codigo: 'EMP-001' },
+      state: { code: 'EMP-001' },
     });
     spy.mockRestore();
   });
 
   it('should show an error when credentials fail', () => {
-    vi.spyOn(TestBed.inject(AuthRepository), 'loginEmpleado').mockReturnValue(
+    vi.spyOn(TestBed.inject(AuthRepository), 'loginEmployee').mockReturnValue(
       new Observable((sub) => sub.error(new Error('bad credentials'))),
     );
     component.onLogin();

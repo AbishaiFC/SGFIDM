@@ -5,7 +5,7 @@ import { SgfidmPasswordFieldComponent } from '../../../../shared/components/mole
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 import { SgfidmAuthCardComponent } from '../../../../shared/components/molecules/auth-card/sgfidm-auth-card.component';
 
-/** AUTH-12 — Aceptar invitación por correo y crear contraseña (Figma EMP / Aceptar invitación). */
+/** AUTH-12 — Accept email invitation and create password (Figma EMP / Accept invitation). */
 @Component({
   standalone: true,
   imports: [SgfidmIconComponent, SgfidmAuthCardComponent, SgfidmPasswordFieldComponent, SgfidmButtonComponent],

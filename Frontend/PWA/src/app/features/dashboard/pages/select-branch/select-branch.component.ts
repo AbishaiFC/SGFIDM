@@ -9,7 +9,7 @@ interface Sucursal {
   detalle: string;
 }
 
-/** AUTH-13 — Selección de sucursal activa (paso tras el login para empleados con 2+ sucursales). */
+/** AUTH-13 — Active branch selection (step after login for employees with 2+ branches). */
 @Component({
   standalone: true,
   imports: [SgfidmIconComponent, SgfidmButtonComponent],
@@ -21,7 +21,7 @@ export class SelectBranchComponent {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
 
-  /** El propietario usa el selector como filtro de consulta (Figma), no como contexto operativo. */
+  /** The owner uses the selector as a query filter (Figma), not as operating context. */
   readonly esFiltro = this.route.snapshot.queryParamMap.get('modo') === 'filtro';
   readonly sucursales: Sucursal[] = [
     { id: 'SUC-001', nombre: 'Matriz', detalle: 'Av. Principal 123 · Caja 1' },

@@ -11,7 +11,7 @@ interface Paso {
   ruta?: string;
 }
 
-/** INICIO-02 — Dashboard de primeros pasos (estado pending_first_sale, §3.1). */
+/** INICIO-02 — First steps dashboard (pending_first_sale state, §3.1). */
 @Component({
   standalone: true,
   imports: [SgfidmIconComponent, SgfidmPanelCardComponent, SgfidmButtonComponent],
@@ -96,7 +96,7 @@ export class PrimerosPasosComponent {
     this.router.navigate(['/dashboard/configuracion']);
   }
 
-  /** INICIO-02: el alta del primer producto/gasto (PROD-02 / FIN-08) marca los pasos 1 y 4. */
+  /** INICIO-02: creation of first product/expense (PROD-02 / FIN-08) marks steps 1 and 4. */
   private static leerCompletados(): number[] {
     try {
       const completados: number[] = [];

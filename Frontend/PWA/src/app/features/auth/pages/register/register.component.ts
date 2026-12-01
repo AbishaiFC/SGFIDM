@@ -33,7 +33,7 @@ export class RegisterComponent {
   private readonly auth = inject(AuthRepository);
   private readonly router = inject(Router);
 
-  nombre = '';
+  name = '';
   email = '';
   password = '';
   confirmPassword = '';
@@ -49,7 +49,7 @@ export class RegisterComponent {
     }
 
     this.isLoading = true;
-    this.auth.crearCuenta({ nombre: this.nombre, correo: this.email, password: this.password }).subscribe({
+    this.auth.createAccount({ name: this.name, email: this.email, password: this.password }).subscribe({
       next: () => {
         this.isLoading = false;
         this.router.navigate(['/auth/verify-email']);

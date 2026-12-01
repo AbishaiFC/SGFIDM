@@ -1,16 +1,16 @@
 export const environment = {
   production: true,
-  // Capa de datos: API real en producción
+  // Data layer: real API in production
   useMockData: false,
   apiBaseUrl: 'https://api.sgfidm.com/api',
-  // Configuración PWA
+  // PWA configuration
   pwaEnabled: true,
-  // Seguridad
+  // Security
   sessionInactivityMinutes: 15,
   pinLength: 6,
   maxFailedAttempts: 5,
-  // Modo del negocio
+  // Business mode
   defaultBusinessMode: 'independiente',
-  // Identificadores estables
+  // Stable identifiers
   implicitBranchCode: 'SUC-001',
 };

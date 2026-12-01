@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-/** Módulo 08 — Finanzas. Solo se registra FIN-08 (drawer, modo Solo). */
+/** Module 08 — Finance. Only FIN-08 is registered (drawer, Solo mode). */
 export const finanzasRoutes: Routes = [
   {
     path: '',

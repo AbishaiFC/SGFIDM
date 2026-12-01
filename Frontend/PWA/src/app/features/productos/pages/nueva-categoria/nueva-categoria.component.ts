@@ -4,7 +4,7 @@ import { SgfidmPanelCardComponent } from '../../../../shared/components/molecule
 import { SgfidmFormFieldComponent } from '../../../../shared/components/molecules/form-field/sgfidm-form-field.component';
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 
-/** PROD-05a — Alta de categoría de producto (modo Solo). */
+/** PROD-05a — Product category creation (Solo mode). */
 @Component({
   selector: 'sgfidm-nueva-categoria',
   standalone: true,

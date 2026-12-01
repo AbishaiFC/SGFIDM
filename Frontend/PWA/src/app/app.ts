@@ -1,13 +1,13 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterOutlet, Router } from '@angular/router';
-import { SgfidmSidebarComponent, SidebarEstado } from './shared/components/organisms/sidebar/sgfidm-sidebar.component';
+import { SgfidmSidebarComponent, SidebarState } from './shared/components/organisms/sidebar/sgfidm-sidebar.component';
 
-interface ContextoNavegacion {
-  rol: string;
-  modo: string;
-  nombreNegocio: string;
-  nombreUsuario: string;
-  codigoEmpleado: string;
+interface NavigationContext {
+  role: string;
+  mode: string;
+  businessName: string;
+  userName: string;
+  employeeCode: string;
 }
 
 @Component({
@@ -21,68 +21,68 @@ export class App {
   private readonly router = inject(Router);
 
   readonly isAuthRoute = signal(false);
-  /** En móvil arranca como rail de 80 px; al expandirse pasa a drawer superpuesto. */
-  readonly estadoSidebar = signal<SidebarEstado>(
+  /** On mobile it starts as an 80 px rail; when expanded it becomes an overlay drawer. */
+  readonly sidebarState = signal<SidebarState>(
     typeof window !== 'undefined' && window.innerWidth <= 767 ? 'icon-only' : 'expanded',
   );
-  readonly contexto = signal<ContextoNavegacion>(App.leerContexto());
+  readonly context = signal<NavigationContext>(App.readContext());
 
   constructor() {
-    this.actualizar();
-    this.router.events.subscribe(() => this.actualizar());
+    this.update();
+    this.router.events.subscribe(() => this.update());
   }
 
-  alternarSidebar(): void {
-    this.estadoSidebar.update((estado) => (estado === 'expanded' ? 'icon-only' : 'expanded'));
+  toggleSidebar(): void {
+    this.sidebarState.update((state) => (state === 'expanded' ? 'icon-only' : 'expanded'));
   }
 
-  cerrarSesion(): void {
+  logout(): void {
     try {
       localStorage.removeItem('sgfidm-sesion');
       localStorage.removeItem('sgfidm-usuario');
     } catch {
-      // Sin almacenamiento: se limpia el contexto en memoria al recargar.
+      // No storage: context is cleared in memory on reload.
     }
-    this.contexto.set(App.leerContexto());
+    this.context.set(App.readContext());
     this.router.navigate(['/auth/login']);
   }
 
-  private actualizar(): void {
-    this.isAuthRoute.set(this.sinSidebar(this.router.url));
-    this.contexto.set(App.leerContexto());
+  private update(): void {
+    this.isAuthRoute.set(this.noSidebar(this.router.url));
+    this.context.set(App.readContext());
   }
 
   /**
-   * Auth, la configuración inicial y el POS son flujos a pantalla completa, sin Sidebar.
-   * En POS (Figma 1145:82203) la terminal ocupa todo el ancho y muestra su propia cabecera.
+   * Auth, initial configuration and POS are full-screen flows, without Sidebar.
+   * In POS (Figma 1145:82203) the terminal occupies full width and shows its own header.
    */
-  private sinSidebar(url: string): boolean {
+  private noSidebar(url: string): boolean {
     return (
       url.startsWith('/auth') || url.startsWith('/inicio/configurar') || url.startsWith('/pos')
     );
   }
 
-  /** Rol y modo viven en la sesión y en la configuración del negocio (localStorage). */
-  private static leerContexto(): ContextoNavegacion {
+  /** Role and mode live in the session and in the business configuration (localStorage). */
+  private static readContext(): NavigationContext {
     try {
       const negocio = JSON.parse(localStorage.getItem('sgfidm-negocio') || '{}');
       const sesion = JSON.parse(localStorage.getItem('sgfidm-sesion') || '{}');
       const usuario = JSON.parse(localStorage.getItem('sgfidm-usuario') || '{}');
-      const rol = sesion.rol || 'Administrador';
+      const role = sesion.rol || 'Administrador';
       return {
-        rol,
-        modo: negocio.modo || 'solo',
-        nombreNegocio: negocio.nombre || 'Mi negocio',
-        nombreUsuario: usuario.nombre || (rol === 'Cajero' ? 'Cajero' : 'Ana López'),
-        codigoEmpleado: sesion.empleadoCodigo || 'EMP-003',
+        role,
+        mode: negocio.modo || 'solo',
+        businessName: negocio.nombre || 'Mi negocio',
+        userName: usuario.nombre || (role === 'Cajero' ? 'Cajero' : 'Ana López'),
+        employeeCode: sesion.empleadoCodigo || 'EMP-003',
       };
     } catch {
       return {
-        rol: 'Administrador',
-        modo: 'solo',
-        nombreNegocio: 'Mi negocio',
-        nombreUsuario: 'Ana López',
-        codigoEmpleado: 'EMP-003',
+        role: 'Administrador',
+        mode: 'solo',
+        businessName: 'Mi negocio',
+        userName: 'Ana López',
+        employeeCode: 'EMP-003',
       };
     }
   }

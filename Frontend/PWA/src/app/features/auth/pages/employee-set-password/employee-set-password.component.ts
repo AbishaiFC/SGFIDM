@@ -5,7 +5,7 @@ import { SgfidmPasswordFieldComponent } from '../../../../shared/components/mole
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 import { SgfidmAuthCardComponent } from '../../../../shared/components/molecules/auth-card/sgfidm-auth-card.component';
 
-/** AUTH-11 — Establecer contraseña personal del empleado (Figma EMP / Establecer contraseña). */
+/** AUTH-11 — Set employee personal password (Figma EMP / Set password). */
 @Component({
   standalone: true,
   imports: [SgfidmIconComponent, SgfidmAuthCardComponent, SgfidmPasswordFieldComponent, SgfidmButtonComponent],
@@ -37,8 +37,8 @@ export class EmployeeSetPasswordComponent {
       return;
     }
 
-    // No hay método específico en AuthRepository para alta de contraseña de empleado.
-    // AUTH-14: al iniciar sesión se comprueba si hay caja huérfana antes de seguir.
+    // No specific method in AuthRepository for employee password creation.
+    // AUTH-14: on login, checks for orphaned cash drawer before proceeding.
     this.router.navigate(['/auth/caja-pendiente']);
   }
 

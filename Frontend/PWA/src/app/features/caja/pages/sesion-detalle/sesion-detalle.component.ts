@@ -3,7 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { SgfidmPanelCardComponent } from '../../../../shared/components/molecules/panel-card/sgfidm-panel-card.component';
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 
-/** CAJ-08 — Detalle de sesión de caja (modo Solo). */
+/** CAJ-08 — Cash session detail (Solo mode). */
 @Component({
   selector: 'sgfidm-sesion-detalle',
   standalone: true,

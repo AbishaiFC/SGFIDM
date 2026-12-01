@@ -4,7 +4,7 @@ import { SgfidmPanelCardComponent } from '../../../../shared/components/molecule
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 import { SgfidmDialogComponent } from '../../../../shared/components/molecules/dialog/sgfidm-dialog.component';
 
-/** FIN-09 / FIN-10 — Detalle de movimiento y anulación (modo Solo). */
+/** FIN-09 / FIN-10 — Movement detail and voiding (Solo mode). */
 @Component({
   selector: 'sgfidm-detalle-movimiento',
   standalone: true,

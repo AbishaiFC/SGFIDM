@@ -7,7 +7,7 @@ import { SgfidmButtonComponent } from '../../../../shared/components/atoms/butto
 
 type ModoOperacion = 'solo' | 'empleados' | 'sucursales';
 
-/** INICIO-01 — Bienvenida y configuración (estado pending_config, §3.2). */
+/** INICIO-01 — Welcome and configuration (pending_config state, §3.2). */
 @Component({
   standalone: true,
   imports: [SgfidmIconComponent, FormsModule, SgfidmFormFieldComponent, SgfidmButtonComponent],
@@ -67,7 +67,7 @@ export class BienvenidaConfiguracionComponent {
   }
 
   private finalizar(): void {
-    // Valores por defecto y sucursal implícita SUC-001 (decisión §3.2).
+    // Default values and implicit branch SUC-001 (§3.2 decision).
     try {
       localStorage.setItem(
         'sgfidm-negocio',
@@ -79,7 +79,7 @@ export class BienvenidaConfiguracionComponent {
         }),
       );
     } catch {
-      // Sin almacenamiento: la navegación continúa con el estado en memoria.
+      // No storage: navigation continues with in-memory state.
     }
     this.router.navigate(['/inicio/primeros-pasos']);
   }

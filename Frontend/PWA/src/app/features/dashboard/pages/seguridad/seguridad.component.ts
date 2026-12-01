@@ -4,7 +4,7 @@ import { SgfidmPanelCardComponent } from '../../../../shared/components/molecule
 import { SgfidmSwitchComponent } from '../../../../shared/components/atoms/switch/sgfidm-switch.component';
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 
-/** CONF-04 — Seguridad (modo Solo). */
+/** CONF-04 — Security (Solo mode). */
 @Component({
   selector: 'sgfidm-seguridad-config',
   standalone: true,

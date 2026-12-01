@@ -28,8 +28,8 @@
   cursor: pointer;
   transition: color 160ms ease;
 
-  // Indicador canónico: 58×2 px centrado. Un borde inferior ocuparía todo
-  // el ancho de la pestaña y las etiquetas del DS son de longitud variable.
+  // Canonical indicator: 58×2 px centered. A bottom border would occupy the entire
+  // tab width and DS labels are of variable length.
   &::after {
     content: '';
     position: absolute;

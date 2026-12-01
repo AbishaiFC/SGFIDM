@@ -21,7 +21,7 @@
               {{ column.header }}
               @if (column.sortable) {
                 <span class="sgfidm-table__sort" aria-hidden="true">{{
-                  columnaOrdenada() === column.key ? '▼' : '⌃'
+                  activeSortColumn() === column.key ? '▼' : '⌃'
                 }}</span>
               }
             </th>

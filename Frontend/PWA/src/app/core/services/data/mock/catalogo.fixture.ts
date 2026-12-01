@@ -1,7 +1,7 @@
 /**
- * Fuente única de verdade para los productos mock que aparecen en varias vistas
- * (catálogo, detalle, inventario, POS y reportes). Evita divergence de nombres y
- * existencias entre pantallas (hallazgo P2-5 de la auditoría 2026-11-30).
+ * Single source of truth for mock products appearing in multiple views
+ * (catalog, detail, inventory, POS and reports). Prevents name and stock
+ * divergence between screens (P2-5 finding from 2026-11-30 audit).
  */
 export interface ProductoMock {
   codigo: string;
@@ -61,7 +61,7 @@ export const CATALOGO_MOCK: readonly ProductoMock[] = [
   },
 ];
 
-/** Devuelve el producto canónico o un genérico para códigos no registrados. */
+/** Returns the canonical product or a generic one for unregistered codes. */
 export function productoMock(codigo: string): ProductoMock {
   return (
     CATALOGO_MOCK.find((producto) => producto.codigo === codigo) ?? {
@@ -76,7 +76,7 @@ export function productoMock(codigo: string): ProductoMock {
   );
 }
 
-/** Etiqueta única «Nombre · CODIGO» usada por listados y movimientos. */
+/** Unique label "Name · CODE" used by lists and movements. */
 export function etiquetaProductoMock(codigo: string): string {
   const producto = productoMock(codigo);
   return `${producto.nombre} · ${producto.codigo}`;

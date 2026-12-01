@@ -24,8 +24,6 @@
   display: none;
 }
 
-/* ≤767 px: el sidebar es un rail fijo de 80 px; al expandirse se convierte en
-   drawer superpuesto con backdrop. El contenido nunca queda desplazado. */
 @media (max-width: 767px) {
   .root-layout {
     flex-direction: row;

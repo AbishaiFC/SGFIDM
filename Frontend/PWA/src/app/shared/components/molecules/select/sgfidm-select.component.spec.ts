@@ -51,7 +51,7 @@ describe('SgfidmSelectComponent', () => {
 
     expect(fixture.componentInstance.value()).toBe('B');
     expect(emitido).toBe('B');
-    expect(fixture.componentInstance.abierto()).toBe(false);
+    expect(fixture.componentInstance.isOpen()).toBe(false);
   });
 
   it('debe cerrar con Escape', () => {
@@ -63,7 +63,7 @@ describe('SgfidmSelectComponent', () => {
     disparador?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     fixture.detectChanges();
 
-    expect(fixture.componentInstance.abierto()).toBe(false);
+    expect(fixture.componentInstance.isOpen()).toBe(false);
   });
 
   it('no debe abrirse cuando está deshabilitado', () => {
@@ -74,6 +74,6 @@ describe('SgfidmSelectComponent', () => {
     (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>('[role="combobox"]')?.click();
     fixture.detectChanges();
 
-    expect(fixture.componentInstance.abierto()).toBe(false);
+    expect(fixture.componentInstance.isOpen()).toBe(false);
   });
 });

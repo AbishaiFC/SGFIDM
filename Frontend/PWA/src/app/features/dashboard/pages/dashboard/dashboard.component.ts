@@ -30,6 +30,6 @@ export class DashboardComponent {
   private readonly route = inject(ActivatedRoute);
 
   readonly indicators = DEFAULT_INDICATORS;
-  /** Variante INICIO-03 «estado vacío»: `/dashboard?estado=vacio`. */
-  readonly estadoVacio = this.route.snapshot.queryParamMap.get('estado') === 'vacio';
+  /** INICIO-03 'empty state' variant: `/dashboard?estado=vacio`. */
+  readonly emptyState = this.route.snapshot.queryParamMap.get('estado') === 'vacio';
 }

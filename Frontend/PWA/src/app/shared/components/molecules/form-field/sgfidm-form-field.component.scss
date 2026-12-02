@@ -14,7 +14,7 @@
   border-radius: var(--sgfidm-radius-md);
   cursor: text;
   font-family: var(--sgfidm-font-family);
-
+  padding: 0 var(--sgfidm-space-1);
   background: var(--sgfidm-color-surface);
   transition: background-color 0.2s ease;
 
@@ -64,7 +64,7 @@
   position: absolute;
   inset: 0;
   margin: 0;
-  padding: 0 var(--sgfidm-space-1);
+  padding: 0 var(--sgfidm-space-2);
   border: none;
   border: 1px solid var(--sgfidm-color-outline);
   border-radius: inherit;
@@ -129,11 +129,13 @@
 
   &--floated {
     top: 0;
+    width: fit-content;
     transform: translateY(-50%);
     font-size: var(--sgfidm-label-small);
     color: var(--sgfidm-color-primary);
     background: var(--sgfidm-color-surface);
-    padding: 0 2px;
+    padding: 2px 4px;
+    z-index: 2;
   }
 }
 
@@ -150,7 +152,7 @@
   // Caja
   width: 100%;
   height: var(--sgfidm-hit-target);
-  padding: 18px 0 6px;
+  padding: 18px 6px;
   border: none;
   outline: none;
   background: transparent;
@@ -245,7 +247,7 @@
 
   .sgfidm-form-field__input {
     height: 40px;
-    padding: 14px 0 4px;
+    padding: 12px 8px;
     font-size: var(--sgfidm-body-small);
   }
 

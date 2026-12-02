@@ -14,7 +14,6 @@
   border-radius: var(--sgfidm-radius-md);
   cursor: text;
   font-family: var(--sgfidm-font-family);
-  overflow: hidden;
 
   background: var(--sgfidm-color-surface);
   transition: background-color 0.2s ease;
@@ -200,7 +199,7 @@
 }
 
 .sgfidm-form-field__trailing-icon {
-  padding-right: var(--sgfidm-space-1);
+  padding-right: var(--sgfidm-space-2);
   background: none;
   border: none;
   cursor: pointer;

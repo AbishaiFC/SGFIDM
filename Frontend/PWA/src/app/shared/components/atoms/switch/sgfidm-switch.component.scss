@@ -1,4 +1,5 @@
 .sgfidm-switch {
+  // ── Block: contenedor del interruptor ──
   display: inline-flex;
   align-items: center;
   gap: var(--sgfidm-space-2);
@@ -6,70 +7,110 @@
   font-family: var(--sgfidm-font-family);
   font-size: var(--sgfidm-body-medium);
   color: var(--sgfidm-color-text-primary);
-  transition: all 0.2s ease;
+  min-height: var(--sgfidm-hit-target);
+  padding-block: var(--sgfidm-space-1);
+  position: relative;
+  user-select: none;
 
-  &:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 var(--sgfidm-focus-ring-width) var(--sgfidm-color-focus-ring);
-  }
-
-  &:disabled {
+  // ── Modifier: disabled ──
+  &--disabled {
     cursor: not-allowed;
     opacity: 0.6;
+    pointer-events: none;
   }
 
+  // ── Element: input (oculto, accesible, foco visible) ──
   &__input {
     position: absolute;
-    opacity: 0;
-    cursor: pointer;
-    height: 0;
-    width: 0;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    border: 0;
+    white-space: nowrap;
   }
 
+  // ── Element: track (rieles de fondo) ──
   &__track {
     width: 40px;
     height: 24px;
     border-radius: var(--sgfidm-radius-xl);
     background-color: var(--sgfidm-color-outline-variant);
-    display: inline-block;
     flex-shrink: 0;
     transition: background-color 0.2s ease;
-
-    .sgfidm-switch--checked & {
-      background-color: var(--sgfidm-color-primary);
-    }
-
-    .sgfidm-switch--disabled & {
-      background-color: #DBDBDB;
-    }
   }
 
+  // ── Element: thumb (perilla deslizante) ──
   &__thumb {
     width: 18px;
     height: 18px;
     border-radius: var(--sgfidm-radius-full);
-    background-color: #FFFFFF;
-    position: relative;
-    left: 2px;
-    top: 2px;
-    box-sizing: border-box;
+    background-color: var(--sgfidm-color-surface);
+    flex-shrink: 0;
     transition: transform 0.2s ease, background-color 0.2s ease;
-
-    .sgfidm-switch--checked & {
-      transform: translateX(16px);
-    }
-
-    .sgfidm-switch--disabled & {
-      background-color: #FFFFFF;
-    }
+    position: relative;
+    left: 3px;
+    top: 3px;
+    box-sizing: border-box;
   }
 
+  // ── Element: label de texto ──
   &__label {
     font-size: var(--sgfidm-body-medium);
     color: var(--sgfidm-color-text-primary);
+    transition: color 0.2s ease;
+    white-space: nowrap;
+  }
 
-    .sgfidm-switch--disabled & {
-      color: var(--sgfidm-color-text-disabled);
+  // ── Estados (impulsados por pseudoclases del input) ──
+  &__input:checked ~ &__track {
+    background-color: var(--sgfidm-color-primary);
+  }
+
+  &__input:checked ~ &__thumb {
+    transform: translateX(16px);
+  }
+
+  &__input:focus-visible ~ &__track {
+    outline: var(--sgfidm-focus-ring-width) solid var(--sgfidm-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  &__input:disabled ~ &__track {
+    background-color: var(--sgfidm-color-surface-variant);
+  }
+
+  &__input:disabled ~ &__thumb {
+    background-color: var(--sgfidm-color-surface);
+    opacity: 0.5;
+  }
+
+  &__input:disabled ~ &__label {
+    color: var(--sgfidm-color-text-disabled);
+  }
+
+  // ── Media queries: adaptación a móviles ──
+  @media (max-width: 480px) {
+    font-size: var(--sgfidm-body-small);
+    gap: var(--sgfidm-space-1);
+
+    &__track {
+      width: 36px;
+      height: 20px;
+    }
+
+    &__thumb {
+      width: 14px;
+      height: 14px;
+      left: 2px;
+      top: 3px;
+    }
+
+    &__input:checked ~ &__thumb {
+      transform: translateX(18px);
     }
   }
 }

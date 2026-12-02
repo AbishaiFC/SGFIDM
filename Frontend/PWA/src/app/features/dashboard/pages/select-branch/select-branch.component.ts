@@ -51,6 +51,7 @@ export class SelectBranchComponent {
   }
 
   onVolver(): void {
-    this.router.navigate(['/dashboard/configuracion']);
+    this.router.navigate(['/dashboard/settings']);
   }
 }
+

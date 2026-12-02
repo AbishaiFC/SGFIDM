@@ -24,7 +24,7 @@ describe('soloModeGuard (P0-2)', () => {
     localStorage.setItem('sgfidm-negocio', JSON.stringify({ nombre: 'Mi negocio', modo: 'solo' }));
     const resultado = ejecutar();
     expect(resultado).toBeInstanceOf(UrlTree);
-    expect((resultado as UrlTree).toString()).toBe('/dashboard/configuracion');
+    expect((resultado as UrlTree).toString()).toBe('/dashboard/settings');
   });
 
   it('permite el selector en los modos con sucursales o empleados', () => {
@@ -39,3 +39,4 @@ describe('soloModeGuard (P0-2)', () => {
     expect(resultado).toBeInstanceOf(UrlTree);
   });
 });
+

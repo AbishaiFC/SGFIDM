@@ -16,7 +16,7 @@ describe('SgfidmSidebarComponent (Ficha 366:15636)', () => {
         provideRouter([
           { path: 'dashboard', component: SgfidmSidebarComponent },
           { path: 'caja', component: SgfidmSidebarComponent },
-          { path: 'finanzas/gastos/registrar', component: SgfidmSidebarComponent },
+          { path: 'finanzas/expenses/registrar', component: SgfidmSidebarComponent },
         ]),
       ],
     }).compileComponents();
@@ -157,7 +157,7 @@ describe('SgfidmSidebarComponent (Ficha 366:15636)', () => {
       ),
     ).find((b) => b.textContent?.includes('Finanzas')) as HTMLButtonElement;
     boton.click();
-    expect(spy).toHaveBeenCalledWith(['/finanzas']);
+    expect(spy).toHaveBeenCalledWith(['/finance']);
     spy.mockRestore();
   });
 
@@ -169,3 +169,4 @@ describe('SgfidmSidebarComponent (Ficha 366:15636)', () => {
     expect(activos[0].textContent).toContain('Inicio');
   });
 });
+

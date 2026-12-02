@@ -39,10 +39,11 @@ export class EmployeeSetPasswordComponent {
 
     // No hay método específico en AuthRepository para alta de contraseña de empleado.
     // AUTH-14: al iniciar sesión se comprueba si hay caja huérfana antes de seguir.
-    this.router.navigate(['/auth/caja-pendiente']);
+    this.router.navigate(['/auth/cash-pending']);
   }
 
   private esValida(password: string): boolean {
     return password.length >= 8 && /[A-Z]/.test(password) && /\d/.test(password);
   }
 }
+

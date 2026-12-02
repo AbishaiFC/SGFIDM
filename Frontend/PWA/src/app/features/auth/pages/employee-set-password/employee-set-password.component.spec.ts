@@ -41,7 +41,8 @@ describe('EmployeeSetPasswordComponent (AUTH-11)', () => {
     component.nuevaPassword = 'Abc12345';
     component.confirmarPassword = 'Abc12345';
     component.onGuardar();
-    expect(spy).toHaveBeenCalledWith(['/auth/caja-pendiente']);
+    expect(spy).toHaveBeenCalledWith(['/auth/cash-pending']);
     spy.mockRestore();
   });
 });
+

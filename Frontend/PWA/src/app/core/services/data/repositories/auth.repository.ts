@@ -1,6 +1,6 @@
 import { Observable } from 'rxjs';
-import { Usuario } from '../../../../models/usuario.model';
-import { Sesion } from '../../../../models/sesion.model';
+import { Usuario } from '../../../../models/user.model';
+import { Sesion } from '../../../../models/session.model';
 
 /**
  * Contrato del repositorio de Autenticación.
@@ -17,3 +17,4 @@ export abstract class AuthRepository {
   abstract obtenerSesionActual(): Observable<Sesion | null>;
   abstract estaAutenticado(): Observable<boolean>;
 }
+

@@ -54,19 +54,19 @@ export class SgfidmDashboardOrganismComponent {
     {
       titulo: 'Productos con bajo stock',
       detalle: '8 productos por debajo del mínimo',
-      ruta: '/inventario/alertas',
+      ruta: '/inventory/alerts',
       accion: 'Ir a Inventario',
     },
     {
       titulo: 'Productos agotados',
       detalle: '3 productos sin existencias',
-      ruta: '/inventario/alertas',
+      ruta: '/inventory/alerts',
       accion: 'Ir a Inventario',
     },
     {
       titulo: 'Caja pendiente de cierre',
       detalle: 'La caja de ayer sigue abierta',
-      ruta: '/caja',
+      ruta: '/cash',
       accion: 'Ir a Caja',
     },
   ].filter((alerta) => this.cajaAbierta || alerta.titulo !== 'Caja pendiente de cierre');
@@ -133,3 +133,4 @@ export class SgfidmDashboardOrganismComponent {
     }
   }
 }
+

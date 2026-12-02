@@ -11,9 +11,9 @@ import { EmployeeAccessSetupComponent } from './features/auth/pages/employee-acc
 import { EmployeeLinkPhoneComponent } from './features/auth/pages/employee-link-phone/employee-link-phone.component';
 import { EmployeeSetPasswordComponent } from './features/auth/pages/employee-set-password/employee-set-password.component';
 import { EmployeeAcceptInvitationComponent } from './features/auth/pages/employee-accept-invitation/employee-accept-invitation.component';
-import { CajaPendienteComponent } from './features/auth/pages/caja-pendiente/caja-pendiente.component';
-import { TerminalBloqueadaComponent } from './features/auth/pages/terminal-bloqueada/terminal-bloqueada.component';
-import { SesionRevocadaComponent } from './features/auth/pages/sesion-revocada/sesion-revocada.component';
+import { CajaPendienteComponent } from './features/auth/pages/cash-pending/cash-pending.component';
+import { TerminalBloqueadaComponent } from './features/auth/pages/terminal-blocked/terminal-blocked.component';
+import { SesionRevocadaComponent } from './features/auth/pages/session-revoked/session-revoked.component';
 import { PasswordResetSuccessComponent } from './features/auth/pages/password-reset-success/password-reset-success.component';
 
 export const routes: Routes = [
@@ -41,7 +41,7 @@ export const routes: Routes = [
   },
   {
     path: 'inicio',
-    loadChildren: () => import('./features/inicio/inicio.routes').then((m) => m.inicioRoutes),
+    loadChildren: () => import('./features/home/home.routes').then((m) => m.inicioRoutes),
   },
   {
     path: 'dashboard',
@@ -53,39 +53,41 @@ export const routes: Routes = [
   },
   {
     path: 'caja',
-    loadChildren: () => import('./features/caja/caja.routes').then((m) => m.cajaRoutes),
+    loadChildren: () => import('./features/cash/cash.routes').then((m) => m.cajaRoutes),
   },
   {
     path: 'productos',
-    loadChildren: () => import('./features/productos/productos.routes').then((m) => m.productosRoutes),
+    loadChildren: () => import('./features/products-list/products-list.routes').then((m) => m.productsListRoutes),
   },
   {
     path: 'finanzas',
-    loadChildren: () => import('./features/finanzas/finanzas.routes').then((m) => m.finanzasRoutes),
+    loadChildren: () => import('./features/finance/finance.routes').then((m) => m.finanzasRoutes),
   },
   {
     path: 'reportes',
-    loadChildren: () => import('./features/reportes/reportes.routes').then((m) => m.reportesRoutes),
+    loadChildren: () => import('./features/reports/reports.routes').then((m) => m.reportesRoutes),
   },
   {
     path: 'empleados',
     loadChildren: () =>
-      import('./features/empleados/empleados.routes').then((m) => m.empleadosRoutes),
+      import('./features/employees/employees.routes').then((m) => m.empleadosRoutes),
   },
   {
     path: 'sucursales',
     loadChildren: () =>
-      import('./features/sucursales/sucursales.routes').then((m) => m.sucursalesRoutes),
+      import('./features/branches/branches.routes').then((m) => m.sucursalesRoutes),
   },
   {
     path: 'notificaciones',
     loadChildren: () =>
-      import('./features/notificaciones/notificaciones.routes').then((m) => m.notificacionesRoutes),
+      import('./features/notifications/notifications.routes').then((m) => m.notificacionesRoutes),
   },
   {
     path: 'inventario',
     loadChildren: () =>
-      import('./features/inventario/inventario.routes').then((m) => m.inventarioRoutes),
+      import('./features/inventory/inventory.routes').then((m) => m.inventarioRoutes),
   },
   { path: '**', redirectTo: '/auth/login' },
 ];
+
+

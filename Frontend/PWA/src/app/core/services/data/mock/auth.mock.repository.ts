@@ -2,8 +2,8 @@ import { inject } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { delay } from 'rxjs/operators';
 import { AuthRepository } from '../repositories/auth.repository';
-import { Usuario } from '../../../../models/usuario.model';
-import { Sesion } from '../../../../models/sesion.model';
+import { Usuario } from '../../../../models/user.model';
+import { Sesion } from '../../../../models/session.model';
 
 export class AuthMockRepository implements AuthRepository {
   private sesionActual: Sesion | null = null;
@@ -102,3 +102,4 @@ export class AuthMockRepository implements AuthRepository {
     return of(!!this.sesionActual);
   }
 }
+

@@ -15,5 +15,6 @@ export const soloModeGuard: CanActivateFn = () => {
     // Sin almacenamiento: se aplica el modo más restrictivo.
   }
 
-  return modo === 'solo' ? router.createUrlTree(['/dashboard/configuracion']) : true;
+  return modo === 'solo' ? router.createUrlTree(['/dashboard/settings']) : true;
 };
+

@@ -60,15 +60,15 @@ export class SgfidmSidebarComponent {
 
   private readonly items: NavItem[] = [
     { id: 'inicio', label: 'Inicio', icon: 'home', route: '/dashboard', grupo: 1 },
-    { id: 'productos', label: 'Productos', icon: 'shopping_bag', route: '/productos', grupo: 1 },
-    { id: 'inventario', label: 'Inventario', icon: 'inventory_2', route: '/inventario', grupo: 1 },
+    { id: 'productos', label: 'Productos', icon: 'shopping_bag', route: '/products', grupo: 1 },
+    { id: 'inventario', label: 'Inventario', icon: 'inventory_2', route: '/inventory', grupo: 1 },
     { id: 'pos', label: 'POS', icon: 'point_of_sale', route: '/pos', grupo: 1 },
-    { id: 'caja', label: 'Caja', icon: 'payments', route: '/caja', grupo: 1 },
-    { id: 'reportes', label: 'Reportes', icon: 'bar_chart', route: '/reportes', grupo: 2 },
-    { id: 'finanzas', label: 'Finanzas', icon: 'attach_money', route: '/finanzas', grupo: 2 },
-    { id: 'sucursales', label: 'Sucursales', icon: 'storefront', route: '/sucursales', grupo: 3 },
-    { id: 'empleados', label: 'Empleados', icon: 'groups', route: '/empleados', grupo: 3 },
-    { id: 'configuracion', label: 'Configuración', icon: 'settings', route: '/dashboard/configuracion', grupo: 3 },
+    { id: 'caja', label: 'Caja', icon: 'payments', route: '/cash', grupo: 1 },
+    { id: 'reportes', label: 'Reportes', icon: 'bar_chart', route: '/reports', grupo: 2 },
+    { id: 'finanzas', label: 'Finanzas', icon: 'attach_money', route: '/finance', grupo: 2 },
+    { id: 'sucursales', label: 'Sucursales', icon: 'storefront', route: '/branches', grupo: 3 },
+    { id: 'empleados', label: 'Empleados', icon: 'groups', route: '/employees', grupo: 3 },
+    { id: 'configuracion', label: 'Configuración', icon: 'settings', route: '/dashboard/settings', grupo: 3 },
   ];
 
   /** Visibilidad por rol según la ficha de Figma (28 variantes). */
@@ -122,7 +122,7 @@ export class SgfidmSidebarComponent {
     if (!item.route) return false;
     const url = this.url();
     if (item.route === '/dashboard') {
-      return url === '/dashboard' || url.startsWith('/inicio');
+      return url === '/dashboard' || url.startsWith('/home');
     }
     return url === item.route || url.startsWith(`${item.route}/`);
   }
@@ -134,6 +134,7 @@ export class SgfidmSidebarComponent {
   }
 
   abrirNotificaciones(): void {
-    this.router.navigate(['/notificaciones']);
+    this.router.navigate(['/notifications']);
   }
 }
+

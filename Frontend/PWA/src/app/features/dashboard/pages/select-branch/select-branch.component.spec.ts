@@ -10,7 +10,7 @@ function configurar(modo?: string): ComponentFixture<SelectBranchComponent> {
       SelectBranchComponent,
       RouterTestingModule.withRoutes([
         { path: 'dashboard', component: SelectBranchComponent },
-        { path: 'dashboard/configuracion', component: SelectBranchComponent },
+        { path: 'dashboard/settings', component: SelectBranchComponent },
       ]),
     ],
     providers: [
@@ -64,3 +64,4 @@ describe('SelectBranchComponent (AUTH-13)', () => {
     spy.mockRestore();
   });
 });
+

@@ -56,11 +56,11 @@ describe('SgfidmDashboardOrganismComponent', () => {
     porTexto('Nueva venta').click();
     expect(spy).toHaveBeenCalledWith(['/pos']);
     porTexto('Agregar producto').click();
-    expect(spy).toHaveBeenCalledWith(['/productos/registrar']);
+    expect(spy).toHaveBeenCalledWith(['/products/registrar']);
     porTexto('Registrar gasto').click();
-    expect(spy).toHaveBeenCalledWith(['/finanzas/gastos/registrar']);
+    expect(spy).toHaveBeenCalledWith(['/finance/expenses/registrar']);
     porTexto('Ver reportes').click();
-    expect(spy).toHaveBeenCalledWith(['/reportes']);
+    expect(spy).toHaveBeenCalledWith(['/reports']);
     spy.mockRestore();
   });
 
@@ -82,7 +82,7 @@ describe('SgfidmDashboardOrganismComponent', () => {
       ),
     ).find((b) => (b as HTMLElement).textContent?.includes('Abrir caja')) as HTMLButtonElement;
     abrir.click();
-    expect(spy).toHaveBeenCalledWith(['/caja/abrir']);
+    expect(spy).toHaveBeenCalledWith(['/cash/abrir']);
     spy.mockRestore();
     localStorage.setItem('sgfidm-caja-abierta', '{}');
   });
@@ -116,7 +116,7 @@ describe('SgfidmDashboardOrganismComponent', () => {
       fixture.debugElement.nativeElement.querySelectorAll('sgfidm-empty-state button'),
     );
     botones[0].click();
-    expect(spy).toHaveBeenCalledWith(['/productos/registrar']);
+    expect(spy).toHaveBeenCalledWith(['/products/registrar']);
     botones[1].click();
     expect(spy).toHaveBeenCalledWith(['/pos']);
     spy.mockRestore();
@@ -161,3 +161,4 @@ describe('SgfidmDashboardOrganismComponent', () => {
     expect(eyebrow.nativeElement.textContent).toContain('VENTAS DEL DÍA');
   });
 });
+

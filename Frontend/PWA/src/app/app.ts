@@ -58,7 +58,7 @@ export class App {
    */
   private sinSidebar(url: string): boolean {
     return (
-      url.startsWith('/auth') || url.startsWith('/inicio/configurar') || url.startsWith('/pos')
+      url.startsWith('/auth') || url.startsWith('/home/configurar') || url.startsWith('/pos')
     );
   }
 
@@ -87,3 +87,4 @@ export class App {
     }
   }
 }
+

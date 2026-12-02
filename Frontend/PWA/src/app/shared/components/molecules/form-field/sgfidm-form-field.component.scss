@@ -14,22 +14,20 @@
   border-radius: var(--sgfidm-radius-md);
   cursor: text;
   font-family: var(--sgfidm-font-family);
+  overflow: hidden;
 
   background: var(--sgfidm-color-surface);
   transition: background-color 0.2s ease;
 
-  // ── Estado: hover ──
   &:hover:not(.sgfidm-form-field--disabled) .sgfidm-form-field__outline {
     border-color: var(--sgfidm-color-text-primary);
   }
 
-  // ── Estado: focus ──
   &--focus .sgfidm-form-field__outline {
     border-color: var(--sgfidm-color-primary);
     border-width: 2px;
   }
 
-  // ── Estado: error ──
   &--error {
     .sgfidm-form-field__outline {
       border-color: var(--sgfidm-color-error);
@@ -44,7 +42,6 @@
     }
   }
 
-  // ── Estado: disabled ──
   &--disabled {
     opacity: 0.65;
     pointer-events: none;
@@ -55,7 +52,6 @@
     }
   }
 
-  // ── Espaciado con iconos ──
   &--has-leading .sgfidm-form-field__input-wrap {
     padding-left: 0;
   }
@@ -65,19 +61,21 @@
   }
 }
 
-// ── Element: outline (fieldset trick para hueco bajo la label) ────────────────
 .sgfidm-form-field__outline {
   position: absolute;
   inset: 0;
   margin: 0;
   padding: 0 var(--sgfidm-space-1);
-  border: var(--sgfidm-border-width) solid var(--sgfidm-color-outline);
+  border: none;
+  border: 1px solid var(--sgfidm-color-outline);
   border-radius: inherit;
   pointer-events: none;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
   transition: border-color 0.2s ease, border-width 0.2s ease;
 }
 
-// ── Element: outline legend ───────────────────────────────────────────────────
 .sgfidm-form-field__outline-legend {
   display: block;
   padding: 0;
@@ -94,15 +92,13 @@
   }
 }
 
-// Cuando la label está flotada abrimos el hueco del borde
-.sgfidm-form-field__label--floated ~ .sgfidm-form-field__outline,
+.sgfidm-form-field__label--floated~.sgfidm-form-field__outline,
 .sgfidm-form-field--focus .sgfidm-form-field__outline {
   .sgfidm-form-field__outline-legend {
     max-width: 100%;
   }
 }
 
-// ── Element: input wrap ───────────────────────────────────────────────────────
 .sgfidm-form-field__input-wrap {
   flex: 1;
   position: relative;
@@ -112,20 +108,16 @@
   min-width: 0;
 }
 
-// ── Element: label ────────────────────────────────────────────────────────────
 .sgfidm-form-field__label {
   // Posicionamiento
   position: absolute;
   top: 50%;
   left: var(--sgfidm-space-3);
   transform: translateY(-50%);
-
-  // Tipografía
   font-family: var(--sgfidm-font-family);
   font-size: var(--sgfidm-body-medium);
   line-height: 1.4;
 
-  // Piel
   color: var(--sgfidm-color-text-muted);
   pointer-events: none;
   white-space: nowrap;
@@ -134,10 +126,8 @@
   max-width: calc(100% - var(--sgfidm-space-6));
   z-index: 1;
 
-  // Animación
   transition: top 0.2s ease, transform 0.2s ease, font-size 0.2s ease, color 0.2s ease;
 
-  // ── Modifier: floated ──
   &--floated {
     top: 0;
     transform: translateY(-50%);

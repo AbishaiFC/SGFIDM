@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 import { vi } from 'vitest';
-import { EmployeeAccessSetupComponent } from './employee-access-setup.component';
+import { EmployeeAccessSetupComponent } from './access-setup.component';
 
 describe('EmployeeAccessSetupComponent (AUTH-09)', () => {
   let fixture: ComponentFixture<EmployeeAccessSetupComponent>;
@@ -28,14 +28,14 @@ describe('EmployeeAccessSetupComponent (AUTH-09)', () => {
 
   it('should navigate to link phone', () => {
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
-    component.onVincularTelefono();
+    component.onLinkPhone();
     expect(spy).toHaveBeenCalledWith(['/auth/employee/link-phone']);
     spy.mockRestore();
   });
 
   it('should navigate to set password', () => {
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
-    component.onEstablecerContrasena();
+    component.onSetPassword();
     expect(spy).toHaveBeenCalledWith(['/auth/employee/set-password']);
     spy.mockRestore();
   });

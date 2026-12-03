@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 import { FormsModule } from '@angular/forms';
 import { vi } from 'vitest';
-import { EmployeeLinkPhoneComponent } from './employee-link-phone.component';
+import { EmployeeLinkPhoneComponent } from './link-phone.component';
 
 describe('EmployeeLinkPhoneComponent (AUTH-10)', () => {
   let fixture: ComponentFixture<EmployeeLinkPhoneComponent>;
@@ -28,17 +28,17 @@ describe('EmployeeLinkPhoneComponent (AUTH-10)', () => {
   });
 
   it('should reject an invalid phone number', () => {
-    component.telefono = '123';
-    component.onEnviarCodigo();
+    component.phone = '123';
+    component.onSendCode();
     expect(component.errorMessage).toContain('teléfono válido');
   });
 
   it('should navigate to OTP verification with the phone in state', () => {
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
-    component.telefono = '55 1234 5678';
-    component.onEnviarCodigo();
+    component.phone = '55 1234 5678';
+    component.onSendCode();
     expect(spy).toHaveBeenCalledWith(['/auth/employee/verify-phone'], {
-      state: { telefono: '55 1234 5678' },
+      state: { phone: '55 1234 5678' },
     });
     spy.mockRestore();
   });

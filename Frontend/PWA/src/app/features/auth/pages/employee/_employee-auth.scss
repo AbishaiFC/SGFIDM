@@ -1,18 +1,19 @@
-/* Estilos compartidos de las pantallas AUTH-07..12 (Soy Empleado) */
 .emp-page {
-  display: flex;
-  justify-content: center;
-  align-items: center;
   height: 100%;
-  background-color: var(--sgfidm-color-background, #ededed);
   padding: var(--sgfidm-space-8);
+
+  sgfidm-auth-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
 }
 
 .emp-subtitle {
   font-family: var(--sgfidm-font-family);
   font-size: 13.5px;
   line-height: 21px;
-  color: var(--sgfidm-color-text-secondary, #575757);
+  color: var(--sgfidm-color-text-secondary);
   margin: 0;
 }
 
@@ -24,7 +25,9 @@
 }
 
 .emp-actions {
-  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sgfidm-space-2);
 }
 
 .emp-icon {
@@ -33,24 +36,16 @@
 
 .emp-links {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: var(--sgfidm-space-3);
+  align-items: center;
 }
 
-.emp-link {
-  font-family: var(--sgfidm-font-family);
-  font-size: 12.5px;
-  color: var(--sgfidm-color-text-primary, #1c1c1c);
-  text-decoration: underline;
-  cursor: pointer;
-}
 
 .emp-helper {
   font-family: var(--sgfidm-font-family);
   font-size: 11px;
   line-height: 17px;
-  color: var(--sgfidm-color-text-muted, #8b8b8b);
+  color: var(--sgfidm-color-text-muted);
   text-align: center;
   margin: 0;
 }
@@ -59,31 +54,31 @@
   font-family: var(--sgfidm-font-family);
   font-size: 11px;
   font-weight: 600;
-  color: var(--sgfidm-color-warning, #8a6d3b);
+  color: var(--sgfidm-color-warning);
   margin: 0;
 }
 
 .emp-error {
   font-family: var(--sgfidm-font-family);
   font-size: 12px;
-  color: var(--sgfidm-color-error, #a9442e);
+  color: var(--sgfidm-color-error);
   margin: 0;
 }
 
-.emp-aviso {
+.emp-info {
   display: flex;
   align-items: center;
   gap: var(--sgfidm-space-3);
   padding: var(--sgfidm-space-3);
   border-radius: var(--sgfidm-radius-md, 8px);
-  background: var(--sgfidm-color-info-container, #e8f0f7);
-  color: var(--sgfidm-color-text-primary, #1c1c1c);
+  background: var(--sgfidm-color-info-container);
+  color: var(--sgfidm-color-on-info-container);
   font-family: var(--sgfidm-font-family);
   font-size: 12px;
 
   &__icon {
     font-size: 22px;
-    color: var(--sgfidm-color-info, #3a6a8a);
+    color: var(--sgfidm-color-info);
   }
 }
 

@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router, convertToParamMap } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 import { vi } from 'vitest';
-import { EmployeeAcceptInvitationComponent } from './employee-accept-invitation.component';
+import { EmployeeAcceptInvitationComponent } from './accept-invitation.component';
 
 describe('EmployeeAcceptInvitationComponent (AUTH-12)', () => {
   let fixture: ComponentFixture<EmployeeAcceptInvitationComponent>;
@@ -14,7 +14,7 @@ describe('EmployeeAcceptInvitationComponent (AUTH-12)', () => {
       providers: [
         {
           provide: ActivatedRoute,
-          useValue: { snapshot: { queryParamMap: convertToParamMap({ nombre: 'María López', codigo: 'EMP-006' }) } },
+          useValue: { snapshot: { queryParamMap: convertToParamMap({ name: 'María López', code: 'EMP-006' }) } },
         },
       ],
     }).compileComponents();
@@ -29,15 +29,15 @@ describe('EmployeeAcceptInvitationComponent (AUTH-12)', () => {
     expect(component).toBeTruthy();
     expect(text).toContain('Únete a INKO');
     expect(text).toContain('Invitación para: María López');
-    expect(text).toContain('Código de empleado asignado: EMP-006');
+    expect(text).toContain('Código de employee asignado: EMP-006');
     expect(text).toContain('Crea tu contraseña para activar tu cuenta.');
     expect(text).toContain('Aceptar invitación y crear cuenta');
   });
 
   it('should reject mismatched passwords', () => {
     component.password = 'Abc12345';
-    component.confirmarPassword = 'Abc12346';
-    component.onAceptar();
+    component.confirmPassword = 'Abc12346';
+    component.onAccept();
     expect(component.errorMessage).toContain('no coinciden');
     expect(component.confirmError).toContain('no coinciden');
   });
@@ -45,8 +45,8 @@ describe('EmployeeAcceptInvitationComponent (AUTH-12)', () => {
   it('should accept the invitation and go to the employee login', () => {
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     component.password = 'Abc12345';
-    component.confirmarPassword = 'Abc12345';
-    component.onAceptar();
+    component.confirmPassword = 'Abc12345';
+    component.onAccept();
     expect(spy).toHaveBeenCalledWith(['/auth/employee/login']);
     spy.mockRestore();
   });

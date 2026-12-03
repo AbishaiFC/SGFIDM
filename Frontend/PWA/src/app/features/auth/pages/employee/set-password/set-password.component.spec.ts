@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 import { vi } from 'vitest';
-import { EmployeeSetPasswordComponent } from './employee-set-password.component';
+import { EmployeeSetPasswordComponent } from './set-password.component';
 
 describe('EmployeeSetPasswordComponent (AUTH-11)', () => {
   let fixture: ComponentFixture<EmployeeSetPasswordComponent>;
@@ -29,18 +29,18 @@ describe('EmployeeSetPasswordComponent (AUTH-11)', () => {
   });
 
   it('should show the mismatch warning', () => {
-    component.nuevaPassword = 'Abc12345';
-    component.confirmarPassword = 'Abc12346';
-    component.onGuardar();
+    component.newPassword = 'Abc12345';
+    component.confirmPassword = 'Abc12346';
+    component.onSave();
     expect(component.errorMessage).toContain('no coinciden');
     expect(component.confirmError).toContain('no coinciden');
   });
 
   it('should navigate to the dashboard with a valid password', () => {
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
-    component.nuevaPassword = 'Abc12345';
-    component.confirmarPassword = 'Abc12345';
-    component.onGuardar();
+    component.newPassword = 'Abc12345';
+    component.confirmPassword = 'Abc12345';
+    component.onSave();
     expect(spy).toHaveBeenCalledWith(['/auth/cash-pending']);
     spy.mockRestore();
   });

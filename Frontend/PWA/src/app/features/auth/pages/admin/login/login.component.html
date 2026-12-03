@@ -2,16 +2,12 @@
 
   <div class="login-card">
 
-    <sgfidm-login-organism 
-      title="Inicia sesión" 
-      subtitle="Accede con la cuenta de administrador que registraste."
-      [errorMessage]="errorMessage()" 
-      [loading]="isLoading()" 
-      (submit)="onSubmit($event)">
+    <sgfidm-login-organism title="Inicia sesión" subtitle="Accede con la cuenta de administrador que registraste."
+      [errorMessage]="errorMessage()" [loading]="isLoading()" (submit)="onSubmit($event)">
 
       <div class="login-links">
-        <a class="navigation-link" routerLink="/auth/recover-account">¿Olvidaste tu contraseña?</a>
-        <a class="navigation-link" routerLink="/auth/register">Crear cuenta</a>
+        <a class="navigation-link" routerLink="/auth/admin/recover-account">¿Olvidaste tu contraseña?</a>
+        <a class="navigation-link" routerLink="/auth/admin/register">Crear cuenta</a>
       </div>
 
     </sgfidm-login-organism>

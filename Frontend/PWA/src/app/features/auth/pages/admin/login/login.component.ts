@@ -1,12 +1,12 @@
 import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
-import { AuthRepository } from '../../../../../app/core/services/data/repositories/auth.repository';
+import { AuthRepository } from '../../../../../core/services/data/repositories/auth.repository';
 import {
   LoginSubmitDto,
   SgfidmLoginOrganismComponent,
-} from '../../../../shared/components/organisms/login/sgfidm-login-organism.component';
-import { SgfidmIconComponent } from '../../../../shared/components/atoms/icon/sgfidm-icon.component';
+} from '../../../../../shared/components/organisms/login/sgfidm-login-organism.component';
+import { SgfidmIconComponent } from '../../../../../shared/components/atoms/icon/sgfidm-icon.component';
 
 @Component({
   standalone: true,
@@ -22,19 +22,20 @@ export class LoginComponent {
   readonly isLoading = signal(false);
   readonly errorMessage = signal('');
 
-  onSubmit(datos: LoginSubmitDto): void {
+  onSubmit(data: LoginSubmitDto): void {
     this.isLoading.set(true);
     this.errorMessage.set('');
 
-    this.auth.login(datos.email, datos.password).subscribe({
-      next: (sesion) => {
+    this.auth.login(data.email, data.password).subscribe({
+      next: (session) => {
         try {
-          localStorage.setItem('sgfidm-sesion', JSON.stringify(sesion));
+          // Nota: Usar IndexedDB en lugar de LocalStgorage
+          localStorage.setItem('sgfidm-session', JSON.stringify(session));
         } catch {
         }
-        this.auth.obtenerUsuarioActual().subscribe((usuario) => {
+        this.auth.getCurrentUser().subscribe((User) => {
           try {
-            localStorage.setItem('sgfidm-usuario', JSON.stringify(usuario ?? {}));
+            localStorage.setItem('sgfidm-user', JSON.stringify(User ?? {}));
           } catch {
           }
         });

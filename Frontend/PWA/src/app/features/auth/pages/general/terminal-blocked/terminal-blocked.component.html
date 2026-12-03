@@ -1,0 +1,30 @@
+<div class="lock-page">
+  <sgfidm-auth-card title="Terminal bloqueada"
+    subtitle="La terminal se bloqueó por inactividad. Tu sesión, tu caja y tu carrito siguen protegidos."
+    [showLogo]="false" [wide]="true">
+    <div class="lock-info" role="status">
+      <sgfidm-icon class="sgfidm-icon lock-info__icon" [name]="'lock'"></sgfidm-icon>
+      <span>
+        El PIN solo desbloquea una sesión vigente en una terminal registrada. Nunca permite
+        iniciar sesión ni recupera una sesión revocada.
+      </span>
+    </div>
+
+    @if (pinConfigured && !locked()) {
+    <div class="lock-pin">
+      <sgfidm-pin-field title="PIN de acceso rápido" subtitle="6 dígitos" (pinComplete)="currentPin.set($event)" />
+      <p class="lock-intentos">Intentos fallidos: {{ attempts() }} de 5</p>
+      @if (errorMessage()) {
+      <p class="lock-error" role="alert">{{ errorMessage() }}</p>
+      }
+      <sgfidm-button type="primary" size="md" [fullWidth]="true" [height]="'56px'" (click)="onUnlock()">
+        Desbloquear terminal
+      </sgfidm-button>
+    </div>
+    } @else {
+    <p class="lock-error" role="alert">{{ errorMessage() || 'La terminal requiere una nueva autenticación.' }}</p>
+    }
+
+    <a class="lock-link" (click)="onReauthenticate()">Usar contraseña completa</a>
+  </sgfidm-auth-card>
+</div>

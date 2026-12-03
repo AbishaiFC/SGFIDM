@@ -33,15 +33,15 @@ describe('PasswordResetSuccessComponent (AUTH-05)', () => {
 
   it('should render the success icon above the title', () => {
     const icono = fixture.debugElement.nativeElement.querySelector('.exito-icono');
-    const titulo = fixture.debugElement.nativeElement.querySelector('.sgfidm-auth-card__title');
+    const title = fixture.debugElement.nativeElement.querySelector('.sgfidm-auth-card__title');
     expect(icono).toBeTruthy();
-    expect(icono.compareDocumentPosition(titulo) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(icono.compareDocumentPosition(title) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it('should navigate to login', () => {
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
-    component.onIrAlLogin();
-    expect(spy).toHaveBeenCalledWith(['/auth/login']);
+    component.onGoToLogin();
+    expect(spy).toHaveBeenCalledWith(['/auth/admin/login']);
     spy.mockRestore();
   });
 });

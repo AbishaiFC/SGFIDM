@@ -39,10 +39,10 @@ describe('RecoverySentComponent', () => {
     const text = fixture.debugElement.nativeElement.textContent;
     expect(text).toContain('Instrucciones enviadas');
     expect(text).toContain(
-      'Si el correo está registrado, enviamos un enlace para restablecer la contraseña a:',
+      'Si el email está registrado, enviamos un enlace para restablecer la contraseña a:',
     );
-    expect(text).toContain('Correo ingresado');
-    expect(text).toContain('Si no lo encuentras, revisa la carpeta de correo no deseado.');
+    expect(text).toContain('email ingresado');
+    expect(text).toContain('Si no lo encuentras, revisa la carpeta de email no deseado.');
     expect(text).toContain('Enviar de nuevo');
     expect(text).toContain('Volver al inicio de sesión');
   });
@@ -55,7 +55,7 @@ describe('RecoverySentComponent', () => {
 
   it('should show loading while resending and restore the button afterwards', () => {
     vi.useFakeTimers();
-    component.onEnviarDeNuevo();
+    component.onResend();
     expect(component.isSending).toBe(true);
     vi.advanceTimersByTime(800);
     expect(component.isSending).toBe(false);
@@ -65,6 +65,6 @@ describe('RecoverySentComponent', () => {
     const link = fixture.debugElement.query(By.css('.recovery-sent-link'));
     link.nativeElement.click();
     await fixture.whenStable();
-    expect(TestBed.inject(Router).url).toBe('/auth/login');
+    expect(TestBed.inject(Router).url).toBe('/auth/admin/login');
   });
 });

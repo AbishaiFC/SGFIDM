@@ -1,11 +1,12 @@
-/* AUTH-03 Recuperación enviada — diseño Figma ADM / Recuperación enviada */
 .recovery-sent-page {
-  display: flex;
-  justify-content: center;
-  align-items: center;
   height: 100%;
-  background-color: var(--sgfidm-color-background, #ededed);
   padding: var(--sgfidm-space-8);
+
+  sgfidm-auth-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
 }
 
 .recovery-sent-email {

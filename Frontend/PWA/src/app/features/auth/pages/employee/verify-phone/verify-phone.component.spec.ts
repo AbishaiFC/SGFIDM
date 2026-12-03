@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 import { of } from 'rxjs';
 import { vi } from 'vitest';
-import { EmployeeVerifyPhoneComponent } from './employee-verify-phone.component';
+import { EmployeeVerifyPhoneComponent } from './verify-phone.component';
 import { AuthRepository } from '../../../../../app/core/services/data/repositories/auth.repository';
 
 describe('EmployeeVerifyPhoneComponent (AUTH-08)', () => {
@@ -18,7 +18,7 @@ describe('EmployeeVerifyPhoneComponent (AUTH-08)', () => {
           { path: 'auth/employee/access-setup', component: EmployeeVerifyPhoneComponent },
         ]),
       ],
-      providers: [{ provide: AuthRepository, useValue: { verificarOTP: vi.fn() } }],
+      providers: [{ provide: AuthRepository, useValue: { verifyOTP: vi.fn() } }],
     }).compileComponents();
 
     fixture = TestBed.createComponent(EmployeeVerifyPhoneComponent);
@@ -38,10 +38,10 @@ describe('EmployeeVerifyPhoneComponent (AUTH-08)', () => {
 
   it('should verify the OTP and go to access setup', () => {
     const auth = TestBed.inject(AuthRepository);
-    const otpSpy = vi.spyOn(auth, 'verificarOTP').mockReturnValue(of({} as any));
+    const otpSpy = vi.spyOn(auth, 'verifyOTP').mockReturnValue(of({} as any));
     const navSpy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
 
-    component.onVerificar('123456');
+    component.onVerify('123456');
 
     expect(otpSpy).toHaveBeenCalledWith('EMP-001', '123456');
     expect(navSpy).toHaveBeenCalledWith(['/auth/employee/access-setup']);
@@ -51,7 +51,7 @@ describe('EmployeeVerifyPhoneComponent (AUTH-08)', () => {
 
   it('should reject an incomplete code', () => {
     expect(component).toBeTruthy();
-    component.onVerificar('123');
+    component.onVerify('123');
     expect(component.errorMessage).toContain('6 dígitos');
   });
 });

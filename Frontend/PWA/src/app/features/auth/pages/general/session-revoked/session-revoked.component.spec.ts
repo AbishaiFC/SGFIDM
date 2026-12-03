@@ -2,23 +2,23 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 import { vi } from 'vitest';
-import { SesionRevocadaComponent } from './session-revoked.component';
+import { SessionRevokedComponent } from './session-revoked.component';
 
-describe('SesionRevocadaComponent (AUTH-17)', () => {
-  let fixture: ComponentFixture<SesionRevocadaComponent>;
-  let component: SesionRevocadaComponent;
+describe('SessionRevokedComponent (AUTH-17)', () => {
+  let fixture: ComponentFixture<SessionRevokedComponent>;
+  let component: SessionRevokedComponent;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [
-        SesionRevocadaComponent,
+        SessionRevokedComponent,
         RouterTestingModule.withRoutes([
-          { path: 'auth/employee/login', component: SesionRevocadaComponent },
+          { path: 'auth/employee/login', component: SessionRevokedComponent },
         ]),
       ],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(SesionRevocadaComponent);
+    fixture = TestBed.createComponent(SessionRevokedComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
@@ -42,9 +42,8 @@ describe('SesionRevocadaComponent (AUTH-17)', () => {
 
   it('should require full authentication to recover the operation', () => {
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
-    component.onReautenticar();
+    component.onReauthenticate();
     expect(spy).toHaveBeenCalledWith(['/auth/employee/login']);
     spy.mockRestore();
   });
 });
-

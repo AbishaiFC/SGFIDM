@@ -8,7 +8,7 @@
   padding: var(--sgfidm-space-8);
 }
 
-.revocada-aviso {
+.revocada-info {
   display: flex;
   align-items: center;
   gap: var(--sgfidm-space-3);
@@ -20,7 +20,7 @@
   line-height: 18px;
   color: var(--sgfidm-color-text-primary, #1c1c1c);
 
-  &__icono {
+  &__icon {
     font-size: 22px;
     color: var(--sgfidm-color-error, #a9442e);
   }

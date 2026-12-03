@@ -24,7 +24,7 @@ describe('VerifyEmailComponent', () => {
 
   it('should render the verify email title', () => {
     const title = fixture.debugElement.query(By.css('.sgfidm-auth-card__title'));
-    expect(title.nativeElement.textContent).toContain('Confirma tu correo electrónico');
+    expect(title.nativeElement.textContent).toContain('Confirma tu email electrónico');
   });
 
   it('should render the info icon and disabled text field', () => {

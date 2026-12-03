@@ -6,11 +6,11 @@ import {
   LoginSubmitDto,
   SgfidmLoginOrganismComponent,
 } from '../../../../shared/components/organisms/login/sgfidm-login-organism.component';
+import { SgfidmIconComponent } from '../../../../shared/components/atoms/icon/sgfidm-icon.component';
 
-/** LoginPage — compone el organismo SgfidmLoginOrganism y proyecta los enlaces AUTH-01. */
 @Component({
   standalone: true,
-  imports: [CommonModule, RouterLink, SgfidmLoginOrganismComponent],
+  imports: [CommonModule, RouterLink, SgfidmLoginOrganismComponent, SgfidmIconComponent],
   selector: 'sgfidm-login',
   styleUrl: './login.component.scss',
   templateUrl: './login.component.html',
@@ -28,17 +28,14 @@ export class LoginComponent {
 
     this.auth.login(datos.email, datos.password).subscribe({
       next: (sesion) => {
-        // Persistimos la sesión para que la Sidebar resuelva rol y empleado (Ficha 366:15636).
         try {
           localStorage.setItem('sgfidm-sesion', JSON.stringify(sesion));
         } catch {
-          // Sin almacenamiento: la navegación continúa con el estado en memoria.
         }
         this.auth.obtenerUsuarioActual().subscribe((usuario) => {
           try {
             localStorage.setItem('sgfidm-usuario', JSON.stringify(usuario ?? {}));
           } catch {
-            // Sin almacenamiento: se mantiene el usuario en memoria.
           }
         });
         this.isLoading.set(false);

@@ -1,22 +1,17 @@
-import { SgfidmIconComponent } from './../../../../shared/components/atoms/icon/sgfidm-icon.component';
+import { SgfidmIconComponent } from '../../../../../shared/components/atoms/icon/sgfidm-icon.component';
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { AuthRepository } from '../../../../../app/core/services/data/repositories/auth.repository';
-import { SgfidmAuthCardComponent } from '../../../../shared/components/molecules/auth-card/sgfidm-auth-card.component';
-import { SgfidmPasswordFieldComponent } from '../../../../shared/components/molecules/password-field/sgfidm-password-field.component';
-import { SgfidmFormFieldComponent } from '../../../../shared/components/molecules/form-field/sgfidm-form-field.component';
-import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
+import { AuthRepository } from '../../../../../core/services/data/repositories/auth.repository';
+import { SgfidmAuthCardComponent } from '../../../../../shared/components/molecules/auth-card/sgfidm-auth-card.component';
+import { SgfidmPasswordFieldComponent } from '../../../../../shared/components/molecules/password-field/sgfidm-password-field.component';
+import { SgfidmFormFieldComponent } from '../../../../../shared/components/molecules/form-field/sgfidm-form-field.component';
+import { SgfidmButtonComponent } from '../../../../../shared/components/atoms/button/sgfidm-button.component';
 
-/**
- * RegisterPage — Pantalla de Registro de cuenta (AUTH-R01, ADM / Registro de cuenta).
- * Título "Crea tu cuenta", campos Nombre del administrador, Correo electrónico,
- * Contraseña y Confirmar contraseña, con helpers, aviso de error y link "Iniciar sesión".
- */
 @Component({
   standalone: true,
-  imports: [SgfidmIconComponent, 
+  imports: [SgfidmIconComponent,
     CommonModule,
     FormsModule,
     RouterLink,
@@ -33,7 +28,7 @@ export class RegisterComponent {
   private readonly auth = inject(AuthRepository);
   private readonly router = inject(Router);
 
-  nombre = '';
+  name = '';
   email = '';
   password = '';
   confirmPassword = '';
@@ -41,6 +36,8 @@ export class RegisterComponent {
   isLoading = false;
 
   onRegister(): void {
+    // ToDo: Añadir validaciones de Nombre, Correo y Contraseña
+
     this.errorMessage = '';
 
     if (this.password !== this.confirmPassword) {
@@ -49,10 +46,10 @@ export class RegisterComponent {
     }
 
     this.isLoading = true;
-    this.auth.crearCuenta({ nombre: this.nombre, correo: this.email, password: this.password }).subscribe({
+    this.auth.createAccount({ name: this.name, email: this.email, password: this.password }).subscribe({
       next: () => {
         this.isLoading = false;
-        this.router.navigate(['/auth/verify-email']);
+        this.router.navigate(['/auth/admin/verify-email']);
       },
       error: () => {
         this.isLoading = false;

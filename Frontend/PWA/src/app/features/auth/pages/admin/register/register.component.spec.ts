@@ -4,8 +4,8 @@ import { FormsModule } from '@angular/forms';
 import { RouterTestingModule } from '@angular/router/testing';
 import { vi } from 'vitest';
 import { RegisterComponent } from './register.component';
-import { AuthRepository } from '../../../../../app/core/services/data/repositories/auth.repository';
-import { AuthMockRepository } from '../../../../../app/core/services/data/mock/auth.mock.repository';
+import { AuthRepository } from '../../../../../core/services/data/repositories/auth.repository';
+import { AuthMockRepository } from '../../../../../core/services/data/mock/auth.mock.repository';
 
 describe('RegisterComponent', () => {
   let component: RegisterComponent;
@@ -29,7 +29,7 @@ describe('RegisterComponent', () => {
   it('should render Figma title and subtitle', () => {
     const card = fixture.debugElement.query(By.css('.sgfidm-auth-card'));
     expect(card.nativeElement.textContent).toContain('Crea tu cuenta');
-    expect(card.nativeElement.textContent).toContain('Registra la cuenta del administrador principal del negocio.');
+    expect(card.nativeElement.textContent).toContain('Registra la cuenta del administrador principal del business.');
   });
 
   it('should render four fields and the Crear cuenta button', () => {
@@ -45,16 +45,16 @@ describe('RegisterComponent', () => {
     component.onRegister();
     fixture.detectChanges();
     expect(component.errorMessage).toContain('Las contraseñas no coinciden');
-    expect(fixture.debugElement.query(By.css('.register-error-aviso'))).toBeTruthy();
+    expect(fixture.debugElement.query(By.css('.register-error-info'))).toBeTruthy();
   });
 
-  it('should call crearCuenta on valid register', () => {
-    component.nombre = 'Ana Martínez';
+  it('should call createAccount on valid register', () => {
+    component.name = 'Ana Martínez';
     component.email = 'a@b.com';
     component.password = 'Abc12345';
     component.confirmPassword = 'Abc12345';
     const auth = TestBed.inject(AuthRepository) as AuthRepository;
-    const spy = vi.spyOn(auth, 'crearCuenta').mockReturnValue({ subscribe: () => ({}) } as never);
+    const spy = vi.spyOn(auth, 'createAccount').mockReturnValue({ subscribe: () => ({}) } as never);
     component.onRegister();
     expect(spy).toHaveBeenCalled();
     spy.mockRestore();

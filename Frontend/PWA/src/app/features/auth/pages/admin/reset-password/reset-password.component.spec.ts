@@ -6,8 +6,8 @@ import { FormsModule } from '@angular/forms';
 import { of } from 'rxjs';
 import { vi } from 'vitest';
 import { ResetPasswordComponent } from './reset-password.component';
-import { AuthRepository } from '../../../../../app/core/services/data/repositories/auth.repository';
-import { AuthMockRepository } from '../../../../../app/core/services/data/mock/auth.mock.repository';
+import { AuthRepository } from '../../../../../core/services/data/repositories/auth.repository';
+import { AuthMockRepository } from '../../../../../core/services/data/mock/auth.mock.repository';
 
 const routes = RouterTestingModule.withRoutes([
   { path: 'auth/login', component: ResetPasswordComponent },
@@ -50,7 +50,7 @@ describe('ResetPasswordComponent (AUTH-04)', () => {
     const text = fixture.debugElement.nativeElement.textContent;
     expect(text).toContain('Crea una nueva contraseña');
     expect(text).toContain(
-      'Define la nueva contraseña de tu cuenta. No necesitas escribir tu correo otra vez.',
+      'Define la nueva contraseña de tu cuenta. No necesitas escribir tu email otra vez.',
     );
     expect(text).toContain('Nueva contraseña');
     expect(text).toContain('Al menos 8 caracteres, una mayúscula y un número.');
@@ -61,40 +61,40 @@ describe('ResetPasswordComponent (AUTH-04)', () => {
   });
 
   it('should show the Figma mismatch warning when passwords differ', () => {
-    component.nuevaPassword = 'Abc12345';
-    component.confirmarPassword = 'Abc12346';
-    component.onGuardar();
+    component.newPassword = 'Abc12345';
+    component.confirmPassword = 'Abc12346';
+    component.onSave();
     fixture.detectChanges();
 
-    const aviso = fixture.debugElement.query(By.css('.reset-password-aviso'));
-    expect(aviso.nativeElement.textContent).toContain('CONTRASEÑAS NO COINCIDEN');
-    expect(aviso.nativeElement.textContent).toContain('Las contraseñas no coinciden. Inténtalo de nuevo.');
+    const info = fixture.debugElement.query(By.css('.reset-password-info'));
+    expect(info.nativeElement.textContent).toContain('CONTRASEÑAS NO COINCIDEN');
+    expect(info.nativeElement.textContent).toContain('Las contraseñas no coinciden. Inténtalo de nuevo.');
     expect(component.confirmError).toBe('Las contraseñas no coinciden.');
   });
 
   it('should save with the token from the link and navigate to login', async () => {
     const auth = TestBed.inject(AuthRepository);
-    const saveSpy = vi.spyOn(auth, 'restablecerContrasena').mockReturnValue(of(undefined));
+    const saveSpy = vi.spyOn(auth, 'resetPassword').mockReturnValue(of(undefined));
     const router = TestBed.inject(Router);
     const navSpy = vi.spyOn(router, 'navigate').mockResolvedValue(true);
 
-    component.nuevaPassword = 'Abc12345';
-    component.confirmarPassword = 'Abc12345';
-    component.onGuardar();
+    component.newPassword = 'Abc12345';
+    component.confirmPassword = 'Abc12345';
+    component.onSave();
 
     expect(saveSpy).toHaveBeenCalledWith('token-demo', 'Abc12345');
-    expect(navSpy).toHaveBeenCalledWith(['/auth/password-reset-success']);
+    expect(navSpy).toHaveBeenCalledWith(['/auth/admin/password-reset-success']);
     saveSpy.mockRestore();
     navSpy.mockRestore();
   });
 
   it('should reject a password without uppercase or number', () => {
     const auth = TestBed.inject(AuthRepository);
-    const saveSpy = vi.spyOn(auth, 'restablecerContrasena').mockReturnValue(of(undefined));
+    const saveSpy = vi.spyOn(auth, 'resetPassword').mockReturnValue(of(undefined));
 
-    component.nuevaPassword = 'abc12345';
-    component.confirmarPassword = 'abc12345';
-    component.onGuardar();
+    component.newPassword = 'abc12345';
+    component.confirmPassword = 'abc12345';
+    component.onSave();
 
     expect(saveSpy).not.toHaveBeenCalled();
     expect(component.errorEyebrow).toBe('CONTRASEÑA NO VÁLIDA');
@@ -114,7 +114,7 @@ describe('ResetPasswordComponent sin token', () => {
   it('should show the invalid link state', () => {
     const text = fixture.debugElement.nativeElement.textContent;
     expect(text).toContain('Enlace inválido');
-    expect(text).toContain('No se pudo abrir el enlace. Solicita uno nuevo para continuar.');
+    expect(text).toContain('No se pudo open el enlace. Solicita uno nuevo para continuar.');
     expect(text).toContain('Solicitar nuevo enlace');
     expect(fixture.debugElement.query(By.css('sgfidm-password-field'))).toBeNull();
   });
@@ -123,9 +123,9 @@ describe('ResetPasswordComponent sin token', () => {
     const router = TestBed.inject(Router);
     const spy = vi.spyOn(router, 'navigate').mockResolvedValue(true);
 
-    component.onSolicitarNuevoEnlace();
+    component.onGetNewLink();
 
-    expect(spy).toHaveBeenCalledWith(['/auth/recover-account']);
+    expect(spy).toHaveBeenCalledWith(['/auth/admin/recover-account']);
     spy.mockRestore();
   });
 });

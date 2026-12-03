@@ -40,7 +40,7 @@ describe('RecoverAccountComponent', () => {
     const router = TestBed.inject(Router);
     const spy = vi.spyOn(router, 'navigate').mockResolvedValue(true);
 
-    component.onEnviarInstrucciones();
+    component.onSendInstructions();
 
     expect(spy).toHaveBeenCalledWith(['/auth/recovery-sent'], {
       state: { email: 'ana@empresa.com' },

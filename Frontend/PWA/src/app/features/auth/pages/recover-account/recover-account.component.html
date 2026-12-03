@@ -1,18 +1,42 @@
 <div class="recover-account-page">
-  <sgfidm-auth-card
+
+  <sgfidm-auth-card 
     title="Recupera tu cuenta"
     subtitle="Escribe el correo con el que te registraste. Te enviaremos instrucciones para restablecer tu contraseña."
-    [showLogo]="false"
-    [wide]="true"
-  >
+    [showLogo]="false" 
+    [wide]="true">
+
     <div class="recover-account-body">
-      <sgfidm-form-field label="Correo electrónico" type="email" placeholder="nombre@empresa.com" [(value)]="email" />
-      <sgfidm-button type="primary" size="md" [fullWidth]="true" [height]="'56px'" [disabled]="isLoading" [loading]="isLoading"
-        (click)="onEnviarInstrucciones()">Enviar instrucciones</sgfidm-button>
+
+      <sgfidm-form-field 
+        label="Correo electrónico"
+        type="email" 
+        placeholder="nombre@empresa.com" 
+        [(value)]="email" 
+        />
+        <!-- ToDo: Añadir mensaje de error = errorMessage="Correo inválido" -->
+
+      <sgfidm-button 
+        type="primary" 
+        size="md" 
+        [fullWidth]="true" 
+        [height]="'56px'" 
+        [disabled]="isLoading"
+        [loading]="isLoading" 
+        (click)="onSendInstructions()">
+        
+        Enviar instrucciones
+
+        <sgfidm-icon class="sgfidm-icon" [name]="'send'"/>
+
+      </sgfidm-button>
+
     </div>
 
     <div class="recover-account-footer">
-      <a class="recover-account-link" (click)="onVolverAlLogin()">Volver al inicio de sesión</a>
+      <a class="navigation-link" (click)="onBackToLogin()">Volver al inicio de sesión</a>
     </div>
+    
   </sgfidm-auth-card>
+
 </div>

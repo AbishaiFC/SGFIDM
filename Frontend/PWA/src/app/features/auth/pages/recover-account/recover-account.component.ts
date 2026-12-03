@@ -5,14 +5,11 @@ import { FormsModule } from '@angular/forms';
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 import { SgfidmFormFieldComponent } from '../../../../shared/components/molecules/form-field/sgfidm-form-field.component';
 import { SgfidmAuthCardComponent } from '../../../../shared/components/molecules/auth-card/sgfidm-auth-card.component';
+import { SgfidmIconComponent } from '../../../../shared/components/atoms/icon/sgfidm-icon.component';
 
-/**
- * RecoverAccountPage — Pantalla AUTH-02 "Recuperar cuenta" (ADM / Recuperar cuenta).
- * Solicitar recuperación por correo: escribe el correo con el que te registraste.
- */
 @Component({
   standalone: true,
-  imports: [CommonModule, FormsModule, SgfidmFormFieldComponent, SgfidmAuthCardComponent, SgfidmButtonComponent],
+  imports: [CommonModule, FormsModule, SgfidmFormFieldComponent, SgfidmAuthCardComponent, SgfidmButtonComponent, SgfidmIconComponent],
   selector: 'sgfidm-recover-account',
   styleUrl: './recover-account.component.scss',
   templateUrl: './recover-account.component.html',
@@ -23,17 +20,18 @@ export class RecoverAccountComponent {
   email = '';
   isLoading = false;
 
-  onEnviarInstrucciones(): void {
+  onSendInstructions(): void {
+    // ToDo: Validar si se ingreso el correo
+
     if (this.isLoading) {
       return;
     }
 
     this.isLoading = true;
-    // AUTH-03: el correo viaja en navigation state, nunca en la URL.
     this.router.navigate(['/auth/recovery-sent'], { state: { email: this.email } });
   }
 
-  onVolverAlLogin(): void {
+  onBackToLogin(): void {
     this.router.navigate(['/auth/login']);
   }
 }

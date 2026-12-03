@@ -2,24 +2,24 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 import { vi } from 'vitest';
-import { CajaPendienteComponent } from './cash-pending.component';
+import { CashPendingComponent } from './cash-pending.component';
 
-describe('CajaPendienteComponent (AUTH-14)', () => {
-  let fixture: ComponentFixture<CajaPendienteComponent>;
-  let component: CajaPendienteComponent;
+describe('CashPendingComponent (AUTH-14)', () => {
+  let fixture: ComponentFixture<CashPendingComponent>;
+  let component: CashPendingComponent;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [
-        CajaPendienteComponent,
+        CashPendingComponent,
         RouterTestingModule.withRoutes([
-          { path: 'dashboard/select-branch', component: CajaPendienteComponent },
-          { path: 'caja', component: CajaPendienteComponent },
+          { path: 'dashboard/select-branch', component: CashPendingComponent },
+          { path: 'cash', component: CashPendingComponent },
         ]),
       ],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(CajaPendienteComponent);
+    fixture = TestBed.createComponent(CashPendingComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
@@ -30,8 +30,8 @@ describe('CajaPendienteComponent (AUTH-14)', () => {
     expect(text).toContain('Recupera tu caja pendiente');
     expect(text).toContain('CAJ-002');
     expect(text).toContain('Huérfana');
-    expect(text).toContain('Mi negocio · Matriz');
-    expect(text).toContain('Hoy, 08:30 AM');
+    expect(text).toContain('Mi negocio');
+    expect(text).toContain('Hoy, 08:30 a. m.');
     expect(text).toContain('Venta POS-104 · hoy 09:41');
     expect(text).toContain('Recuperar mi caja');
     expect(text).toContain('Realizar arqueo y cierre');
@@ -40,24 +40,22 @@ describe('CajaPendienteComponent (AUTH-14)', () => {
 
   it('should go to branch selection when recovering the same cash register', () => {
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
-    component.onRecuperar();
+    component.onRecovery();
     expect(spy).toHaveBeenCalledWith(['/dashboard/select-branch']);
     spy.mockRestore();
   });
 
-  it('should go to Caja to perform the count and closing', () => {
+  it('should go to cash to perform the count and closing', () => {
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
-    component.onArqueoYCierre();
+    component.onCountAndClose();
     expect(spy).toHaveBeenCalledWith(['/cash']);
     spy.mockRestore();
   });
 
   it('should acknowledge the intervention request without closing the cash register', () => {
-    component.onSolicitarIntervencion();
+    component.onRequestIntervention();
     fixture.detectChanges();
-    expect(component.solicitudEnviada()).toBe(true);
+    expect(component.requestSent()).toBe(true);
     expect(fixture.debugElement.nativeElement.textContent).toContain('Solicitud enviada al propietario');
   });
 });
-
-

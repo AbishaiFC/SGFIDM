@@ -1,0 +1,37 @@
+// Arnés de tests visuales del MVP SGFIDM.
+// Ticket FL-F0-02 · dispositivo base: Android, 360 × 800 dp (Material 3).
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+/// Tamaño lógico del dispositivo base. Los golden tests se capturan aquí.
+const Size androidPhoneSize = Size(360, 800);
+
+/// Configura el viewport Android antes de bombear cualquier widget.
+void setAndroidPhoneViewport(WidgetTester tester) {
+  tester.view.physicalSize = androidPhoneSize;
+  tester.view.devicePixelRatio = 1.0;
+  addTearDown(() => tester.view.reset());
+}
+
+/// Bombea un widget dentro de un [MaterialApp] a 360 × 800 dp.
+Future<void> pumpOnAndroidPhone(WidgetTester tester, Widget widget) async {
+  setAndroidPhoneViewport(tester);
+  await tester.pumpWidget(MaterialApp(home: widget));
+}
+
+/// Comparación golden reutilizable por las vistas del MVP.
+/// Los goldens se generan con: `flutter test --update-goldens <test>`
+Future<void> expectGolden(WidgetTester tester, Finder finder, String name) async {
+  await expectLater(finder, matchesGoldenFile('goldens/$name.png'));
+}
+
+void main() {
+  testWidgets('el arnés fuerza el viewport Android 360 × 800', (WidgetTester tester) async {
+    const etiqueta = Text('360 × 800');
+    await pumpOnAndroidPhone(tester, const Scaffold(body: Center(child: etiqueta)));
+
+    final size = MediaQuery.sizeOf(tester.element(find.text('360 × 800')));
+    expect(size, androidPhoneSize);
+  });
+}

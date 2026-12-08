@@ -1,0 +1,29 @@
+# Análisis estático del proyecto SGFIDM Mobile.
+# Ticket FL-F0-02 · base Android 360 × 800 dp.
+
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+  language:
+    strict-casts: true
+    strict-raw-types: true
+  errors:
+    # Los TODO se documentan en los tickets; no bloquean el analyze.
+    todo: ignore
+
+linter:
+  rules:
+    prefer_single_quotes: true
+    always_declare_return_types: true
+    avoid_print: true
+    unnecessary_this: true
+    prefer_const_constructors: true
+    prefer_final_locals: true
+
+# Verificación: flutter analyze
+# Comandos Android: flutter devices / flutter run -d <id> / flutter build apk --release

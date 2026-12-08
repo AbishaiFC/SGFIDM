@@ -1,0 +1,77 @@
+<!--
+  CAJ-03 Cierre con arqueo en mode Solo: cash propia, diferencia y confirmación.
+  OTROS MODOS (anotación, no implementado):
+    - Con Empleados: cierre por tercero exige responsable, motivo y auditoría (CAJ-10).
+    - Con branches: la branch emisora se toma del selector activo.
+-->
+<div class="cerrar-cash-page">
+  <header class="cerrar-cash-header">
+    <h1 class="cerrar-cash-title">Cerrar cash — CAJ-002</h1>
+    <p class="cerrar-cash-subtitle">
+      Mi business · Ana Martínez · Apertura: Hoy 08:30 AM · Arqueo definitivo
+    </p>
+  </header>
+
+  <div class="cerrar-cash-columnas">
+    <sgfidm-panel-card class="cerrar-cash-panel">
+      <span class="cerrar-cash-eyebrow">RESUMEN CALCULADO POR EL SISTEMA (SOLO LECTURA)</span>
+      @for (linea of resumen; track linea.label) {
+      <div class="cerrar-cash-linea" [class.cerrar-cash-linea--info]="linea.info">
+        <span>{{ linea.label }}</span>
+        <span>{{ linea.value }}</span>
+      </div>
+      }
+      <div class="cerrar-cash-total">
+        <span>TOTAL EFECTIVO ESPERADO EN cash</span>
+        <strong>{{ numero(esperado) }}</strong>
+      </div>
+      <p class="cerrar-cash-nota-sistema">
+        Nota: Las ventas con tarjeta o transferencia bancaria se muestran únicamente como
+        referencia informativa y no forman parte del efectivo físico esperado.
+      </p>
+    </sgfidm-panel-card>
+
+    <sgfidm-panel-card class="cerrar-cash-panel">
+      <span class="cerrar-cash-eyebrow">CONTEO DEL EFECTIVO FÍSICO (ARQUEO)</span>
+
+      <sgfidm-form-field label="Efectivo físico contado ($) *" [(value)]="contado" leadingIcon="attach_money" />
+
+      <div class="cerrar-cash-diferencia">
+        <span class="cerrar-cash-eyebrow">DIFERENCIA (CONTADO − ESPERADO)</span>
+        <div class="cerrar-cash-diferencia__valor">
+          <strong>{{ numero(diferencia()) }}</strong>
+          <span>
+            <sgfidm-icon class="sgfidm-icon" [name]="'check_circle'"></sgfidm-icon>
+            {{ esCuadrada ? 'cash cuadrada' : 'Con diferencia' }}
+          </span>
+        </div>
+      </div>
+
+      <sgfidm-form-field label="Motivo de diferencia (requerido si diferencia ≠ 0)" [(value)]="motivo"
+        [disabled]="esCuadrada" />
+
+      <div class="cerrar-cash-notas">
+        <label for="notas-cierre">Notas de cierre</label>
+        <textarea id="notas-cierre" [(ngModel)]="notas" rows="3" maxlength="200"></textarea>
+        <span class="cerrar-cash-contador">{{ notasLength }} / 200</span>
+      </div>
+
+      <div class="cerrar-cash-confirmation">
+        <sgfidm-checkbox [(checked)]="confirmado"
+          label="Confirmo que he contado el efectivo físico y que los valores ingresados son correctos y definitivos." />
+      </div>
+
+      @if (error()) {
+      <p class="cerrar-cash-error" role="alert">{{ error() }}</p>
+      }
+
+      <div class="cerrar-cash-actions">
+        <sgfidm-button type="secondary" size="md" [width]="'140px'" [height]="'44px'"
+          (click)="onCancelar()">Cancelar</sgfidm-button>
+        <sgfidm-button type="primary" size="md" [width]="'220px'" [height]="'44px'" (click)="onCerrar()">
+          Cerrar cash definitivamente
+        </sgfidm-button>
+      </div>
+    </sgfidm-panel-card>
+  </div>
+</div>

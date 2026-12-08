@@ -1,0 +1,35 @@
+<div class="verify-email-page">
+
+  <sgfidm-auth-card title="Confirma tu email electrónico"
+    subtitle="Enviamos un enlace de verificación a la siguiente dirección:" [showLogo]="false" [wide]="true">
+
+    <div class="verify-email-body">
+
+      <sgfidm-form-field leadingIcon="email" label="Correo electrónico" type="email" placeholder="name@empresa.com"
+        [(value)]="email" [disabled]="true" />
+
+
+      <div class="verify-email-actions">
+
+        <sgfidm-button type="primary" size="md" [fullWidth]="true" [height]="'56px'" (click)="onOpenEmail()">
+          Abrir mi email
+        </sgfidm-button>
+
+        <sgfidm-button type="secondary" size="md" [fullWidth]="true" [height]="'56px'" (click)="onResend()"
+          [loading]="resending()">
+          Reenviar
+        </sgfidm-button>
+
+      </div>
+
+      <p class="verify-email-helper">Podrás solicitar otro enlace en {{remainingTime}} segundos.</p>
+
+      <div class="verify-email-footer">
+        <span class="verify-email-footer-text">¿Ya verificaste tu email? </span>
+        <a class="navigation-link" (click)="onLogin()">Iniciar sesión</a>
+      </div>
+    </div>
+
+  </sgfidm-auth-card>
+
+</div>

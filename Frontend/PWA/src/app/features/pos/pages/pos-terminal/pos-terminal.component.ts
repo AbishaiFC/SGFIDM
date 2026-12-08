@@ -3,12 +3,12 @@ import { SgfidmPosTerminalOrganismComponent } from '../../../../shared/component
 import {
   ProcesarPagoComponent,
   PagoConfirmado,
-} from '../procesar-pago/procesar-pago.component';
-import { VentaRegistradaComponent } from '../venta-registrada/venta-registrada.component';
-import { ComprobanteVentaComponent } from '../comprobante-venta/comprobante-venta.component';
+} from '../process-payment/process-payment.component';
+import { VentaRegistradaComponent } from '../sale-registered/sale-registered.component';
+import { ComprobanteVentaComponent } from '../sales-voucher/sales-voucher.component';
 
 /**
- * PosTerminalPage — POS-01 + modal POS-02 (modo Solo, sucursal implícita).
+ * PosTerminalPage — POS-01 + modal POS-02 (mode Solo, branch implícita).
  * El carrito vive en el organismo; la página solo gestiona la apertura del pago.
  */
 @Component({
@@ -63,3 +63,5 @@ export class PosTerminalComponent {
     this.comprobanteAbierto.set(false);
   }
 }
+
+

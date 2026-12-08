@@ -17,7 +17,8 @@
   font-display: swap;
 }
 
-html, body {
+html,
+body {
   height: 100%;
   margin: 0;
 }
@@ -51,6 +52,20 @@ textarea {
   font: inherit;
 }
 
+.navigation-link {
+  font-family: var(--sgfidm-font-family);
+  font-size: 12.5px;
+  color: var(--sgfidm-color-secondary);
+  text-decoration: underline;
+  cursor: pointer;
+  transition: ease-in;
+  transition-duration: 200ms;
+}
+
+.navigation-link:hover {
+  color: var(--sgfidm-color-primary);
+}
+
 button,
 a,
 input,
@@ -58,8 +73,8 @@ select,
 textarea,
 [tabindex]:not([tabindex='-1']) {
   &:focus-visible {
-    outline: 3px solid var(--sgfidm-color-focus-ring);
-    outline-offset: 3px;
+    outline: 1px solid var(--sgfidm-color-focus-ring);
+    outline-offset: 2px;
   }
 }
 
@@ -67,8 +82,6 @@ a {
   color: inherit;
 }
 
-/* Evita que el texto solo para lectores de pantalla expanda el scroll del documento
-   cuando vive dentro de una tabla con scroll horizontal. */
 .sr-only {
   left: 0;
   top: 0;
@@ -79,8 +92,8 @@ a {
   color: var(--sgfidm-color-on-primary);
 }
 
-/* En móvil las tablas se desplazan dentro de su panel; no toda la página. */
 @media (max-width: 767px) {
+
   sgfidm-panel-card,
   sgfidm-p3-tabla-administrativa,
   sgfidm-p2-tabla-paginada {
@@ -93,6 +106,7 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {

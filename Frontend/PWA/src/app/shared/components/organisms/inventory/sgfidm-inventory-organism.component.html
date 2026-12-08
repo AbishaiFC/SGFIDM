@@ -1,0 +1,93 @@
+<div class="sgfidm-inventario-organism" role="region" aria-label="Inventario">
+  <header class="sgfidm-inventario-organism__header">
+    <div class="sgfidm-inventario-organism__textos">
+      <h1 class="sgfidm-inventario-organism__title">Inventario</h1>
+      <p class="sgfidm-inventario-organism__subtitle">
+        {{ totalProductos }} productos · {{ totalStockCritico }} con bajo stock ·
+        {{ totalAgotados() }} agotados
+      </p>
+    </div>
+    <div class="sgfidm-inventario-organism__actions-header">
+      <sgfidm-button type="secondary" size="md" [width]="'94px'" [height]="'44px'" (click)="ajustar.emit()">
+        Ajustar
+      </sgfidm-button>
+      <sgfidm-button type="secondary" size="md" [width]="'94px'" [height]="'44px'" (click)="alerts.emit()">
+        alerts
+      </sgfidm-button>
+      <sgfidm-button type="primary" size="md" [width]="'180px'" [height]="'44px'" (click)="registrarMovimiento.emit()">
+        Registrar movimiento
+      </sgfidm-button>
+    </div>
+  </header>
+
+  <div class="sgfidm-inventario-organism__toolbar">
+    <sgfidm-search-bar class="sgfidm-inventario-organism__buscar" placeholder="Código o name del producto"
+      [(ngModel)]="busqueda" />
+    <!-- ToDo INV-01: cargar las categorías activas desde el catálogo. -->
+    <sgfidm-select class="sgfidm-inventario-organism__categoria" [options]="categorias" [(value)]="categoria"
+      ariaLabel="Categoría" />
+    <div class="sgfidm-inventario-organism__filters" role="group" aria-label="Filtrar por status">
+      @for (filter of filters; track filter) {
+      <sgfidm-chip variant="filter" [selected]="estadofilter() === filter" (click)="selectFilter(filter)">
+        {{ filter }}
+      </sgfidm-chip>
+      }
+    </div>
+  </div>
+
+  @if (mostrarEmptyState()) {
+  <sgfidm-empty-state icon="folder_off" title="Sin productos" message="Agrega el primer producto para comenzar a operar"
+    actionLabel="Nuevo producto"
+    (action)="action.emit({ id: '', code: '', name: '', categoria: '', costo: '$0.00', precio: '$0.00', stock: 0, stockCritico: 0, status: 'Sin alerta' })" />
+  } @else {
+  <sgfidm-panel-card class="sgfidm-inventario-organism__panel">
+    <table class="sgfidm-inventario-organism__tabla">
+      <thead>
+        <tr>
+          <th>PRODUCTO</th>
+          <th>CATEGORÍA</th>
+          <th>EXISTENCIAS</th>
+          <th>MÍNIMO</th>
+          <th>status</th>
+          <th>PRECIO</th>
+          <th><span class="sr-only">actions</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (p of paginados(); track p.id) {
+        <tr class="sgfidm-inventario-organism__fila" (click)="onaction(p)">
+          <td>
+            <span class="sgfidm-inventario-organism__name">{{ p.name }}</span>
+            <span class="sgfidm-inventario-organism__code">
+              {{ p.code }} · {{ p.codeBarras || '—' }}
+            </span>
+          </td>
+          <td>{{ p.categoria }}</td>
+          <td>{{ p.stock }}</td>
+          <td>{{ p.stockCritico }}</td>
+          <td>
+            <span class="sgfidm-inventario-organism__estado" [attr.data-status]="p.status">
+              {{ p.status }}
+            </span>
+          </td>
+          <td>{{ p.precio }}</td>
+          <td>
+            <sgfidm-icon-button class="sgfidm-inventario-organism__menu" [ariaLabel]="'actions del producto'"
+              (click)="onaction(p)">
+              <sgfidm-icon class="sgfidm-icon" name="more_horiz" />
+            </sgfidm-icon-button>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </sgfidm-panel-card>
+
+  <div class="sgfidm-inventario-organism__paginacion">
+    <span>{{ porPagina }} por página · {{ rango() }} de {{ totalProductos }}</span>
+    <sgfidm-pagination [totalPages]="totalPaginas()" [currentPage]="pagina()" (pageChange)="cambiarPagina($event)" />
+  </div>
+  }
+
+  <p class="sgfidm-inventario-organism__nota">Los productos archivados no aparecen en este listado.</p>
+</div>

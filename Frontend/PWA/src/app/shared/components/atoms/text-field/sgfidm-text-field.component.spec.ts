@@ -26,7 +26,7 @@ describe('SgfidmTextFieldComponent', () => {
     expect(component.hasError()).toBe(false);
   });
 
-  it('debe calcular la altura del campo como 44px', () => {
+  it('debe calcular la altura del field como 44px', () => {
     const fixture = TestBed.createComponent(SgfidmTextFieldComponent);
     const component = fixture.componentInstance;
     expect(component.fieldHeight()).toBe('var(--sgfidm-field-height)');
@@ -36,7 +36,7 @@ describe('SgfidmTextFieldComponent', () => {
     const fixture = TestBed.createComponent(SgfidmTextFieldComponent);
     const component = fixture.componentInstance;
 
-    fixture.componentRef.setInput('error', 'Este campo es obligatorio.');
+    fixture.componentRef.setInput('error', 'Este field es obligatorio.');
     expect(component.hasError()).toBe(true);
   });
 
@@ -69,7 +69,7 @@ describe('SgfidmTextFieldComponent', () => {
     expect(emittedValue).toBe('nuevo valor');
   });
 
-  it('debe soportar todos los tipos de input definidos', () => {
+  it('debe soportar todos los types de input definidos', () => {
     const fixture = TestBed.createComponent(SgfidmTextFieldComponent);
     const component = fixture.componentInstance;
 
@@ -88,24 +88,24 @@ describe('SgfidmTextFieldComponent', () => {
 
   it('debe renderizar el label cuando se proporciona', () => {
     const fixture = TestBed.createComponent(SgfidmTextFieldComponent);
-    fixture.componentRef.setInput('label', 'Correo electrónico');
+    fixture.componentRef.setInput('label', 'email electrónico');
     fixture.detectChanges();
 
     const compiled = fixture.nativeElement as HTMLElement;
     const label = compiled.querySelector('.sgfidm-text-field__label');
 
-    expect(label?.textContent).toContain('Correo electrónico');
+    expect(label?.textContent).toContain('email electrónico');
   });
 
   it('debe renderizar el mensaje de error cuando hay error', () => {
     const fixture = TestBed.createComponent(SgfidmTextFieldComponent);
-    fixture.componentRef.setInput('error', 'Este campo es obligatorio.');
+    fixture.componentRef.setInput('error', 'Este field es obligatorio.');
     fixture.detectChanges();
 
     const compiled = fixture.nativeElement as HTMLElement;
     const error = compiled.querySelector('.sgfidm-text-field__error');
 
-    expect(error?.textContent).toContain('Este campo es obligatorio.');
+    expect(error?.textContent).toContain('Este field es obligatorio.');
   });
 
   it('debe aplicar clase disabled cuando está deshabilitado', () => {

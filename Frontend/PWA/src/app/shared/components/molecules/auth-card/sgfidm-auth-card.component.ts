@@ -4,9 +4,9 @@ import { CommonModule } from '@angular/common';
 /**
  * SgfidmAuthCard — Molecula contenedor de formularios de autenticacion.
  *
- * Superficie elevada centrada con logo del negocio (placeholder), titulo
+ * Superficie elevada centrada con logo del business (placeholder), title
  * de pantalla, subtitulo opcional y slot de contenido via ng-content.
- * Cubre AUTH-01, AUTH-02 a AUTH-12 y la suite de pantallas de empleado.
+ * Cubre AUTH-01, AUTH-02 a AUTH-12 y la suite de pantallas de employee.
  *
  * Uso:
  *   <sgfidm-auth-card title="Iniciar sesión" subtitle="Accede a tu cuenta">
@@ -22,10 +22,10 @@ import { CommonModule } from '@angular/common';
   styleUrl: './sgfidm-auth-card.component.scss',
 })
 export class SgfidmAuthCardComponent {
-  title     = input.required<string>();
-  subtitle  = input<string>('');
-  showLogo  = input<boolean>(true);
-  logoText  = input<string>('SGFIDM');
+  title = input.required<string>();
+  subtitle = input<string>('');
+  showLogo = input<boolean>(true);
+  logoText = input<string>('SGFIDM');
   /** Variante ancha (560px) usada por las pantallas AUTH de Figma. */
-  wide      = input<boolean>(false);
+  wide = input<boolean>(false);
 }

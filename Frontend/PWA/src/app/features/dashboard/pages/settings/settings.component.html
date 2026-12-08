@@ -1,0 +1,51 @@
+<div class="configuracion-page">
+  <header class="configuracion-header">
+    <h1 class="configuracion-title">Configuración</h1>
+    <p class="configuracion-subtitle">
+      Administra tu negocio, la seguridad y los métodos de pago.
+    </p>
+  </header>
+
+  <!-- 
+    ToDo: Las opciones de configuración deben mostrarse como Cards Independientes Usando nuestra card 
+    El grid debe ser 3 Cards en una columna en Desktop
+    2 columnas en Tablet
+    1 Columna en Mobile
+    Estructura:
+      - Titulo
+      - Descripcion
+      - Meta
+      - Botón Abrir (->) La flecha se muestra usando nuestro componente Icon con el prop forward_arrow 
+    -->
+
+  <sgfidm-panel-card class="configuracion-panel">
+    @for (opcion of opciones; track opcion.title; let last = $last) {
+    <div class="configuracion-row">
+      <div class="configuracion-row__info">
+        <h2 class="configuracion-row__title">{{ opcion.title }}</h2>
+        <p class="configuracion-row__description">{{ opcion.description }}</p>
+      </div>
+      <div class="configuracion-row__action">
+        @if (opcion.meta) {
+        <span class="configuracion-row__meta">{{ opcion.meta }}</span>
+        }
+        <sgfidm-button type="secondary" size="sm" [width]="'94px'" [height]="'44px'" (click)="open(opcion)">
+          Abrir
+          <sgfidm-icon class="sgfidm-icon" name="arrow_forward" />
+        </sgfidm-button>
+      </div>
+    </div>
+    @if (!last) {
+    <sgfidm-divider />
+    }
+    }
+  </sgfidm-panel-card>
+
+  @if (info()) {
+  <p class="configuracion-footer configuracion-footer--info" role="status">{{ info() }}</p>
+  } @else {
+  <p class="configuracion-footer">
+    Solo Propietario · Configuración enlaza a los módulos existentes y conserva sus data.
+  </p>
+  }
+</div>

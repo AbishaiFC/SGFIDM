@@ -80,7 +80,7 @@ describe('SgfidmAvatarComponent', () => {
     expect(avatar.hasAttribute('role')).toBe(false);
   });
 
-  it('debe exponer el nombre accesible cuando identifica a una persona', () => {
+  it('debe exponer el name accesible cuando identifica a una persona', () => {
     const fixture = TestBed.createComponent(SgfidmAvatarComponent);
     fixture.componentRef.setInput('ariaLabel', 'Carla Méndez');
     fixture.detectChanges();

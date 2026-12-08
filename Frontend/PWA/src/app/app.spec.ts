@@ -33,14 +33,14 @@ describe('App', () => {
   });
 
   it('should clear the session and go to login on logout', async () => {
-    localStorage.setItem('sgfidm-sesion', '{"rol":"Administrador"}');
-    localStorage.setItem('sgfidm-usuario', '{"nombre":"Ana López"}');
+    localStorage.setItem('sgfidm-Session', '{"rol":"Administrador"}');
+    localStorage.setItem('sgfidm-User', '{"name":"Ana López"}');
     const fixture = TestBed.createComponent(App);
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
-    fixture.componentInstance.cerrarSesion();
-    expect(localStorage.getItem('sgfidm-sesion')).toBeNull();
-    expect(localStorage.getItem('sgfidm-usuario')).toBeNull();
-    expect(spy).toHaveBeenCalledWith(['/auth/login']);
+    fixture.componentInstance.logout();
+    expect(localStorage.getItem('sgfidm-Session')).toBeNull();
+    expect(localStorage.getItem('sgfidm-User')).toBeNull();
+    expect(spy).toHaveBeenCalledWith(['/auth/admin/login']);
     spy.mockRestore();
   });
 });

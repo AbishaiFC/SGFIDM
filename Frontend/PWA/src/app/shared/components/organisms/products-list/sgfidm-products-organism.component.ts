@@ -1,0 +1,117 @@
+import { SgfidmIconComponent } from './../../atoms/icon/sgfidm-icon.component';
+import { SgfidmIconButtonComponent } from '../../atoms/icon-button/sgfidm-icon-button.component';
+import { SgfidmSelectComponent } from '../../molecules/select/sgfidm-select.component';
+import { Component, computed, input, output, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { SgfidmPanelCardComponent } from '../../molecules/panel-card/sgfidm-panel-card.component';
+import { SgfidmEmptyStateComponent } from '../../molecules/empty-state/sgfidm-empty-state.component';
+import { SgfidmSearchBarComponent } from '../../molecules/search-bar/sgfidm-search-bar.component';
+import { SgfidmPaginationComponent } from '../../molecules/pagination/sgfidm-pagination.component';
+import { SgfidmChipComponent } from '../../atoms/chip/sgfidm-chip.component';
+import { SgfidmButtonComponent } from '../../atoms/button/sgfidm-button.component';
+
+export interface ProductoCatalogDto {
+  id: string;
+  code: string;
+  codeBarras?: string;
+  name: string;
+  categoria: string;
+  precioVenta: string;
+  costo?: string;
+  existencias: number;
+  bajoStock?: boolean;
+  status: 'activo' | 'archivado';
+}
+
+export type filterProducto = 'Activos' | 'Todos' | 'Archivados' | 'Solo bajo stock';
+
+/**
+ * SgfidmProductosOrganism — Catálogo de productos (PROD-01, Módulo 04) en mode Solo.
+ * Canon Figma 1045:138457 adaptado: sin branch ni precios por branch.
+ * Compone PanelCard, SearchBar, Chip, Button y Pagination del DS.
+ *
+ * Las filas enlazan a PROD-03 y el encabezado a PROD-02/PROD-05; PROD-04 y
+ * PROD-06 se resuelven en la vista de detail. Menú de actions por definir.
+ */
+@Component({
+  selector: 'sgfidm-productos-organism',
+  standalone: true,
+  imports: [SgfidmIconComponent, SgfidmIconButtonComponent, SgfidmSelectComponent,
+    FormsModule,
+    SgfidmPanelCardComponent,
+    SgfidmEmptyStateComponent,
+    SgfidmSearchBarComponent,
+    SgfidmPaginationComponent,
+    SgfidmChipComponent,
+    SgfidmButtonComponent,
+  ],
+  templateUrl: './sgfidm-products-organism.component.html',
+  styleUrl: './sgfidm-products-organism.component.scss',
+})
+export class SgfidmProductosOrganismComponent {
+  productos = input<ProductoCatalogDto[]>([]);
+  totalGeneral = input<number>(0);
+  totalActivos = input<number>(0);
+  totalBajoStock = input<number>(0);
+
+  readonly action = output<ProductoCatalogDto>();
+  readonly agregarProducto = output<void>();
+  readonly categorias = output<void>();
+
+  readonly filters: filterProducto[] = ['Activos', 'Todos', 'Archivados', 'Solo bajo stock'];
+  readonly porPagina = 4;
+
+  readonly busqueda = signal('');
+  readonly categoria = signal('Todas las categorías');
+  readonly filter = signal<filterProducto>('Activos');
+  readonly pagina = signal(1);
+
+  readonly categoriasDisponibles = computed(() => [
+    'Todas las categorías',
+    ...new Set(this.productos().map((p) => p.categoria)),
+  ]);
+
+  readonly filtrados = computed(() => {
+    const q = this.busqueda().trim().toLowerCase();
+    const cat = this.categoria();
+    const filter = this.filter();
+    return this.productos().filter((p) => {
+      const texto = !q || p.name.toLowerCase().includes(q) || p.code.toLowerCase().includes(q) || (p.codeBarras ?? '').includes(q);
+      const porCategoria = cat === 'Todas las categorías' || p.categoria === cat;
+      const porfilter =
+        filter === 'Todos' ||
+        (filter === 'Activos' && p.status === 'activo') ||
+        (filter === 'Archivados' && p.status === 'archivado') ||
+        (filter === 'Solo bajo stock' && !!p.bajoStock);
+      return texto && porCategoria && porfilter;
+    });
+  });
+
+  readonly totalPaginas = computed(() => Math.max(1, Math.ceil(this.filtrados().length / this.porPagina)));
+  readonly paginados = computed(() => {
+    const inicio = (this.pagina() - 1) * this.porPagina;
+    return this.filtrados().slice(inicio, inicio + this.porPagina);
+  });
+  readonly rango = computed(() => {
+    const inicio = (this.pagina() - 1) * this.porPagina + 1;
+    const fin = Math.min(this.pagina() * this.porPagina, this.filtrados().length);
+    return `${inicio}–${fin}`;
+  });
+
+  get totalProductos(): string {
+    return String(this.totalGeneral() || this.productos().length);
+  }
+  get totalActivosTexto(): string {
+    return String(this.totalActivos() || this.productos().filter((p) => p.status === 'activo').length);
+  }
+
+  seleccionar(filter: filterProducto): void {
+    this.filter.set(filter);
+    this.pagina.set(1);
+  }
+
+  cambiarPagina(pagina: number): void {
+    this.pagina.set(pagina);
+  }
+}
+

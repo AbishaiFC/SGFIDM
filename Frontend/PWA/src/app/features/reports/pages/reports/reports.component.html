@@ -1,0 +1,57 @@
+<!--
+  REP-01 en mode Solo: centro de reports, sin selector de branch ni filters por EMP-XXX.
+  REP-02..06: las tarjetas abren cada reporte y el botón abre el historial (verificado).
+-->
+<div class="reports-page">
+  <header class="reports-header">
+    <div class="reports-header__textos">
+      <span class="reports-eyebrow">PANTALLA REP-01 · CENTRO DE REPORTES</span>
+      <h1 class="reports-title">Reportes</h1>
+      <p class="reports-subtitulo">Consulta y exporta la información de tu business.</p>
+    </div>
+    <div class="reports-header__actions">
+      <sgfidm-button type="secondary" size="md" [width]="'210px'" [height]="'44px'" (click)="historial()">
+        Historial de exportaciones →
+      </sgfidm-button>
+      <small class="reports-header__destino">Lleva a REP-06</small>
+    </div>
+  </header>
+
+  <div class="reports-grid">
+    @for (reporte of reports; track reporte.id) {
+    <sgfidm-panel-card class="reports-card">
+      <span class="reports-card__id">{{ reporte.id }}</span>
+      <h2 class="reports-card__titulo">{{ reporte.title }}</h2>
+      <p class="reports-card__descripcion">{{ reporte.description }}</p>
+      <div class="reports-card__divisor"></div>
+      <span class="reports-card__destino">Destino: {{ reporte.id }}</span>
+      <sgfidm-button type="tertiary" size="sm" (click)="open(reporte.id)">
+        Abrir reporte
+      </sgfidm-button>
+    </sgfidm-panel-card>
+    }
+  </div>
+
+  <div class="reports-info" role="status">
+    <sgfidm-icon class="sgfidm-icon" [name]="'info'"></sgfidm-icon>
+    <div>
+      <p>
+        Todos los reports incluyen periodo, filters y date de generación. Puedes exportarlos a CSV
+        o Excel.
+      </p>
+      <p>
+        Los reports son interfaces de consulta: no registran, editan ni anulan operations. Para
+        operar, navega al módulo de origen.
+      </p>
+      <span class="reports-info__permisos">
+        Permisos: reports.view para consultar · reports.export para exportar.
+      </span>
+    </div>
+  </div>
+
+  @if (info()) {
+  <p class="reports-info" role="status">{{ info() }}</p>
+  }
+
+  <sgfidm-button type="tertiary" size="sm" (click)="irAlInicio()">Volver al Inicio</sgfidm-button>
+</div>

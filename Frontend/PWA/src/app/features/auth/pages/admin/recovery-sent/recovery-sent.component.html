@@ -1,0 +1,36 @@
+<div class="recovery-sent-page">
+  
+  <sgfidm-auth-card 
+    title="Instrucciones enviadas"
+    subtitle="Si el email está registrado, enviamos un enlace para restablecer la contraseña a:" 
+    [showLogo]="false"
+    [wide]="true"
+    >
+    
+    <div class="recovery-sent-email">
+      
+      <span class="recovery-sent-email__label">Correo ingresado</span>
+      <div class="recovery-sent-email__value">{{ maskedEmail }}</div>
+      <p class="recovery-sent-email__helper">
+        Si no lo encuentras, revisa la carpeta de email no deseado.
+      </p>
+
+    </div>
+
+    <div class="recovery-sent-actions">
+      <sgfidm-button type="secondary" size="lg" [fullWidth]="true" [height]="'56px'" [loading]="isSending"
+        (click)="onResend()">
+        <sgfidm-icon class="sgfidm-icon recovery-sent-send-icon" [name]="'send'"></sgfidm-icon>
+        Enviar de nuevo
+      </sgfidm-button>
+    </div>
+
+    <div class="recovery-sent-footer">
+      <a class="navigation-link" routerLink="/auth/admin/login">
+        <sgfidm-icon class="sgfidm-icon recovery-sent-back-icon" [name]="'arrow_back'"></sgfidm-icon>
+        Volver al inicio de sesión
+      </a>
+    </div>
+  </sgfidm-auth-card>
+
+</div>

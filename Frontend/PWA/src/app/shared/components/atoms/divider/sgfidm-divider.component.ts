@@ -8,7 +8,7 @@ import { Component, input } from '@angular/core';
  *   Uso: "Separador: 1 px outline-variant"
  *
  * Es un átomo decorativo y no interactivo: no recibe foco, no tiene radio
- * (los elementos redondeados son los accionables) y no añade z-index.
+ * (los elementos redondeados son los actionables) y no añade z-index.
  * Permite personalización local sin tocar los tokens globales mediante
  * `--sgfidm-divider-color`, `--sgfidm-divider-thickness` y
  * `--sgfidm-divider-length`.

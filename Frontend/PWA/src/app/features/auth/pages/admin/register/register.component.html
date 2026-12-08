@@ -1,0 +1,45 @@
+<div class="register-page">
+
+  <sgfidm-auth-card title="Crea tu cuenta" subtitle="Registra la cuenta del administrador principal del negocio."
+    [showLogo]="false" [wide]="true">
+
+    <div class="register-form">
+
+      <!-- Todo: Crear componente alert para suscribir PopUps globales en la app -->
+      @if (errorMessage) {
+      <div class="register-error-info" role="alert">
+        <sgfidm-icon class="sgfidm-icon register-error-info__icon" [name]="'error'"></sgfidm-icon>
+        <div>
+          <span class="register-error-info__eyebrow">ERROR DE REGISTRO</span>
+          <span class="register-error-info__text">{{ errorMessage }}</span>
+        </div>
+      </div>
+      }
+
+
+      <sgfidm-form-field label="Nombre del administrador" placeholder="Ej. Ana Martínez" [(value)]="name"
+        [required]="true" />
+      <sgfidm-form-field label="Correo electrónico" type="email" placeholder="nombre@empresa.com" [(value)]="email"
+        [required]="true" leadingIcon="email" />
+
+      <sgfidm-password-field label="Contraseña" placeholder="Mínimo 8 caracteres" autocomplete="new-password"
+        helperText="La contraseña debe incluir al menos 8 caracteres, 1 letra mayúscula y 1 número."
+        [(value)]="password" />
+
+      <sgfidm-password-field label="Confirmar contraseña" placeholder="Vuelve a escribir tu contraseña"
+        autocomplete="new-password" helperText="Las contraseñas deben coincidir." [(value)]="confirmPassword" />
+
+      <!-- ToDo: status inválido hasta llenar los fields -->
+      <sgfidm-button type="primary" size="md" [disabled]="isLoading" [loading]="isLoading" (click)="onRegister()"
+        [fullWidth]="true">
+        Crear cuenta
+      </sgfidm-button>
+
+      <div class="register-footer">
+        <span class="register-footer-text">¿Ya tienes una cuenta? </span>
+        <a class="navigation-link" routerLink="/auth/admin/login">Iniciar sesión</a>
+      </div>
+    </div>
+  </sgfidm-auth-card>
+
+</div>

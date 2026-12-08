@@ -8,34 +8,35 @@ import {
 import { soloModeGuard } from './dashboard.guards';
 
 describe('soloModeGuard (P0-2)', () => {
-  const ruta = {} as ActivatedRouteSnapshot;
-  const estado = {} as RouterStateSnapshot;
+  const route = {} as ActivatedRouteSnapshot;
+  const status = {} as RouterStateSnapshot;
 
   beforeEach(() => {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
-    localStorage.removeItem('sgfidm-negocio');
+    localStorage.removeItem('sgfidm-business');
   });
 
-  afterEach(() => localStorage.removeItem('sgfidm-negocio'));
+  afterEach(() => localStorage.removeItem('sgfidm-business'));
 
-  const ejecutar = () => TestBed.runInInjectionContext(() => soloModeGuard(ruta, estado));
+  const ejecutar = () => TestBed.runInInjectionContext(() => soloModeGuard(route, status));
 
-  it('redirige a Configuración en modo Solo', () => {
-    localStorage.setItem('sgfidm-negocio', JSON.stringify({ nombre: 'Mi negocio', modo: 'solo' }));
-    const resultado = ejecutar();
-    expect(resultado).toBeInstanceOf(UrlTree);
-    expect((resultado as UrlTree).toString()).toBe('/dashboard/configuracion');
+  it('redirige a Configuración en mode Solo', () => {
+    localStorage.setItem('sgfidm-business', JSON.stringify({ name: 'Mi business', mode: 'solo' }));
+    const result = ejecutar();
+    expect(result).toBeInstanceOf(UrlTree);
+    expect((result as UrlTree).toString()).toBe('/dashboard/settings');
   });
 
-  it('permite el selector en los modos con sucursales o empleados', () => {
-    for (const modo of ['empleados', 'sucursales']) {
-      localStorage.setItem('sgfidm-negocio', JSON.stringify({ modo }));
+  it('permite el selector en los modos con branches o employees', () => {
+    for (const mode of ['employees', 'branches']) {
+      localStorage.setItem('sgfidm-business', JSON.stringify({ mode }));
       expect(ejecutar()).toBe(true);
     }
   });
 
-  it('aplica el modo más restrictivo si no hay configuración', () => {
-    const resultado = ejecutar();
-    expect(resultado).toBeInstanceOf(UrlTree);
+  it('aplica el mode más restrictivo si no hay configuración', () => {
+    const result = ejecutar();
+    expect(result).toBeInstanceOf(UrlTree);
   });
 });
+

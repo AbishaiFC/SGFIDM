@@ -1,0 +1,44 @@
+<div class="sgfidm-reports-organism" role="region" aria-label="Reportes">
+  <div class="sgfidm-reports-organism__header">
+    <h2 class="sgfidm-reports-organism__title">Reportes</h2>
+    <p class="sgfidm-reports-organism__subtitle">Consulta y exportación acotadas a la sucursal activa</p>
+  </div>
+
+  <!-- Indicadores -->
+  <div class="sgfidm-reports-organism__indicators">
+    <sgfidm-indicator-card eyebrow="TOTAL DE REPORTES" [value]="totalReports" delta="Consultar" />
+    <sgfidm-indicator-card eyebrow="EXPORTACIONES XLSX" [value]="xlsxCount" delta="Reportes con descarga" />
+  </div>
+
+  <!-- Lista de reports -->
+  <sgfidm-panel-card eyebrow="REPORTES" class="sgfidm-reports-organism__panel">
+    <div class="sgfidm-reports-organism__list">
+      @if (reports().length === 0) {
+      <div class="sgfidm-reports-organism__empty">Sin reports disponibles</div>
+      } @else {
+      @for (r of reports(); track r.id) {
+      <div class="sgfidm-reports-organism__item" role="button" tabindex="0"
+        (click)="action.emit({reporte: r, type: 'consultar'})"
+        (keydown.enter)="action.emit({reporte: r, type: 'consultar'})">
+        <div class="sgfidm-reports-organism__info">
+          <span class="sgfidm-reports-organism__name">{{ r.name }}</span>
+          @if (r.description) {
+          <span class="sgfidm-reports-organism__desc">{{ r.description }}</span>
+          }
+        </div>
+        <div class="sgfidm-reports-organism__actions">
+          @if ((r.exportadores ?? []).includes('xlsx')) {
+          <sgfidm-button type="tertiary" size="sm" (click)="action.emit({reporte: r, type: 'exportar'})"
+            [attr.aria-label]="'Exportar a XLSX: ' + r.name">XLSX</sgfidm-button>
+          }
+          @if ((r.exportadores ?? []).includes('csv')) {
+          <sgfidm-button type="tertiary" size="sm" (click)="action.emit({reporte: r, type: 'exportar'})"
+            [attr.aria-label]="'Exportar a CSV: ' + r.name">CSV</sgfidm-button>
+          }
+        </div>
+      </div>
+      }
+      }
+    </div>
+  </sgfidm-panel-card>
+</div>

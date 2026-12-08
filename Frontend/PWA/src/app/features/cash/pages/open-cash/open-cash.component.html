@@ -1,0 +1,55 @@
+<!--
+  CAJ-02 en mode Solo: business y cajero vienen del contexto operativo (SUC-001).
+  OTROS MODOS (anotación, no implementado):
+    - Con branches: selector de branch en "data de la sesión".
+    - Con Empleados: el cajero autenticado se resuelve por EMP-XXX.
+-->
+<div class="open-cash-page">
+  <header class="open-cash-header">
+    <h1 class="open-cash-title">Abrir cash</h1>
+    <p class="open-cash-subtitle">
+      Inicia una nueva sesión de cash para habilitar ventas en efectivo en el POS
+    </p>
+  </header>
+
+  <sgfidm-panel-card class="open-cash-panel">
+    <span class="open-cash-eyebrow">data DE LA SESIÓN</span>
+
+    <div class="open-cash-contexto">
+      <sgfidm-form-field label="business" [value]="business" [disabled]="true" leadingIcon="lock"
+        helperText="Definido por el contexto operativo." />
+      <sgfidm-form-field label="Cajero autenticado" [value]="cajero" [disabled]="true" leadingIcon="lock"
+        helperText="Solo puedes tener una sesión open a la vez." />
+    </div>
+
+    <div class="open-cash-fondo">
+      <sgfidm-form-field label="Fondo inicial en efectivo ($)" [(value)]="fondo" leadingIcon="attach_money"
+        [required]="true" />
+    </div>
+
+    <div class="open-cash-sugerencia" role="status">
+      <sgfidm-icon class="sgfidm-icon" [name]="'info'"></sgfidm-icon>
+      <div>
+        <strong>Sugerencia</strong>
+        <span>Sugerido según tu último cierre: $1,500.00. Puedes cambiarlo.</span>
+      </div>
+    </div>
+
+    @if (error()) {
+    <p class="open-cash-error" role="alert">{{ error() }}</p>
+    }
+
+    <div class="open-cash-notas">
+      <label for="notas-apertura">Notas de apertura</label>
+      <textarea id="notas-apertura" [(ngModel)]="notas" rows="3" [attr.maxlength]="maxNotas"></textarea>
+      <span class="open-cash-contador">{{ notasLength }} / {{ maxNotas }}</span>
+    </div>
+
+    <div class="open-cash-actions">
+      <sgfidm-button type="secondary" size="md" [width]="'140px'" [height]="'44px'"
+        (click)="onCancelar()">Cancelar</sgfidm-button>
+      <sgfidm-button type="primary" size="md" [width]="'140px'" [height]="'44px'" (click)="onAbrir()">Abrir
+        cash</sgfidm-button>
+    </div>
+  </sgfidm-panel-card>
+</div>

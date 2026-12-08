@@ -1,0 +1,18 @@
+<div class="sgfidm-header-table">
+  <span class="sgfidm-header-table__title">{{ title() }}</span>
+
+  @if (icon()) {
+    <button
+      type="button"
+      class="sgfidm-header-table__toggle"
+      [attr.aria-label]="'Ordenar por ' + title()"
+      [attr.aria-pressed]="sortState() !== 'none'"
+      (click)="onToggleClick()"
+    >
+      <sgfidm-icon
+        class="sgfidm-header-table__toggle-icon"
+        [name]="toggleIcon()"
+      ></sgfidm-icon>
+    </button>
+  }
+</div>

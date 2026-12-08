@@ -1,8 +1,8 @@
 <!--
-  POS-01 en modo Solo: sucursal implícita SUC-001, sin empleados.
+  POS-01 en mode Solo: branch implícita SUC-001, sin employees.
   OTROS MODOS (anotación, no implementado):
-    - Con Empleados: filtro fijo por EMP-XXX en el historial (B3).
-    - Con Sucursales: selector de sucursal activa en la cabecera.
+    - Con Empleados: filter fijo por EMP-XXX en el historial (B3).
+    - Con branches: selector de branch activa en la cabecera.
     - Atajos F2/F4/F9/Esc implementados en el organismo (no requieren AUTH-16).
 -->
 <div class="sgfidm-pos-terminal-organism">
@@ -10,32 +10,33 @@
     <div class="sgfidm-pos-terminal-organism__marca">
       <span class="sgfidm-pos-terminal-organism__logo">INKO</span>
       <span class="sgfidm-pos-terminal-organism__divisor"></span>
-      <span class="sgfidm-pos-terminal-organism__usuario">
+      <span class="sgfidm-pos-terminal-organism__User">
         Ana Martínez
         <small>Propietaria</small>
       </span>
-      <span class="sgfidm-pos-terminal-organism__caja-chip">
+      <span class="sgfidm-pos-terminal-organism__cash-chip">
         <span class="sgfidm-pos-terminal-organism__punto" aria-hidden="true"></span>
-        Caja abierta · CAJ-002
-        <small>Apertura 08:12 · Caja 1</small>
+        cash open · CAJ-002
+        <small>Apertura 08:12 · cash 1</small>
       </span>
     </div>
     <div class="sgfidm-pos-terminal-organism__top-actions">
-      <sgfidm-button type="secondary" size="sm" [width]="'110px'" [height]="'44px'" (click)="ir('/pos/historial')">Historial</sgfidm-button>
-      <sgfidm-button type="secondary" size="sm" [width]="'120px'" [height]="'44px'" (click)="ir('/caja')">Cerrar caja</sgfidm-button>
-      <sgfidm-button type="primary" size="sm" [width]="'120px'" [height]="'44px'" (click)="ir('/dashboard')">Salir del POS</sgfidm-button>
+      <sgfidm-button type="secondary" size="sm" [width]="'110px'" [height]="'44px'"
+        (click)="ir('/pos/historial')">Historial</sgfidm-button>
+      <sgfidm-button type="secondary" size="sm" [width]="'120px'" [height]="'44px'" (click)="ir('/cash')">Cerrar
+        cash</sgfidm-button>
+      <sgfidm-button type="primary" size="sm" [width]="'120px'" [height]="'44px'" (click)="ir('/dashboard')">Salir del
+        POS</sgfidm-button>
     </div>
   </header>
 
   <div class="sgfidm-pos-terminal-organism__layout">
     <div class="sgfidm-pos-terminal-organism__main-column">
       <div class="sgfidm-pos-terminal-organism__busqueda">
-        <sgfidm-search-bar
-          id="pos-buscar"
-          [(ngModel)]="query"
-          placeholder="Escanea un código de barras o busca por nombre, PROD-XXX"
-        />
-        <sgfidm-button id="pos-escanear" type="primary" size="md" [width]="'120px'" [height]="'44px'" (click)="ir('/pos')">
+        <sgfidm-search-bar id="pos-buscar" [(ngModel)]="query"
+          placeholder="Escanea un código de barras o busca por name, PROD-XXX" />
+        <sgfidm-button id="pos-escanear" type="primary" size="md" [width]="'120px'" [height]="'44px'"
+          (click)="ir('/pos')">
           <sgfidm-icon class="sgfidm-icon" [name]="'barcode_scanner'"></sgfidm-icon>
           Escanear
         </sgfidm-button>
@@ -46,26 +47,29 @@
           <span>SUGERENCIAS · 4 DE 10 RESULTADOS</span>
           <span>↑ ↓ navegar · Enter agrega al carrito</span>
         </div>
-        @for (producto of sugerencias; track producto.codigo) {
-          <div class="sgfidm-pos-terminal-organism__sugerencia" [class.sgfidm-pos-terminal-organism__sugerencia--sin-stock]="producto.stock === 0">
-            <div class="sgfidm-pos-terminal-organism__sugerencia-info">
-              <span class="sgfidm-pos-terminal-organism__sugerencia-nombre">{{ producto.nombre }}</span>
-              <span class="sgfidm-pos-terminal-organism__sugerencia-codigo">{{ producto.codigo }}</span>
-            </div>
-            <span class="sgfidm-pos-terminal-organism__sugerencia-precio">{{ monto(producto.precio) }}</span>
-            <span class="sgfidm-pos-terminal-organism__sugerencia-stock">
-              @if (producto.stock === 0) {
-                Sin existencias disponibles.
-              } @else {
-                {{ producto.stock }} disponibles
-              }
-            </span>
-            @if (producto.stock === 0) {
-              <sgfidm-button type="secondary" size="sm" [width]="'110px'" [height]="'32px'" [disabled]="true">No vendible</sgfidm-button>
-            } @else {
-              <sgfidm-button type="secondary" size="sm" [width]="'110px'" [height]="'32px'" (click)="agregar(producto)">Agregar</sgfidm-button>
-            }
+        @for (producto of sugerencias; track producto.code) {
+        <div class="sgfidm-pos-terminal-organism__sugerencia"
+          [class.sgfidm-pos-terminal-organism__sugerencia--sin-stock]="producto.stock === 0">
+          <div class="sgfidm-pos-terminal-organism__sugerencia-info">
+            <span class="sgfidm-pos-terminal-organism__sugerencia-name">{{ producto.name }}</span>
+            <span class="sgfidm-pos-terminal-organism__sugerencia-code">{{ producto.code }}</span>
           </div>
+          <span class="sgfidm-pos-terminal-organism__sugerencia-precio">{{ monto(producto.precio) }}</span>
+          <span class="sgfidm-pos-terminal-organism__sugerencia-stock">
+            @if (producto.stock === 0) {
+            Sin existencias disponibles.
+            } @else {
+            {{ producto.stock }} disponibles
+            }
+          </span>
+          @if (producto.stock === 0) {
+          <sgfidm-button type="secondary" size="sm" [width]="'110px'" [height]="'32px'" [disabled]="true">No
+            vendible</sgfidm-button>
+          } @else {
+          <sgfidm-button type="secondary" size="sm" [width]="'110px'" [height]="'32px'"
+            (click)="agregar(producto)">Agregar</sgfidm-button>
+          }
+        </div>
         }
       </sgfidm-panel-card>
 
@@ -81,24 +85,26 @@
           <span>SUBTOTAL</span>
           <span></span>
         </div>
-        @for (linea of carrito(); track linea.producto.codigo) {
-          <div class="sgfidm-pos-terminal-organism__cart-fila">
-            <div class="sgfidm-pos-terminal-organism__cart-producto">
-              <span class="sgfidm-pos-terminal-organism__cart-nombre">{{ linea.producto.nombre }}</span>
-              <span class="sgfidm-pos-terminal-organism__cart-codigo">{{ linea.producto.codigo }}</span>
-              <span class="sgfidm-pos-terminal-organism__cart-stock">Stock disponible: {{ linea.producto.stock }}</span>
-            </div>
-            <div class="sgfidm-pos-terminal-organism__cantidad">
-              <sgfidm-icon-button [ariaLabel]="'Restar'" (click)="cambiarCantidad(linea.producto, -1)">−</sgfidm-icon-button>
-              <span>{{ linea.cantidad }}</span>
-              <sgfidm-icon-button [ariaLabel]="'Sumar'" (click)="cambiarCantidad(linea.producto, 1)">+</sgfidm-icon-button>
-            </div>
-            <span>{{ monto(linea.producto.precio) }}</span>
-            <span class="sgfidm-pos-terminal-organism__cart-subtotal">{{ subtotalLinea(linea) }}</span>
-            <a class="sgfidm-pos-terminal-organism__quitar" (click)="quitar(linea.producto)">Quitar</a>
+        @for (linea of carrito(); track linea.producto.code) {
+        <div class="sgfidm-pos-terminal-organism__cart-fila">
+          <div class="sgfidm-pos-terminal-organism__cart-producto">
+            <span class="sgfidm-pos-terminal-organism__cart-name">{{ linea.producto.name }}</span>
+            <span class="sgfidm-pos-terminal-organism__cart-code">{{ linea.producto.code }}</span>
+            <span class="sgfidm-pos-terminal-organism__cart-stock">Stock disponible: {{ linea.producto.stock }}</span>
           </div>
+          <div class="sgfidm-pos-terminal-organism__cantidad">
+            <sgfidm-icon-button [ariaLabel]="'Restar'"
+              (click)="cambiarCantidad(linea.producto, -1)">−</sgfidm-icon-button>
+            <span>{{ linea.cantidad }}</span>
+            <sgfidm-icon-button [ariaLabel]="'Sumar'"
+              (click)="cambiarCantidad(linea.producto, 1)">+</sgfidm-icon-button>
+          </div>
+          <span>{{ monto(linea.producto.precio) }}</span>
+          <span class="sgfidm-pos-terminal-organism__cart-subtotal">{{ subtotalLinea(linea) }}</span>
+          <a class="sgfidm-pos-terminal-organism__quitar" (click)="quitar(linea.producto)">Quitar</a>
+        </div>
         } @empty {
-          <p class="sgfidm-pos-terminal-organism__cart-vacio">Escanea o busca productos para comenzar</p>
+        <p class="sgfidm-pos-terminal-organism__cart-vacio">Escanea o busca productos para comenzar</p>
         }
       </sgfidm-panel-card>
     </div>
@@ -114,11 +120,11 @@
           <span>{{ monto(subtotal()) }}</span>
         </div>
         @if (tieneDescuento) {
-          <div class="sgfidm-pos-terminal-organism__totals-line">
-            <span>Descuento · {{ descuento() }}%</span>
-            <span>−{{ monto(descuentoMonto()) }}</span>
-          </div>
-          <a class="sgfidm-pos-terminal-organism__quitar" (click)="quitarDescuento()">Quitar descuento</a>
+        <div class="sgfidm-pos-terminal-organism__totals-line">
+          <span>Descuento · {{ descuento() }}%</span>
+          <span>−{{ monto(descuentoMonto()) }}</span>
+        </div>
+        <a class="sgfidm-pos-terminal-organism__quitar" (click)="quitarDescuento()">Quitar descuento</a>
         }
         <div class="sgfidm-pos-terminal-organism__totals-line sgfidm-pos-terminal-organism__totals-line--total">
           <span>TOTAL</span>
@@ -126,15 +132,18 @@
         </div>
         <p class="sgfidm-pos-terminal-organism__moneda">Moneda MXN · descuento global aplicado</p>
 
-        <sgfidm-button type="primary" size="lg" class="pagar-btn" [fullWidth]="true" [height]="'56px'" [disabled]="pagarDisabled() || carrito().length === 0" (click)="onPagar()">
+        <sgfidm-button type="primary" size="lg" class="pagar-btn" [fullWidth]="true" [height]="'56px'"
+          [disabled]="pagarDisabled() || carrito().length === 0" (click)="onPagar()">
           <span>PAGAR</span>
           <span class="sgfidm-pos-terminal-organism__f9">F9</span>
         </sgfidm-button>
-        <sgfidm-button type="secondary" size="md" [fullWidth]="true" [height]="'50px'" (click)="aplicarDescuento()">Aplicar descuento</sgfidm-button>
-        <sgfidm-button type="secondary" size="md" [fullWidth]="true" [height]="'50px'" (click)="vaciar()">Vaciar carrito</sgfidm-button>
+        <sgfidm-button type="secondary" size="md" [fullWidth]="true" [height]="'50px'"
+          (click)="aplicarDescuento()">Aplicar descuento</sgfidm-button>
+        <sgfidm-button type="secondary" size="md" [fullWidth]="true" [height]="'50px'" (click)="vaciar()">Vaciar
+          carrito</sgfidm-button>
 
         <p class="sgfidm-pos-terminal-organism__atajos">F2 buscar · F4 escanear · F9 pagar · Esc cerrar sugerencias</p>
-        <p class="sgfidm-pos-terminal-organism__ultima">Última venta: VTA-1042 · 10:42 · $520.00 · Mi negocio</p>
+        <p class="sgfidm-pos-terminal-organism__ultima">Última venta: VTA-1042 · 10:42 · $520.00 · Mi business</p>
       </sgfidm-panel-card>
     </div>
   </div>

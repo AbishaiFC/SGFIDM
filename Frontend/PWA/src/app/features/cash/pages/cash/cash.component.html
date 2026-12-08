@@ -1,0 +1,94 @@
+<!--
+  CAJ-01 en mode Solo: branch implícita SUC-001, sin employees.
+  OTROS MODOS (anotación, no implementado):
+
+  ToDo:
+    - Con Empleados: cashs por EMP-XXX y cierre por tercero con arqueo (CAJ-10).
+    - Con branches: selector de branch activa y panel de cashs huérfanas (CAJ-09).
+-->
+<div class="sgfidm-cash-organism">
+    <header class="sgfidm-cash-organism__header">
+        <div class="sgfidm-cash-organism__textos">
+            <h1 class="sgfidm-cash-organism__title">Caja</h1>
+            <p class="sgfidm-cash-organism__subtitle">Mi business · 1 sesión activa · Actualizado hoy 10:42 AM</p>
+        </div>
+        <div class="sgfidm-cash-organism__actions">
+            <sgfidm-button type="secondary" size="md" [width]="'120px'" [height]="'44px'"
+                (click)="ir('/dashboard')">Historial</sgfidm-button>
+            <sgfidm-button type="primary" size="md" [width]="'120px'" [height]="'44px'" (click)="ir('/pos')">Ir al
+                POS</sgfidm-button>
+        </div>
+    </header>
+
+    <sgfidm-panel-card class="sgfidm-cash-organism__Session">
+        <div class="sgfidm-cash-organism__Session-header">
+            <span class="sgfidm-cash-organism__eyebrow">MI SESIÓN DE CAJA</span>
+            <span class="sgfidm-cash-organism__estado">open</span>
+            <span class="sgfidm-cash-organism__code">Código: CAJ-002</span>
+        </div>
+        <div class="sgfidm-cash-organism__metricas">
+            <div class="sgfidm-cash-organism__metrica">
+                <span class="sgfidm-cash-organism__eyebrow">HORA DE APERTURA</span>
+                <span class="sgfidm-cash-organism__metrica-valor">Hoy, 08:30 AM</span>
+                <span class="sgfidm-cash-organism__metrica-detail">Transcurrido: 2h 12m</span>
+            </div>
+            <div class="sgfidm-cash-organism__metrica">
+                <span class="sgfidm-cash-organism__eyebrow">FONDO INICIAL</span>
+                <span class="sgfidm-cash-organism__metrica-valor">$1,500.00</span>
+                <span class="sgfidm-cash-organism__metrica-detail">Efectivo base apertura</span>
+            </div>
+            <div class="sgfidm-cash-organism__metrica">
+                <span class="sgfidm-cash-organism__eyebrow">MOVIMIENTOS</span>
+                <span class="sgfidm-cash-organism__metrica-valor">14 operations</span>
+                <span class="sgfidm-cash-organism__metrica-detail">11 POS · 3 manuales</span>
+            </div>
+            <div class="sgfidm-cash-organism__metrica">
+                <span class="sgfidm-cash-organism__eyebrow">EFECTIVO ESPERADO ACTUAL</span>
+                <span class="sgfidm-cash-organism__metrica-valor">$4,820.00</span>
+                <span class="sgfidm-cash-organism__metrica-detail">Fondo + Ventas EF − Salidas</span>
+            </div>
+        </div>
+
+        <div class="sgfidm-cash-organism__Session-actions">
+            <sgfidm-button type="primary" size="md" [width]="'180px'" [height]="'56px'" (click)="ir('/dashboard')">Ver
+                sesión</sgfidm-button>
+            <sgfidm-button type="secondary" size="md" [width]="'180px'" [height]="'56px'"
+                (click)="ir('/cash/cerrar')">Cerrar
+                caja</sgfidm-button>
+        </div>
+    </sgfidm-panel-card>
+
+    <sgfidm-panel-card class="sgfidm-cash-organism__historial">
+        <div class="sgfidm-cash-organism__historial-header">
+            <h2 class="sgfidm-cash-organism__historial-title">ÚLTIMOS 5 CIERRES</h2>
+            <sgfidm-button type="tertiary" size="sm" [width]="'180px'" (click)="ir('/cash/cerrar')">
+                Cerrar caja
+                <sgfidm-icon class="sgfidm-icon" iconName="arrow_forward" />
+            </sgfidm-button>
+        </div>
+
+        <!-- ToDo: Usar organismo de Tabla: Headeer y Row-->
+        <div class="sgfidm-cash-organism__tabla-head">
+            <span>SESIÓN</span>
+            <span>FECHA Y HORA CIERRE</span>
+            <span>ESPERADO</span>
+            <span>CONTADO</span>
+            <span>RESULATDO</span>
+            <span>DIFERENCIA</span>
+            <span></span>
+        </div>
+        @for (cierre of cierres; track cierre.id) {
+        <div class="sgfidm-cash-organism__fila">
+            <span class="sgfidm-cash-organism__id">{{ cierre.id }}<small>{{ cierre.employee }}</small></span>
+            <span>{{ cierre.date }}</span>
+            <span>{{ cierre.esperado }}</span>
+            <span>{{ cierre.contado }}</span>
+            <span class="sgfidm-cash-organism__resultado" [attr.data-result]="cierre.result">{{ cierre.result
+                }}</span>
+            <span>{{ cierre.diferencia }}</span>
+            <!-- ToDo: Implementar menú contextual en el menu-->
+            <span class="sgfidm-cash-organism__menu">•••</span>
+        </div>
+        }
+    </sgfidm-panel-card>
+</div>

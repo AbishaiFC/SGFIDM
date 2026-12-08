@@ -1,0 +1,28 @@
+<div class="login-page">
+
+  <div class="login-card">
+
+    <sgfidm-login-organism title="Inicia sesión" subtitle="Accede con la cuenta de administrador que registraste."
+      [errorMessage]="errorMessage()" [loading]="isLoading()" (submit)="onSubmit($event)">
+
+      <div class="login-links">
+        <a class="navigation-link" routerLink="/auth/admin/recover-account">¿Olvidaste tu contraseña?</a>
+        <a class="navigation-link" routerLink="/auth/admin/register">Crear cuenta</a>
+      </div>
+
+    </sgfidm-login-organism>
+
+    <div class="login-footer">
+
+      <span class="login-footer-text">¿Eres empleado? </span>
+
+      <a class="navigation-link" routerLink="/auth/employee/login">
+        Accede con tu código de empleado
+        <sgfidm-icon class="sgfidm-icon" [name]="'arrow_forward'" />
+      </a>
+
+    </div>
+
+  </div>
+
+</div>

@@ -38,8 +38,8 @@
     background: var(--sgfidm-color-outline-variant, #dbdbdb);
   }
 
-  &__usuario,
-  &__caja-chip {
+  &__User,
+  &__cash-chip {
     display: flex;
     flex-direction: column;
     font-size: 11px;
@@ -51,7 +51,7 @@
     }
   }
 
-  &__caja-chip {
+  &__cash-chip {
     flex-direction: row;
     align-items: center;
     flex-wrap: wrap;
@@ -154,13 +154,13 @@
       gap: 2px;
     }
 
-    &-nombre {
+    &-name {
       font-size: 12px;
       font-weight: 600;
       color: var(--sgfidm-color-text-primary, #1c1c1c);
     }
 
-    &-codigo,
+    &-code,
     &-stock {
       font-size: 10px;
       color: var(--sgfidm-color-text-secondary, #575757);
@@ -210,12 +210,12 @@
     gap: 2px;
   }
 
-  &__cart-nombre {
+  &__cart-name {
     font-weight: 600;
     color: var(--sgfidm-color-text-primary, #1c1c1c);
   }
 
-  &__cart-codigo,
+  &__cart-code,
   &__cart-stock {
     font-size: 10px;
     color: var(--sgfidm-color-text-secondary, #575757);

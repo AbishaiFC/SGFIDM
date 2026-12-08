@@ -1,0 +1,23 @@
+.recover-account-page {
+  display: flex;
+  height: 100%;
+  padding: var(--sgfidm-space-8);
+
+  sgfidm-auth-card {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .recover-account-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sgfidm-space-4);
+    width: 100%;
+  }
+
+  .recover-account-footer {
+    display: flex;
+    justify-content: center;
+  }
+}

@@ -12,9 +12,9 @@ import { Producto } from '../../../../models/producto.model';
 export class ProductoMockRepository implements ProductoRepository {
   private productos: Producto[] = [
     {
-      codigo: 'PROD-001',
-      nombre: 'Harina de Trigo 1kg',
-      codigoBarras: '7501051400012',
+      code: 'PROD-001',
+      name: 'Harina de Trigo 1kg',
+      codeBarras: '7501051400012',
       categoria: 'ABARROTES',
       precioVenta: 28.5,
       costoAdquisicion: 18.0,
@@ -25,9 +25,9 @@ export class ProductoMockRepository implements ProductoRepository {
       fechaCreacion: new Date('2026-01-15'),
     },
     {
-      codigo: 'PROD-002',
-      nombre: 'Aceite Vegetal 900ml',
-      codigoBarras: '7501051400029',
+      code: 'PROD-002',
+      name: 'Aceite Vegetal 900ml',
+      codeBarras: '7501051400029',
       categoria: 'ABARROTES',
       precioVenta: 45.0,
       costoAdquisicion: 32.0,
@@ -43,42 +43,42 @@ export class ProductoMockRepository implements ProductoRepository {
     return of([...this.productos]).pipe(delay(400));
   }
 
-  obtener(codigo: string): Observable<Producto | undefined> {
-    return of(this.productos.find((p) => p.codigo === codigo)).pipe(delay(300));
+  obtener(code: string): Observable<Producto | undefined> {
+    return of(this.productos.find((p) => p.code === code)).pipe(delay(300));
   }
 
-  crear(producto: Omit<Producto, 'codigo'>): Observable<Producto> {
+  crear(producto: Omit<Producto, 'code'>): Observable<Producto> {
     const nuevo: Producto = {
       ...producto,
-      codigo: `PROD-${String(this.productos.length + 1).padStart(3, '0')}`,
+      code: `PROD-${String(this.productos.length + 1).padStart(3, '0')}`,
       fechaCreacion: new Date(),
     };
     this.productos.push(nuevo);
     return of(nuevo).pipe(delay(500));
   }
 
-  actualizar(codigo: string, cambios: Partial<Producto>): Observable<Producto> {
-    const idx = this.productos.findIndex((p) => p.codigo === codigo);
+  actualizar(code: string, cambios: Partial<Producto>): Observable<Producto> {
+    const idx = this.productos.findIndex((p) => p.code === code);
     if (idx === -1) {
-      throw new Error(`Producto ${codigo} no encontrado`);
+      throw new Error(`Producto ${code} no encontrado`);
     }
     this.productos[idx] = { ...this.productos[idx], ...cambios };
     return of(this.productos[idx]).pipe(delay(400));
   }
 
-  archivar(codigo: string): Observable<void> {
-    const idx = this.productos.findIndex((p) => p.codigo === codigo);
+  archive(code: string): Observable<void> {
+    const idx = this.productos.findIndex((p) => p.code === code);
     if (idx === -1) {
-      throw new Error(`Producto ${codigo} no encontrado`);
+      throw new Error(`Producto ${code} no encontrado`);
     }
     this.productos[idx].activo = false;
     return of(undefined).pipe(delay(300));
   }
 
-  reactivar(codigo: string): Observable<void> {
-    const idx = this.productos.findIndex((p) => p.codigo === codigo);
+  reactive(code: string): Observable<void> {
+    const idx = this.productos.findIndex((p) => p.code === code);
     if (idx === -1) {
-      throw new Error(`Producto ${codigo} no encontrado`);
+      throw new Error(`Producto ${code} no encontrado`);
     }
     this.productos[idx].activo = true;
     return of(undefined).pipe(delay(300));

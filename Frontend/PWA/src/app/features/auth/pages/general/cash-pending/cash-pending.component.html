@@ -1,0 +1,54 @@
+<div class="cash-pending-page">
+  <sgfidm-auth-card title="Recupera tu caja pendiente"
+    subtitle="Tu sesión terminó, pero tu caja sigue abierta. Elige cómo continuar." [showLogo]="false" [wide]="true">
+    <div class="cash-info" role="status">
+      <sgfidm-icon class="sgfidm-icon cash-info__icon" [name]="'info'"></sgfidm-icon>
+      <span>
+        No se permiten operaciones hasta recuperar o cerrar la caja. El vencimiento del plazo
+        no cierra la caja ni altera su saldo.
+      </span>
+    </div>
+
+    <div class="cash-grid">
+      <div class="cash-data">
+        <span class="cash-data__label">CÓDIGO</span>
+        <span class="cash-data__value">{{ cash.code }}</span>
+      </div>
+      <div class="cash-data">
+        <span class="cash-data__label">ESTADO</span>
+        <span class="cash-data__value">{{ cash.status }}</span>
+      </div>
+      <div class="cash-data">
+        <span class="cash-data__label">SUCURSAL</span>
+        <span class="cash-data__value">{{ cash.branch }}</span>
+      </div>
+      <div class="cash-data">
+        <span class="cash-data__label">FECHA DE APERTURA</span>
+        <span class="cash-data__value">{{ cash.openedAt }}</span>
+      </div>
+      <div class="cash-data cash-data--ancho">
+        <span class="cash-data__label">ÚLTIMA ACTIVIDAD REGISTRADA</span>
+        <span class="cash-data__value">{{ cash.lastActivity }}</span>
+      </div>
+    </div>
+
+    <div class="cash-actions">
+      <sgfidm-button type="primary" size="md" [fullWidth]="true" [height]="'56px'" (click)="onRecovery()">
+        Recuperar mi caja
+      </sgfidm-button>
+      <sgfidm-button type="secondary" size="md" [fullWidth]="true" [height]="'56px'" (click)="onCountAndClose()">
+        Realizar arqueo y cierre
+      </sgfidm-button>
+      <sgfidm-button type="secondary" size="md" [fullWidth]="true" [height]="'56px'"
+        (click)="onRequestIntervention()">
+        Solicitar intervención del propietario
+      </sgfidm-button>
+    </div>
+
+    @if (requestSent()) {
+    <p class="cash-confirmation" role="status">
+      Solicitud enviada al propietario. La caja permanece abierta y sin cambios en su saldo.
+    </p>
+    }
+  </sgfidm-auth-card>
+</div>

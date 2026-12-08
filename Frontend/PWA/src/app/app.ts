@@ -4,10 +4,10 @@ import { SgfidmSidebarComponent, SidebarEstado } from './shared/components/organ
 
 interface ContextoNavegacion {
   rol: string;
-  modo: string;
-  nombreNegocio: string;
-  nombreUsuario: string;
-  codigoEmpleado: string;
+  mode: string;
+  nameNegocio: string;
+  nameUser: string;
+  codeEmpleado: string;
 }
 
 @Component({
@@ -33,18 +33,18 @@ export class App {
   }
 
   alternarSidebar(): void {
-    this.estadoSidebar.update((estado) => (estado === 'expanded' ? 'icon-only' : 'expanded'));
+    this.estadoSidebar.update((status) => (status === 'expanded' ? 'icon-only' : 'expanded'));
   }
 
-  cerrarSesion(): void {
+  logout(): void {
     try {
-      localStorage.removeItem('sgfidm-sesion');
-      localStorage.removeItem('sgfidm-usuario');
+      localStorage.removeItem('sgfidm-Session');
+      localStorage.removeItem('sgfidm-User');
     } catch {
       // Sin almacenamiento: se limpia el contexto en memoria al recargar.
     }
     this.contexto.set(App.leerContexto());
-    this.router.navigate(['/auth/login']);
+    this.router.navigate(['/auth/admin/login']);
   }
 
   private actualizar(): void {
@@ -58,32 +58,33 @@ export class App {
    */
   private sinSidebar(url: string): boolean {
     return (
-      url.startsWith('/auth') || url.startsWith('/inicio/configurar') || url.startsWith('/pos')
+      url.startsWith('/auth') || url.startsWith('/home/configure') || url.startsWith('/pos')
     );
   }
 
-  /** Rol y modo viven en la sesión y en la configuración del negocio (localStorage). */
+  /** Rol y mode viven en la sesión y en la configuración del business (localStorage). */
   private static leerContexto(): ContextoNavegacion {
     try {
-      const negocio = JSON.parse(localStorage.getItem('sgfidm-negocio') || '{}');
-      const sesion = JSON.parse(localStorage.getItem('sgfidm-sesion') || '{}');
-      const usuario = JSON.parse(localStorage.getItem('sgfidm-usuario') || '{}');
-      const rol = sesion.rol || 'Administrador';
+      const business = JSON.parse(localStorage.getItem('sgfidm-business') || '{}');
+      const Session = JSON.parse(localStorage.getItem('sgfidm-Session') || '{}');
+      const User = JSON.parse(localStorage.getItem('sgfidm-User') || '{}');
+      const rol = Session.rol || 'Administrador';
       return {
         rol,
-        modo: negocio.modo || 'solo',
-        nombreNegocio: negocio.nombre || 'Mi negocio',
-        nombreUsuario: usuario.nombre || (rol === 'Cajero' ? 'Cajero' : 'Ana López'),
-        codigoEmpleado: sesion.empleadoCodigo || 'EMP-003',
+        mode: business.mode || 'solo',
+        nameNegocio: business.name || 'Mi business',
+        nameUser: User.name || (rol === 'Cajero' ? 'Cajero' : 'Ana López'),
+        codeEmpleado: Session.empleadocode || 'EMP-003',
       };
     } catch {
       return {
         rol: 'Administrador',
-        modo: 'solo',
-        nombreNegocio: 'Mi negocio',
-        nombreUsuario: 'Ana López',
-        codigoEmpleado: 'EMP-003',
+        mode: 'solo',
+        nameNegocio: 'Mi business',
+        nameUser: 'Ana López',
+        codeEmpleado: 'EMP-003',
       };
     }
   }
 }
+

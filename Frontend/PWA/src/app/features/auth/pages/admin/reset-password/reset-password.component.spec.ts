@@ -1,0 +1,131 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
+import { ActivatedRoute, Router, convertToParamMap } from '@angular/router';
+import { RouterTestingModule } from '@angular/router/testing';
+import { FormsModule } from '@angular/forms';
+import { of } from 'rxjs';
+import { vi } from 'vitest';
+import { ResetPasswordComponent } from './reset-password.component';
+import { AuthRepository } from '../../../../../core/services/data/repositories/auth.repository';
+import { AuthMockRepository } from '../../../../../core/services/data/mock/auth.mock.repository';
+
+const routes = RouterTestingModule.withRoutes([
+  { path: 'auth/login', component: ResetPasswordComponent },
+  { path: 'auth/recover-account', component: ResetPasswordComponent },
+]);
+
+async function createComponent(token: string | null): Promise<ComponentFixture<ResetPasswordComponent>> {
+  await TestBed.configureTestingModule({
+    imports: [ResetPasswordComponent, FormsModule, routes],
+    providers: [
+      { provide: AuthRepository, useClass: AuthMockRepository },
+      {
+        provide: ActivatedRoute,
+        useValue: {
+          snapshot: { queryParamMap: convertToParamMap(token ? { token } : {}) },
+        },
+      },
+    ],
+  }).compileComponents();
+
+  const fixture = TestBed.createComponent(ResetPasswordComponent);
+  fixture.detectChanges();
+  return fixture;
+}
+
+describe('ResetPasswordComponent (AUTH-04)', () => {
+  let fixture: ComponentFixture<ResetPasswordComponent>;
+  let component: ResetPasswordComponent;
+
+  beforeEach(async () => {
+    fixture = await createComponent('token-demo');
+    component = fixture.componentInstance;
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+
+  it('should render the Figma title, subtitle, two password fields and the save button', () => {
+    const text = fixture.debugElement.nativeElement.textContent;
+    expect(text).toContain('Crea una nueva contraseña');
+    expect(text).toContain(
+      'Define la nueva contraseña de tu cuenta. No necesitas escribir tu email otra vez.',
+    );
+    expect(text).toContain('Nueva contraseña');
+    expect(text).toContain('Al menos 8 caracteres, una mayúscula y un número.');
+    expect(text).toContain('Confirmar nueva contraseña');
+    expect(text).toContain('Las contraseñas deben coincidir.');
+    expect(text).toContain('Guardar nueva contraseña');
+    expect(fixture.debugElement.queryAll(By.css('sgfidm-password-field')).length).toBe(2);
+  });
+
+  it('should show the Figma mismatch warning when passwords differ', () => {
+    component.newPassword = 'Abc12345';
+    component.confirmPassword = 'Abc12346';
+    component.onSave();
+    fixture.detectChanges();
+
+    const info = fixture.debugElement.query(By.css('.reset-password-info'));
+    expect(info.nativeElement.textContent).toContain('CONTRASEÑAS NO COINCIDEN');
+    expect(info.nativeElement.textContent).toContain('Las contraseñas no coinciden. Inténtalo de nuevo.');
+    expect(component.confirmError).toBe('Las contraseñas no coinciden.');
+  });
+
+  it('should save with the token from the link and navigate to login', async () => {
+    const auth = TestBed.inject(AuthRepository);
+    const saveSpy = vi.spyOn(auth, 'resetPassword').mockReturnValue(of(undefined));
+    const router = TestBed.inject(Router);
+    const navSpy = vi.spyOn(router, 'navigate').mockResolvedValue(true);
+
+    component.newPassword = 'Abc12345';
+    component.confirmPassword = 'Abc12345';
+    component.onSave();
+
+    expect(saveSpy).toHaveBeenCalledWith('token-demo', 'Abc12345');
+    expect(navSpy).toHaveBeenCalledWith(['/auth/admin/password-reset-success']);
+    saveSpy.mockRestore();
+    navSpy.mockRestore();
+  });
+
+  it('should reject a password without uppercase or number', () => {
+    const auth = TestBed.inject(AuthRepository);
+    const saveSpy = vi.spyOn(auth, 'resetPassword').mockReturnValue(of(undefined));
+
+    component.newPassword = 'abc12345';
+    component.confirmPassword = 'abc12345';
+    component.onSave();
+
+    expect(saveSpy).not.toHaveBeenCalled();
+    expect(component.errorEyebrow).toBe('CONTRASEÑA NO VÁLIDA');
+    saveSpy.mockRestore();
+  });
+});
+
+describe('ResetPasswordComponent sin token', () => {
+  let fixture: ComponentFixture<ResetPasswordComponent>;
+  let component: ResetPasswordComponent;
+
+  beforeEach(async () => {
+    fixture = await createComponent(null);
+    component = fixture.componentInstance;
+  });
+
+  it('should show the invalid link state', () => {
+    const text = fixture.debugElement.nativeElement.textContent;
+    expect(text).toContain('Enlace inválido');
+    expect(text).toContain('No se pudo open el enlace. Solicita uno nuevo para continuar.');
+    expect(text).toContain('Solicitar nuevo enlace');
+    expect(fixture.debugElement.query(By.css('sgfidm-password-field'))).toBeNull();
+  });
+
+  it('should navigate to recover-account to request a new link', async () => {
+    const router = TestBed.inject(Router);
+    const spy = vi.spyOn(router, 'navigate').mockResolvedValue(true);
+
+    component.onGetNewLink();
+
+    expect(spy).toHaveBeenCalledWith(['/auth/admin/recover-account']);
+    spy.mockRestore();
+  });
+});

@@ -1,0 +1,129 @@
+/* INV-03 Registrar movimiento — canon Figma 1045:132666 (Solo) */
+// El template usa clases `registrar-movimiento-*`. Con `&-x` bajo
+// `.registrar-movimiento-page` se generaba `.registrar-movimiento-page-x`,
+// que no existe en el HTML: ninguna de estas reglas se aplicaba.
+
+.registrar-movimiento-page {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-family: var(--sgfidm-font-family);
+}
+
+.registrar-movimiento-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.registrar-movimiento-title {
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -0.25px;
+  margin: 0;
+}
+
+.registrar-movimiento-subtitle {
+  font-size: 12px;
+  margin: 0;
+  color: var(--sgfidm-color-text-secondary, #575757);
+}
+
+.registrar-movimiento-panel {
+  width: 100%;
+
+  ::ng-deep .sgfidm-panel-card {
+    padding: 24px;
+    border-radius: 16px;
+  }
+
+  ::ng-deep .sgfidm-panel-card__body {
+    gap: 16px;
+  }
+}
+
+.registrar-movimiento-seccion {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.registrar-movimiento-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+
+  &--cantidad {
+    max-width: 640px;
+  }
+
+  @media (max-width: 800px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.registrar-movimiento-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label {
+    font-size: 11px;
+    color: var(--sgfidm-color-text-secondary, #575757);
+  }
+
+  textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid var(--sgfidm-color-outline, #c6c6c6);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 13px;
+    resize: vertical;
+  }
+
+  &--notas {
+    max-width: 940px;
+  }
+}
+
+.registrar-movimiento-result {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--sgfidm-color-surface-variant, #f5f5f5);
+
+  strong {
+    font-size: 28px;
+  }
+}
+
+.registrar-movimiento-eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  color: var(--sgfidm-color-text-muted, #8b8b8b);
+}
+
+.registrar-movimiento-resultado__detalle {
+  font-size: 11px;
+  color: var(--sgfidm-color-text-secondary, #575757);
+}
+
+.registrar-movimiento-error {
+  margin: 0;
+  font-size: 12px;
+  color: var(--sgfidm-color-error, #a9442e);
+}
+
+.registrar-movimiento-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--sgfidm-color-outline-variant, #e0e0e0);
+}

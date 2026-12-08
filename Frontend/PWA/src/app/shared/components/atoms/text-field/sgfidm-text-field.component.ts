@@ -2,7 +2,7 @@ import { Component, computed, input, model, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 /**
- * SgfidmTextField — Átomo de campo de texto.
+ * SgfidmTextField — Átomo de field de texto.
  * Estilizado sobre Angular Material con tokens SGFIDM.
  *
  * Variantes (según Design System SGFIDM §04.1.13):

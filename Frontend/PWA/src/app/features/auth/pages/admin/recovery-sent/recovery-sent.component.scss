@@ -1,0 +1,84 @@
+.recovery-sent-page {
+  height: 100%;
+  padding: var(--sgfidm-space-8);
+
+  sgfidm-auth-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.recovery-sent-email {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.recovery-sent-email__label {
+  font-family: var(--sgfidm-font-family);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 15px;
+  letter-spacing: 0.4px;
+  color: var(--sgfidm-color-text-muted, #8b8b8b);
+}
+
+.recovery-sent-email__value {
+  height: 56px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  background-color: var(--sgfidm-color-surface-container, #fafafa);
+  border: 1px solid var(--sgfidm-color-outline-variant, #dbdbdb);
+  border-radius: var(--sgfidm-radius-md, 6px);
+  font-family: var(--sgfidm-font-family);
+  font-size: 13.5px;
+  line-height: 21px;
+  color: var(--sgfidm-color-text-primary, #1c1c1c);
+  word-break: break-all;
+}
+
+.recovery-sent-email__helper {
+  font-family: var(--sgfidm-font-family);
+  font-size: 11px;
+  line-height: 17px;
+  letter-spacing: 0.1px;
+  color: var(--sgfidm-color-text-muted, #8b8b8b);
+  text-align: right;
+  margin: 0;
+}
+
+.recovery-sent-actions {
+  width: 100%;
+
+}
+
+.recovery-sent-send-icon {
+  font-size: 18px;
+}
+
+.recovery-sent-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.recovery-sent-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sgfidm-space-1);
+  font-family: var(--sgfidm-font-family);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: 0.15px;
+  color: var(--sgfidm-color-text-primary, #1c1c1c);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.recovery-sent-back-icon {
+  font-size: 18px;
+}

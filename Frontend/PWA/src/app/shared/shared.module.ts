@@ -25,7 +25,7 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatCardModule } from '@angular/material/card';
-// Atomos SGFIDM - accion y entrada
+// Atomos SGFIDM - action y entrada
 import { SgfidmButtonComponent } from './components/atoms/button/sgfidm-button.component';
 import { SgfidmIconButtonComponent } from './components/atoms/icon-button/sgfidm-icon-button.component';
 import { SgfidmTextFieldComponent } from './components/atoms/text-field/sgfidm-text-field.component';
@@ -47,7 +47,7 @@ import { SgfidmDividerComponent } from './components/atoms/divider/sgfidm-divide
 import { SgfidmTabsComponent } from './components/atoms/tabs/sgfidm-tabs.component';
 // Atomos SGFIDM - informacion contextual
 import { SgfidmTooltipComponent } from './components/atoms/tooltip/sgfidm-tooltip.component';
-// Atomos SGFIDM - estado de carga
+// Atomos SGFIDM - status de carga
 import { SgfidmProgressComponent } from './components/atoms/progress/sgfidm-progress.component';
 // Atomos SGFIDM - entrada de PIN
 import { SgfidmPinInputComponent } from './components/atoms/pin-input/sgfidm-pin-input.component';
@@ -100,7 +100,7 @@ import { SgfidmTopBarComponent } from './components/molecules/top-bar/sgfidm-top
     MatTooltipModule,
     MatDividerModule,
     MatCardModule,
-    // Atomos SGFIDM - accion y entrada
+    // Atomos SGFIDM - action y entrada
     SgfidmButtonComponent,
     SgfidmIconButtonComponent,
     SgfidmTextFieldComponent,
@@ -122,7 +122,7 @@ import { SgfidmTopBarComponent } from './components/molecules/top-bar/sgfidm-top
     SgfidmTabsComponent,
     // Atomos SGFIDM - informacion contextual
     SgfidmTooltipComponent,
-    // Atomos SGFIDM - estado de carga
+    // Atomos SGFIDM - status de carga
     SgfidmProgressComponent,
     // Atomos SGFIDM - entrada de PIN
     SgfidmPinInputComponent,
@@ -171,7 +171,7 @@ import { SgfidmTopBarComponent } from './components/molecules/top-bar/sgfidm-top
     MatTooltipModule,
     MatDividerModule,
     MatCardModule,
-    // Atomos SGFIDM - accion y entrada
+    // Atomos SGFIDM - action y entrada
     SgfidmButtonComponent,
     SgfidmIconButtonComponent,
     SgfidmTextFieldComponent,
@@ -193,7 +193,7 @@ import { SgfidmTopBarComponent } from './components/molecules/top-bar/sgfidm-top
     SgfidmTabsComponent,
     // Atomos SGFIDM - informacion contextual
     SgfidmTooltipComponent,
-    // Atomos SGFIDM - estado de carga
+    // Atomos SGFIDM - status de carga
     SgfidmProgressComponent,
     // Atomos SGFIDM - entrada de PIN
     SgfidmPinInputComponent,

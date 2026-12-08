@@ -1,0 +1,55 @@
+<div class="alerts-stock-page">
+  <header class="alerts-stock-page__header">
+    <h1 class="alerts-stock-page__titulo">alerts de stock</h1>
+    <p class="alerts-stock-page__subtitulo">2 productos agotados · 6 con bajo stock</p>
+  </header>
+
+  <div class="alerts-stock-page__filters" role="group" aria-label="type de alerta">
+    <sgfidm-chip variant="filter" [selected]="vista() === 'Agotados'" (click)="vista.set('Agotados')">Agotados ·
+      2</sgfidm-chip>
+    <sgfidm-chip variant="filter" [selected]="vista() === 'Bajo stock'" (click)="vista.set('Bajo stock')">Bajo stock ·
+      6</sgfidm-chip>
+  </div>
+
+  <div class="alerts-stock-page__paneles">
+    <sgfidm-panel-card class="alerts-stock-page__panel">
+      <div class="alerts-stock-page__cabecera">
+        <h2>Agotados · prioridad alta</h2>
+        <span class="alerts-stock-page__badge">Agotados · 2</span>
+      </div>
+      <div class="alerts-stock-page__thead">
+        <span>PRODUCTO</span><span>MÍNIMO</span><span>ÚLTIMA ENTRADA</span><span></span>
+      </div>
+      @for (p of agotados; track p.code) {
+      <div class="alerts-stock-page__fila" (click)="open(p.code)">
+        <span><strong>{{ p.name }}</strong><small>{{ p.code }}</small></span>
+        <span>{{ p.minimo }}</span>
+        <span>{{ p.entrada }}</span>
+        <sgfidm-icon-button class="alerts-stock-page__menu" [ariaLabel]="'actions del producto'">
+          <sgfidm-icon class="sgfidm-icon" name="more_horiz" />
+        </sgfidm-icon-button>
+      </div>
+      }
+    </sgfidm-panel-card>
+
+    <sgfidm-panel-card class="alerts-stock-page__panel">
+      <div class="alerts-stock-page__cabecera">
+        <h2>Bajo stock · déficit</h2>
+        <span class="alerts-stock-page__badge">Bajo stock · 6</span>
+      </div>
+      <div class="alerts-stock-page__thead">
+        <span>PRODUCTO</span><span>ACTUAL / MÍN.</span><span>DÉFICIT</span><span></span>
+      </div>
+      @for (p of bajoStock; track p.code) {
+      <div class="alerts-stock-page__fila" (click)="open(p.code)">
+        <span><strong>{{ p.name }}</strong><small>{{ p.code }}</small></span>
+        <span>{{ p.actual }} / {{ p.minimo }}</span>
+        <span>{{ p.deficit }}</span>
+        <sgfidm-icon-button class="alerts-stock-page__menu" [ariaLabel]="'actions del producto'">
+          <sgfidm-icon class="sgfidm-icon" name="more_horiz" />
+        </sgfidm-icon-button>
+      </div>
+      }
+    </sgfidm-panel-card>
+  </div>
+</div>

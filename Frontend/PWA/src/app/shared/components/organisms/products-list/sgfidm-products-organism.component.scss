@@ -1,0 +1,160 @@
+/* PROD-01 Catálogo — canon Figma 1045:138457 (Solo) */
+.sgfidm-productos-organism {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-family: var(--sgfidm-font-family);
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  &__title {
+    font-size: 36px;
+    font-weight: 600;
+    letter-spacing: -0.25px;
+    margin: 0;
+    color: var(--sgfidm-color-text-primary, #1c1c1c);
+  }
+
+  &__subtitle {
+    font-size: 12px;
+    margin: 6px 0 0;
+    color: var(--sgfidm-color-text-secondary, #575757);
+  }
+
+  &__header-actions,
+  &__filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  &__toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  &__buscar {
+    width: 280px;
+  }
+
+  &__categoria {
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--sgfidm-color-outline, #c6c6c6);
+    border-radius: 6px;
+    background: var(--sgfidm-color-surface, #fff);
+    font-family: inherit;
+    font-size: 12px;
+  }
+
+  &__panel {
+    width: 100%;
+
+    ::ng-deep .sgfidm-panel-card {
+      padding: 0;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+  }
+
+  &__tabla {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+
+    th {
+      padding: 14px 16px;
+      text-align: left;
+      font-size: 9px;
+      letter-spacing: 0.6px;
+      color: var(--sgfidm-color-text-muted, #8b8b8b);
+      border-bottom: 1px solid var(--sgfidm-color-outline-variant, #e0e0e0);
+    }
+
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--sgfidm-color-outline-variant, #e0e0e0);
+    }
+
+    tr {
+      cursor: pointer;
+
+      &:nth-child(even) {
+        background: var(--sgfidm-color-surface-container, #fafafa);
+      }
+
+      &:hover {
+        background: var(--sgfidm-color-surface-variant, #f5f5f5);
+      }
+    }
+  }
+
+  &__name {
+    display: block;
+    font-weight: 600;
+  }
+
+  &__code {
+    display: block;
+    margin-top: 2px;
+    font-size: 9px;
+    color: var(--sgfidm-color-text-muted, #8b8b8b);
+  }
+
+  &__estado {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 9px;
+    font-weight: 600;
+    background: var(--sgfidm-color-success-container, #e1ede5);
+    color: var(--sgfidm-color-on-success-container, #24402f);
+
+    &[data-status='bajo'] {
+      background: var(--sgfidm-color-warning-container, #f5e8c8);
+      color: #5c4413;
+    }
+
+    &[data-status='archivado'] {
+      background: var(--sgfidm-color-surface-variant, #f0f0f0);
+      color: var(--sgfidm-color-text-secondary, #575757);
+    }
+  }
+
+  &__paginacion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 16px;
+    border: 1px solid var(--sgfidm-color-outline-variant, #e0e0e0);
+    border-radius: 12px;
+    background: var(--sgfidm-color-surface, #fff);
+    font-size: 10px;
+    color: var(--sgfidm-color-text-secondary, #575757);
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+@media (max-width: 767px) {
+  .sgfidm-productos-organism__header {
+    flex-wrap: wrap;
+  }
+
+  .sgfidm-productos-organism__header-actions {
+    flex-wrap: wrap;
+  }
+}

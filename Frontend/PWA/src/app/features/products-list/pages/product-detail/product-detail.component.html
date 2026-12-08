@@ -1,0 +1,143 @@
+<!--
+  PROD-03 en mode Solo: sin precios ni existencias por branch, sin EMP-XXX.
+  PROD-03 detail, PROD-04 edición, PROD-05 categorías, PROD-06 archivado e
+  INV-02 vínculo de existencias implementados.
+-->
+<div class="detail-producto-page">
+  <header class="detail-producto-header">
+    <div>
+      <span class="detail-producto-eyebrow">{{ code }}</span>
+      <h1 class="detail-producto-title">{{ name }}</h1>
+      <p class="detail-producto-subtitulo">Código de barras {{ barras }} · {{ categoria }}</p>
+      <div class="detail-producto-chips">
+        <span class="sgfidm-chip-status">Activo</span>
+        <span class="sgfidm-chip-status sgfidm-chip-status--alerta">Bajo stock</span>
+      </div>
+    </div>
+    <div class="detail-producto-actions">
+      <sgfidm-button type="secondary" size="md" [width]="'140px'" [height]="'44px'" (click)="volver()">
+        Volver al catálogo
+      </sgfidm-button>
+      <sgfidm-button type="secondary" size="md" [width]="'94px'" [height]="'44px'" (click)="archive()">
+        archive
+      </sgfidm-button>
+      <sgfidm-button type="primary" size="md" [width]="'94px'" [height]="'44px'" (click)="edit()">
+        edit
+      </sgfidm-button>
+    </div>
+  </header>
+
+  <div class="detail-producto-indicadores">
+    @for (ind of indicadores; track ind.eyebrow) {
+    <sgfidm-indicator-card [eyebrow]="ind.eyebrow" [value]="ind.value" />
+    }
+  </div>
+
+  <div class="detail-producto-pestanas">
+    <sgfidm-tabs [tabs]="tabs" [activeTab]="tab()" (tabClick)="tab.set($event)" />
+  </div>
+
+  <sgfidm-panel-card class="detail-producto-panel">
+    @switch (tab()) {
+    @case ('Información general') {
+    <h2 class="detail-producto-panel__titulo">Información general</h2>
+    <p class="detail-producto-panel__subtitulo">data de identificación y presentación del producto.</p>
+    <div class="detail-producto-columnas">
+      <div>
+        @for (d of data; track d.etiqueta) {
+        <div class="detail-producto-dato"><span>{{ d.etiqueta }}</span><strong>{{ d.valor }}</strong></div>
+        }
+        <div class="detail-producto-dato"><span>DESCRIPCIÓN</span><strong>Granos de café de altura · tueste
+            medio.</strong></div>
+      </div>
+      <div>
+        @for (d of dataDerecha; track d.etiqueta) {
+        <div class="detail-producto-dato"><span>{{ d.etiqueta }}</span><strong>{{ d.valor }}</strong></div>
+        }
+      </div>
+    </div>
+    <div class="detail-producto-info" role="status">
+      <sgfidm-icon class="sgfidm-icon" [name]="'info'"></sgfidm-icon>
+      <span><strong>ARCHIVADO</strong> · Al archive, el producto queda inactivo; puedes reactivarlo cuando lo
+        necesites.</span>
+    </div>
+    }
+    @case ('Existencias') {
+    <h2 class="detail-producto-panel__titulo">Existencias · Mi business</h2>
+    <p class="detail-producto-panel__subtitulo">Las existencias se modifican solo mediante movimientos.</p>
+    <div class="detail-producto-tabla">
+      <div class="detail-producto-thead"><span>business</span><span>EXISTENCIAS</span><span>STOCK
+          MÍNIMO</span><span>INDICADOR</span></div>
+      <div class="detail-producto-fila"><span>Mi business</span><span>18</span><span>5</span><span
+          class="sgfidm-chip-status">Normal</span></div>
+    </div>
+    <sgfidm-button type="secondary" size="md" [width]="'200px'" [height]="'44px'" (click)="verInventario()">
+      Ver en Inventario
+    </sgfidm-button>
+    <div class="detail-producto-info" role="status">
+      <sgfidm-icon class="sgfidm-icon" [name]="'info'"></sgfidm-icon>
+      <span><strong>MOVIMIENTOS</strong> · Las existencias nunca se editan directamente; se modifican solo mediante
+        movimientos inmutables.</span>
+    </div>
+    }
+    @case ('Historial de precios y costos') {
+    <h2 class="detail-producto-panel__titulo">Historial de precios y costos</h2>
+    <p class="detail-producto-panel__subtitulo">Registro inmutable de cada cambio — date, User, field, valor
+      anterior y valor nuevo.</p>
+    <div class="detail-producto-tabla">
+      <div class="detail-producto-thead"><span>date</span><span>CAMPO</span><span>VALOR ANTERIOR</span><span>VALOR
+          NUEVO</span><span>User</span></div>
+      @for (f of historial; track f.date + f.field) {
+      <div class="detail-producto-fila">
+        <span>{{ f.date }}</span><span>{{ f.field }}</span><span>{{ f.anterior }}</span><span>{{ f.nuevo
+          }}</span><span>{{ f.User }}</span>
+      </div>
+      }
+    </div>
+    }
+    @case ('Márgenes') {
+    <h2 class="detail-producto-panel__titulo">Márgenes del producto</h2>
+    <p class="detail-producto-panel__subtitulo">Rentabilidad calculada con el precio base ($185.00) y el costo ($92.00)
+      actuales.</p>
+    <div class="detail-producto-margenes-cabecera">
+      <div><span>UTILIDAD POR UNIDAD</span><strong>$93.00</strong></div>
+      <div><span>MARGEN BRUTO</span><strong>50.3%</strong></div>
+      <div><span>MARKUP SOBRE COSTO</span><strong>101.1%</strong></div>
+    </div>
+    <div class="detail-producto-tabla">
+      @for (m of margenes; track m.etiqueta) {
+      <div class="detail-producto-fila"><span>{{ m.etiqueta }}</span><span>{{ m.valor }}</span></div>
+      }
+    </div>
+    }
+    @case ('Movimientos') {
+    <h2 class="detail-producto-panel__titulo">Movimientos de existencias</h2>
+    <p class="detail-producto-panel__subtitulo">Entradas y salidas de este producto. Las salidas por venta son
+      automáticas; los ajustes registran solo la diferencia.</p>
+    <div class="detail-producto-tabla">
+      <div class="detail-producto-thead">
+        <span>date</span><span>type</span><span>detail</span><span>CANTIDAD</span><span>SALDO</span>
+      </div>
+      @for (m of movimientos; track m.date + m.detail) {
+      <div class="detail-producto-fila">
+        <span>{{ m.date }}</span><span>{{ m.type }}</span><span>{{ m.detail }}</span><span>{{ m.cantidad
+          }}</span><span>{{ m.saldo }}</span>
+      </div>
+      }
+    </div>
+    }
+    }
+  </sgfidm-panel-card>
+
+  @if (info()) {
+  <p class="detail-producto-info-texto" role="status">{{ info() }}</p>
+  }
+
+  @if (confirmandoArchivar()) {
+  <div class="detail-producto-dialog">
+    <sgfidm-dialog variant="destructive" title="¿archive este producto?"
+      [message]="name + ' dejará de estar disponible en el catálogo. Podrás reactivarlo cuando lo necesites.'"
+      confirmLabel="archive" (confirm)="onArchivado()" (cancel)="confirmandoArchivar.set(false)" />
+  </div>
+  }
+</div>

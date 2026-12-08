@@ -1,0 +1,40 @@
+<div class="sgfidm-branch-organism" role="region" aria-label="branches">
+  <!-- Encabezado -->
+  <div class="sgfidm-branch-organism__header">
+    <h2 class="sgfidm-branch-organism__title">branches</h2>
+    <p class="sgfidm-branch-organism__subtitle">Gestión de branches de la branch activa</p>
+  </div>
+
+  <!-- Indicadores -->
+  <div class="sgfidm-branch-organism__indicators">
+    <sgfidm-indicator-card eyebrow="TOTAL DE branchES" [value]="totalBranches" delta="Abre para ver detail" />
+    <sgfidm-indicator-card eyebrow="ACTIVAS" [value]="countActives" [delta]="activeDeltas" />
+  </div>
+
+  <!-- Listado -->
+  <sgfidm-panel-card eyebrow="LISTA DE branchES" class="sgfidm-branch-organism__panel">
+    <div class="sgfidm-branch-organism__list">
+      @if (branches().length === 0) {
+      <div class="sgfidm-branch-organism__empty">
+        Sin branches registradas
+      </div>
+      } @else {
+      @for (s of branches(); track s.id) {
+      <div class="sgfidm-branch-organism__item" role="button" tabindex="0"
+        [class.sgfidm-branch-organism__item--archivada]="s.status === 'archivada'"
+        (click)="action.emit({branch: s, type: 'detail'})" (keydown.enter)="action.emit({branch: s, type: 'detail'})">
+        <div class="sgfidm-branch-organism__info">
+          <span class="sgfidm-branch-organism__name">{{ s.name }}</span>
+          @if (s.direction) {
+          <span class="sgfidm-branch-organism__sub">{{ s.direction }}</span>
+          }
+        </div>
+        <span class="sgfidm-branch-organism__status">
+          {{ s.status ?? 'activa' }}
+        </span>
+      </div>
+      }
+      }
+    </div>
+  </sgfidm-panel-card>
+</div>

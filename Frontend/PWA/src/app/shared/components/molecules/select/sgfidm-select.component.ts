@@ -8,7 +8,7 @@ let siguienteId = 0;
  * SgfidmSelect — Select Field del DS (§04.1.14) sin control nativo del
  * navegador: botón disparador + lista desplegable con `sgfidm-dropdown-item`.
  *
- * El disparador replica el campo de Text Field (44 px, radio 6 px, stroke 1 px,
+ * El disparador replica el field de Text Field (44 px, radio 6 px, stroke 1 px,
  * etiqueta arriba de 11 px). La lista usa los tokens de superficie/outline y
  * el item canónico del DS. Soporta teclado WAI-ARIA (flechas, Home/End,
  * Enter/Espacio, Escape) y cierre al hacer clic fuera.
@@ -43,7 +43,7 @@ export class SgfidmSelectComponent {
     if (this.abierto()) {
       this.cerrar();
     } else {
-      this.abrir();
+      this.open();
     }
   }
 
@@ -62,7 +62,7 @@ export class SgfidmSelectComponent {
     }
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp' || event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
-      this.abrir(event.key === 'ArrowUp' ? this.options().length - 1 : this.indiceActual());
+      this.open(event.key === 'ArrowUp' ? this.options().length - 1 : this.indiceActual());
     } else if (event.key === 'Escape') {
       this.cerrar();
     }
@@ -111,7 +111,7 @@ export class SgfidmSelectComponent {
     return i === -1 ? 0 : i;
   }
 
-  private abrir(indice = this.indiceActual()): void {
+  private open(indice = this.indiceActual()): void {
     this.abierto.set(true);
     queueMicrotask(() => this.enfoqueOpcion(indice));
   }

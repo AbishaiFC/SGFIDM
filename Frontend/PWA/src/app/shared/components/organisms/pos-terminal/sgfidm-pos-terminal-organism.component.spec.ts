@@ -23,7 +23,7 @@ describe('SgfidmPosTerminalOrganismComponent (POS-01 Solo)', () => {
     expect(component).toBeTruthy();
     expect(text).toContain('INKO');
     expect(text).toContain('Ana Martínez');
-    expect(text).toContain('Caja abierta · CAJ-002');
+    expect(text).toContain('cash open · CAJ-002');
     expect(text).toContain('SUGERENCIAS · 4 DE 10 RESULTADOS');
     expect(text).toContain('CARRITO');
     expect(text).toContain('RESUMEN DE VENTA');

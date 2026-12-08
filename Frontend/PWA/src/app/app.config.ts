@@ -2,12 +2,10 @@ import { ApplicationConfig, provideBrowserGlobalErrorListeners, isDevMode } from
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 import { provideServiceWorker } from '@angular/service-worker';
-import { provideHttpClient } from '@angular/common/http';
-import { ProductoRepository } from './core/services/data/repositories/producto.repository';
-import { ProductoMockRepository } from './core/services/data/mock/producto.mock.repository';
-import { AuthRepository } from './core/services/data/repositories/auth.repository';
-import { AuthMockRepository } from './core/services/data/mock/auth.mock.repository';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { environment } from '../environments/environment';
+import { mockApiInterceptor } from './core/data/api/mock-api.interceptor';
+import { proveerRepositorios } from './core/data/providers';
 import {
   provideLucideIcons,
   provideLucideConfig,
@@ -57,14 +55,18 @@ import {
 } from '@lucide/angular';
 /**
  * Configuración de la aplicación.
- * Los repositorios se proveen según environment.useMockData.
- * Para cambiar a API real: cambiar useClass en data-switch.service.ts.
+ *
+ * Capa de datos (MVVM):
+ *   View → ViewModel → Repository (HttpClient) → URL de environment
+ *   Con `useMockData: true` el interceptor sirve los fixtures desde una única
+ *   fuente y persiste en IndexedDB. Con `false`, las mismas peticiones van al
+ *   backend real: solo se cambia `apiBaseUrl` + el flag, sin tocar vistas.
  */
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
-    provideHttpClient(),
+    provideHttpClient(withInterceptors([mockApiInterceptor])),
     provideLucideConfig({ size: 20, strokeWidth: 1.75 }),
     provideLucideIcons(
       LucideHouse, LucideShoppingBag, LucidePackage2, LucideMonitor,
@@ -82,8 +84,7 @@ export const appConfig: ApplicationConfig = {
       enabled: !isDevMode() && environment.pwaEnabled,
       registrationStrategy: 'registerWhenStable:30000',
     }),
-    // Capa de datos: mock por defecto, fácil de cambiar a API real
-    { provide: ProductoRepository, useClass: ProductoMockRepository },
-    { provide: AuthRepository, useClass: AuthMockRepository },
+    // Única capa de datos: repositorios HTTP + proveedores por dominio.
+    ...proveerRepositorios(),
   ],
 };

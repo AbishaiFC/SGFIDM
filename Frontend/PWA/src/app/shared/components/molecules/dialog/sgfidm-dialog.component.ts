@@ -7,7 +7,7 @@ import { SgfidmButtonComponent } from '../../atoms/button/sgfidm-button.componen
  * SgfidmDialog — Molécula de diálogo del Design System SGFIDM.
  *
  * COMPONENT_SET 195:2761 con 2 variantes: confirm y destructive.
- * Anatomía (Figma): círculo-icono, título, cuerpo, acciones (Cancelar + Confirmar/Eliminar).
+ * Anatomía (Figma): círculo-icono, título, cuerpo, actions (Cancelar + Confirmar/Eliminar).
  * Decisión impresa: "Dialog: siempre con acción secundaria clara y foco inicial
  * en Cancelar en destructivos." (No aplica elevation/dialog — fills/strokes planos.)
  *

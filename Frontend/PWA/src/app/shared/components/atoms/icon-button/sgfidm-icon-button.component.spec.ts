@@ -20,7 +20,7 @@ describe('SgfidmIconButtonComponent', () => {
     expect(component.disabled()).toBe(false);
   });
 
-  it('debe soportar ambos tipos: standard y filled', () => {
+  it('debe soportar ambos types: standard y filled', () => {
     const fixture = TestBed.createComponent(SgfidmIconButtonComponent);
     const component = fixture.componentInstance;
 
@@ -31,7 +31,7 @@ describe('SgfidmIconButtonComponent', () => {
     expect(component.type()).toBe('filled');
   });
 
-  it('debe aplicar la clase de foco compartida y las clases de tipo', () => {
+  it('debe aplicar la clase de foco compartida y las clases de type', () => {
     const fixture = TestBed.createComponent(SgfidmIconButtonComponent);
     fixture.componentRef.setInput('type', 'filled');
     fixture.detectChanges();

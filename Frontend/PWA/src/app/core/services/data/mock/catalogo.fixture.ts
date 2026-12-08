@@ -1,83 +1,83 @@
 /**
  * Fuente única de verdade para los productos mock que aparecen en varias vistas
- * (catálogo, detalle, inventario, POS y reportes). Evita divergence de nombres y
+ * (catálogo, detail, inventario, POS y reports). Evita divergence de names y
  * existencias entre pantallas (hallazgo P2-5 de la auditoría 2026-11-30).
  */
 export interface ProductoMock {
-  codigo: string;
-  nombre: string;
+  code: string;
+  name: string;
   categoria: string;
-  codigoBarras: string;
+  codeBarras: string;
   existencias: number;
   minimo: number;
-  estado: 'Con stock' | 'Bajo stock' | 'Agotado' | 'Sin alerta';
+  status: 'Con stock' | 'Bajo stock' | 'Agotado' | 'Sin alerta';
 }
 
 export const CATALOGO_MOCK: readonly ProductoMock[] = [
   {
-    codigo: 'PROD-018',
-    nombre: 'Café de altura',
+    code: 'PROD-018',
+    name: 'Café de altura',
     categoria: 'Café y té',
-    codigoBarras: '7501031310012',
+    codeBarras: '7501031310012',
     existencias: 18,
     minimo: 5,
-    estado: 'Con stock',
+    status: 'Con stock',
   },
   {
-    codigo: 'PROD-019',
-    nombre: 'Grano de café',
+    code: 'PROD-019',
+    name: 'Grano de café',
     categoria: 'Café y té',
-    codigoBarras: '7501031310013',
+    codeBarras: '7501031310013',
     existencias: 3,
     minimo: 8,
-    estado: 'Bajo stock',
+    status: 'Bajo stock',
   },
   {
-    codigo: 'PROD-022',
-    nombre: 'Taza térmica',
+    code: 'PROD-022',
+    name: 'Taza térmica',
     categoria: 'Accesorios',
-    codigoBarras: '7501031310044',
+    codeBarras: '7501031310044',
     existencias: 0,
     minimo: 2,
-    estado: 'Agotado',
+    status: 'Agotado',
   },
   {
-    codigo: 'PROD-031',
-    nombre: 'Pan artesanal',
+    code: 'PROD-031',
+    name: 'Pan artesanal',
     categoria: 'Panadería',
-    codigoBarras: '7501031310043',
+    codeBarras: '7501031310043',
     existencias: 2,
     minimo: 8,
-    estado: 'Bajo stock',
+    status: 'Bajo stock',
   },
   {
-    codigo: 'PROD-067',
-    nombre: 'Cold brew 1 L',
+    code: 'PROD-067',
+    name: 'Cold brew 1 L',
     categoria: 'Bebidas',
-    codigoBarras: '7501031310067',
+    codeBarras: '7501031310067',
     existencias: 4,
     minimo: 12,
-    estado: 'Agotado',
+    status: 'Agotado',
   },
 ];
 
 /** Devuelve el producto canónico o un genérico para códigos no registrados. */
-export function productoMock(codigo: string): ProductoMock {
+export function productoMock(code: string): ProductoMock {
   return (
-    CATALOGO_MOCK.find((producto) => producto.codigo === codigo) ?? {
-      codigo,
-      nombre: codigo,
+    CATALOGO_MOCK.find((producto) => producto.code === code) ?? {
+      code,
+      name: code,
       categoria: 'General',
-      codigoBarras: '—',
+      codeBarras: '—',
       existencias: 0,
       minimo: 0,
-      estado: 'Sin alerta',
+      status: 'Sin alerta',
     }
   );
 }
 
-/** Etiqueta única «Nombre · CODIGO» usada por listados y movimientos. */
-export function etiquetaProductoMock(codigo: string): string {
-  const producto = productoMock(codigo);
-  return `${producto.nombre} · ${producto.codigo}`;
+/** Etiqueta única «name · code» usada por listados y movimientos. */
+export function etiquetaProductoMock(code: string): string {
+  const producto = productoMock(code);
+  return `${producto.name} · ${producto.code}`;
 }

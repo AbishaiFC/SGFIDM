@@ -117,7 +117,7 @@ describe('SgfidmButtonComponent', () => {
     expect(preventDefaultSpy).toHaveBeenCalled();
   });
 
-  it('debe soportar todos los tipos definidos en el Design System', () => {
+  it('debe soportar todos los types definidos en el Design System', () => {
     const fixture = TestBed.createComponent(SgfidmButtonComponent);
     const component = fixture.componentInstance;
 
@@ -159,7 +159,7 @@ describe('SgfidmButtonComponent', () => {
     });
   });
 
-  it('debe renderizar el botón con la clase de tipo primary', () => {
+  it('debe renderizar el botón con la clase de type primary', () => {
     const fixture = TestBed.createComponent(SgfidmButtonComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
@@ -169,7 +169,7 @@ describe('SgfidmButtonComponent', () => {
     expect(button?.classList.contains('sgfidm-button--primary')).toBe(true);
   });
 
-  it('debe renderizar el spinner cuando está en estado loading', () => {
+  it('debe renderizar el spinner cuando está en status loading', () => {
     const fixture = TestBed.createComponent(SgfidmButtonComponent);
     fixture.componentRef.setInput('loading', true);
     fixture.detectChanges();

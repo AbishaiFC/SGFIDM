@@ -1,0 +1,34 @@
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  background-color: var(--sgfidm-color-background);
+  padding: var(--sgfidm-space-8);
+
+  .login-card {
+    width: 100%;
+
+    .login-links {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--sgfidm-space-4);
+    }
+
+  }
+
+  .login-footer {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--sgfidm-space-1);
+  }
+
+  .login-footer-text {
+    font-family: var(--sgfidm-font-family);
+    font-size: 12.5px;
+    color: var(--sgfidm-color-text-secondary);
+  }
+
+}

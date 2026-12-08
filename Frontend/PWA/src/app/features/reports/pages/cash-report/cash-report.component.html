@@ -1,0 +1,127 @@
+<div class="reporte-cash-page">
+  <header class="reporte-cash-page__header">
+    <div>
+      <span class="reporte-cash-page__eyebrow">PANTALLA REP-04 · REPORTE DE cash · SOLO CONSULTA</span>
+      <h1 class="reporte-cash-page__titulo">Reporte de cash</h1>
+    </div>
+    <div class="reporte-cash-page__actions">
+      <sgfidm-button type="secondary" size="md" [width]="'130px'" [height]="'44px'" (click)="limpiar()">
+        Limpiar filters
+      </sgfidm-button>
+      <sgfidm-button type="primary" size="md" [width]="'110px'" [height]="'44px'" (click)="exportar()">
+        Exportar
+      </sgfidm-button>
+    </div>
+  </header>
+
+  <div class="reporte-cash-page__contexto">
+    <strong>CONTEXTO DE LA CONSULTA</strong>
+    <span>Periodo: 1 oct – 31 oct 2025 · Generado: 5 nov 2025, 14:23 · Por: Ana Martínez · MXN</span>
+  </div>
+
+  <div class="reporte-cash-page__filters">
+    <sgfidm-select [options]="rangos" [(value)]="rango" label="Rango" />
+    <sgfidm-select [options]="resultados" [(value)]="resultadofilter" label="result" />
+    <sgfidm-select [options]="estadosSession" [(value)]="estadoSession" label="status sesión" />
+  </div>
+
+  <div class="reporte-cash-page__indicadores">
+    @for (ind of indicadores; track ind.eyebrow) {
+    <sgfidm-indicator-card [eyebrow]="ind.eyebrow" [value]="ind.value" />
+    }
+  </div>
+  <p class="reporte-cash-page__nota">
+    Diferencias por sesión; un faltante no se compensa con un sobrante · agregado solo informativo ·
+    reports.view / reports.export
+  </p>
+
+  <div class="reporte-cash-page__laterales">
+    <sgfidm-panel-card class="reporte-cash-page__panel">
+      <div class="reporte-cash-page__cabecera">
+        <h2>DESGLOSE POR branch</h2><span>solo branch: Todas</span>
+      </div>
+      <p class="reporte-cash-page__vacio">
+        Visible solo con 2+ branches asignadas. En Mi business no existe comparativo entre
+        branches. Consulta Sessiones y diferencias por sesión abajo.
+      </p>
+    </sgfidm-panel-card>
+
+    <sgfidm-panel-card class="reporte-cash-page__panel reporte-cash-page__panel--info">
+      <p>
+        <strong>Las diferencias son por sesión.</strong> Un faltante en una sesión no se compensa con
+        un sobrante en otra. El agregado es informativo; la sesión es la verdad operativa.
+      </p>
+    </sgfidm-panel-card>
+
+    <sgfidm-panel-card class="reporte-cash-page__panel">
+      <div class="reporte-cash-page__cabecera">
+        <h2>LECTURA RÁPIDA</h2><span>9 con diferencia de 44 cerradas</span>
+      </div>
+      <ul>
+        <li>Sessiones cerradas: 44 · con diferencia 9 (20.5%)</li>
+        <li>Diferencias agregadas: −$340.00 (informativo)</li>
+        <li>Faltantes: −$810.00 · Sobrantes: +$470.00</li>
+        <li>Sesión crítica: CAJ-018 (−$240.00)</li>
+      </ul>
+      <h2 class="reporte-cash-page__subtitulo">actions DE NAVEGACIÓN</h2>
+      <ul>
+        <li>CAJ-08 · detail de sesión (desde la tabla)</li>
+        <li>CAJ-06 · Resumen de cierre</li>
+        <li>M09 · «Ver reporte de cash» desde notificaciones</li>
+      </ul>
+    </sgfidm-panel-card>
+  </div>
+
+  <sgfidm-panel-card class="reporte-cash-page__panel reporte-cash-page__panel--ancho">
+    <div class="reporte-cash-page__cabecera">
+      <h2>SessionES DEL PERIODO</h2><span>clic → CAJ-08 · CAJ-06</span>
+    </div>
+    <div class="reporte-cash-page__thead reporte-cash-page__thead--Sessiones">
+      <span>SESIÓN</span><span>ESPERADO</span><span>CONTADO</span><span>DIF.</span><span>status</span>
+    </div>
+    @for (s of SessionesFiltradas(); track s.code) {
+    <button type="button" class="reporte-cash-page__fila reporte-cash-page__fila--Sessiones"
+      (click)="verSession(s.code)">
+      <span><strong>{{ s.code }}</strong><small>{{ s.date }}</small></span>
+      <span>{{ s.esperado }}</span>
+      <span>{{ s.contado }}</span>
+      <span>{{ s.dif }}</span>
+      <span class="reporte-cash-page__chip" [attr.data-status]="s.status">{{ s.status }}</span>
+    </button>
+    }
+    <p class="reporte-cash-page__nota">
+      Las abiertas aparecen solo con status: Todas o Abiertas · sin contado ni diferencia
+    </p>
+  </sgfidm-panel-card>
+
+  <sgfidm-panel-card class="reporte-cash-page__panel reporte-cash-page__panel--ancho">
+    <div class="reporte-cash-page__cabecera">
+      <h2>MOVIMIENTOS DEL PERIODO</h2><span>paginación 50/página</span>
+    </div>
+    <div class="reporte-cash-page__thead reporte-cash-page__thead--mov">
+      <span>MOVIMIENTO</span><span>type · MOTIVO</span><span>MONTO</span><span>ORIGEN</span>
+    </div>
+    @for (m of movimientos; track m.code) {
+    <div class="reporte-cash-page__fila reporte-cash-page__fila--mov">
+      <span><strong>{{ m.code }}</strong><small>{{ m.date }}</small></span>
+      <span>{{ m.motivo }}</span>
+      <span>{{ m.monto }}</span>
+      <span class="reporte-cash-page__origen">{{ m.origen }}</span>
+    </div>
+    }
+    <p class="reporte-cash-page__nota">
+      Mostrando 1–4 de 61 movimientos · notas en INV-02 y CAJ-04 · sin edición desde el reporte
+    </p>
+  </sgfidm-panel-card>
+
+  @if (info()) {
+  <p class="reporte-cash-page__info" role="status">{{ info() }}</p>
+  }
+  <sgfidm-button type="tertiary" size="sm" (click)="volver()">Volver a Reportes</sgfidm-button>
+
+  @if (exportando()) {
+  <sgfidm-exportar-modal code="REP-04" reporte="Reporte de cash" periodo="1 oct – 31 oct 2025"
+    filters="result: Todas · status sesión: Todas" [filas]="44" (cancelar)="cerrarExportar()"
+    (exportar)="confirmarExportar($event)" />
+  }
+</div>

@@ -13,7 +13,7 @@ import { Component } from '@angular/core';
     </sgfidm-auth-card>
   `,
 })
-class TestHostComponent {}
+class TestHostComponent { }
 
 describe('SgfidmAuthCardComponent', () => {
   let fixture: ComponentFixture<SgfidmAuthCardComponent>;
@@ -59,10 +59,10 @@ describe('SgfidmAuthCardComponent', () => {
   });
 
   it('should use custom logoText when provided', () => {
-    fixture.componentRef.setInput('logoText', 'Mi Negocio');
+    fixture.componentRef.setInput('logoText', 'Mi business');
     fixture.detectChanges();
     const logo = fixture.debugElement.query(By.css('.sgfidm-auth-card__logo-text'));
-    expect(logo.nativeElement.textContent.trim()).toBe('Mi Negocio');
+    expect(logo.nativeElement.textContent.trim()).toBe('Mi business');
   });
 
   it('should hide logo when showLogo is false', () => {

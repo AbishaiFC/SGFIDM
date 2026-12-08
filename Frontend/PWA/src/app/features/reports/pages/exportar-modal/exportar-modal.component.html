@@ -1,0 +1,84 @@
+<div class="exportar-overlay" (click)="cancelar.emit()"></div>
+
+<section class="exportar-modal" role="dialog" aria-modal="true" aria-label="Exportar reporte">
+  <header class="exportar-modal__header">
+    <div>
+      <span class="exportar-modal__eyebrow">MODAL DE EXPORTACIÓN · {{ code() }}</span>
+      <h2 class="exportar-modal__titulo">Exportar: {{ reporte() }}</h2>
+      <p class="exportar-modal__subtitulo">
+        Los filters y el formato de esta exportación se guardarán en el historial.
+      </p>
+    </div>
+    <sgfidm-icon-button class="exportar-modal__cerrar" [ariaLabel]="'Cerrar'" (click)="cancelar.emit()">
+      <sgfidm-icon class="sgfidm-icon" name="close" />
+    </sgfidm-icon-button>
+  </header>
+
+  <div class="exportar-modal__cuerpo">
+    <span class="exportar-modal__label">RESUMEN DEL REPORTE</span>
+    <div class="exportar-modal__resumen">
+      <div><span>REPORTE</span><strong>{{ reporte() }} ({{ code() }})</strong></div>
+      <div><span>PERIODO</span><strong>{{ periodo() }}</strong></div>
+      <div><span>filterS</span><strong>{{ filters() }}</strong></div>
+      <div><span>FILAS ESTIMADAS</span><strong>{{ filas() }} (calculable rápidamente)</strong></div>
+    </div>
+
+    <div class="exportar-modal__grupo">
+      <span class="exportar-modal__label">FORMATO</span>
+      <label class="exportar-modal__radio">
+        <input type="radio" name="formato" [checked]="formato() === 'Excel (XLSX)'"
+          (change)="formato.set('Excel (XLSX)')" />
+        <span>Excel (XLSX)</span>
+      </label>
+      <label class="exportar-modal__radio">
+        <input type="radio" name="formato" [checked]="formato() === 'CSV'" (change)="formato.set('CSV')" />
+        <span>CSV</span>
+      </label>
+      @if (formato() === 'CSV') {
+      <div class="exportar-modal__separador">
+        <span class="exportar-modal__label">SEPARADOR CSV</span>
+        <sgfidm-select [options]="separadores" [(value)]="separador" label="Separador CSV" />
+      </div>
+      } @else {
+      <p class="exportar-modal__nota">
+        Coma (predeterminado) · punto y coma (visible al elegir CSV)
+      </p>
+      }
+    </div>
+
+    <div class="exportar-modal__grupo">
+      <span class="exportar-modal__label">OPCIONES</span>
+      <div class="exportar-modal__opcion">
+        <span><strong>Incluir encabezado contextual</strong><small>No editable</small></span>
+        <span class="exportar-modal__badge">SIEMPRE ACTIVO</span>
+        <sgfidm-switch [checked]="contextHeader()" [disabled]="true" />
+      </div>
+      <div class="exportar-modal__opcion">
+        <span><strong>Incluir filas de totales</strong><small>Opcional · solo totales</small></span>
+        <sgfidm-select [options]="opcionesSiNo" [(value)]="incluirTotales" label="Incluir filas de totales" />
+      </div>
+      <span class="exportar-modal__label">INCLUIR detail (predeterminado: ambos)</span>
+      @for (opcion of incluirOpciones; track opcion) {
+      <label class="exportar-modal__radio">
+        <input type="radio" name="detail" [checked]="detail() === opcion" (change)="detail.set(opcion)" />
+        <span>{{ opcion }}</span>
+      </label>
+      }
+    </div>
+
+    <div class="exportar-modal__limite" role="status">
+      Límite máximo: 50,000 filas. Si las filas estimadas lo superan, «Exportar» se deshabilita
+      automáticamente. No hay exportación por lotes.
+    </div>
+  </div>
+
+  <footer class="exportar-modal__actions">
+    <sgfidm-button type="secondary" size="md" [width]="'120px'" [height]="'44px'" (click)="cancelar.emit()">
+      Cancelar
+    </sgfidm-button>
+    <sgfidm-button type="primary" size="md" [width]="'120px'" [height]="'44px'" [disabled]="excedeLimite()"
+      (click)="confirmar()">
+      Exportar
+    </sgfidm-button>
+  </footer>
+</section>

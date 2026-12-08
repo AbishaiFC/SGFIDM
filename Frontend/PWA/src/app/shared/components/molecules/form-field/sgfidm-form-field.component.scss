@@ -1,57 +1,43 @@
-// ── Tokens SGFIDM (via CSS custom properties de _tokens.scss) ──────────────
-// primary      : var(--sgfidm-primary)      #2A2A2A
-// error        : var(--sgfidm-error)        #A9442E
-// outline      : var(--sgfidm-outline)      #C6C6C6
-// text-primary : var(--sgfidm-text-primary) #1C1C1C
-// text-muted   : var(--sgfidm-text-muted)   #8B8B8B
-// surface      : var(--sgfidm-surface)      #FFFFFF
-// radius-2     : var(--sgfidm-radius-2)     4px
-// radius-4     : var(--sgfidm-radius-4)     8px
-
-$field-height: 44px;
-$border-width: 1px;
-$border-width-active: 2px;
-$label-font: 11px;
-$input-font: 14px;
-$icon-size: 20px;
-$transition: 200ms ease;
-
+// ── Host ──────────────────────────────────────────────────────────────────────
 :host {
   display: block;
   width: 100%;
 }
 
-// ── Wrapper ─────────────────────────────────────────────────────────────────
+// ── Block: contenedor del field de formulario ─────────────────────────────────
 .sgfidm-form-field {
+  // Estructura
   position: relative;
   display: flex;
   align-items: center;
-  min-height: $field-height;
-  background: var(--sgfidm-surface, #fff);
-  border-radius: var(--sgfidm-radius-4, 8px);
+  min-height: var(--sgfidm-hit-target);
+  border-radius: var(--sgfidm-radius-md);
   cursor: text;
+  font-family: var(--sgfidm-font-family);
+  padding: 0 var(--sgfidm-space-1);
+  background: var(--sgfidm-color-surface);
+  transition: background-color 0.2s ease;
 
   &:hover:not(.sgfidm-form-field--disabled) .sgfidm-form-field__outline {
-    border-color: var(--sgfidm-text-primary, #1c1c1c);
+    border-color: var(--sgfidm-color-text-primary);
   }
 
-  // ── State modifiers ────────────────────────────────────────────────────────
   &--focus .sgfidm-form-field__outline {
-    border-color: var(--sgfidm-primary, #2a2a2a);
-    border-width: $border-width-active;
+    border-color: var(--sgfidm-color-primary);
+    border-width: 2px;
   }
 
   &--error {
     .sgfidm-form-field__outline {
-      border-color: var(--sgfidm-error, #a9442e);
+      border-color: var(--sgfidm-color-error);
     }
 
     .sgfidm-form-field__label {
-      color: var(--sgfidm-error, #a9442e);
+      color: var(--sgfidm-color-error);
     }
 
     .sgfidm-form-field__leading-icon {
-      color: var(--sgfidm-error, #a9442e);
+      color: var(--sgfidm-color-error);
     }
   }
 
@@ -61,10 +47,10 @@ $transition: 200ms ease;
 
     .sgfidm-form-field__outline {
       border-style: dashed;
+      border-color: var(--sgfidm-color-outline-variant);
     }
   }
 
-  // ── Icon spacing ─────────────────────────────────────────────────────────
   &--has-leading .sgfidm-form-field__input-wrap {
     padding-left: 0;
   }
@@ -74,169 +60,217 @@ $transition: 200ms ease;
   }
 }
 
-// ── Outline (fieldset trick para hueco en el borde bajo la label) ──────────
 .sgfidm-form-field__outline {
   position: absolute;
   inset: 0;
   margin: 0;
-  padding: 0 8px;
-  border: $border-width solid var(--sgfidm-outline, #c6c6c6);
+  padding: 0 var(--sgfidm-space-2);
+  border: none;
+  border: 1px solid var(--sgfidm-color-outline);
   border-radius: inherit;
   pointer-events: none;
-  transition: border-color $transition, border-width $transition;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, border-width 0.2s ease;
 }
 
 .sgfidm-form-field__outline-legend {
   display: block;
   padding: 0;
   height: 0;
-  font-size: $label-font;
+  font-size: var(--sgfidm-label-small);
   line-height: 0;
   visibility: hidden;
   white-space: nowrap;
   max-width: 0;
-  transition: max-width $transition;
+  transition: max-width 0.2s ease;
 
   span {
     padding: 0 2px;
   }
 }
 
-// Cuando la label está flotada abrimos el hueco
-.sgfidm-form-field__label--floated~.sgfidm-form-field__outline,
-.sgfidm-form-field--focus .sgfidm-form-field__outline {
-  .sgfidm-form-field__outline-legend {
-    max-width: 100%;
-  }
-}
-
-// ── Input wrap ───────────────────────────────────────────────────────────────
 .sgfidm-form-field__input-wrap {
   flex: 1;
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 0 12px;
+  padding: 0 var(--sgfidm-space-3);
   min-width: 0;
 }
 
-// ── Label ────────────────────────────────────────────────────────────────────
 .sgfidm-form-field__label {
   position: absolute;
   top: 50%;
-  left: 12px;
+  left: var(--sgfidm-space-2);
   transform: translateY(-50%);
-  font-family: 'Inter', sans-serif;
-  font-size: $input-font;
-  color: var(--sgfidm-text-muted, #8b8b8b);
+  font-family: var(--sgfidm-font-family);
+  font-size: var(--sgfidm-body-medium);
+  line-height: 1.4;
+  color: var(--sgfidm-color-text-muted);
   pointer-events: none;
-  transition: top $transition, transform $transition, font-size $transition, color $transition;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: calc(100% - 24px);
   z-index: 1;
+  transition: top 0.2s ease, transform 0.2s ease, font-size 0.2s ease, color 0.2s ease;
 
   &--floated {
-    top: 0;
+    top: 0%;
+    width: fit-content;
     transform: translateY(-50%);
-    font-size: $label-font;
-    color: var(--sgfidm-primary, #2a2a2a);
-    background: var(--sgfidm-surface, #fff);
-    padding: 0 2px;
+    font-size: var(--sgfidm-label-small);
+    color: var(--sgfidm-color-primary);
+    background: var(--sgfidm-color-surface);
+    padding: 2px 4px;
+    z-index: 2;
   }
 }
 
 .sgfidm-form-field--error .sgfidm-form-field__label--floated {
-  color: var(--sgfidm-error, #a9442e);
+  color: var(--sgfidm-color-error);
 }
 
 .sgfidm-form-field__required {
-  color: var(--sgfidm-error, #a9442e);
+  color: var(--sgfidm-color-error);
 }
 
-// ── Input ─────────────────────────────────────────────────────────────────────
+// ── Element: input ────────────────────────────────────────────────────────────
 .sgfidm-form-field__input {
+  // cash
   width: 100%;
-  height: $field-height;
-  padding: 18px 0 6px;
+  height: var(--sgfidm-hit-target);
+  padding: 26px 12px;
   border: none;
   outline: none;
   background: transparent;
-  font-family: 'Inter', sans-serif;
-  font-size: $input-font;
-  color: var(--sgfidm-text-primary, #1c1c1c);
+
+  // typegrafía
+  font-family: var(--sgfidm-font-family);
+  font-size: var(--sgfidm-body-medium);
+  color: var(--sgfidm-color-text-primary);
   line-height: 1.4;
 
+  // Placeholder
   &::placeholder {
-    color: var(--sgfidm-text-muted, #8b8b8b);
+    color: var(--sgfidm-color-text-muted);
   }
 
+  // Estados
   &:disabled {
     cursor: not-allowed;
   }
 
-  // Remove browser autofill styling
+  // Eliminar estilos de autofill del navegador
   &:-webkit-autofill {
-    box-shadow: 0 0 0 1000px var(--sgfidm-surface, #fff) inset;
-    -webkit-text-fill-color: var(--sgfidm-text-primary, #1c1c1c);
+    box-shadow: 0 0 0 1000px var(--sgfidm-color-surface) inset;
+    -webkit-text-fill-color: var(--sgfidm-color-text-primary);
   }
 }
 
-// ── Icons ─────────────────────────────────────────────────────────────────────
+// ── Element: iconos ───────────────────────────────────────────────────────────
 .sgfidm-form-field__leading-icon,
 .sgfidm-form-field__trailing-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: $field-height;
+  width: 24px;
+  height: var(--sgfidm-hit-target);
   flex-shrink: 0;
-  color: var(--sgfidm-text-muted, #8b8b8b);
+  color: var(--sgfidm-color-text-muted);
 
   .sgfidm-icon {
-    font-size: $icon-size;
+    font-size: 20px;
   }
 }
 
 .sgfidm-form-field__leading-icon {
-  padding-left: 4px;
+  padding-left: var(--sgfidm-space-1);
 }
 
 .sgfidm-form-field__trailing-icon {
-  padding-right: 4px;
+  padding-right: var(--sgfidm-space-2);
   background: none;
   border: none;
   cursor: pointer;
-  border-radius: 50%;
-  transition: background $transition;
+  border-radius: var(--sgfidm-radius-full);
+  transition: background 0.2s ease;
 
-  &:hover {
-    background: var(--sgfidm-surface-variant, #f5f5f5);
+  &:hover:not(:disabled) {
+    background: var(--sgfidm-color-surface-variant);
   }
 
   &:focus-visible {
-    outline: 1.5px solid var(--sgfidm-primary, #2a2a2a);
+    outline: var(--sgfidm-focus-ring-width) solid var(--sgfidm-color-focus-ring);
     outline-offset: -2px;
   }
 }
 
-// ── Message ──────────────────────────────────────────────────────────────────
+// ── Element: message ──────────────────────────────────────────────────────────
 .sgfidm-form-field__message {
   display: flex;
   align-items: center;
-  gap: 4px;
-  margin: 4px 12px 0;
-  font-family: 'Inter', sans-serif;
-  font-size: 11px;
-  color: var(--sgfidm-text-muted, #8b8b8b);
+  gap: var(--sgfidm-space-1);
+  margin: var(--sgfidm-space-1) var(--sgfidm-space-3) 0;
+  font-family: var(--sgfidm-font-family);
+  font-size: 12px;
+  color: var(--sgfidm-color-text-muted);
   line-height: 1.4;
 
   &--error {
-    color: var(--sgfidm-error, #a9442e);
+    color: var(--sgfidm-color-error);
   }
 }
 
 .sgfidm-form-field__message-icon {
-  font-size: 14px !important;
+  font-size: 14px;
+}
+
+// ── Media queries: adaptación a móviles ───────────────────────────────────────
+@media (max-width: 480px) {
+  .sgfidm-form-field {
+    min-height: 40px;
+    border-radius: var(--sgfidm-radius-sm);
+  }
+
+  .sgfidm-form-field__input {
+    height: 40px;
+    padding: 12px 8px;
+    font-size: var(--sgfidm-body-small);
+  }
+
+  .sgfidm-form-field__label {
+    font-size: var(--sgfidm-body-small);
+    left: var(--sgfidm-space-2);
+    max-width: calc(100% - var(--sgfidm-space-4));
+  }
+
+  .sgfidm-form-field__label--floated {
+    font-size: var(--sgfidm-label-small);
+    left: var(--sgfidm-space-2);
+  }
+
+  .sgfidm-form-field__input-wrap {
+    padding: 0 var(--sgfidm-space-2);
+  }
+
+  .sgfidm-form-field__outline {
+    padding: 0 var(--sgfidm-space-1);
+  }
+
+  .sgfidm-form-field__leading-icon,
+  .sgfidm-form-field__trailing-icon {
+    width: 20px;
+    height: 40px;
+
+    .sgfidm-icon {
+      font-size: 16px;
+    }
+  }
+
+  .sgfidm-form-field__message {
+    margin: var(--sgfidm-space-1) var(--sgfidm-space-2) 0;
+    font-size: var(--sgfidm-label-small);
+  }
 }

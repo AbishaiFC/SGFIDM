@@ -8,10 +8,10 @@ import { CommonModule } from '@angular/common';
  * COMPONENT_SET 195:2794 con 4 variantes: alta | media | baja | exito.
  * Anatomía común (Figma): barra de acento 4×46 px a la izquierda + bloque de contenido.
  * Anatomía: eyebrow CAPS 10 px text-muted · mensaje 13 px text-primary.
- * Decisión impresa: "solo accionable, prioridad Alta/Media/Baja/Éxito".
+ * Decisión impresa: "solo actionable, prioridad Alta/Media/Baja/Éxito".
  *
  * Uso:
- *   <sgfidm-notification variant="alta" message="Caja con diferencia en el cierre (-$120.)" (detail)="openDetail()" />
+ *   <sgfidm-notification variant="alta" message="cash con diferencia en el cierre (-$120.)" (detail)="openDetail()" />
  */
 @Component({
   selector: 'sgfidm-notification',

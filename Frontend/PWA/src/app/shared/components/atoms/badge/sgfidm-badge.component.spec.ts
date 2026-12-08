@@ -26,7 +26,7 @@ describe('SgfidmBadgeComponent', () => {
     expect(badge.classList.contains('sgfidm-badge--success')).toBe(false);
   });
 
-  it('debe aplicar una clase de variante por cada estado', () => {
+  it('debe aplicar una clase de variante por cada status', () => {
     const fixture = TestBed.createComponent(SgfidmBadgeComponent);
     const badge = fixture.nativeElement.querySelector('.sgfidm-badge') as HTMLElement;
     const variants: Array<'error' | 'warning' | 'info' | 'success'> = [

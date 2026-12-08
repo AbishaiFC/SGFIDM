@@ -1,0 +1,69 @@
+<div class="welcome-page">
+  <div class="welcome-card">
+    <header class="welcome-header">
+      <h1 class="welcome-title">Configura tu negocio</h1>
+      <p class="welcome-subtitle">
+        Define lo mínimo para operar. Podrás ampliar estos datos después desde Configuración.
+      </p>
+    </header>
+
+    @if (errorname()) {
+    <div class="welcome-info" role="alert">
+      <sgfidm-icon class="sgfidm-icon welcome-info__icon" [name]="'error_outline'"></sgfidm-icon>
+      <div>
+        <span class="welcome-info__eyebrow">REVISE EL name</span>
+        <span>{{ errorname() }}</span>
+      </div>
+    </div>
+    }
+
+    <div class="welcome-fields">
+      <div class="welcome-field">
+        <sgfidm-form-field label="Nombre del negocio" placeholder="Ej. Mi negocio"
+          helperText="Obligatorio · máximo 60 caracteres."
+          [errorMessage]="errorname() ? 'Este campo es obligatorio.' : ''" [(value)]="name" />
+      </div>
+
+      <div class="welcome-field">
+        <sgfidm-form-field l label="Moneda del negocio" placeholder="Ej. Mi negocio"
+          helperText="Detectada por tu región. Una sola moneda en esta fase."
+          [errorMessage]="errorname() ? 'Este campo es obligatorio.' : ''" [disabled]="true" [(value)]="moneda"
+          leadingIcon="attach_money" trailingIcon="edit" />
+      </div>
+    </div>
+
+    <div class="welcome-modes">
+      <span class="welcome-modes_title">Modo de operación</span>
+
+      <div class="welcome-modes__list">
+
+        @for (opcion of modos; track opcion.id) {
+        <button type="button" class="welcome-mode" [class.welcome-mode--activo]="mode() === opcion.id"
+          [attr.aria-pressed]="mode() === opcion.id" (click)="selectMode(opcion.id)">
+          <sgfidm-icon class="sgfidm-icon welcome-mode__icon" [name]="opcion.icono"></sgfidm-icon>
+          <span class="welcome-mode__titulo">{{ opcion.title }}</span>
+          <span class="welcome-mode__descripcion">{{ opcion.description }}</span>
+        </button>
+        }
+
+      </div>
+
+      <p class="welcome-modes__nota">
+        Puedes cambiarlo después desde Configuración. El modo solo habilita módulos; no crea
+        Empleados ni Sucursales.
+      </p>
+    </div>
+
+    <div class="welcome-actions">
+      <sgfidm-button type="secondary" size="md" [fullWidth]="true" [height]="'56px'" (click)="onOmitir()">
+        Omitir por ahora
+        <sgfidm-icon class="sgfidm-icon welcome-flecha" [name]="'skip_next'"></sgfidm-icon>
+      </sgfidm-button>
+      <sgfidm-button type="primary" size="md" [fullWidth]="true" [height]="'56px'" [disabled]="!isValidName"
+        (click)="onSave()">
+        Guardar y continuar
+        <sgfidm-icon class="sgfidm-icon welcome-flecha" [name]="'arrow_forward'"></sgfidm-icon>
+      </sgfidm-button>
+    </div>
+  </div>
+</div>

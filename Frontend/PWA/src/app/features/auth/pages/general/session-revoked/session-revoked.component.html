@@ -1,0 +1,42 @@
+<div class="revocada-page">
+  <sgfidm-auth-card title="Sesión revocada"
+    subtitle="Tu sesión dejó de ser válida, pero la venta en curso está protegida." [showLogo]="false" [wide]="true">
+    <div class="revocada-info" role="status">
+      <sgfidm-icon class="sgfidm-icon revocada-info__icon" [name]="'lock'"></sgfidm-icon>
+      <span>
+        La terminal permanece bloqueada hasta completar una autenticación válida. El PIN de acceso
+        rápido no puede recuperar una sesión revocada.
+      </span>
+    </div>
+
+    <div class="revocada-puntos">
+      <div class="revocada-punto">
+        <sgfidm-icon class="sgfidm-icon" [name]="'cancel'"></sgfidm-icon>
+        <span>La sesión dejó de ser válida.</span>
+      </div>
+      <div class="revocada-punto">
+        <sgfidm-icon class="sgfidm-icon" [name]="'shield'"></sgfidm-icon>
+        <span>La venta está protegida: conservamos la operación sin registrarla como completada.</span>
+      </div>
+      <div class="revocada-punto">
+        <sgfidm-icon class="sgfidm-icon" [name]="'login'"></sgfidm-icon>
+        <span>Vuelve a autenticarte para recuperarla, si sigues autorizado.</span>
+      </div>
+    </div>
+
+    <div class="revocada-operacion">
+      <span class="revocada-operacion__label">OPERACIÓN PENDIENTE</span>
+      <span class="revocada-operacion__value">{{ operation }}</span>
+      <span class="revocada-operacion__estado">{{ status }}</span>
+    </div>
+
+    <sgfidm-button type="primary" size="md" [fullWidth]="true" [height]="'56px'" (click)="onReauthenticate()">
+      Autenticarme de nuevo
+    </sgfidm-button>
+
+    <p class="revocada-nota">
+      Si el pago estaba en procesamiento, no se asume su resultado: se consultará antes de
+      permitir una nueva ejecución.
+    </p>
+  </sgfidm-auth-card>
+</div>

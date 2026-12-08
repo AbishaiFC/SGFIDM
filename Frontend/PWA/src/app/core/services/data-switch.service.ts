@@ -1,23 +1,16 @@
-import { environment } from '../../../environments/environment';
-import { ProductoRepository } from './data/repositories/producto.repository';
-import { ProductoMockRepository } from './data/mock/producto.mock.repository';
-import { AuthRepository } from './data/repositories/auth.repository';
-import { AuthMockRepository } from './data/mock/auth.mock.repository';
+import { type Provider } from '@angular/core';
+import { proveerRepositorios } from '../data/providers';
 
 /**
- * Proveedores de repositorios según environment.useMockData.
- * Se usan en app.config.ts. Cuando el backend esté listo, cambiar useClass aquí.
+ * @deprecated Este archivo era código muerto: ambas ramas devolvían el mismo
+ * repositorio mock. Se conserva solo como fachada de compatibilidad.
+ * La fuente de verdad de los proveedores es `core/data/providers.ts`.
  */
-export function proveerProductos(): object {
-  if (environment.useMockData) {
-    return { provide: ProductoRepository, useClass: ProductoMockRepository };
-  }
-  return { provide: ProductoRepository, useClass: ProductoMockRepository };
+export function proveerProductos(): Provider[] {
+  return proveerRepositorios();
 }
 
-export function proveerAuth(): object {
-  if (environment.useMockData) {
-    return { provide: AuthRepository, useClass: AuthMockRepository };
-  }
-  return { provide: AuthRepository, useClass: AuthMockRepository };
+/** @deprecated Usar `proveerRepositorios()`. */
+export function proveerAuth(): Provider[] {
+  return proveerRepositorios();
 }

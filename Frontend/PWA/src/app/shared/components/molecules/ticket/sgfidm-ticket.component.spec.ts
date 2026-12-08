@@ -10,7 +10,7 @@ import { SgfidmTicketComponent } from './sgfidm-ticket.component';
   template: `
     <sgfidm-ticket
       company="FERRETERÍA EL FARO"
-      branch="Sucursal Centro · SUC-001"
+      branch="branch Centro · SUC-001"
       folio="VTA-0282 · Hoy 13:40"
       total="$600.00"
     >
@@ -18,7 +18,7 @@ import { SgfidmTicketComponent } from './sgfidm-ticket.component';
     </sgfidm-ticket>
   `,
 })
-class TestHostComponent {}
+class TestHostComponent { }
 
 describe('SgfidmTicketComponent', () => {
   let fixture: ComponentFixture<SgfidmTicketComponent>;

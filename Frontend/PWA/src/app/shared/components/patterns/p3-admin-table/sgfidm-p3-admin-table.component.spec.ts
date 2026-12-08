@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { SgfidmP3TablaAdministrativaComponent, P3Row } from './sgfidm-p3-admin-table.component';
-import { SharedModule } from '../../../../shared.module';
+import { SharedModule } from '../../../shared.module';
 import { FormsModule } from '@angular/forms';
 
 describe('SgfidmP3TablaAdministrativaComponent', () => {

@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { SgfidmP8EncabezadoReporteComponent, P8FilterDto } from './sgfidm-p8-report-header.component';
-import { SharedModule } from '../../../../shared.module';
+import { SharedModule } from '../../../shared.module';
 
 describe('SgfidmP8EncabezadoReporteComponent', () => {
   let component: SgfidmP8EncabezadoReporteComponent;

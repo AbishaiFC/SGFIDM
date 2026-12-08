@@ -5,7 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { Observable, of } from 'rxjs';
 import { vi } from 'vitest';
 import { EmployeeLoginComponent } from './login.component';
-import { AuthRepository } from '../../../../../app/core/services/data/repositories/auth.repository';
+import { AuthRepository } from '../../../../../core/services/data/repositories/auth.repository';
 
 describe('EmployeeLoginComponent (AUTH-07)', () => {
   let fixture: ComponentFixture<EmployeeLoginComponent>;

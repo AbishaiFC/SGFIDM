@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { SgfidmP5VacioBloqueadoComponent } from './sgfidm-p5-blocked-empty.component';
-import { SharedModule } from '../../../../shared.module';
+import { SharedModule } from '../../../shared.module';
 
 describe('SgfidmP5VacioBloqueadoComponent', () => {
   let component: SgfidmP5VacioBloqueadoComponent;

@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { SgfidmP4confirmationDestructivaComponent } from './sgfidm-p4-destructive-confirmation.component';
-import { SharedModule } from '../../../../shared.module';
+import { SharedModule } from '../../../shared.module';
 
 describe('SgfidmP4confirmationDestructivaComponent', () => {
   let component: SgfidmP4confirmationDestructivaComponent;

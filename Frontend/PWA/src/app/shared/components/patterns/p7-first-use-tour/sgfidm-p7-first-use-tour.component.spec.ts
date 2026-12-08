@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { SgfidmP7TourPrimerUsoComponent, P7StepDto } from './sgfidm-p7-first-use-tour.component';
-import { SharedModule } from '../../../../shared.module';
+import { SharedModule } from '../../../shared.module';
 
 describe('SgfidmP7TourPrimerUsoComponent', () => {
   let component: SgfidmP7TourPrimerUsoComponent;

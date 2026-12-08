@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { SgfidmP2TablaPaginadaComponent } from './sgfidm-p2-paginated-table.component';
-import { SharedModule } from '../../../../shared.module';
+import { SharedModule } from '../../../shared.module';
 
 describe('SgfidmP2TablaPaginadaComponent', () => {
   let component: SgfidmP2TablaPaginadaComponent;

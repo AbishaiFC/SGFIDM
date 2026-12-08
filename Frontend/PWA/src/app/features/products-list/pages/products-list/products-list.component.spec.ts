@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 import { vi } from 'vitest';
-import { ProductosComponent } from './products.component';
+import { ProductosComponent } from './products-list.component';
 
 describe('ProductosComponent (PROD-01 Solo)', () => {
   beforeEach(async () => {

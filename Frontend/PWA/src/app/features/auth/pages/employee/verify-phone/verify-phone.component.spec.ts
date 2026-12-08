@@ -4,7 +4,7 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { of } from 'rxjs';
 import { vi } from 'vitest';
 import { EmployeeVerifyPhoneComponent } from './verify-phone.component';
-import { AuthRepository } from '../../../../../app/core/services/data/repositories/auth.repository';
+import { AuthRepository } from '../../../../../core/services/data/repositories/auth.repository';
 
 describe('EmployeeVerifyPhoneComponent (AUTH-08)', () => {
   let fixture: ComponentFixture<EmployeeVerifyPhoneComponent>;

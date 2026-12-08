@@ -24,7 +24,7 @@ Estados: `pendiente` · `en_curso` · `hecho` · `bloqueado`.
 | FL-F1-04 | F1 | modelo | Modelos de operaciones | hecho | Copilot | 2026-12-08 | [abrir](TICKETS/FL-F1-04.md) |
 | FL-F1-05 | F1 | modelo | Modelos de dashboard, notificaciones y reportes | hecho | Antigravity | 2026-12-08 | [abrir](TICKETS/FL-F1-05.md) |
 | FL-F1-06 | F1 | datos | Cliente HTTP, rutas API e interceptor mock | hecho | Antigravity | 2026-12-08 | [abrir](TICKETS/FL-F1-06.md) |
-| FL-F1-07 | F1 | repositorio | Repositorio de autenticación | pendiente |  | 2026-12-07 | [abrir](TICKETS/FL-F1-07.md) |
+| FL-F1-07 | F1 | repositorio | Repositorio de autenticación | hecho | Antigravity | 2026-12-08 | [abrir](TICKETS/FL-F1-07.md) |
 | FL-F1-08 | F1 | repositorio | Repositorio de negocio y configuración | pendiente |  | 2026-12-07 | [abrir](TICKETS/FL-F1-08.md) |
 | FL-F1-09 | F1 | repositorio | Repositorio de productos y categorías | pendiente |  | 2026-12-07 | [abrir](TICKETS/FL-F1-09.md) |
 | FL-F1-10 | F1 | repositorio | Repositorio de ventas y operaciones pendientes | pendiente |  | 2026-12-07 | [abrir](TICKETS/FL-F1-10.md) |

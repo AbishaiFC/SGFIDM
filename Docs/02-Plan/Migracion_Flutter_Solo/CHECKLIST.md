@@ -28,7 +28,7 @@ Estados: `pendiente` · `en_curso` · `hecho` · `bloqueado`.
 | FL-F1-08 | F1   | repositorio  | Repositorio de negocio y configuración          | hecho     | Antigravity | 2026-12-08  | [abrir](TICKETS/FL-F1-08.md) |
 | FL-F1-09 | F1   | repositorio  | Repositorio de productos y categorías           | hecho     | fitGlow     | 2026-12-09  | [abrir](TICKETS/FL-F1-09.md) |
 | FL-F1-10 | F1   | repositorio  | Repositorio de ventas y operaciones pendientes  | hecho     | fitGlow     | 2026-12-09  | [abrir](TICKETS/FL-F1-10.md) |
-| FL-F1-11 | F1   | repositorio  | Repositorio de caja                             | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F1-11.md) |
+| FL-F1-11 | F1   | repositorio  | Repositorio de caja                             | hecho     | fitGlow     | 2026-12-09  | [abrir](TICKETS/FL-F1-11.md) |
 | FL-F1-12 | F1   | repositorio  | Repositorio de finanzas                         | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F1-12.md) |
 | FL-F1-13 | F1   | repositorio  | Repositorio del dashboard                       | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F1-13.md) |
 | FL-F1-14 | F1   | repositorio  | Repositorio de reportes y exportaciones         | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F1-14.md) |
@@ -106,5 +106,5 @@ Estados: `pendiente` · `en_curso` · `hecho` · `bloqueado`.
 
 ## Resumen
 - Total de tickets: 87
-- Hechos: 10
-- Pendientes: 77
+- Hechos: 11
+- Pendientes: 76

@@ -36,7 +36,7 @@ Estados: `pendiente` · `en_curso` · `hecho` · `bloqueado`.
 | FL-F1-16 | F1   | datos        | Caché local con Drift                           | hecho     | Kilo        | 2026-12-08  | [abrir](TICKETS/FL-F1-16.md) |
 | FL-F1-17 | F1   | viewmodel    | ViewModel de sesión, rol y permisos             | hecho     | Kilo        | 2026-12-08  | [abrir](TICKETS/FL-F1-17.md) |
 | FL-F1-18 | F1   | viewmodel    | ViewModel del dashboard                         | hecho     | Kilo        | 2026-12-08  | [abrir](TICKETS/FL-F1-18.md) |
-| FL-F1-19 | F1   | viewmodel    | ViewModel de productos                          | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F1-19.md) |
+| FL-F1-19 | F1   | viewmodel    | ViewModel de productos                          | hecho     | Kilo        | 2026-12-08  | [abrir](TICKETS/FL-F1-19.md) |
 | FL-F1-20 | F1   | viewmodel    | ViewModel del POS                               | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F1-20.md) |
 | FL-F1-21 | F1   | viewmodel    | ViewModel de caja                               | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F1-21.md) |
 | FL-F1-22 | F1   | viewmodel    | ViewModel de finanzas                           | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F1-22.md) |

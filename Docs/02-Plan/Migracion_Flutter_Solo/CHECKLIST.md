@@ -33,7 +33,7 @@ Estados: `pendiente` · `en_curso` · `hecho` · `bloqueado`.
 | FL-F1-13 | F1   | repositorio  | Repositorio del dashboard                       | hecho     | fitGlow     | 2026-12-09  | [abrir](TICKETS/FL-F1-13.md) |
 | FL-F1-14 | F1   | repositorio  | Repositorio de reportes y exportaciones         | hecho     | fitGlow     | 2026-12-09  | [abrir](TICKETS/FL-F1-14.md) |
 | FL-F1-15 | F1   | repositorio  | Repositorio de notificaciones                   | hecho     | fitGlow     | 2026-12-08  | [abrir](TICKETS/FL-F1-15.md) |
-| FL-F1-16 | F1   | datos        | Caché local con Drift                           | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F1-16.md) |
+| FL-F1-16 | F1   | datos        | Caché local con Drift                           | hecho     | Kilo        | 2026-12-08  | [abrir](TICKETS/FL-F1-16.md) |
 | FL-F1-17 | F1   | viewmodel    | ViewModel de sesión, rol y permisos             | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F1-17.md) |
 | FL-F1-18 | F1   | viewmodel    | ViewModel del dashboard                         | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F1-18.md) |
 | FL-F1-19 | F1   | viewmodel    | ViewModel de productos                          | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F1-19.md) |

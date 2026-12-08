@@ -5,15 +5,15 @@ import { PagoConfirmado } from '../process-payment/process-payment.component';
 
 interface LineaComprobante {
   cantidad: number;
-  nombre: string;
-  codigo: string;
+  name: string;
+  code: string;
   precio: number;
   subtotal: number;
 }
 
 /**
- * POS-04 — Comprobante de venta (overlay), modo Solo. Canon Figma 1045:143188.
- * Comprobante simple, no fiscal: sin facturación, correo ni integración fiscal.
+ * POS-04 — Comprobante de venta (overlay), mode Solo. Canon Figma 1045:143188.
+ * Comprobante simple, no fiscal: sin facturación, email ni integración fiscal.
  *
  * ToDo: impresora térmica (CONF-11), descarga real de PDF y A4 completo.
  */
@@ -33,14 +33,14 @@ export class ComprobanteVentaComponent {
   readonly formato = signal<'Térmico 80 mm' | 'A4'>('Térmico 80 mm');
 
   readonly folio = 'VTA-1043';
-  readonly fecha = '08/11/2026 · 10:42';
+  readonly date = '08/11/2026 · 10:42';
   readonly subtotal = 860;
   readonly descuento = 86;
 
   readonly lineas: LineaComprobante[] = [
-    { cantidad: 2, nombre: 'Café de altura', codigo: 'PROD-018 · $180.00', precio: 180, subtotal: 360 },
-    { cantidad: 1, nombre: 'Taza térmica', codigo: 'PROD-022 · $320.00', precio: 320, subtotal: 320 },
-    { cantidad: 4, nombre: 'Pan artesanal', codigo: 'PROD-031 · $45.00', precio: 45, subtotal: 180 },
+    { cantidad: 2, name: 'Café de altura', code: 'PROD-018 · $180.00', precio: 180, subtotal: 360 },
+    { cantidad: 1, name: 'Taza térmica', code: 'PROD-022 · $320.00', precio: 320, subtotal: 320 },
+    { cantidad: 4, name: 'Pan artesanal', code: 'PROD-031 · $45.00', precio: 45, subtotal: 180 },
   ];
 
   elegirFormato(opcion: string): void {

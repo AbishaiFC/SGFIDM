@@ -3,10 +3,10 @@
 <section class="exportar-modal" role="dialog" aria-modal="true" aria-label="Exportar reporte">
   <header class="exportar-modal__header">
     <div>
-      <span class="exportar-modal__eyebrow">MODAL DE EXPORTACIÓN · {{ codigo() }}</span>
+      <span class="exportar-modal__eyebrow">MODAL DE EXPORTACIÓN · {{ code() }}</span>
       <h2 class="exportar-modal__titulo">Exportar: {{ reporte() }}</h2>
       <p class="exportar-modal__subtitulo">
-        Los filtros y el formato de esta exportación se guardarán en el historial.
+        Los filters y el formato de esta exportación se guardarán en el historial.
       </p>
     </div>
     <sgfidm-icon-button class="exportar-modal__cerrar" [ariaLabel]="'Cerrar'" (click)="cancelar.emit()">
@@ -17,9 +17,9 @@
   <div class="exportar-modal__cuerpo">
     <span class="exportar-modal__label">RESUMEN DEL REPORTE</span>
     <div class="exportar-modal__resumen">
-      <div><span>REPORTE</span><strong>{{ reporte() }} ({{ codigo() }})</strong></div>
+      <div><span>REPORTE</span><strong>{{ reporte() }} ({{ code() }})</strong></div>
       <div><span>PERIODO</span><strong>{{ periodo() }}</strong></div>
-      <div><span>FILTROS</span><strong>{{ filtros() }}</strong></div>
+      <div><span>filterS</span><strong>{{ filters() }}</strong></div>
       <div><span>FILAS ESTIMADAS</span><strong>{{ filas() }} (calculable rápidamente)</strong></div>
     </div>
 
@@ -57,10 +57,10 @@
         <span><strong>Incluir filas de totales</strong><small>Opcional · solo totales</small></span>
         <sgfidm-select [options]="opcionesSiNo" [(value)]="incluirTotales" label="Incluir filas de totales" />
       </div>
-      <span class="exportar-modal__label">INCLUIR DETALLE (predeterminado: ambos)</span>
+      <span class="exportar-modal__label">INCLUIR detail (predeterminado: ambos)</span>
       @for (opcion of incluirOpciones; track opcion) {
       <label class="exportar-modal__radio">
-        <input type="radio" name="detalle" [checked]="detalle() === opcion" (change)="detalle.set(opcion)" />
+        <input type="radio" name="detail" [checked]="detail() === opcion" (change)="detail.set(opcion)" />
         <span>{{ opcion }}</span>
       </label>
       }
@@ -72,7 +72,7 @@
     </div>
   </div>
 
-  <footer class="exportar-modal__acciones">
+  <footer class="exportar-modal__actions">
     <sgfidm-button type="secondary" size="md" [width]="'120px'" [height]="'44px'" (click)="cancelar.emit()">
       Cancelar
     </sgfidm-button>

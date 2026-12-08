@@ -52,7 +52,7 @@ textarea {
   font: inherit;
 }
 
-.link {
+.navigation-link {
   font-family: var(--sgfidm-font-family);
   font-size: 12.5px;
   color: var(--sgfidm-color-secondary);
@@ -62,7 +62,7 @@ textarea {
   transition-duration: 200ms;
 }
 
-.link:hover {
+.navigation-link:hover {
   color: var(--sgfidm-color-primary);
 }
 
@@ -73,8 +73,8 @@ select,
 textarea,
 [tabindex]:not([tabindex='-1']) {
   &:focus-visible {
-    outline: 3px solid var(--sgfidm-color-focus-ring);
-    outline-offset: 3px;
+    outline: 1px solid var(--sgfidm-color-focus-ring);
+    outline-offset: 2px;
   }
 }
 

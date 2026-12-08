@@ -21,7 +21,7 @@ describe('ProcesarPagoComponent (POS-02 Solo)', () => {
     const text = fixture.debugElement.nativeElement.textContent;
     expect(component).toBeTruthy();
     expect(text).toContain('Procesar pago');
-    expect(text).toContain('Venta en curso · Mi negocio · CAJ-002');
+    expect(text).toContain('Venta en curso · Mi business · CAJ-002');
     expect(text).toContain('TOTAL A PAGAR');
     expect(text).toContain('$774.00');
     expect(text).toContain('MÉTODO DE PAGO');

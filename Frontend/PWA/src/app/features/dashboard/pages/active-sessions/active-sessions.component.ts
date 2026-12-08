@@ -4,27 +4,27 @@ import { SgfidmPanelCardComponent } from '../../../../shared/components/molecule
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 import { SgfidmDialogComponent } from '../../../../shared/components/molecules/dialog/sgfidm-dialog.component';
 
-/** CONF-07 — Sesiones activas (modo Solo). */
+/** CONF-07 — Sessiones activas (mode Solo). */
 @Component({
-  selector: 'sgfidm-sesiones-activas',
+  selector: 'sgfidm-Sessiones-activas',
   standalone: true,
   imports: [SgfidmPanelCardComponent, SgfidmButtonComponent, SgfidmDialogComponent],
   template: `
     <div class="config-subview">
       <header>
-        <h1>Sesiones activas</h1>
-        <p>CONF-07 · terminales con sesión vigente · modo Solo</p>
+        <h1>Sessiones activas</h1>
+        <p>CONF-07 · terminales con sesión vigente · mode Solo</p>
       </header>
       <sgfidm-panel-card>
-        @for (sesion of sesiones; track sesion.id) {
+        @for (Session of Sessiones; track Session.id) {
           <div class="config-subview__fila">
-            <span><strong>{{ sesion.id }}</strong><small>{{ sesion.detalle }}</small></span>
-            <sgfidm-button type="tertiary" size="sm" (click)="cerrarSesion(sesion.id)">Cerrar</sgfidm-button>
+            <span><strong>{{ Session.id }}</strong><small>{{ Session.detail }}</small></span>
+            <sgfidm-button type="tertiary" size="sm" (click)="logout(Session.id)">Cerrar</sgfidm-button>
           </div>
         }
         <footer><sgfidm-button type="secondary" size="sm" (click)="volver()">Volver</sgfidm-button></footer>
       </sgfidm-panel-card>
-      @if (aviso()) { <p role="status">{{ aviso() }}</p> }
+      @if (info()) { <p role="status">{{ info() }}</p> }
       @if (confirmando()) {
         <div class="config-subview__dialog">
           <sgfidm-dialog
@@ -50,24 +50,24 @@ import { SgfidmDialogComponent } from '../../../../shared/components/molecules/d
     .config-subview__dialog { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.4); }
   `,
 })
-export class SesionesActivasComponent {
+export class SessionesActivasComponent {
   private readonly router = inject(Router);
-  readonly sesiones = [
-    { id: 'SES-001', detalle: 'Terminal POS · CAJ-002 · activa ahora' },
-    { id: 'SES-004', detalle: 'Terminal oficina · hace 2 h' },
+  readonly Sessiones = [
+    { id: 'SES-001', detail: 'Terminal POS · CAJ-002 · activa ahora' },
+    { id: 'SES-004', detail: 'Terminal oficina · hace 2 h' },
   ];
   readonly confirmando = signal(false);
-  readonly aviso = signal('');
+  readonly info = signal('');
   private seleccionada = '';
 
-  cerrarSesion(id: string): void {
+  logout(id: string): void {
     this.seleccionada = id;
     this.confirmando.set(true);
   }
 
   confirmar(): void {
     this.confirmando.set(false);
-    this.aviso.set(`CONF-07: sesión ${this.seleccionada} cerrada.`);
+    this.info.set(`CONF-07: sesión ${this.seleccionada} cerrada.`);
   }
 
   volver(): void { this.router.navigate(['/dashboard/settings']); }

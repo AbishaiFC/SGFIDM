@@ -12,7 +12,7 @@ describe('ReporteInventarioComponent (REP-03 Solo)', () => {
     await TestBed.configureTestingModule({
       imports: [
         ReporteInventarioComponent,
-        RouterTestingModule.withRoutes([{ path: 'reportes', component: ReporteInventarioComponent }]),
+        RouterTestingModule.withRoutes([{ path: 'reports', component: ReporteInventarioComponent }]),
       ],
     }).compileComponents();
 
@@ -28,11 +28,11 @@ describe('ReporteInventarioComponent (REP-03 Solo)', () => {
     expect(text).toContain('CONTEXTO DE LA CONSULTA');
     expect(text).toContain('1,240 uds');
     expect(text).toContain('$186,400.00');
-    expect(text).toContain('DESGLOSE POR SUCURSAL');
-    expect(text).toContain('ALERTAS DE STOCK');
+    expect(text).toContain('DESGLOSE POR branch');
+    expect(text).toContain('alerts DE STOCK');
     expect(text).toContain('EXISTENCIAS POR PRODUCTO');
     expect(text).toContain('MOVIMIENTOS DEL PERIODO');
-    expect(text).toContain('Sin comparativo entre sucursales (Modo Solo)');
+    expect(text).toContain('Sin comparativo entre branches (mode Solo)');
     expect(fixture.debugElement.nativeElement.querySelectorAll('sgfidm-indicator-card')).toHaveLength(6);
   });
 

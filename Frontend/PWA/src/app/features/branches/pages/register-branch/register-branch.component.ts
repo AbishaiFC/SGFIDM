@@ -4,44 +4,44 @@ import { SgfidmPanelCardComponent } from '../../../../shared/components/molecule
 import { SgfidmFormFieldComponent } from '../../../../shared/components/molecules/form-field/sgfidm-form-field.component';
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 
-/** SUC-02 — Registrar sucursal. */
+/** SUC-02 — Registrar branch. */
 @Component({
-  selector: 'sgfidm-registrar-sucursal',
+  selector: 'sgfidm-registrar-branch',
   standalone: true,
   imports: [SgfidmPanelCardComponent, SgfidmFormFieldComponent, SgfidmButtonComponent],
   template: `
-    <div class="sucursal-form">
+    <div class="branch-form">
       <header>
-        <h1>Registrar sucursal</h1>
-        <p>SUC-02 · modo Con sucursales</p>
+        <h1>Registrar branch</h1>
+        <p>SUC-02 · mode Con branches</p>
       </header>
       <sgfidm-panel-card>
-        <div class="sucursal-form__grid">
-          <sgfidm-form-field label="Nombre" [(value)]="nombre" />
-          <sgfidm-form-field label="Dirección" [(value)]="direccion" />
-          <sgfidm-form-field label="Teléfono" [(value)]="telefono" />
+        <div class="branch-form__grid">
+          <sgfidm-form-field label="name" [(value)]="name" />
+          <sgfidm-form-field label="Dirección" [(value)]="direction" />
+          <sgfidm-form-field label="Teléfono" [(value)]="phone" />
         </div>
         <footer>
           <sgfidm-button type="secondary" size="md" [width]="'110px'" (click)="cancelar()">Cancelar</sgfidm-button>
-          <sgfidm-button type="primary" size="md" [width]="'140px'" [disabled]="!nombre().trim()" (click)="guardar()">Crear sucursal</sgfidm-button>
+          <sgfidm-button type="primary" size="md" [width]="'140px'" [disabled]="!name().trim()" (click)="guardar()">Crear branch</sgfidm-button>
         </footer>
       </sgfidm-panel-card>
     </div>
   `,
   styles: `
-    .sucursal-form { display: flex; flex-direction: column; gap: 16px; font-family: var(--sgfidm-font-family); }
+    .branch-form { display: flex; flex-direction: column; gap: 16px; font-family: var(--sgfidm-font-family); }
     h1 { font-size: 28px; font-weight: 600; margin: 0 0 4px; }
     p { margin: 0; font-size: 12px; color: var(--sgfidm-color-text-secondary); }
-    .sucursal-form__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; }
+    .branch-form__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; }
     footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
-    @media (max-width: 900px) { .sucursal-form__grid { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .branch-form__grid { grid-template-columns: 1fr; } }
   `,
 })
-export class RegistrarSucursalComponent {
+export class RegistrarbranchComponent {
   private readonly router = inject(Router);
-  readonly nombre = signal('');
-  readonly direccion = signal('');
-  readonly telefono = signal('');
+  readonly name = signal('');
+  readonly direction = signal('');
+  readonly phone = signal('');
 
   guardar(): void { this.router.navigate(['/branches']); }
   cancelar(): void { this.router.navigate(['/branches']); }

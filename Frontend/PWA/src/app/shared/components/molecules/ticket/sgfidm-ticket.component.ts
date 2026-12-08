@@ -5,18 +5,18 @@ import { CommonModule } from '@angular/common';
  * SgfidmTicket — Molécula de ticket (imprimible) del Design System SGFIDM.
  *
  * Ticket de impresión para comprobante no fiscal (T17): 240×320 px.
- * Anatomía (Figma `SGFIDM/Ticket 80 mm` 195:2738): líneas de detalle proyectadas
+ * Anatomía (Figma `SGFIDM/Ticket 80 mm` 195:2738): líneas de detail proyectadas
  * + footer con TOTAL punteado + leyenda obligatoria "No válido como factura".
  *
  * Uso:
  *   <sgfidm-ticket
  *     company="FERRETERÍA EL FARO"
- *     branch="Sucursal Centro · SUC-001"
+ *     branch="branch Centro · SUC-001"
  *     folio="VTA-0282 · Hoy 13:40"
  *     total="$600.00"
  *     [marginBottom]="false"
  *   >
- *     <div class="line">LINES DE DETALLE…</div>
+ *     <div class="line">LINES DE detail…</div>
  *   </sgfidm-ticket>
  */
 @Component({

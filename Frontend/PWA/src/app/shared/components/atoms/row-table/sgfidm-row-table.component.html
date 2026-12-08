@@ -1,0 +1,8 @@
+<div 
+  class="sgfidm-row-table" 
+  [class.sgfidm-row-table--even]="variant() === 'even'"
+  [class.sgfidm-row-table--selected]="selected()" 
+  [class.sgfidm-row-table--disabled]="disabled()"
+  >
+  <ng-content />
+</div>

@@ -1,16 +1,16 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
-import { SesionDetalleComponent } from './session-detail.component';
+import { SessionDetalleComponent } from './session-detail.component';
 
-describe('SesionDetalleComponent (CAJ-08)', () => {
-  let component: SesionDetalleComponent;
+describe('SessionDetalleComponent (CAJ-08)', () => {
+  let component: SessionDetalleComponent;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SesionDetalleComponent],
+      imports: [SessionDetalleComponent],
       providers: [provideRouter([])],
     }).compileComponents();
-    component = TestBed.createComponent(SesionDetalleComponent).componentInstance;
+    component = TestBed.createComponent(SessionDetalleComponent).componentInstance;
   });
 
   it('debe crear el componente', () => {
@@ -20,7 +20,7 @@ describe('SesionDetalleComponent (CAJ-08)', () => {
   it('debe navegar al resumen de cierre (CAJ-06)', () => {
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     component.verResumen();
-    expect(spy).toHaveBeenCalledWith(['/reports/cash', component.codigo]);
+    expect(spy).toHaveBeenCalledWith(['/reports/cash', component.code]);
   });
 });
 

@@ -26,7 +26,7 @@
     margin: 6px 0 0;
   }
 
-  &__acciones {
+  &__actions {
     display: flex;
     gap: 8px;
   }
@@ -47,7 +47,7 @@
     }
   }
 
-  &__filtros {
+  &__filters {
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
@@ -182,18 +182,18 @@
     text-align: center;
     font-size: 11px;
 
-    &[data-estado='Bajo stock'] {
+    &[data-status='Bajo stock'] {
       background: var(--sgfidm-color-warning-container, #f5e8c8);
       color: #5c4413;
     }
 
-    &[data-estado='Agotado'] {
+    &[data-status='Agotado'] {
       background: var(--sgfidm-color-error-container, #f6ded9);
       color: #7a2d20;
     }
   }
 
-  &__aviso {
+  &__info {
     margin: 0;
     font-size: 11px;
     color: var(--sgfidm-color-warning, #9a6b14);

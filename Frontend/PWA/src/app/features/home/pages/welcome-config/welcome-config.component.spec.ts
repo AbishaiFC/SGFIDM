@@ -21,41 +21,41 @@ describe('BienvenidaConfiguracionComponent (INICIO-01)', () => {
     fixture.detectChanges();
   });
 
-  afterEach(() => localStorage.removeItem('sgfidm-negocio'));
+  afterEach(() => localStorage.removeItem('sgfidm-business'));
 
   it('should create and render the Figma configuration form', () => {
     const text = fixture.debugElement.nativeElement.textContent;
     expect(component).toBeTruthy();
-    expect(text).toContain('Configura tu negocio');
+    expect(text).toContain('Configura tu business');
     expect(text).toContain('Define lo mínimo para operar.');
-    expect(text).toContain('Nombre del negocio');
+    expect(text).toContain('name del business');
     expect(text).toContain('Obligatorio · máximo 60 caracteres.');
     expect(text).toContain('MXN · Peso mexicano');
-    expect(text).toContain('Modo de operación');
+    expect(text).toContain('mode de operación');
     expect(text).toContain('Trabajo solo');
-    expect(text).toContain('Tengo empleados');
-    expect(text).toContain('Tengo sucursales');
+    expect(text).toContain('Tengo employees');
+    expect(text).toContain('Tengo branches');
     expect(text).toContain('Omitir por ahora');
     expect(text).toContain('Guardar y continuar');
   });
 
   it('should reject an empty business name', () => {
-    component.onGuardar();
-    expect(component.errorNombre()).toContain('vacío o supera los 60 caracteres');
-    expect(component.nombreValido).toBe(false);
+    component.onSave();
+    expect(component.errorname()).toContain('vacío o supera los 60 caracteres');
+    expect(component.isValidName).toBe(false);
   });
 
   it('should save the business with the selected mode and implicit SUC-001', () => {
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
-    component.nombre = 'Café Aurora';
-    component.seleccionarModo('empleados');
-    component.onGuardar();
+    component.name = 'Café Aurora';
+    component.selectMode('employees');
+    component.onSave();
 
     expect(spy).toHaveBeenCalledWith(['/home/first-steps']);
-    const guardado = JSON.parse(localStorage.getItem('sgfidm-negocio') || '{}');
-    expect(guardado.nombre).toBe('Café Aurora');
-    expect(guardado.modo).toBe('empleados');
-    expect(guardado.sucursalActiva).toBe('SUC-001');
+    const guardado = JSON.parse(localStorage.getItem('sgfidm-business') || '{}');
+    expect(guardado.name).toBe('Café Aurora');
+    expect(guardado.mode).toBe('employees');
+    expect(guardado.activeBranch).toBe('SUC-001');
     spy.mockRestore();
   });
 
@@ -63,9 +63,9 @@ describe('BienvenidaConfiguracionComponent (INICIO-01)', () => {
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     component.onOmitir();
 
-    const guardado = JSON.parse(localStorage.getItem('sgfidm-negocio') || '{}');
-    expect(guardado.nombre).toBe('Mi negocio');
-    expect(guardado.modo).toBe('solo');
+    const guardado = JSON.parse(localStorage.getItem('sgfidm-business') || '{}');
+    expect(guardado.name).toBe('Mi business');
+    expect(guardado.mode).toBe('solo');
     expect(spy).toHaveBeenCalledWith(['/home/first-steps']);
     spy.mockRestore();
   });

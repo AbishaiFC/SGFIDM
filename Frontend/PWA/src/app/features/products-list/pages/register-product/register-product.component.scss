@@ -70,7 +70,7 @@
 }
 
 .registrar-producto-grupo,
-.registrar-producto-campo {
+.registrar-producto-field {
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -163,7 +163,7 @@
   margin: 0;
 }
 
-.registrar-producto-acciones {
+.registrar-producto-actions {
   display: flex;
   justify-content: flex-end;
   gap: var(--sgfidm-space-2);

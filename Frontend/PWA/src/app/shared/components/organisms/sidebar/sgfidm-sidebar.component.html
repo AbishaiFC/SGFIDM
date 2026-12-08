@@ -2,79 +2,54 @@
 <aside class="sgfidm-sidebar" [attr.aria-label]="'Navegación principal'">
   <header class="sgfidm-sidebar__marca">
     @if (layout() === 'expanded') {
-      <img class="sgfidm-sidebar__logo" src="Inko(Light).svg" alt="Inko" />
-      <span class="sgfidm-sidebar__textos">
-        <strong class="sgfidm-sidebar__nombre-marca">INKO</strong>
-        <span class="sgfidm-sidebar__negocio">{{ nombreNegocio() }}</span>
-      </span>
-      <!-- Expandida: Right Panel Close cierra el panel. -->
-      <sgfidm-icon-button
-        class="sgfidm-sidebar__colapsar"
-        (click)="alternar.emit()"
-        [ariaLabel]="'Cerrar panel de navegación'"
-        title="Cerrar panel de navegación"
-      >
-        <sgfidm-icon class="sgfidm-icon" [name]="'right_panel_close'"></sgfidm-icon>
-      </sgfidm-icon-button>
+    <img class="sgfidm-sidebar__logo" src="Inko(Light).svg" alt="Inko" />
+    <span class="sgfidm-sidebar__textos">
+      <strong class="sgfidm-sidebar__name-marca">INKO</strong>
+      <span class="sgfidm-sidebar__negocio">{{ nameNegocio() }}</span>
+    </span>
+    <!-- Expandida: Right Panel Close cierra el panel. -->
+    <sgfidm-icon-button class="sgfidm-sidebar__colapsar" (click)="alternar.emit()"
+      [ariaLabel]="'Cerrar panel de navegación'" title="Cerrar panel de navegación">
+      <sgfidm-icon class="sgfidm-icon" [name]="'right_panel_close'"></sgfidm-icon>
+    </sgfidm-icon-button>
     } @else {
-      <!-- Cerrada: el propio logo es el control para abrir el panel. -->
-      <button
-        type="button"
-        class="sgfidm-sidebar__logo-toggle"
-        (click)="alternar.emit()"
-        aria-label="Abrir panel de navegación"
-        title="Abrir panel"
-      >
-        <img class="sgfidm-sidebar__logo" src="Inko(Light).svg" alt="Inko" />
-      </button>
+    <!-- Cerrada: el propio logo es el control para open el panel. -->
+    <button type="button" class="sgfidm-sidebar__logo-toggle" (click)="alternar.emit()"
+      aria-label="Abrir panel de navegación" title="Abrir panel">
+      <img class="sgfidm-sidebar__logo" src="Inko(Light).svg" alt="Inko" />
+    </button>
     }
   </header>
 
   <nav class="sidebar-nav" aria-label="Secciones">
     @for (grupo of grupos(); track grupo.numero) {
-      @if (grupo.divisor) {
-        <sgfidm-divider />
+    @if (grupo.divisor) {
+    <sgfidm-divider />
+    }
+    <div class="sgfidm-sidebar__grupo">
+      @for (item of grupo.items; track item.id) {
+      <sgfidm-sidebar-item [icon]="item.icon" [label]="item.label" [route]="item.route" [layout]="layout()"
+        [variant]="activo(item) ? 'active' : 'default'" (nav)="navegar($event)" />
       }
-      <div class="sgfidm-sidebar__grupo">
-        @for (item of grupo.items; track item.id) {
-          <sgfidm-sidebar-item
-            [icon]="item.icon"
-            [label]="item.label"
-            [route]="item.route"
-            [layout]="layout()"
-            [variant]="activo(item) ? 'active' : 'default'"
-            (nav)="navegar($event)"
-          />
-        }
-      </div>
+    </div>
     }
   </nav>
 
-  <!-- Expandida: usuario, cierre de sesión y notificaciones en una sola fila.
-       Cerrada (icon-only): mismo contenido apilado en columna. -->
   <footer class="sgfidm-sidebar__pie" [class.sgfidm-sidebar__pie--icono]="layout() === 'icon-only'">
-    <div class="sgfidm-sidebar__usuario">
+    <div class="sgfidm-sidebar__User">
       <sgfidm-avatar class="sgfidm-sidebar__avatar" size="sm" [initials]="iniciales()" />
       @if (layout() === 'expanded') {
-        <span class="sgfidm-sidebar__usuario-textos" [attr.title]="rolMostrado() + ' · ' + codigoEmpleado()">
-          <strong>{{ nombreUsuario() }}</strong>
-          <span>{{ rolMostrado() }} · {{ codigoEmpleado() }}</span>
-        </span>
+      <span class="sgfidm-sidebar__User-textos" [attr.title]="rolMostrado() + ' · ' + codeEmpleado()">
+        <strong>{{ nameUser() }}</strong>
+        <span>{{ rolMostrado() }} · {{ codeEmpleado() }}</span>
+      </span>
       }
     </div>
-    <div class="sgfidm-sidebar__acciones">
-      <sgfidm-icon-button
-        class="sgfidm-sidebar__salir"
-        [ariaLabel]="'Cerrar sesión'"
-        title="Cerrar sesión"
-        (click)="cerrarSesion.emit()"
-      >
-        <sgfidm-icon class="sgfidm-icon" [name]="'logout'"></sgfidm-icon>
-      </sgfidm-icon-button>
+    <div class="sgfidm-sidebar__actions">
       <sgfidm-icon-button [ariaLabel]="'Notificaciones'" title="Notificaciones" (click)="abrirNotificaciones()">
         <sgfidm-icon class="sgfidm-icon" [name]="'notifications'"></sgfidm-icon>
         @if (notificaciones() > 0) {
-          <span class="sgfidm-sidebar__badge">{{ notificaciones() }}</span>
+        <span class="sgfidm-sidebar__badge">{{ notificaciones() }}</span>
         }
       </sgfidm-icon-button>
     </div>

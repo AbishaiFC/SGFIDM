@@ -1,7 +1,198 @@
-<!--
-  Página de Inicio (INICIO-03, modo Solo):
-    - "Seleccionar sucursal" se oculta: en modo Solo solo existe SUC-001 implícita.
-      ToDo (Con Sucursales): mostrar el selector cuando haya 2+ sucursales.
-    - "Configurar negocio" se movió a la Página de Configuraciones (CONF-01, fila Negocio).
--->
-<sgfidm-dashboard-organism [indicators]="indicators" [estadoVacio]="estadoVacio" />
+<div class="sgfidm-dashboard-organism">
+  <header class="sgfidm-dashboard-organism__header">
+    <div class="sgfidm-dashboard-organism__textos">
+      <h1 class="sgfidm-dashboard-organism__title">Buenos días, {{name}}</h1>
+      <p class="sgfidm-dashboard-organism__subtitle">Este es el estado de <strong>{{businessName}}</strong> hoy.</p>
+    </div>
+    <div class="sgfidm-dashboard-organism__meta">
+      <span class="sgfidm-dashboard-organism__fecha">{{currentDate}}</span>
+      <span class="sgfidm-dashboard-organism__modo">{{ mode }}</span>
+    </div>
+  </header>
+
+
+  <section class="sgfidm-dashboard-organism__cash" [class.sgfidm-dashboard-organism__cash--cerrada]="!cashOpen">
+
+    <div class="sgfidm-dashboard-organism__cash-info">
+      <span class="sgfidm-dashboard-organism__eyebrow">CAJA · {{businessName}}</span>
+      @if (cashOpen) {
+      <h2 class="sgfidm-dashboard-organism__cash-title">Caja abierta</h2>
+      <p class="sgfidm-dashboard-organism__cash-detail">
+        Desde las {{openCashTime}} · {{transactionsCount}} transacciones · Saldo en caja {{cashAccount}}
+      </p>
+      <span class="sgfidm-dashboard-organism__chip">Puedes vender ahora</span>
+      } @else {
+      <h2 class="sgfidm-dashboard-organism__cash-title">Caja cerrada</h2>
+      <p class="sgfidm-dashboard-organism__cash-detail">
+        No hay una sesión activa. Abre tu caja para vender en efectivo en el POS.
+      </p>
+      <span class="sgfidm-dashboard-organism__chip sgfidm-dashboard-organism__chip--cerrada">
+        Requiere apertura
+      </span>
+      }
+    </div>
+
+    <div class="sgfidm-dashboard-organism__cash-actions">
+      @if (cashOpen) {
+      <sgfidm-button type="secondary" size="md" [width]="'220px'" [height]="'56px'" (click)="navigate('/cash')">
+        <sgfidm-icon class="sgfidm-icon" [name]="'close'"></sgfidm-icon>
+        Cerrar caja
+      </sgfidm-button>
+      <sgfidm-button type="primary" size="md" [width]="'220px'" [height]="'56px'" (click)="navigate('/pos')">
+        Ir al POS
+        <sgfidm-icon class="sgfidm-icon" [name]="'arrow_forward'"></sgfidm-icon>
+      </sgfidm-button>
+      } @else {
+      <sgfidm-button type="secondary" size="md" [width]="'220px'" [height]="'56px'" (click)="navigate('/cash')">
+        <sgfidm-icon class="sgfidm-icon" [name]="'payments'"></sgfidm-icon>
+        Ver caja
+      </sgfidm-button>
+      <sgfidm-button type="primary" size="md" [width]="'220px'" [height]="'56px'" (click)="navigate('/cash/open')">
+        Abrir caja
+        <sgfidm-icon class="sgfidm-icon" [name]="'arrow_forward'"></sgfidm-icon>
+      </sgfidm-button>
+      }
+    </div>
+
+  </section>
+
+  <div class="sgfidm-dashboard-organism__indicators-grid">
+    @for (ind of indicators(); track $index) {
+    <sgfidm-indicator-card [eyebrow]="ind.eyebrow" [value]="ind.value" [delta]="ind.delta" />
+    }
+  </div>
+
+  <div class="sgfidm-dashboard-organism__paneles">
+    <sgfidm-panel-card class="sgfidm-dashboard-organism__panel">
+      <h2 class="sgfidm-dashboard-organism__panel-title">Requiere tu atención</h2>
+      @if (emptyState()) {
+      <p class="sgfidm-dashboard-organism__panel-subtitulo">Sin alertas por ahora</p>
+      <sgfidm-empty-state class="sgfidm-dashboard-organism__empty" icon="check_circle" title="Todo en orden por ahora."
+        message="Si algo lo requiere, aparecerá aquí." actionLabel="Agregar producto" actionIcon="add"
+        (action)="navigate('/productos/registrar')" />
+      } @else {
+      <p class="sgfidm-dashboard-organism__panel-subtitulo">{{ alerts.length }} alertas · ordenadas por criticidad</p>
+      @for (alerta of alerts; track alerta.title) {
+      <div class="sgfidm-dashboard-organism__fila">
+        <span class="sgfidm-dashboard-organism__punto" aria-hidden="true"></span>
+        <div class="sgfidm-dashboard-organism__fila-info">
+          <span class="sgfidm-dashboard-organism__fila-title">{{ alerta.title }}</span>
+          <span class="sgfidm-dashboard-organism__fila-detail">{{ alerta.detail }}</span>
+        </div>
+        <a class="sgfidm-dashboard-organism__fila-link" [routerLink]="alerta.route">
+          {{ alerta.action }}
+          <sgfidm-icon class="sgfidm-icon" name="arrow_forward" />
+        </a>
+      </div>
+      }
+
+      <!-- ToDo: Centrar horizontalmente el botón -->
+      <sgfidm-button type="tertiary" size="sm" routerLink="/inventario">
+        <sgfidm-icon class="sgfidm-icon" name="list" />
+        Ver todas (4)
+      </sgfidm-button>
+      }
+    </sgfidm-panel-card>
+
+    <sgfidm-panel-card class="sgfidm-dashboard-organism__panel">
+      <div class="sgfidm-dashboard-organism__panel-header">
+        <h2 class="sgfidm-dashboard-organism__panel-title">Actividad reciente</h2>
+        @if (!emptyState()) {
+        <sgfidm-button class="sgfidm-dashboard-organism__panel-action" type="tertiary" size="sm"
+          (click)="openActivity()">
+          Abrir panel
+          <sgfidm-icon class="sgfidm-icon" name="chevron_right" />
+        </sgfidm-button>
+        }
+      </div>
+      @if (emptyState()) {
+      <sgfidm-empty-state class="sgfidm-dashboard-organism__empty" icon="inventory_2"
+        title="Aún no hay actividad registrada." message="Las ventas, gastos y movimientos aparecerán aquí."
+        actionLabel="Nueva venta" actionIcon="add" (action)="navigate('/pos')" />
+      } @else {
+      @for (item of activity; track item.title) {
+      <div class="sgfidm-dashboard-organism__fila">
+        <div class="sgfidm-dashboard-organism__fila-info">
+          <span class="sgfidm-dashboard-organism__fila-title">{{ item.title }}</span>
+          <span class="sgfidm-dashboard-organism__fila-detail">{{ item.detail }}</span>
+        </div>
+      </div>
+      }
+      <sgfidm-button class="sgfidm-dashboard-organism__panel-action" type="tertiary" size="sm" (click)="openActivity()">
+        <sgfidm-icon class="sgfidm-icon" name="list" />
+        Ver historial completo
+
+      </sgfidm-button>
+      }
+    </sgfidm-panel-card>
+  </div>
+
+  <div class="sgfidm-dashboard-organism__actions">
+    <span class="sgfidm-dashboard-organism__eyebrow">ACCIONES RÁPIDAS</span>
+    <div class="sgfidm-dashboard-organism__actions-lista">
+      <sgfidm-button type="primary" size="md" [width]="'240px'" [height]="'56px'" (click)="navigate('/pos')">
+        Nueva venta
+        <sgfidm-icon class="sgfidm-icon" [name]="'add'"></sgfidm-icon>
+      </sgfidm-button>
+      <sgfidm-button type="secondary" size="md" [width]="'240px'" [height]="'56px'"
+        (click)="navigate('/productos/registrar')">
+        Agregar producto
+        <sgfidm-icon class="sgfidm-icon" [name]="'add'"></sgfidm-icon>
+      </sgfidm-button>
+      <sgfidm-button type="secondary" size="md" [width]="'240px'" [height]="'56px'"
+        (click)="navigate('/finanzas/gastos/registrar')">
+        Registrar gasto
+        <sgfidm-icon class="sgfidm-icon" [name]="'receipt_long'"></sgfidm-icon>
+      </sgfidm-button>
+      <sgfidm-button type="secondary" size="md" [width]="'240px'" [height]="'56px'" (click)="navigate('/reports')">
+        Ver reports
+        <sgfidm-icon class="sgfidm-icon" [name]="'arrow_forward'"></sgfidm-icon>
+      </sgfidm-button>
+    </div>
+  </div>
+
+  <!-- ToDo: Refactorizar a Componente Drawer -->
+  @if (activityOpen()) {
+  <div class="sgfidm-dashboard-organism__drawer-overlay" (click)="closeActivity()">
+    <aside class="sgfidm-dashboard-organism__drawer" role="dialog" aria-label="Actividad reciente"
+      (click)="$event.stopPropagation()">
+      <header class="sgfidm-dashboard-organism__drawer-header">
+        <div>
+          <h2 class="sgfidm-dashboard-organism__drawer-title">Actividad reciente</h2>
+          <p class="sgfidm-dashboard-organism__drawer-subtitulo">Últimas operaciones de
+            <strong>{{businessName}}</strong> .
+          </p>
+        </div>
+        <sgfidm-icon-button class="sgfidm-dashboard-organism__drawer-cerrar" [ariaLabel]="'Cerrar panel'"
+          (click)="closeActivity()">
+          <sgfidm-icon class="sgfidm-icon" name="close" />
+        </sgfidm-icon-button>
+      </header>
+
+      <sgfidm-segmented-button class="sgfidm-dashboard-organism__filters" [options]="filters" [value]="filter()"
+        ariaLabel="Filtrar activity" (selectionChange)="selectFilter('Todas')" />
+
+      <div class="sgfidm-dashboard-organism__drawer-tabla">
+        <div class="sgfidm-dashboard-organism__drawer-thead">
+          <span>OPERACIÓN</span>
+          <span>IMPORTE</span>
+        </div>
+        @for (op of operationsFilter(); track $index) {
+        <div class="sgfidm-dashboard-organism__drawer-fila">
+          <div class="sgfidm-dashboard-organism__drawer-op">
+            <span class="sgfidm-dashboard-organism__drawer-chip" [attr.data-type]="op.type">{{ op.type }}</span>
+            <span class="sgfidm-dashboard-organism__drawer-title-op">{{ op.title }}</span>
+            <span class="sgfidm-dashboard-organism__drawer-detail">{{ op.detail }}</span>
+          </div>
+          <span class="sgfidm-dashboard-organism__drawer-importe">{{ op.importe }}</span>
+        </div>
+        }
+      </div>
+
+      <footer class="sgfidm-dashboard-organism__drawer-footer">
+        <span>Últimas 15 operaciones · Solo lectura</span>
+      </footer>
+    </aside>
+  </div>
+  }
+</div>

@@ -1,5 +1,5 @@
-/* INV-08 Alertas de stock — canon Figma 1045:129243 (Solo) */
-.alertas-stock-page {
+/* INV-08 alerts de stock — canon Figma 1045:129243 (Solo) */
+.alerts-stock-page {
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -24,7 +24,7 @@
     color: var(--sgfidm-color-text-secondary, #575757);
   }
 
-  &__filtros {
+  &__filters {
     display: flex;
     gap: 8px;
   }

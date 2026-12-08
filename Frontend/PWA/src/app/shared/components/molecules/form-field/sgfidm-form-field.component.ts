@@ -17,7 +17,7 @@ export type FormFieldType = 'text' | 'email' | 'password' | 'number' | 'tel';
 export type FormFieldState = 'default' | 'focus' | 'filled' | 'error' | 'disabled';
 
 /**
- * SgfidmFormField — Molecula de campo de formulario del Design System SGFIDM.
+ * SgfidmFormField — Molecula de field de formulario del Design System SGFIDM.
  *
  * Combina label flotante, input nativo con tokens SGFIDM, icono leading/trailing
  * opcional y mensaje de error/ayuda. Cubre todos los estados del spec:
@@ -25,10 +25,10 @@ export type FormFieldState = 'default' | 'focus' | 'filled' | 'error' | 'disable
  *
  * Uso:
  *   <sgfidm-form-field
- *     label="Correo electrónico"
+ *     label="email electrónico"
  *     type="email"
- *     [(value)]="correo"
- *     [errorMessage]="errors.correo"
+ *     [(value)]="email"
+ *     [errorMessage]="errors.email"
  *   />
  */
 @Component({
@@ -48,7 +48,7 @@ export class SgfidmFormFieldComponent {
   helperText = input<string>('');
   leadingIcon = input<string>('');
   trailingIcon = input<string>('');
-  trailingActionLabel = input<string>('Acción de campo');
+  trailingActionLabel = input<string>('Acción de field');
   disabled = input<boolean>(false);
   required = input<boolean>(false);
   autocomplete = input<string>('off');
@@ -59,7 +59,7 @@ export class SgfidmFormFieldComponent {
   blurred = output<void>();
   trailingIconClicked = output<void>();
 
-  // ── Internal state (signal para que computed() reaccione) ─────────────────
+  // ── Internal state (signal para que computed() reactione) ─────────────────
   isFocused = signal(false);
 
   @ViewChild('inputRef') inputRef!: ElementRef<HTMLInputElement>;

@@ -4,7 +4,7 @@ import { SgfidmPanelCardComponent } from '../../../../shared/components/molecule
 import { SgfidmSwitchComponent } from '../../../../shared/components/atoms/switch/sgfidm-switch.component';
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 
-/** CONF-03 — Métodos de pago disponibles en el POS (modo Solo). */
+/** CONF-03 — Métodos de pago disponibles en el POS (mode Solo). */
 @Component({
   selector: 'sgfidm-metodos-pago-config',
   standalone: true,
@@ -13,13 +13,13 @@ import { SgfidmButtonComponent } from '../../../../shared/components/atoms/butto
     <div class="config-subview">
       <header>
         <h1>Métodos de pago</h1>
-        <p>CONF-03 · disponibles en el punto de venta · modo Solo</p>
+        <p>CONF-03 · disponibles en el punto de venta · mode Solo</p>
       </header>
       <sgfidm-panel-card>
-        @for (metodo of metodos; track metodo.nombre) {
+        @for (metodo of metodos; track metodo.name) {
           <div class="config-subview__fila">
-            <span><strong>{{ metodo.nombre }}</strong><small>{{ metodo.detalle }}</small></span>
-            <sgfidm-switch [label]="metodo.nombre" [checked]="metodo.activo" [disabled]="metodo.fijo" />
+            <span><strong>{{ metodo.name }}</strong><small>{{ metodo.detail }}</small></span>
+            <sgfidm-switch [label]="metodo.name" [checked]="metodo.activo" [disabled]="metodo.fijo" />
           </div>
         }
         <footer><sgfidm-button type="secondary" size="sm" (click)="volver()">Volver</sgfidm-button></footer>
@@ -39,9 +39,9 @@ import { SgfidmButtonComponent } from '../../../../shared/components/atoms/butto
 export class MetodosPagoConfigComponent {
   private readonly router = inject(Router);
   readonly metodos = [
-    { nombre: 'Efectivo', detalle: 'Siempre disponible · requiere caja abierta', activo: true, fijo: true },
-    { nombre: 'Tarjeta', detalle: 'Débito y crédito', activo: true, fijo: false },
-    { nombre: 'Transferencia', detalle: 'SPEI · Sinpe según configuración', activo: true, fijo: false },
+    { name: 'Efectivo', detail: 'Siempre disponible · requiere cash open', activo: true, fijo: true },
+    { name: 'Tarjeta', detail: 'Débito y crédito', activo: true, fijo: false },
+    { name: 'Transferencia', detail: 'SPEI · Sinpe según configuración', activo: true, fijo: false },
   ];
 
   volver(): void { this.router.navigate(['/dashboard/settings']); }

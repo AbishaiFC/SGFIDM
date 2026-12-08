@@ -4,7 +4,7 @@ import { SgfidmPanelCardComponent } from '../../../../shared/components/molecule
 import { SgfidmIndicatorCardComponent } from '../../../../shared/components/molecules/indicator-card/sgfidm-indicator-card.component';
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 
-/** FIN-06 — Análisis de rentabilidad (modo Solo). */
+/** FIN-06 — Análisis de rentabilidad (mode Solo). */
 @Component({
   selector: 'sgfidm-analisis-rentabilidad',
   standalone: true,
@@ -14,7 +14,7 @@ import { SgfidmButtonComponent } from '../../../../shared/components/atoms/butto
       <header>
         <div>
           <h1>Análisis de rentabilidad</h1>
-          <p>Estimaciones sobre precios base y costo congelado · modo Solo</p>
+          <p>Estimaciones sobre precios base y costo congelado · mode Solo</p>
         </div>
         <sgfidm-button type="secondary" size="md" [width]="'110px'" [height]="'44px'" (click)="volver()">
           Volver
@@ -28,7 +28,7 @@ import { SgfidmButtonComponent } from '../../../../shared/components/atoms/butto
       <sgfidm-panel-card>
         <h2>Lectura rápida</h2>
         <p>
-          La utilidad bruta se estima con el precio base y el costo de adquisición.
+          La utilidad broute se estima con el precio base y el costo de adquisición.
           No incluye gastos operativos ni impuestos.
         </p>
       </sgfidm-panel-card>
@@ -49,7 +49,7 @@ export class AnalisisRentabilidadComponent {
   readonly indicadores = [
     { eyebrow: 'INGRESOS TOTALES', value: '$128,450', delta: '↑ +12.4%' },
     { eyebrow: 'COSTO DE MERCANCÍA', value: '−$52,100', delta: 'Congelado' },
-    { eyebrow: 'UTILIDAD BRUTA', value: '$76,350', delta: 'Margen 59.4%' },
+    { eyebrow: 'UTILIDAD Broute', value: '$76,350', delta: 'Margen 59.4%' },
     { eyebrow: 'UTILIDAD NETA', value: '$42,150', delta: 'Estimada · margen 32.8%' },
   ];
 

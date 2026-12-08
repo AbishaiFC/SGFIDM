@@ -38,11 +38,11 @@ describe('InventarioComponent (INV-01 Solo)', () => {
 
     fixture.componentInstance.registrar('ajuste');
     expect(spy).toHaveBeenCalledWith(['/inventory/movimientos/registrar'], {
-      queryParams: { tipo: 'ajuste' },
+      queryParams: { type: 'ajuste' },
     });
     fixture.componentInstance.registrar('entrada');
     expect(spy).toHaveBeenCalledWith(['/inventory/movimientos/registrar'], {
-      queryParams: { tipo: 'entrada' },
+      queryParams: { type: 'entrada' },
     });
   });
 
@@ -52,7 +52,7 @@ describe('InventarioComponent (INV-01 Solo)', () => {
     }).compileComponents();
     const fixture = TestBed.createComponent(InventarioComponent);
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
-    fixture.componentInstance.onAccion(fixture.componentInstance.productos[0]);
+    fixture.componentInstance.onaction(fixture.componentInstance.productos[0]);
     expect(spy).toHaveBeenCalledWith(['/inventory', 'PROD-018']);
     spy.mockRestore();
   });

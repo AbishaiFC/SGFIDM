@@ -1,20 +1,17 @@
 import { Observable } from 'rxjs';
-import { Usuario } from '../../../../models/user.model';
-import { Sesion } from '../../../../models/session.model';
+import { User } from '../../../../models/user.model';
+import { Session } from '../../../../models/session.model';
 
-/**
- * Contrato del repositorio de Autenticación.
- */
 export abstract class AuthRepository {
-  abstract login(correo: string, password: string): Observable<Sesion>;
-  abstract loginEmpleado(codigo: string, password: string): Observable<Sesion>;
-  abstract verificarOTP(codigo: string, otp: string): Observable<Sesion>;
-  abstract crearCuenta(datos: { nombre: string; correo: string; password: string }): Observable<Sesion>;
-  abstract recuperarContrasena(correo: string): Observable<void>;
-  abstract restablecerContrasena(token: string, nuevaPassword: string): Observable<void>;
-  abstract cerrarSesion(): Observable<void>;
-  abstract obtenerUsuarioActual(): Observable<Usuario | null>;
-  abstract obtenerSesionActual(): Observable<Sesion | null>;
-  abstract estaAutenticado(): Observable<boolean>;
+  abstract login(email: string, password: string): Observable<Session>;
+  abstract loginEmployee(code: string, password: string): Observable<Session>;
+  abstract verifyOTP(code: string, otp: string): Observable<Session>;
+  abstract createAccount(data: { name: string; email: string; password: string }): Observable<Session>;
+  abstract recoveryAccount(email: string): Observable<void>;
+  abstract resetPassword(token: string, newPassword: string): Observable<void>;
+  abstract logout(): Observable<void>;
+  abstract getCurrentUser(): Observable<User | null>;
+  abstract getCurrentSession(): Observable<Session | null>;
+  abstract isAuthenticated(): Observable<boolean>;
 }
 

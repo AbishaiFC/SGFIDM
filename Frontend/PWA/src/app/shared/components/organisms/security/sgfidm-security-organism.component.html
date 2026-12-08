@@ -16,24 +16,23 @@
   <sgfidm-panel-card eyebrow="PARÁMETROS DE SEGURIDAD" class="sgfidm-seguridad-organism__panel">
     <div class="sgfidm-seguridad-organism__list">
       @if (params().length === 0) {
-        <div class="sgfidm-seguridad-organism__empty">Sin parámetros de seguridad</div>
+      <div class="sgfidm-seguridad-organism__empty">Sin parámetros de seguridad</div>
       } @else {
-        @for (p of params(); track p.id) {
-          <div class="sgfidm-seguridad-organism__item" role="button" tabindex="0"
-            (click)="onDetail(p)" (keydown.enter)="onDetail(p)">
-            <div class="sgfidm-seguridad-organism__info">
-              <span class="sgfidm-seguridad-organism__name">{{ p.nombre }}</span>
-              <span class="sgfidm-seguridad-organism__desc">{{ p.descripcion }}</span>
-            </div>
-            <div class="sgfidm-seguridad-organism__actions">
-              <sgfidm-switch [checked]="p.enabled" (change)="onToggle(p)"
-                [attr.aria-label]="'Alternar ' + p.nombre" />
-              <sgfidm-badge [variant]="p.enabled ? 'success' : 'warning'">
-                {{ p.enabled ? 'Activo' : 'Inactivo' }}
-              </sgfidm-badge>
-            </div>
-          </div>
-        }
+      @for (p of params(); track p.id) {
+      <div class="sgfidm-seguridad-organism__item" role="button" tabindex="0" (click)="onDetail(p)"
+        (keydown.enter)="onDetail(p)">
+        <div class="sgfidm-seguridad-organism__info">
+          <span class="sgfidm-seguridad-organism__name">{{ p.name }}</span>
+          <span class="sgfidm-seguridad-organism__desc">{{ p.description }}</span>
+        </div>
+        <div class="sgfidm-seguridad-organism__actions">
+          <sgfidm-switch [checked]="p.enabled" (change)="onToggle(p)" [attr.aria-label]="'Alternar ' + p.name" />
+          <sgfidm-badge [variant]="p.enabled ? 'success' : 'warning'">
+            {{ p.enabled ? 'Activo' : 'Inactivo' }}
+          </sgfidm-badge>
+        </div>
+      </div>
+      }
       }
     </div>
   </sgfidm-panel-card>

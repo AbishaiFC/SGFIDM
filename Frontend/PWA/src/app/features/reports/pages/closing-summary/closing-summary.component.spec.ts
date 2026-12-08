@@ -17,13 +17,13 @@ describe('ResumenCierreComponent (CAJ-06)', () => {
     expect(component).toBeTruthy();
   });
 
-  it('debe volver al detalle de sesión', () => {
+  it('debe volver al detail de sesión', () => {
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     component.volver();
-    expect(spy).toHaveBeenCalledWith(['/cash/sesiones', component.codigo]);
+    expect(spy).toHaveBeenCalledWith(['/cash/Sessiones', component.code]);
   });
 
-  it('debe volver a reportes', () => {
+  it('debe volver a reports', () => {
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     component.aReportes();
     expect(spy).toHaveBeenCalledWith(['/reports/cash']);

@@ -1,0 +1,89 @@
+// ── Block: encabezado de tabla ────────────────────────────────────────────────
+.sgfidm-header-table {
+  // Estructura
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sgfidm-space-1);
+  font-family: var(--sgfidm-font-family);
+
+  // ── Element: título ──
+  &__title {
+    // Tipografía
+    font-size: var(--sgfidm-body-small);
+    font-weight: 600;
+    line-height: 1.4;
+
+    // Piel
+    color: var(--sgfidm-color-text-primary);
+    white-space: nowrap;
+  }
+
+  // ── Element: toggle de ordenamiento ──
+  &__toggle {
+    // Estructura
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    flex-shrink: 0;
+
+    // Piel
+    background: transparent;
+    border: none;
+    border-radius: var(--sgfidm-radius-sm);
+    color: var(--sgfidm-color-text-secondary);
+    cursor: pointer;
+
+    // Animación
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    // Estados
+    &:hover:not(:disabled) {
+      background-color: var(--sgfidm-color-surface-variant);
+      color: var(--sgfidm-color-text-primary);
+    }
+
+    &:focus-visible {
+      outline: var(--sgfidm-focus-ring-width) solid var(--sgfidm-color-focus-ring);
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      color: var(--sgfidm-color-text-disabled);
+      cursor: not-allowed;
+    }
+  }
+
+  // ── Element: icono del toggle ──
+  &__toggle-icon {
+    font-size: 14px;
+  }
+}
+
+// ── Media queries: adaptación a móviles ───────────────────────────────────────
+@media (max-width: 480px) {
+  .sgfidm-header-table {
+    gap: var(--sgfidm-space-1);
+
+    &__title {
+      font-size: var(--sgfidm-label-small);
+    }
+
+    &__toggle {
+      width: 18px;
+      height: 18px;
+    }
+
+    &__toggle-icon {
+      font-size: 12px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sgfidm-header-table__toggle {
+    transition: none;
+  }
+}

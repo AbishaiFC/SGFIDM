@@ -33,7 +33,7 @@
     margin: 0;
   }
 
-  &__acciones-header {
+  &__actions-header {
     display: flex;
     gap: 8px;
     flex-shrink: 0;
@@ -65,7 +65,7 @@
     background-position: right 10px center;
   }
 
-  &__filtros {
+  &__filters {
     display: flex;
     gap: 6px;
     flex-wrap: wrap;
@@ -122,12 +122,12 @@
     }
   }
 
-  &__nombre {
+  &__name {
     display: block;
     font-weight: 600;
   }
 
-  &__codigo {
+  &__code {
     display: block;
     margin-top: 2px;
     font-size: 9px;
@@ -143,17 +143,17 @@
     background: var(--sgfidm-color-success-container, #e1ede5);
     color: var(--sgfidm-color-on-success-container, #24402f);
 
-    &[data-estado='Bajo stock'] {
+    &[data-status='Bajo stock'] {
       background: var(--sgfidm-color-warning-container, #f5e8c8);
       color: var(--sgfidm-color-on-warning-container, #5c4413);
     }
 
-    &[data-estado='Agotado'] {
+    &[data-status='Agotado'] {
       background: var(--sgfidm-color-error-container, #f6ded9);
       color: var(--sgfidm-color-on-error-container, #7a2d20);
     }
 
-    &[data-estado='Sin alerta'] {
+    &[data-status='Sin alerta'] {
       background: var(--sgfidm-color-surface-variant, #f0f0f0);
       color: var(--sgfidm-color-text-secondary, #575757);
     }
@@ -196,7 +196,7 @@
     flex-wrap: wrap;
   }
 
-  .sgfidm-inventario-organism__acciones-header {
+  .sgfidm-inventario-organism__actions-header {
     flex-wrap: wrap;
   }
 }

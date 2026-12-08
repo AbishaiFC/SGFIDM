@@ -18,10 +18,10 @@ describe('NotificacionesComponent (NOT-01)', () => {
     expect(el.querySelectorAll('.notificaciones-page__fila')).toHaveLength(3);
   });
 
-  it('debe abrir el detalle y las preferencias', () => {
+  it('debe open el detail y las preferencias', () => {
     const fixture = TestBed.createComponent(NotificacionesComponent);
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
-    fixture.componentInstance.abrir('NOT-101');
+    fixture.componentInstance.open('NOT-101');
     expect(spy).toHaveBeenCalledWith(['/notifications', 'NOT-101']);
     fixture.componentInstance.preferencias();
     expect(spy).toHaveBeenCalledWith(['/dashboard/settings/notifications']);

@@ -59,7 +59,7 @@
     padding: 16px 0;
   }
 
-  &__aviso {
+  &__info {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
@@ -161,7 +161,7 @@
     color: var(--sgfidm-color-error, #a9442e);
   }
 
-  &__acciones {
+  &__actions {
     display: flex;
     justify-content: flex-end;
     gap: 8px;

@@ -29,6 +29,7 @@ $gap: var(--sgfidm-space-2);
 
   // Arrastrable (arrastrar para reordenar — INICIO-08)
   cursor: grab;
+
   &:active {
     cursor: grabbing;
   }
@@ -39,7 +40,7 @@ $gap: var(--sgfidm-space-2);
   }
 }
 
-// ── Eyebrow "NOMBRE DEL WIDGET" ─────────────────────────────────────────────
+// ── Eyebrow "name DEL WIDGET" ─────────────────────────────────────────────
 .sgfidm-widget__eyebrow {
   font-family: var(--sgfidm-font-family);
   font-size: 10px;
@@ -49,7 +50,7 @@ $gap: var(--sgfidm-space-2);
   color: var(--sgfidm-color-text-muted, #8b8b8b);
 }
 
-// ── Zona de cuerpo (valor principal y metadatos) ───────────────────────────
+// ── Zona de cuerpo (valor principal y metadata) ───────────────────────────
 .sgfidm-widget__body {
   flex: 1;
   min-width: 0;

@@ -6,7 +6,7 @@
         284 movimientos · registros inmutables · orden descendente
       </p>
     </div>
-    <div class="historial-movimientos-page__acciones">
+    <div class="historial-movimientos-page__actions">
       <sgfidm-button type="secondary" size="md" [width]="'150px'" [height]="'44px'" (click)="registrar()">
         Nuevo movimiento
       </sgfidm-button>
@@ -16,38 +16,37 @@
     </div>
   </header>
 
-  <div class="historial-movimientos-page__filtros">
-    <sgfidm-search-bar
-      class="historial-movimientos-page__buscar"
-      placeholder="Código, producto, empleado o nota"
-      [(ngModel)]="busqueda"
-    />
-    <sgfidm-select class="historial-movimientos-page__select" [options]="tipos" [(value)]="tipo" ariaLabel="Tipo de movimiento" />
-    <sgfidm-select class="historial-movimientos-page__select" [options]="periodos" [(value)]="periodo" ariaLabel="Periodo" />
+  <div class="historial-movimientos-page__filters">
+    <sgfidm-search-bar class="historial-movimientos-page__buscar" placeholder="Código, producto, employee o nota"
+      [(ngModel)]="busqueda" />
+    <sgfidm-select class="historial-movimientos-page__select" [options]="types" [(value)]="type"
+      ariaLabel="type de movimiento" />
+    <sgfidm-select class="historial-movimientos-page__select" [options]="periodos" [(value)]="periodo"
+      ariaLabel="Periodo" />
   </div>
 
   <sgfidm-panel-card class="historial-movimientos-page__panel">
     <table>
       <thead>
         <tr>
-          <th>FECHA</th>
+          <th>date</th>
           <th>CÓDIGO</th>
-          <th>TIPO / MOTIVO</th>
+          <th>type / MOTIVO</th>
           <th>PRODUCTO</th>
           <th>CANT. / STOCK</th>
           <th>NOTAS</th>
         </tr>
       </thead>
       <tbody>
-        @for (m of filtrados(); track m.codigo) {
-          <tr>
-            <td>{{ m.fecha }}</td>
-            <td>{{ m.codigo }}</td>
-            <td>{{ m.tipo }}</td>
-            <td>{{ m.producto }}</td>
-            <td>{{ m.cantidad }}</td>
-            <td>{{ m.notas }}</td>
-          </tr>
+        @for (m of filtrados(); track m.code) {
+        <tr>
+          <td>{{ m.date }}</td>
+          <td>{{ m.code }}</td>
+          <td>{{ m.type }}</td>
+          <td>{{ m.producto }}</td>
+          <td>{{ m.cantidad }}</td>
+          <td>{{ m.notas }}</td>
+        </tr>
         }
       </tbody>
     </table>
@@ -58,7 +57,7 @@
     <sgfidm-pagination [totalPages]="1" [currentPage]="pagina()" (pageChange)="pagina.set($event)" />
   </div>
 
-  @if (aviso()) {
-    <p class="historial-movimientos-page__aviso" role="status">{{ aviso() }}</p>
+  @if (info()) {
+  <p class="historial-movimientos-page__info" role="status">{{ info() }}</p>
   }
 </div>

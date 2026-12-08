@@ -6,12 +6,12 @@ import { SgfidmButtonComponent } from '../../../../shared/components/atoms/butto
 
 interface Paso {
   numero: number;
-  titulo: string;
-  descripcion: string;
-  ruta?: string;
+  title: string;
+  description: string;
+  route?: string;
 }
 
-/** INICIO-02 — Dashboard de primeros pasos (estado pending_first_sale, §3.1). */
+/** INICIO-02 — Dashboard de primeros pasos (status pending_first_sale, §3.1). */
 @Component({
   standalone: true,
   imports: [SgfidmIconComponent, SgfidmPanelCardComponent, SgfidmButtonComponent],
@@ -25,32 +25,32 @@ export class PrimerosPasosComponent {
   readonly pasos: Paso[] = [
     {
       numero: 1,
-      titulo: 'Agrega tu primer producto',
-      descripcion: 'Crea el catálogo mínimo para poder vender.',
-      ruta: '/products/registrar',
+      title: 'Agrega tu primer producto',
+      description: 'Crea el catálogo mínimo para poder vender.',
+      route: '/products/registrar',
     },
     {
       numero: 2,
-      titulo: 'Abre tu caja',
-      descripcion: 'Registra el fondo inicial y empieza la jornada.',
-      ruta: '/cash/abrir',
+      title: 'Abre tu cash',
+      description: 'Registra el fondo inicial y empieza la jornada.',
+      route: '/cash/open',
     },
     {
       numero: 3,
-      titulo: 'Registra tu primera venta',
-      descripcion: 'Al confirmarla, el panel pasa a modo operativo.',
-      ruta: '/pos',
+      title: 'Registra tu primera venta',
+      description: 'Al confirmarla, el panel pasa a mode operativo.',
+      route: '/pos',
     },
     {
       numero: 4,
-      titulo: 'Registra tu primer gasto',
-      descripcion: 'Recomendado; no es obligatorio para operar.',
-      ruta: '/finance/expenses/registrar',
+      title: 'Registra tu primer gasto',
+      description: 'Recomendado; no es obligatorio para operar.',
+      route: '/finance/expenses/registrar',
     },
   ];
 
   readonly completados = signal<number[]>(PrimerosPasosComponent.leerCompletados());
-  readonly modo = PrimerosPasosComponent.leerModo();
+  readonly mode = PrimerosPasosComponent.readMode();
 
   get total(): number {
     return this.completados().length;
@@ -62,7 +62,7 @@ export class PrimerosPasosComponent {
     }
     const siguiente = this.pasos.find((p) => !this.completados().includes(p.numero));
     return siguiente
-      ? `Tu paso ${siguiente.numero} está listo. Continúa con: ${siguiente.titulo}.`
+      ? `Tu paso ${siguiente.numero} está listo. Continúa con: ${siguiente.title}.`
       : '¡Todos los pasos completados! Ya puedes operar con normalidad.';
   }
 
@@ -75,8 +75,8 @@ export class PrimerosPasosComponent {
   }
 
   abrirPaso(paso: Paso): void {
-    if (paso.ruta) {
-      this.router.navigate([paso.ruta]);
+    if (paso.route) {
+      this.router.navigate([paso.route]);
       return;
     }
     this.completar(paso.numero);
@@ -108,12 +108,12 @@ export class PrimerosPasosComponent {
     }
   }
 
-  private static leerModo(): string {
+  private static readMode(): string {
     try {
-      const negocio = JSON.parse(localStorage.getItem('sgfidm-negocio') || '{}');
-      return negocio.modo === 'solo' ? 'Modo Solo' : 'Modo Con Empleados';
+      const business = JSON.parse(localStorage.getItem('sgfidm-business') || '{}');
+      return business.mode === 'solo' ? 'mode Solo' : 'mode Con Empleados';
     } catch {
-      return 'Modo Con Empleados';
+      return 'mode Con Empleados';
     }
   }
 }

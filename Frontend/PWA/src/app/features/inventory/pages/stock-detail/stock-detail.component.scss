@@ -1,5 +1,5 @@
-/* INV-02 Detalle de existencias — canon Figma 1045:129726 (Solo) */
-.detalle-existencias-page {
+/* INV-02 detail de existencias — canon Figma 1045:129726 (Solo) */
+.detail-existencias-page {
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -35,7 +35,7 @@
     font-weight: 600;
   }
 
-  &__acciones {
+  &__actions {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -111,7 +111,7 @@
     color: var(--sgfidm-color-text-secondary, #575757);
   }
 
-  &__aviso-info {
+  &__info-info {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -121,7 +121,7 @@
     font-size: 10px;
   }
 
-  &__aviso {
+  &__info {
     margin: 0;
     font-size: 11px;
     color: var(--sgfidm-color-warning, #9a6b14);

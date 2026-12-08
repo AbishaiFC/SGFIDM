@@ -2,9 +2,10 @@
   <header class="perfil-header">
     <div class="perfil-header__textos">
       <h1 class="perfil-title">Mi perfil</h1>
-      <p class="perfil-subtitle">Tu cuenta personal en modo Solo.</p>
+      <p class="perfil-subtitle">Tu cuenta personal en mode Solo.</p>
     </div>
-    <sgfidm-button type="secondary" size="lg" class="perfil-volver" [width]="'245px'" [height]="'56px'" (click)="onVolver()">
+    <sgfidm-button type="secondary" size="lg" class="perfil-volver" [width]="'245px'" [height]="'56px'"
+      (click)="onVolver()">
       <sgfidm-icon class="sgfidm-icon perfil-icono" [name]="'arrow_back'"></sgfidm-icon>
       Volver a Configuración
     </sgfidm-button>
@@ -12,24 +13,24 @@
 
   <div class="perfil-columnas">
     <div class="perfil-columna">
-      <section class="perfil-card perfil-card--datos">
-        <span class="perfil-eyebrow">DATOS DEL PROPIETARIO · SOLO LECTURA</span>
+      <section class="perfil-card perfil-card--data">
+        <span class="perfil-eyebrow">data DEL PROPIETARIO · SOLO LECTURA</span>
         <h2 class="perfil-card__titulo">Cuenta del Propietario</h2>
         <p class="perfil-card__support">
-          El negocio se configura en Configuración → Negocio.
+          El business se configura en Configuración → business.
         </p>
 
         <div class="perfil-dato">
-          <span class="perfil-dato__label">NOMBRE COMPLETO</span>
+          <span class="perfil-dato__label">name COMPLETO</span>
           <span class="perfil-dato__value">Ana Martínez</span>
         </div>
         <div class="perfil-dato">
-          <span class="perfil-dato__label">CORREO DE ACCESO</span>
+          <span class="perfil-dato__label">email DE ACCESO</span>
           <span class="perfil-dato__value">ana@minegocio.com</span>
         </div>
         <div class="perfil-dato">
-          <span class="perfil-dato__label">NEGOCIO</span>
-          <span class="perfil-dato__value">Mi negocio · Independiente</span>
+          <span class="perfil-dato__label">business</span>
+          <span class="perfil-dato__value">Mi business · Independiente</span>
         </div>
         <div class="perfil-dato">
           <span class="perfil-dato__label">MONEDA</span>
@@ -45,37 +46,40 @@
         </p>
 
         <span class="perfil-chip" [class.perfil-chip--success]="pinConfigurado()">
-          <sgfidm-icon class="sgfidm-icon perfil-chip__icono" [name]="pinConfigurado() ? 'check_circle' : 'info'"></sgfidm-icon>
+          <sgfidm-icon class="sgfidm-icon perfil-chip__icon"
+            [name]="pinConfigurado() ? 'check_circle' : 'info'"></sgfidm-icon>
           {{ pinConfigurado() ? 'PIN configurado' : 'Sin PIN configurado' }}
         </span>
 
         @if (!editandoPin()) {
-          <div class="perfil-acciones">
-            <sgfidm-button type="primary" size="md" [fullWidth]="true" [height]="'56px'" (click)="onEditarPin()">
-              {{ pinConfigurado() ? 'Cambiar PIN' : 'Configurar PIN' }}
-            </sgfidm-button>
-            @if (pinConfigurado()) {
-              <sgfidm-button type="secondary" size="md" [fullWidth]="true" [height]="'56px'" (click)="onEliminarPin()">
-                Eliminar PIN
-              </sgfidm-button>
-            }
-          </div>
+        <div class="perfil-actions">
+          <sgfidm-button type="primary" size="md" [fullWidth]="true" [height]="'56px'" (click)="onEditarPin()">
+            {{ pinConfigurado() ? 'Cambiar PIN' : 'Configurar PIN' }}
+          </sgfidm-button>
+          @if (pinConfigurado()) {
+          <sgfidm-button type="secondary" size="md" [fullWidth]="true" [height]="'56px'" (click)="onEliminarPin()">
+            Eliminar PIN
+          </sgfidm-button>
+          }
+        </div>
         } @else {
-          <div class="perfil-pin-form">
-            <sgfidm-pin-field title="Nuevo PIN" subtitle="6 dígitos" (pinComplete)="nuevoPin.set($event)" />
-            <sgfidm-pin-field title="Confirmar PIN" subtitle="Repite los 6 dígitos" (pinComplete)="confirmarPin.set($event)" />
-            @if (errorPin()) {
-              <p class="perfil-pin-error" role="alert">{{ errorPin() }}</p>
-            }
-            <div class="perfil-acciones">
-              <sgfidm-button type="primary" size="md" [fullWidth]="true" [height]="'56px'" (click)="onGuardarPin()">
-                Guardar PIN
-              </sgfidm-button>
-              <sgfidm-button type="secondary" size="md" [fullWidth]="true" [height]="'56px'" (click)="onCancelarEdicion()">
-                Cancelar
-              </sgfidm-button>
-            </div>
+        <div class="perfil-pin-form">
+          <sgfidm-pin-field title="Nuevo PIN" subtitle="6 dígitos" (pinComplete)="nuevoPin.set($event)" />
+          <sgfidm-pin-field title="Confirmar PIN" subtitle="Repite los 6 dígitos"
+            (pinComplete)="confirmarPin.set($event)" />
+          @if (errorPin()) {
+          <p class="perfil-pin-error" role="alert">{{ errorPin() }}</p>
+          }
+          <div class="perfil-actions">
+            <sgfidm-button type="primary" size="md" [fullWidth]="true" [height]="'56px'" (click)="onSavePin()">
+              Guardar PIN
+            </sgfidm-button>
+            <sgfidm-button type="secondary" size="md" [fullWidth]="true" [height]="'56px'"
+              (click)="onCancelarEdicion()">
+              Cancelar
+            </sgfidm-button>
           </div>
+        </div>
         }
 
         <p class="perfil-card__nota">
@@ -84,16 +88,11 @@
         </p>
 
         @if (confirmandoEliminacion()) {
-          <div class="perfil-dialog-overlay">
-            <sgfidm-dialog
-              variant="destructive"
-              title="¿Eliminar PIN de acceso rápido?"
-              message="La terminal POS dejará de desbloquearse con PIN. Podrás configurarlo de nuevo desde aquí."
-              confirmLabel="Eliminar PIN"
-              (confirm)="onConfirmarEliminacion()"
-              (cancel)="onCancelarEliminacion()"
-            />
-          </div>
+        <div class="perfil-dialog-overlay">
+          <sgfidm-dialog variant="destructive" title="¿Eliminar PIN de acceso rápido?"
+            message="La terminal POS dejará de desbloquearse con PIN. Podrás configurarlo de nuevo desde aquí."
+            confirmLabel="Eliminar PIN" (confirm)="onConfirmarEliminacion()" (cancel)="onCancelarEliminacion()" />
+        </div>
         }
       </section>
 
@@ -110,7 +109,7 @@
         </p>
 
         <div class="perfil-fila perfil-fila--tour">
-          <span class="perfil-fila__texto">Tour de bienvenida</span>
+          <span class="perfil-fila__texto">Tour de welcome</span>
           <sgfidm-button type="secondary" size="md" [width]="'245px'" [height]="'44px'">Reiniciar tour</sgfidm-button>
         </div>
       </section>
@@ -123,10 +122,10 @@
 
         <div class="perfil-dato">
           <span class="perfil-dato__label">DISPOSITIVO</span>
-          <span class="perfil-dato__value">Terminal POS · Caja 1 (registrada)</span>
+          <span class="perfil-dato__value">Terminal POS · cash 1 (registrada)</span>
         </div>
         <div class="perfil-dato">
-          <span class="perfil-dato__label">IP / ÚLTIMA ACTIVIDAD</span>
+          <span class="perfil-dato__label">IP / ÚLTIMA activity</span>
           <span class="perfil-dato__value">192.168.1.24 · hoy 09:41</span>
         </div>
         <div class="perfil-dato">
@@ -135,7 +134,7 @@
         </div>
 
         <div class="perfil-cerrar">
-          <sgfidm-button type="primary" size="md" [width]="'245px'" [height]="'56px'" (click)="onCerrarSesion()">
+          <sgfidm-button type="primary" size="md" [width]="'245px'" [height]="'56px'" (click)="onlogout()">
             Cerrar sesión
           </sgfidm-button>
         </div>

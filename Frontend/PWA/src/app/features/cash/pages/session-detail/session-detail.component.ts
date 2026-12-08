@@ -3,24 +3,24 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { SgfidmPanelCardComponent } from '../../../../shared/components/molecules/panel-card/sgfidm-panel-card.component';
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 
-/** CAJ-08 — Detalle de sesión de caja (modo Solo). */
+/** CAJ-08 — detail de sesión de cash (mode Solo). */
 @Component({
-  selector: 'sgfidm-sesion-detalle',
+  selector: 'sgfidm-Session-detail',
   standalone: true,
   imports: [SgfidmPanelCardComponent, SgfidmButtonComponent],
   template: `
-    <div class="sesion-detalle-page">
+    <div class="Session-detail-page">
       <header>
-        <h1>Sesión {{ codigo }}</h1>
-        <p>Detalle de caja · modo Solo</p>
+        <h1>Sesión {{ code }}</h1>
+        <p>detail de cash · mode Solo</p>
       </header>
 
       <sgfidm-panel-card>
         <dl>
-          <div><dt>Estado</dt><dd>{{ sesion.estado }}</dd></div>
-          <div><dt>Esperado</dt><dd>{{ sesion.esperado }}</dd></div>
-          <div><dt>Contado</dt><dd>{{ sesion.contado }}</dd></div>
-          <div><dt>Diferencia</dt><dd>{{ sesion.dif }}</dd></div>
+          <div><dt>status</dt><dd>{{ Session.status }}</dd></div>
+          <div><dt>Esperado</dt><dd>{{ Session.esperado }}</dd></div>
+          <div><dt>Contado</dt><dd>{{ Session.contado }}</dd></div>
+          <div><dt>Diferencia</dt><dd>{{ Session.dif }}</dd></div>
         </dl>
         <footer>
           <sgfidm-button type="secondary" size="md" [width]="'110px'" [height]="'44px'" (click)="volver()">
@@ -34,7 +34,7 @@ import { SgfidmButtonComponent } from '../../../../shared/components/atoms/butto
     </div>
   `,
   styles: `
-    .sesion-detalle-page { display: flex; flex-direction: column; gap: 16px; font-family: var(--sgfidm-font-family); }
+    .Session-detail-page { display: flex; flex-direction: column; gap: 16px; font-family: var(--sgfidm-font-family); }
     h1 { font-size: 28px; font-weight: 600; margin: 0 0 4px; }
     p { margin: 0; font-size: 12px; color: var(--sgfidm-color-text-secondary); }
     dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; margin: 0; }
@@ -43,13 +43,13 @@ import { SgfidmButtonComponent } from '../../../../shared/components/atoms/butto
     footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
   `,
 })
-export class SesionDetalleComponent {
+export class SessionDetalleComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
 
-  readonly codigo = this.route.snapshot.paramMap.get('codigo') ?? 'CAJ-018';
-  readonly sesion = {
-    estado: 'Faltante',
+  readonly code = this.route.snapshot.paramMap.get('code') ?? 'CAJ-018';
+  readonly Session = {
+    status: 'Faltante',
     esperado: '$2,240.00',
     contado: '$2,000.00',
     dif: '−$240.00',
@@ -60,7 +60,7 @@ export class SesionDetalleComponent {
   }
 
   verResumen(): void {
-    this.router.navigate(['/reports/cash', this.codigo]);
+    this.router.navigate(['/reports/cash', this.code]);
   }
 }
 

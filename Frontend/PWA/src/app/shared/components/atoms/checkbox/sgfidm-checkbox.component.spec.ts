@@ -21,7 +21,7 @@ describe('SgfidmCheckboxComponent', () => {
     expect(component.disabled()).toBe(false);
   });
 
-  it('debe reflejar el estado checked y disabled', () => {
+  it('debe reflejar el status checked y disabled', () => {
     const fixture = TestBed.createComponent(SgfidmCheckboxComponent);
     const component = fixture.componentInstance;
 

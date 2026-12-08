@@ -6,7 +6,7 @@ import { Component, input, model, output } from '@angular/core';
  * Variantes (según Design System SGFIDM §04.1.3):
  *   State: default | selected | disabled
  *   Objetivo táctil: mínimo 44×44px
- *   Caja interior: 18×18px, radio 4px, fill+stroke #2A2A2A (primary)
+ *   cash interior: 18×18px, radio 4px, fill+stroke #2A2A2A (primary)
  *
  * Tokens: --sgfidm-color-primary, --sgfidm-color-on-primary, --sgfidm-color-surface,
  *         --sgfidm-color-outline, --sgfidm-color-text-disabled, --sgfidm-radius-sm

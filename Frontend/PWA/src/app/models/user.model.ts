@@ -1,10 +1,10 @@
-export interface Usuario {
-  codigo: string; // EMP-XXX, inmutable
-  nombre: string;
+export interface User {
+  code: string; // EMP-XXX, inmutable
+  name: string;
   rol: 'Administrador' | 'Cajero' | 'Almacenista' | 'Supervisor' | string;
-  correo?: string;
-  telefono?: string;
-  sucursales: string[]; // codigos SUC-XXX
+  email?: string;
+  phone?: string;
+  branches: string[]; // codes SUC-XXX
   cuentaBloqueada: boolean;
   intentosFallidos: number;
 }

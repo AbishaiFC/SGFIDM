@@ -8,7 +8,7 @@ export const inventarioRoutes: Routes = [
       import('./pages/inventory/inventory.component').then((m) => m.InventarioComponent),
   },
   {
-    path: 'alertas',
+    path: 'alerts',
     loadComponent: () =>
       import('./pages/stock-alerts/stock-alerts.component').then((m) => m.AlertasStockComponent),
   },
@@ -27,7 +27,7 @@ export const inventarioRoutes: Routes = [
       ),
   },
   {
-    path: ':codigo',
+    path: ':code',
     loadComponent: () =>
       import('./pages/stock-detail/stock-detail.component').then(
         (m) => m.DetalleExistenciasComponent,

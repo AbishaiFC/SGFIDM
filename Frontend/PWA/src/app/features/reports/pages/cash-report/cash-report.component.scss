@@ -1,5 +1,5 @@
-/* REP-04 Reporte de caja — canon Figma 1045:120203 (Solo) */
-.reporte-caja-page {
+/* REP-04 Reporte de cash — canon Figma 1045:120203 (Solo) */
+.reporte-cash-page {
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -26,7 +26,7 @@
     margin: 6px 0 0;
   }
 
-  &__acciones {
+  &__actions {
     display: flex;
     gap: 8px;
   }
@@ -47,7 +47,7 @@
     }
   }
 
-  &__filtros {
+  &__filters {
     display: flex;
     gap: 8px;
     padding: 10px;
@@ -107,7 +107,7 @@
       grid-column: 1 / -1;
     }
 
-    &--aviso p {
+    &--info p {
       margin: 0;
       font-size: 11px;
       line-height: 15px;
@@ -144,7 +144,7 @@
     padding: 8px;
     font-size: 11px;
 
-    &--sesiones {
+    &--Sessiones {
       grid-template-columns: 100px repeat(3, 100px) 90px;
     }
 
@@ -175,7 +175,7 @@
       color: var(--sgfidm-color-text-muted, #8b8b8b);
     }
 
-    &--sesiones {
+    &--Sessiones {
       cursor: pointer;
 
       &:hover {
@@ -208,17 +208,17 @@
     text-align: center;
     font-size: 11px;
 
-    &[data-estado='Faltante'] {
+    &[data-status='Faltante'] {
       background: var(--sgfidm-color-error-container, #f6ded9);
       color: #7a2d20;
     }
 
-    &[data-estado='Sobrante'] {
+    &[data-status='Sobrante'] {
       background: var(--sgfidm-color-warning-container, #f5e8c8);
       color: #5c4413;
     }
 
-    &[data-estado='Abierta'] {
+    &[data-status='open'] {
       background: var(--sgfidm-color-surface-variant, #f0f0f0);
       color: var(--sgfidm-color-text-secondary, #575757);
     }
@@ -232,7 +232,7 @@
     font-size: 11px;
   }
 
-  &__aviso {
+  &__info {
     margin: 0;
     font-size: 11px;
     color: var(--sgfidm-color-warning, #9a6b14);

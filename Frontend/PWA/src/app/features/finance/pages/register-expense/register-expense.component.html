@@ -1,12 +1,12 @@
 <!--
-  FIN-08 en modo Solo: gasto manual de "Mi negocio", registrado por la propietaria.
+  FIN-08 en mode Solo: gasto manual de "Mi business", registrado por la propietaria.
   El listado de Gastos (FIN-03) detrás del drawer es solo contexto visual:
-    ToDo FIN-03: sustituir por la pantalla completa con filtros, búsqueda y paginación.
+    ToDo FIN-03: sustituir por la pantalla completa con filters, búsqueda y paginación.
   OTROS MODOS (ToDo, no implementado):
-    - Con Sucursales: el gasto exige la sucursal activa (selector).
+    - Con branches: el gasto exige la branch activa (selector).
     - Con Empleados: "quién registra" se resuelve por EMP-XXX y se audita.
   FIN-04 Categorías (ToDo): enlace "Gestionar categorías".
-  ToDo: gasto en efectivo CON caja abierta debe generar movimiento de caja automático.
+  ToDo: gasto en efectivo CON cash open debe generar movimiento de cash automático.
 -->
 <div class="registrar-gasto-fondo" aria-hidden="true">
   <h1 class="registrar-gasto-fondo__titulo">Gastos</h1>
@@ -15,7 +15,7 @@
     1 no vinculado)
   </p>
   <sgfidm-panel-card class="registrar-gasto-fondo__panel">
-    <div class="registrar-gasto-fondo__filtros">
+    <div class="registrar-gasto-fondo__filters">
       <span>Este mes</span><span>Método: Todos</span><span>Categorías: Todas</span>
     </div>
     <div class="registrar-gasto-fondo__fila">
@@ -39,30 +39,19 @@
 
   <div class="registrar-gasto-drawer__cuerpo">
     <div class="registrar-gasto-grid">
-      <sgfidm-form-field label="Código de gasto (autogenerado)" [value]="codigo()" [disabled]="true" />
-      <sgfidm-form-field
-        label="Monto ($) * (mayor a cero)"
-        [(value)]="monto"
-        leadingIcon="attach_money"
-        placeholder="650.00"
-      />
+      <sgfidm-form-field label="Código de gasto (autogenerado)" [value]="code()" [disabled]="true" />
+      <sgfidm-form-field label="Monto ($) * (mayor a cero)" [(value)]="monto" leadingIcon="attach_money"
+        placeholder="650.00" />
     </div>
 
-    <sgfidm-form-field
-      label="Concepto * (obligatorio, máx. 120 caracteres)"
-      [(value)]="concepto"
-      placeholder="Compra urgente de leche entera y café de grano para barra"
-    />
+    <sgfidm-form-field label="Concepto * (obligatorio, máx. 120 caracteres)" [(value)]="concepto"
+      placeholder="Compra urgente de leche entera y café de grano para barra" />
 
-    <div class="registrar-gasto-campo">
+    <div class="registrar-gasto-field">
       <div class="registrar-gasto-control registrar-gasto-control--textarea">
-        <label for="descripcion-gasto">Descripción (opcional, máx. 500 caracteres)</label>
-        <textarea
-          id="descripcion-gasto"
-          [(ngModel)]="descripcion"
-          rows="3"
-          [attr.maxlength]="maxDescripcion"
-        ></textarea>
+        <label for="description-gasto">Descripción (opcional, máx. 500 caracteres)</label>
+        <textarea id="description-gasto" [(ngModel)]="description" rows="3"
+          [attr.maxlength]="maxDescripcion"></textarea>
         <span class="registrar-gasto-contador">{{ descripcionLength }} / {{ maxDescripcion }}</span>
       </div>
     </div>
@@ -80,49 +69,38 @@
 
     <div class="registrar-gasto-metodo">
       <span class="registrar-gasto-metodo__label">Método de pago *</span>
-      <sgfidm-segmented-button
-        [options]="metodos"
-        [value]="metodo()"
-        ariaLabel="Método de pago"
-        (selectionChange)="metodo.set($event)"
-      />
+      <sgfidm-segmented-button [options]="metodos" [value]="metodo()" ariaLabel="Método de pago"
+        (selectionChange)="metodo.set($event)" />
     </div>
 
-    @if (sinCaja()) {
-      <div class="registrar-gasto-aviso" role="status">
-        <sgfidm-icon class="sgfidm-icon" [name]="'warning'"></sgfidm-icon>
-        <span>
-          <strong>Efectivo sin sesión:</strong> No hay caja abierta en este negocio. El gasto se
-          registrará como efectivo no vinculado a caja. No se bloquea la operación ni genera una
-          salida automática de caja física.
-        </span>
-      </div>
+    @if (sincash()) {
+    <div class="registrar-gasto-info" role="status">
+      <sgfidm-icon class="sgfidm-icon" [name]="'warning'"></sgfidm-icon>
+      <span>
+        <strong>Efectivo sin sesión:</strong> No hay cash open en este business. El gasto se
+        registrará como efectivo no vinculado a cash. No se bloquea la operación ni genera una
+        salida automática de cash física.
+      </span>
+    </div>
     }
 
-    <sgfidm-form-field
-      label="Referencia / ticket de comprobante (opcional)"
-      [(value)]="referencia"
-      placeholder="Ticket OXXO #44921 / Don Pedro Café"
-    />
+    <sgfidm-form-field label="Referencia / ticket de comprobante (opcional)" [(value)]="referencia"
+      placeholder="Ticket OXXO #44921 / Don Pedro Café" />
 
     <sgfidm-divider />
 
     <div class="registrar-gasto-grid registrar-gasto-grid--lectura">
-      <sgfidm-form-field label="Mi negocio (solo lectura)" [value]="negocio" [disabled]="true" leadingIcon="lock" />
-      <sgfidm-form-field
-        label="Quién registra (solo lectura)"
-        [value]="registrador"
-        [disabled]="true"
-        leadingIcon="lock"
-      />
+      <sgfidm-form-field label="Mi business (solo lectura)" [value]="business" [disabled]="true" leadingIcon="lock" />
+      <sgfidm-form-field label="Quién registra (solo lectura)" [value]="registrador" [disabled]="true"
+        leadingIcon="lock" />
     </div>
 
     @if (error()) {
-      <p class="registrar-gasto-error" role="alert">{{ error() }}</p>
+    <p class="registrar-gasto-error" role="alert">{{ error() }}</p>
     }
   </div>
 
-  <footer class="registrar-gasto-drawer__acciones">
+  <footer class="registrar-gasto-drawer__actions">
     <sgfidm-button type="secondary" size="md" [width]="'140px'" [height]="'44px'" (click)="cerrar()">
       Cancelar
     </sgfidm-button>

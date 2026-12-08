@@ -15,7 +15,7 @@ describe('PrimerosPasosComponent (INICIO-02)', () => {
         RouterTestingModule.withRoutes([
           { path: 'productos/registrar', component: PrimerosPasosComponent },
           { path: 'finanzas/expenses/registrar', component: PrimerosPasosComponent },
-          { path: 'caja/abrir', component: PrimerosPasosComponent },
+          { path: 'cash/open', component: PrimerosPasosComponent },
           { path: 'pos', component: PrimerosPasosComponent },
           { path: 'dashboard', component: PrimerosPasosComponent },
           { path: 'dashboard/settings', component: PrimerosPasosComponent },
@@ -37,12 +37,12 @@ describe('PrimerosPasosComponent (INICIO-02)', () => {
     const text = fixture.debugElement.nativeElement.textContent;
     expect(component).toBeTruthy();
     expect(text).toContain('Bienvenido, Ana');
-    expect(text).toContain('Mi negocio está listo para empezar.');
+    expect(text).toContain('Mi business está listo para empezar.');
     expect(text).toContain('Tus primeros pasos');
     expect(text).toContain('0 de 4 pasos obligatorios completados');
     expect(text).toContain('Aún no hay progreso registrado');
     expect(text).toContain('Agrega tu primer producto');
-    expect(text).toContain('Abre tu caja');
+    expect(text).toContain('Abre tu cash');
     expect(text).toContain('Registra tu primera venta');
     expect(text).toContain('Registra tu primer gasto');
     expect(text).toContain('Ocultar guía');
@@ -58,10 +58,10 @@ describe('PrimerosPasosComponent (INICIO-02)', () => {
     expect(fixture.debugElement.nativeElement.textContent).toContain('1 de 4 pasos obligatorios completados');
   });
 
-  it('should open Caja and POS from their steps', () => {
+  it('should open cash and POS from their steps', () => {
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     component.abrirPaso(component.pasos[1]);
-    expect(spy).toHaveBeenCalledWith(['/cash/abrir']);
+    expect(spy).toHaveBeenCalledWith(['/cash/open']);
     component.abrirPaso(component.pasos[2]);
     expect(spy).toHaveBeenCalledWith(['/pos']);
     spy.mockRestore();
@@ -79,8 +79,8 @@ describe('PrimerosPasosComponent (INICIO-02)', () => {
   it('should mark product and expense steps from localStorage', () => {
     localStorage.setItem('sgfidm-primer-producto', 'true');
     localStorage.setItem('sgfidm-primer-gasto', 'true');
-    const conDatos = TestBed.createComponent(PrimerosPasosComponent).componentInstance;
-    expect(conDatos.completados()).toEqual([1, 4]);
+    const condata = TestBed.createComponent(PrimerosPasosComponent).componentInstance;
+    expect(condata.completados()).toEqual([1, 4]);
     localStorage.removeItem('sgfidm-primer-producto');
     localStorage.removeItem('sgfidm-primer-gasto');
   });

@@ -7,7 +7,7 @@ import { SgfidmFormFieldComponent } from '../../../../shared/components/molecule
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 import { SgfidmCheckboxComponent } from '../../../../shared/components/atoms/checkbox/sgfidm-checkbox.component';
 
-/** CAJ-03 Cerrar caja con arqueo — modo Solo (Figma 1145:82530). */
+/** CAJ-03 Cerrar cash con arqueo — mode Solo (Figma 1145:82530). */
 @Component({
   standalone: true,
   imports: [
@@ -18,11 +18,11 @@ import { SgfidmCheckboxComponent } from '../../../../shared/components/atoms/che
     SgfidmButtonComponent,
     SgfidmCheckboxComponent,
   ],
-  selector: 'sgfidm-cerrar-caja',
+  selector: 'sgfidm-cerrar-cash',
   styleUrl: './close-cash.component.scss',
   templateUrl: './close-cash.component.html',
 })
-export class CerrarCajaComponent {
+export class CerrarcashComponent {
   private readonly router = inject(Router);
 
   readonly resumen = [
@@ -37,7 +37,7 @@ export class CerrarCajaComponent {
 
   readonly esperado = 4820;
   readonly contado = signal('4,820.00');
-  motivo = 'Sin diferencia (Caja cuadrada a centavos)';
+  motivo = 'Sin diferencia (cash cuadrada a centavos)';
   notas = 'Cierre de turno matutino sin incidencias.';
   confirmado = false;
   readonly error = signal('');
@@ -79,12 +79,12 @@ export class CerrarCajaComponent {
 
     try {
       localStorage.setItem(
-        'sgfidm-caja-cerrada',
+        'sgfidm-cash-cerrada',
         JSON.stringify({ contado, diferencia: this.diferencia(), notas: this.notas }),
       );
-      localStorage.removeItem('sgfidm-caja-abierta');
+      localStorage.removeItem('sgfidm-cash-open');
     } catch {
-      // Sin almacenamiento: se mantiene el estado en memoria.
+      // Sin almacenamiento: se mantiene el status en memoria.
     }
     this.router.navigate(['/cash']);
   }

@@ -1,5 +1,5 @@
 /* INICIO-01 Bienvenida y configuración — Figma ADM / Bienvenida y configuración */
-.bienvenida-page {
+.welcome-page {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -8,7 +8,7 @@
   padding: var(--sgfidm-space-8);
 }
 
-.bienvenida-card {
+.welcome-card {
   width: 680px;
   max-width: 100%;
   box-sizing: border-box;
@@ -21,13 +21,13 @@
   border-radius: var(--sgfidm-radius-lg, 10px);
 }
 
-.bienvenida-header {
+.welcome-header {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
-.bienvenida-title {
+.welcome-title {
   font-family: var(--sgfidm-font-family);
   font-size: 28px;
   font-weight: 600;
@@ -37,7 +37,7 @@
   margin: 0;
 }
 
-.bienvenida-subtitle {
+.welcome-subtitle {
   font-family: var(--sgfidm-font-family);
   font-size: 13.5px;
   line-height: 21px;
@@ -45,7 +45,7 @@
   margin: 0;
 }
 
-.bienvenida-aviso {
+.welcome-info {
   display: flex;
   align-items: center;
   gap: var(--sgfidm-space-3);
@@ -57,7 +57,7 @@
   line-height: 18px;
   color: var(--sgfidm-color-text-primary, #1c1c1c);
 
-  &__icono {
+  &__icon {
     font-size: 22px;
     color: var(--sgfidm-color-error, #a9442e);
   }
@@ -71,13 +71,13 @@
   }
 }
 
-.bienvenida-campos {
+.welcome-fields {
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
 
-.bienvenida-campo {
+.welcome-field {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -96,42 +96,42 @@
   }
 }
 
-.bienvenida-moneda {
+.welcome-moneda {
   display: flex;
   align-items: center;
   gap: var(--sgfidm-space-2);
   height: 48px;
   box-sizing: border-box;
   padding: 0 var(--sgfidm-space-4);
-  border: 1px solid var(--sgfidm-color-outline, #c6c6c6);
+  border: 1px solid var(--sgfidm-color-outline);
   border-radius: var(--sgfidm-radius-sm, 4px);
   font-family: var(--sgfidm-font-family);
   font-size: 13.5px;
 
-  &__valor {
+  &__value {
     flex: 1;
     color: var(--sgfidm-color-text-primary, #1c1c1c);
   }
 
-  &__editar {
+  &__edit {
     font-size: 18px;
     color: var(--sgfidm-color-text-secondary, #575757);
   }
 }
 
-.bienvenida-modos {
+.welcome-modes {
   display: flex;
   flex-direction: column;
   gap: 12px;
 
-  &__titulo {
+  &__title {
     font-family: var(--sgfidm-font-family);
     font-size: 12px;
     font-weight: 600;
-    color: var(--sgfidm-color-text-primary, #1c1c1c);
+    color: var(--sgfidm-color-text-primary);
   }
 
-  &__lista {
+  &__list {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
@@ -145,49 +145,50 @@
   }
 }
 
-.bienvenida-modo {
+.welcome-mode {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: 8px;
   box-sizing: border-box;
   padding: 16px;
   text-align: left;
-  background: var(--sgfidm-color-surface, #ffffff);
-  border: 1px solid var(--sgfidm-color-outline-variant, #dbdbdb);
-  border-radius: var(--sgfidm-radius-md, 8px);
+  background: var(--sgfidm-color-surface);
+  border: 1px solid var(--sgfidm-color-outline-variant);
+  border-radius: var(--sgfidm-radius-md);
   cursor: pointer;
   font-family: var(--sgfidm-font-family);
 
   &--activo {
-    background: var(--sgfidm-color-surface-variant, #f5f5f5);
-    border-color: var(--sgfidm-color-primary, #2a2a2a);
+    background: var(--sgfidm-color-surface-variant);
+    border-color: var(--sgfidm-color-primary);
   }
 
-  &__icono {
-    font-size: 28px;
-    color: var(--sgfidm-color-text-primary, #1c1c1c);
+  &__icon {
+    font-size: 36px;
+    color: var(--sgfidm-color-text-primary);
   }
 
   &__titulo {
     font-size: 13px;
     font-weight: 600;
-    color: var(--sgfidm-color-text-primary, #1c1c1c);
+    color: var(--sgfidm-color-text-primary);
   }
 
   &__descripcion {
     font-size: 11px;
     line-height: 16px;
-    color: var(--sgfidm-color-text-secondary, #575757);
+    color: var(--sgfidm-color-text-secondary);
   }
 }
 
-.bienvenida-acciones {
+.welcome-actions {
   display: flex;
   justify-content: space-between;
   gap: var(--sgfidm-space-3);
+
 }
 
-.bienvenida-flecha {
+.welcome-flecha {
   font-size: 18px;
 }

@@ -74,7 +74,7 @@ describe('SgfidmSegmentedButtonComponent', () => {
     expect(evento.defaultPrevented).toBe(true);
   });
 
-  it('no debe reaccionar cuando está deshabilitado', () => {
+  it('no debe reactionar cuando está deshabilitado', () => {
     const fixture = TestBed.createComponent(SgfidmSegmentedButtonComponent);
     fixture.componentRef.setInput('options', ['Entrada', 'Salida']);
     fixture.componentRef.setInput('value', 'Entrada');

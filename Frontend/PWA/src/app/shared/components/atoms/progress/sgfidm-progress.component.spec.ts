@@ -45,7 +45,7 @@ describe('SgfidmProgressComponent', () => {
     expect(component.fillWidth()).toBe('100%');
   });
 
-  it('debe soportar tipo indeterminate', () => {
+  it('debe soportar type indeterminate', () => {
     const fixture = TestBed.createComponent(SgfidmProgressComponent);
     const component = fixture.componentInstance;
 
@@ -66,7 +66,7 @@ describe('SgfidmProgressComponent', () => {
     expect(fill).toBeTruthy();
   });
 
-  it('debe aplicar clase indeterminate cuando el tipo es indeterminate', () => {
+  it('debe aplicar clase indeterminate cuando el type es indeterminate', () => {
     const fixture = TestBed.createComponent(SgfidmProgressComponent);
     fixture.componentRef.setInput('type', 'indeterminate');
     fixture.detectChanges();

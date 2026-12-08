@@ -6,7 +6,7 @@ import { CommonModule } from '@angular/common';
  * SgfidmSidebarItem — Molécula de item de navegación lateral del DS SGFIDM.
  *
  * Canon actualizado (Ficha Sidebar 366:15636 / SGFIDM/SidebarItem 621:xxxx):
- * 38 px de alto, icono 18 px, gap 10 px, radio 6 px. Estado selected =
+ * 38 px de alto, icono 18 px, gap 10 px, radio 6 px. status selected =
  * píldora oscura (#2a2a2a) con texto/icono claros. Layout Expanded | Icon-only.
  */
 @Component({

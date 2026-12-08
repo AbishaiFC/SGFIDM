@@ -14,7 +14,7 @@ describe('ExportacionesComponent (REP-06 Solo)', () => {
       imports: [
         ExportacionesComponent,
         FormsModule,
-        RouterTestingModule.withRoutes([{ path: 'reportes', component: ExportacionesComponent }]),
+        RouterTestingModule.withRoutes([{ path: 'reports', component: ExportacionesComponent }]),
       ],
     }).compileComponents();
 

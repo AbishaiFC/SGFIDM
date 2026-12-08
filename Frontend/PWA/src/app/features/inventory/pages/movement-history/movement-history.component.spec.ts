@@ -28,7 +28,7 @@ describe('HistorialMovimientosComponent (INV-04 Solo)', () => {
       fixture.debugElement.nativeElement
         .querySelector('sgfidm-search-bar input')
         ?.getAttribute('placeholder'),
-    ).toBe('Código, producto, empleado o nota');
+    ).toBe('Código, producto, employee o nota');
     expect(text).toContain('MOV-381');
     expect(text).toContain('Entrada · Compra');
     expect(fixture.debugElement.nativeElement.querySelectorAll('tbody tr')).toHaveLength(6);
@@ -36,9 +36,9 @@ describe('HistorialMovimientosComponent (INV-04 Solo)', () => {
 
   it('should filter by search and type', () => {
     component.busqueda.set('MOV-380');
-    expect(component.filtrados().map((m) => m.codigo)).toEqual(['MOV-380']);
+    expect(component.filtrados().map((m) => m.code)).toEqual(['MOV-380']);
     component.busqueda.set('');
-    component.tipo.set('Salida');
+    component.type.set('Salida');
     expect(component.filtrados()).toHaveLength(2);
   });
 
@@ -49,12 +49,12 @@ describe('HistorialMovimientosComponent (INV-04 Solo)', () => {
   });
 
   it('debe descargar y registrar la exportación (REP-07)', () => {
-    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => { });
     localStorage.removeItem('sgfidm-exportaciones');
     component.exportar();
     fixture.detectChanges();
-    expect(component.aviso()).toContain('REP-07');
-    expect(component.aviso()).toContain('registrada en REP-06');
+    expect(component.info()).toContain('REP-07');
+    expect(component.info()).toContain('registrada en REP-06');
     expect(localStorage.getItem('sgfidm-exportaciones')).toContain('Historial de movimientos');
     localStorage.removeItem('sgfidm-exportaciones');
     click.mockRestore();

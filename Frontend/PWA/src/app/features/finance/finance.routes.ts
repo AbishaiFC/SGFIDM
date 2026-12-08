@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-/** Módulo 08 — Finanzas. Solo se registra FIN-08 (drawer, modo Solo). */
+/** Módulo 08 — Finanzas. Solo se registra FIN-08 (drawer, mode Solo). */
 export const finanzasRoutes: Routes = [
   {
     path: '',
@@ -48,7 +48,7 @@ export const finanzasRoutes: Routes = [
       ),
   },
   {
-    path: 'movimientos/:codigo',
+    path: 'movimientos/:code',
     loadComponent: () =>
       import('./pages/movement-detail/movement-detail.component').then(
         (m) => m.DetalleMovimientoComponent,

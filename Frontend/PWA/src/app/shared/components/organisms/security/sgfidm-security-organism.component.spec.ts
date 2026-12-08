@@ -7,8 +7,8 @@ describe('SgfidmSeguridadOrganismComponent', () => {
   let component: SgfidmSeguridadOrganismComponent;
 
   const sample: SeguridadParamDto[] = [
-    { id: 'S-001', nombre: 'PIN de acceso', descripcion: 'Requiere PIN de 6 dígitos', valorActual: 'Habilitado', enabled: true },
-    { id: 'S-002', nombre: 'Sesión automática', descripcion: 'Rellenar credenciales guardadas', valorActual: 'Desactivado', enabled: false },
+    { id: 'S-001', name: 'PIN de acceso', description: 'Requiere PIN de 6 dígitos', valorActual: 'Habilitado', enabled: true },
+    { id: 'S-002', name: 'Sesión automática', description: 'Rellenar credenciales guardadas', valorActual: 'Desactivado', enabled: false },
   ];
 
   beforeEach(async () => {
@@ -32,22 +32,22 @@ describe('SgfidmSeguridadOrganismComponent', () => {
     expect(component.enabledCountStr).toBe('1');
   });
 
-  it('should emit accion detalle on item click', () => {
-    let emitted: { param: SeguridadParamDto; accion: string } | undefined;
-    component.accion.subscribe((e) => (emitted = e));
+  it('should emit action detail on item click', () => {
+    let emitted: { param: SeguridadParamDto; action: string } | undefined;
+    component.action.subscribe((e) => (emitted = e));
     const items = fixture.debugElement.queryAll(By.css('.sgfidm-seguridad-organism__item'));
     items[0].triggerEventHandler('click', null);
-    expect(emitted?.accion).toBe('detalle');
+    expect(emitted?.action).toBe('detail');
     expect(emitted?.param.id).toBe('S-001');
   });
 
-  it('should emit accion toggle on switch click', () => {
-    let emitted: { param: SeguridadParamDto; accion: string } | undefined;
-    component.accion.subscribe((e) => (emitted = e));
+  it('should emit action toggle on switch click', () => {
+    let emitted: { param: SeguridadParamDto; action: string } | undefined;
+    component.action.subscribe((e) => (emitted = e));
     const toggles = fixture.debugElement.queryAll(By.css('.sgfidm-seguridad-organism__actions sgfidm-switch'));
     expect(toggles.length).toBe(2);
     toggles[1].triggerEventHandler('change', null);
-    expect(emitted?.accion).toBe('toggle');
+    expect(emitted?.action).toBe('toggle');
   });
 
   it('should render empty state when no params', () => {

@@ -5,26 +5,26 @@ import { SgfidmButtonComponent } from '../../../../shared/components/atoms/butto
 import {
   P3Row,
   SgfidmP3TablaAdministrativaComponent,
-} from '../../../../shared/components/organisms/patterns/p3-admin-table/sgfidm-p3-admin-table.component';
+} from '../../../../shared/components/patterns/p3-admin-table/sgfidm-p3-admin-table.component';
 
-/** EMP-01 — Listado de empleados. */
+/** EMP-01 — Listado de employees. */
 @Component({
-  selector: 'sgfidm-empleados-page',
+  selector: 'sgfidm-employees-page',
   standalone: true,
   imports: [SgfidmPanelCardComponent, SgfidmButtonComponent, SgfidmP3TablaAdministrativaComponent],
   template: `
-    <div class="empleados-page">
+    <div class="employees-page">
       <header>
         <div>
           <h1>Empleados</h1>
-          <p>EMP-01 · gestión de cuentas y roles · modo Con empleados</p>
+          <p>EMP-01 · gestión de cuentas y roles · mode Con employees</p>
         </div>
-        <div class="empleados-page__acciones">
+        <div class="employees-page__actions">
           <sgfidm-button type="secondary" size="md" [width]="'150px'" [height]="'44px'" (click)="roles()">
             Roles y permisos
           </sgfidm-button>
           <sgfidm-button type="primary" size="md" [width]="'160px'" [height]="'44px'" (click)="registrar()">
-            Registrar empleado
+            Registrar employee
           </sgfidm-button>
         </div>
       </header>
@@ -39,21 +39,21 @@ import {
     </div>
   `,
   styles: `
-    .empleados-page { display: flex; flex-direction: column; gap: 16px; font-family: var(--sgfidm-font-family); }
+    .employees-page { display: flex; flex-direction: column; gap: 16px; font-family: var(--sgfidm-font-family); }
     header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     h1 { font-size: 28px; font-weight: 600; margin: 0 0 4px; }
     p { margin: 0; font-size: 12px; color: var(--sgfidm-color-text-secondary); }
-    .empleados-page__acciones { display: flex; flex-wrap: wrap; gap: 8px; }
+    .employees-page__actions { display: flex; flex-wrap: wrap; gap: 8px; }
   `,
 })
 export class EmpleadosComponent {
   private readonly router = inject(Router);
-  readonly columns = ['id', 'nombre', 'rol', 'sucursal', 'estado'];
+  readonly columns = ['id', 'name', 'rol', 'branch', 'status'];
   readonly rows: P3Row[] = [
-    { id: 'EMP-003', nombre: 'Carlos Mendoza', rol: 'Cajero', sucursal: 'SUC-001', estado: 'Activo' },
-    { id: 'EMP-004', nombre: 'Luis Ruiz', rol: 'Almacenista', sucursal: 'SUC-001', estado: 'Activo' },
-    { id: 'EMP-005', nombre: 'Marta Soto', rol: 'Supervisor', sucursal: 'SUC-001', estado: 'Invitación' },
-    { id: 'EMP-007', nombre: 'Ana Torres', rol: 'Cajero', sucursal: 'SUC-001', estado: 'Bloqueado' },
+    { id: 'EMP-003', name: 'Carlos Mendoza', rol: 'Cajero', branch: 'SUC-001', status: 'Activo' },
+    { id: 'EMP-004', name: 'Luis Ruiz', rol: 'Almacenista', branch: 'SUC-001', status: 'Activo' },
+    { id: 'EMP-005', name: 'Marta Soto', rol: 'Supervisor', branch: 'SUC-001', status: 'Invitación' },
+    { id: 'EMP-007', name: 'Ana Torres', rol: 'Cajero', branch: 'SUC-001', status: 'Bloqueado' },
   ];
 
   ver(id: string): void { this.router.navigate(['/employees', id]); }

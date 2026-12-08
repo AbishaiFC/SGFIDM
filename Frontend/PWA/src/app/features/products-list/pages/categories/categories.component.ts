@@ -8,19 +8,19 @@ import { SgfidmTabsComponent } from '../../../../shared/components/atoms/tabs/sg
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 
 interface Categoria {
-  codigo: string;
-  nombre: string;
-  descripcion: string;
+  code: string;
+  name: string;
+  description: string;
   productos: number;
   archivada?: boolean;
 }
 
 /**
- * PROD-05 — Productos: Categorías (Módulo 04), modo Solo.
+ * PROD-05 — Productos: Categorías (Módulo 04), mode Solo.
  * Canon Figma 1045:134800. Categorías opcionales, sin predefinidas.
  *
- * PROD-05a alta implementada. ToDo: editar categoría, archivado/reactivación
- * y menú de acciones.
+ * PROD-05a alta implementada. ToDo: edit categoría, archivado/reactivación
+ * y menú de actions.
  */
 @Component({
   standalone: true,
@@ -40,13 +40,13 @@ export class CategoriasComponent {
   readonly tabs = ['Activas', 'Archivadas'];
   readonly tab = signal('Activas');
   readonly pagina = signal(1);
-  readonly aviso = signal('');
+  readonly info = signal('');
 
   readonly categorias: Categoria[] = [
-    { codigo: 'CAT-001', nombre: 'Café y té', descripcion: 'Café, infusiones y bebidas calientes', productos: 12 },
-    { codigo: 'CAT-002', nombre: 'Panadería', descripcion: 'Pan y repostería', productos: 8 },
-    { codigo: 'CAT-003', nombre: 'Accesorios', descripcion: 'Artículos complementarios', productos: 3 },
-    { codigo: 'CAT-004', nombre: 'Temporada', descripcion: 'Productos de temporada', productos: 0 },
+    { code: 'CAT-001', name: 'Café y té', description: 'Café, infusiones y bebidas calientes', productos: 12 },
+    { code: 'CAT-002', name: 'Panadería', description: 'Pan y repostería', productos: 8 },
+    { code: 'CAT-003', name: 'Accesorios', description: 'Artículos complementarios', productos: 3 },
+    { code: 'CAT-004', name: 'Temporada', description: 'Productos de temporada', productos: 0 },
   ];
 
   readonly visibles = () =>

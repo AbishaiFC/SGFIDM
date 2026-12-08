@@ -16,11 +16,11 @@ describe('SeguridadConfigComponent (CONF-04)', () => {
     expect((fixture.nativeElement as HTMLElement).querySelector('h1')?.textContent).toContain('Seguridad');
   });
 
-  it('debe navegar a sesiones activas', () => {
+  it('debe navegar a Sessiones activas', () => {
     const fixture = TestBed.createComponent(SeguridadConfigComponent);
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
-    fixture.componentInstance.sesiones();
-    expect(spy).toHaveBeenCalledWith(['/dashboard/settings/sesiones']);
+    fixture.componentInstance.Sessiones();
+    expect(spy).toHaveBeenCalledWith(['/dashboard/settings/Sessiones']);
   });
 });
 

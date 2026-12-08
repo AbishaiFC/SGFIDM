@@ -6,7 +6,7 @@
       <p class="exportaciones-page__subtitulo">37 exportaciones en los últimos 90 días.</p>
     </div>
     <sgfidm-button type="secondary" size="md" [width]="'160px'" [height]="'44px'" (click)="volver()">
-      Volver a reportes →
+      Volver a reports →
     </sgfidm-button>
   </header>
 
@@ -38,7 +38,7 @@
       Sin cambios · botón deshabilitado · los cambios aplican a exportaciones futuras
     </p>
     @if (guardado()) {
-      <p class="exportaciones-page__aviso" role="status">Configuración guardada.</p>
+    <p class="exportaciones-page__info" role="status">Configuración guardada.</p>
     }
   </sgfidm-panel-card>
 
@@ -48,40 +48,34 @@
       <span>clic → REP-07</span>
     </div>
     <div class="exportaciones-page__thead">
-      <span>EXPORTACIÓN</span><span>FECHA</span><span>REPORTE</span><span>FORMATO</span><span>ESTADO</span><span>ACCIÓN</span>
+      <span>EXPORTACIÓN</span><span>date</span><span>REPORTE</span><span>FORMATO</span><span>status</span><span>ACCIÓN</span>
     </div>
     @for (e of exportaciones; track e.id) {
-      <div class="exportaciones-page__fila">
-        <span><strong>{{ e.id }}</strong><small>{{ e.descripcion }}</small></span>
-        <span>{{ e.fecha }}</span>
-        <span>{{ e.reporte }}</span>
-        <span>{{ e.formato }}</span>
-        <span class="exportaciones-page__chip" [attr.data-estado]="e.estado">{{ e.estado }}</span>
-        <sgfidm-button type="tertiary" size="sm" (click)="regenerar(e.id)">Volver a generar</sgfidm-button>
-      </div>
+    <div class="exportaciones-page__fila">
+      <span><strong>{{ e.id }}</strong><small>{{ e.description }}</small></span>
+      <span>{{ e.date }}</span>
+      <span>{{ e.reporte }}</span>
+      <span>{{ e.formato }}</span>
+      <span class="exportaciones-page__chip" [attr.data-status]="e.status">{{ e.status }}</span>
+      <sgfidm-button type="tertiary" size="sm" (click)="regenerar(e.id)">Volver a generar</sgfidm-button>
+    </div>
     }
     <p class="exportaciones-page__nota">
-      «Volver a generar» abre REP-07 con los filtros y formato ORIGINALES de esa exportación (no los
-      filtros actuales) · 50 registros por página
+      «Volver a generar» abre REP-07 con los filters y formato ORIGINALES de esa exportación (no los
+      filters actuales) · 50 registros por página
     </p>
     <p class="exportaciones-page__nota">Mostrando 1–5 de 37 · Pág. 1 de 1 · 50 registros por página</p>
   </sgfidm-panel-card>
 
   @if (regenerando() !== null) {
-    <sgfidm-exportar-modal
-      codigo="REP-07"
-      [reporte]="'Exportación ' + regenerando()"
-      periodo="Filtros originales de la exportación"
-      filtros="Ver detalle en REP-06"
-      [filas]="1284"
-      (cancelar)="cerrarExportar()"
-      (exportar)="confirmarExportar($event)"
-    />
+  <sgfidm-exportar-modal code="REP-07" [reporte]="'Exportación ' + regenerando()"
+    periodo="filters originales de la exportación" filters="Ver detail en REP-06" [filas]="1284"
+    (cancelar)="cerrarExportar()" (exportar)="confirmarExportar($event)" />
   }
 
-  <div class="exportaciones-page__aviso-info" role="status">
+  <div class="exportaciones-page__info-info" role="status">
     Los archivos exportados no se almacenan en SGFIDM. Si necesitas el archivo de nuevo, puedes
-    regenerarlo desde el historial. El historial conserva metadatos (formato · fecha · filas ·
-    estado), no archivos descargables. Regenerar produce una NUEVA exportación.
+    regenerarlo desde el historial. El historial conserva metadata (formato · date · filas ·
+    status), no archivos descargables. Regenerar produce una NUEVA exportación.
   </div>
 </div>

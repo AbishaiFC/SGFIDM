@@ -39,7 +39,7 @@ export class SgfidmLoginOrganismComponent {
   emailPlaceholder = input<string>('');
   passwordPlaceholder = input<string>('');
 
-  /** Estado local de carga (compatibilidad con usos previos). */
+  /** status local de carga (compatibilidad con usos previos). */
   readonly isLoading = signal(false);
   readonly busy = computed(() => this.loading() || this.isLoading());
 

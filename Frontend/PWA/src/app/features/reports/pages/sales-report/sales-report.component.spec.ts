@@ -12,7 +12,7 @@ describe('ReporteVentasComponent (REP-02 Solo)', () => {
     await TestBed.configureTestingModule({
       imports: [
         ReporteVentasComponent,
-        RouterTestingModule.withRoutes([{ path: 'reportes', component: ReporteVentasComponent }]),
+        RouterTestingModule.withRoutes([{ path: 'reports', component: ReporteVentasComponent }]),
       ],
     }).compileComponents();
 
@@ -32,7 +32,7 @@ describe('ReporteVentasComponent (REP-02 Solo)', () => {
     expect(text).toContain('53.3%');
     expect(text).toContain('DESGLOSE POR PRODUCTO');
     expect(text).toContain('Grano de café');
-    expect(text).toContain('DETALLE DE VENTAS');
+    expect(text).toContain('detail DE VENTAS');
     expect(fixture.debugElement.nativeElement.querySelectorAll('sgfidm-indicator-card')).toHaveLength(6);
   });
 

@@ -1,9 +1,9 @@
 export interface Producto {
-  codigo: string; // PROD-XXX, inmutable
-  nombre: string;
-  codigoBarras?: string;
+  code: string; // PROD-XXX, inmutable
+  name: string;
+  codeBarras?: string;
   categoria?: string; // CAT-XXX
-  descripcion?: string; // Descripción opcional (PROD-02)
+  description?: string; // Descripción opcional (PROD-02)
   precioVenta: number;
   costoAdquisicion?: number;
   stockMinimo?: number;

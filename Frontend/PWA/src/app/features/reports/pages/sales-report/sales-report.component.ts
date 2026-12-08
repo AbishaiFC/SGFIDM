@@ -13,10 +13,10 @@ import { registrarExportacion } from '../exportar-modal/exportar.utils';
 import { enUltimos7Dias } from '../../reports-filters.utils';
 
 /**
- * REP-02 — Reportes: Ventas (Módulo 10), modo Solo. Canon Figma 1045:141817.
- * Solo consulta: no registra, edita ni anula operaciones. reports.view / export.
+ * REP-02 — Reportes: Ventas (Módulo 10), mode Solo. Canon Figma 1045:141817.
+ * Solo consulta: no registra, edita ni anula operations. reports.view / export.
  *
- * REP-03..05 y REP-06/07 implementados; quedan los filtros por sucursal de otros modos.
+ * REP-03..05 y REP-06/07 implementados; quedan los filters por branch de otros modos.
  */
 @Component({
   standalone: true,
@@ -35,43 +35,43 @@ export class ReporteVentasComponent {
   private readonly router = inject(Router);
 
   readonly detalleAbierto = signal(true);
-  readonly aviso = signal('');
+  readonly info = signal('');
   readonly exportando = signal(false);
 
-  // Filtros reales sobre los datos del reporte (sin controles decorativos).
+  // filters reales sobre los data del reporte (sin controles decorativos).
   readonly rangos = ['Todo el periodo', 'Últimos 7 días'];
   readonly estados = ['Todas', 'Completada', 'Cancelada'];
   readonly rango = signal(this.rangos[0]);
-  readonly metodoFiltro = signal('Todos');
-  readonly estadoFiltro = signal('Todas');
-  readonly productoFiltro = signal('Todos');
+  readonly metodofilter = signal('Todos');
+  readonly estadofilter = signal('Todas');
+  readonly productofilter = signal('Todos');
 
-  readonly metodosFiltro = computed(() => ['Todos', ...this.metodos.map((m) => m.nombre)]);
-  readonly productosFiltro = computed(() => ['Todos', ...this.productos.map((p) => p.nombre)]);
+  readonly metodosfilter = computed(() => ['Todos', ...this.metodos.map((m) => m.name)]);
+  readonly productosfilter = computed(() => ['Todos', ...this.productos.map((p) => p.name)]);
   readonly metodosFiltrados = computed(() =>
-    this.metodoFiltro() === 'Todos' ? this.metodos : this.metodos.filter((m) => m.nombre === this.metodoFiltro()),
+    this.metodofilter() === 'Todos' ? this.metodos : this.metodos.filter((m) => m.name === this.metodofilter()),
   );
   readonly productosFiltrados = computed(() =>
-    this.productoFiltro() === 'Todos'
+    this.productofilter() === 'Todos'
       ? this.productos
-      : this.productos.filter((p) => p.nombre === this.productoFiltro()),
+      : this.productos.filter((p) => p.name === this.productofilter()),
   );
   readonly ventasFiltradas = computed(() => {
-    const metodo = this.metodoFiltro();
-    const estado = this.estadoFiltro();
+    const metodo = this.metodofilter();
+    const status = this.estadofilter();
     const rango = this.rango();
-    const fechas = this.ventas.map((v) => v.fecha);
+    const fechas = this.ventas.map((v) => v.date);
     return this.ventas.filter(
       (v) =>
         (metodo === 'Todos' || v.metodo === metodo) &&
-        (estado === 'Todas' || v.estado === estado) &&
-        (rango === 'Todo el periodo' || enUltimos7Dias(v.fecha, fechas)),
+        (status === 'Todas' || v.status === status) &&
+        (rango === 'Todo el periodo' || enUltimos7Dias(v.date, fechas)),
     );
   });
 
   readonly indicadores = [
     { eyebrow: 'VENTAS TOTALES', value: '$184,560.00' },
-    { eyebrow: 'TRANSACCIONES', value: '1,284' },
+    { eyebrow: 'TRANSactions', value: '1,284' },
     { eyebrow: 'TICKET PROMEDIO', value: '$143.77' },
     { eyebrow: 'DESCUENTOS', value: '$4,230.00' },
     { eyebrow: 'DEVOLUCIONES', value: '−$6,420.00' },
@@ -79,34 +79,34 @@ export class ReporteVentasComponent {
   ];
 
   readonly metodos = [
-    { nombre: 'Efectivo', monto: '$98,300.00', porcentaje: '53.3%' },
-    { nombre: 'Tarjeta', monto: '$61,240.00', porcentaje: '33.2%' },
-    { nombre: 'Transferencia', monto: '$25,020.00', porcentaje: '13.5%' },
+    { name: 'Efectivo', monto: '$98,300.00', porcentaje: '53.3%' },
+    { name: 'Tarjeta', monto: '$61,240.00', porcentaje: '33.2%' },
+    { name: 'Transferencia', monto: '$25,020.00', porcentaje: '13.5%' },
   ];
 
   readonly productos = [
-    { nombre: productoMock('PROD-019').nombre, codigo: 'PROD-019', unidades: 420, ingresos: '$49,300', porcentaje: '26.2%' },
-    { nombre: productoMock('PROD-018').nombre, codigo: 'PROD-018', unidades: 310, ingresos: '$39,800', porcentaje: '21.6%' },
-    { nombre: 'Pan artesanal · pieza', codigo: 'PROD-031', unidades: 380, ingresos: '$15,200', porcentaje: '8.2%' },
-    { nombre: productoMock('PROD-067').nombre, codigo: 'PROD-067', unidades: 150, ingresos: '$12,400', porcentaje: '6.7%' },
-    { nombre: 'Taza térmica · acero', codigo: 'PROD-052', unidades: 64, ingresos: '$11,800', porcentaje: '6.4%' },
+    { name: productoMock('PROD-019').name, code: 'PROD-019', unidades: 420, ingresos: '$49,300', porcentaje: '26.2%' },
+    { name: productoMock('PROD-018').name, code: 'PROD-018', unidades: 310, ingresos: '$39,800', porcentaje: '21.6%' },
+    { name: 'Pan artesanal · pieza', code: 'PROD-031', unidades: 380, ingresos: '$15,200', porcentaje: '8.2%' },
+    { name: productoMock('PROD-067').name, code: 'PROD-067', unidades: 150, ingresos: '$12,400', porcentaje: '6.7%' },
+    { name: 'Taza térmica · acero', code: 'PROD-052', unidades: 64, ingresos: '$11,800', porcentaje: '6.4%' },
   ];
 
   readonly ventas = [
-    { codigo: 'VTA-00231', fecha: '31 oct', metodo: 'Efectivo', total: '$580.00', estado: 'Completada' },
-    { codigo: 'VTA-00229', fecha: '30 oct', metodo: 'Efectivo', total: '$1,250.00', estado: 'Completada' },
+    { code: 'VTA-00231', date: '31 oct', metodo: 'Efectivo', total: '$580.00', status: 'Completada' },
+    { code: 'VTA-00229', date: '30 oct', metodo: 'Efectivo', total: '$1,250.00', status: 'Completada' },
   ];
 
   limpiar(): void {
     this.rango.set(this.rangos[0]);
-    this.metodoFiltro.set('Todos');
-    this.estadoFiltro.set('Todas');
-    this.productoFiltro.set('Todos');
-    this.aviso.set('Filtros restablecidos a los valores por defecto.');
+    this.metodofilter.set('Todos');
+    this.estadofilter.set('Todas');
+    this.productofilter.set('Todos');
+    this.info.set('filters restablecidos a los valores por defecto.');
   }
 
   exportar(): void {
-    this.aviso.set('');
+    this.info.set('');
     this.exportando.set(true);
   }
 
@@ -117,7 +117,7 @@ export class ReporteVentasComponent {
   confirmarExportar(solicitud: ExportacionSolicitud): void {
     registrarExportacion(solicitud);
     this.exportando.set(false);
-    this.aviso.set(`Exportación de ${solicitud.reporte} registrada en el historial (REP-06).`);
+    this.info.set(`Exportación de ${solicitud.reporte} registrada en el historial (REP-06).`);
   }
 
   volver(): void {

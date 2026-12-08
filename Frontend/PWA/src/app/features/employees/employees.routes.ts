@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-/** Módulo 03 — Empleados (EMP-01..12). Modo Con empleados. */
+/** Módulo 03 — Empleados (EMP-01..12). mode Con employees. */
 export const empleadosRoutes: Routes = [
   {
     path: '',
@@ -20,7 +20,7 @@ export const empleadosRoutes: Routes = [
       import('./pages/roles/roles.component').then((m) => m.RolesComponent),
   },
   {
-    path: ':codigo',
+    path: ':code',
     loadComponent: () =>
       import('./pages/employee-detail/employee-detail.component').then(
         (m) => m.DetalleEmpleadoComponent,

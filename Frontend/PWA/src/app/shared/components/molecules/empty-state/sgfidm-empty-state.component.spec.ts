@@ -10,7 +10,7 @@ import { SgfidmIconComponent } from '../../atoms/icon/sgfidm-icon.component';
   template: `
     <sgfidm-empty-state
       icon="folder_off"
-      title="Sin datos todavía"
+      title="Sin data todavía"
       message="Cuando registres el primer movimiento aparecerá aquí."
       actionLabel="Registrar movimiento"
       (action)="onAction()"
@@ -18,7 +18,7 @@ import { SgfidmIconComponent } from '../../atoms/icon/sgfidm-icon.component';
   `,
 })
 class TestHostComponent {
-  onAction(): void {}
+  onAction(): void { }
 }
 
 describe('SgfidmEmptyStateComponent', () => {
@@ -32,13 +32,13 @@ describe('SgfidmEmptyStateComponent', () => {
 
     fixture = TestBed.createComponent(SgfidmEmptyStateComponent);
     component = fixture.componentInstance;
-    fixture.componentRef.setInput('title', 'Sin datos todavía');
+    fixture.componentRef.setInput('title', 'Sin data todavía');
     fixture.detectChanges();
   });
 
   it('should render the title', () => {
     const title = fixture.debugElement.query(By.css('.sgfidm-empty-state__title'));
-    expect(title.nativeElement.textContent).toContain('Sin datos todavía');
+    expect(title.nativeElement.textContent).toContain('Sin data todavía');
   });
 
   it('should render default icon', () => {

@@ -8,7 +8,7 @@ import { FormsModule, ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/f
  *
  * Campo de búsqueda simple (320×44 px) sobre superficie-variant #F5F5F5.
  * Anatomía (Figma `SGFIDM/Search bar` 195:2821): placeholder "Buscar productos,
- * ventas, empleados…" en text-muted #8B8B8B.
+ * ventas, employees…" en text-muted #8B8B8B.
  *
  * Uso:
  *   <sgfidm-search-bar [(ngModel)]="query" (search)="onSearch()" />
@@ -25,7 +25,7 @@ import { FormsModule, ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/f
 })
 export class SgfidmSearchBarComponent implements ControlValueAccessor {
   // ── Inputs ─────────────────────────────────────────────────────────────────
-  placeholder = input<string>('Buscar productos, ventas, empleados…');
+  placeholder = input<string>('Buscar productos, ventas, employees…');
   disabled = input(false);
 
   // ── Outputs ────────────────────────────────────────────────────────────────

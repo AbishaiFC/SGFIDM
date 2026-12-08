@@ -16,7 +16,7 @@ describe('MovimientosFinancierosComponent (FIN-05)', () => {
     expect((fixture.nativeElement as HTMLElement).querySelector('h1')?.textContent).toContain('Movimientos financieros');
   });
 
-  it('debe navegar al detalle de un movimiento (FIN-09)', () => {
+  it('debe navegar al detail de un movimiento (FIN-09)', () => {
     const fixture = TestBed.createComponent(MovimientosFinancierosComponent);
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     fixture.componentInstance.ver('VTA-00231');

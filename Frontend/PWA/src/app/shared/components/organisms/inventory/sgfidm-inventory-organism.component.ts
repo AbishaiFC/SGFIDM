@@ -12,31 +12,31 @@ import { SgfidmChipComponent } from '../../atoms/chip/sgfidm-chip.component';
 import { SgfidmButtonComponent } from '../../atoms/button/sgfidm-button.component';
 
 export type EstadoInventario = 'Con stock' | 'Bajo stock' | 'Agotado' | 'Sin alerta';
-export type FiltroInventario = 'Todos' | 'Con stock' | 'Bajo stock' | 'Agotados' | 'Sin alerta';
+export type filterInventario = 'Todos' | 'Con stock' | 'Bajo stock' | 'Agotados' | 'Sin alerta';
 
 /** DTO de una fila de existencias generales (INV-01). */
 export interface ProductoInventarioDto {
   id: string;
-  codigo: string;
-  codigoBarras?: string;
-  nombre: string;
+  code: string;
+  codeBarras?: string;
+  name: string;
   categoria: string;
   costo: string;
   precio: string;
   stock: number;
   stockCritico: number;
-  estado: EstadoInventario;
+  status: EstadoInventario;
 }
 
 /**
  * SgfidmInventarioOrganism — Existencias generales (INV-01, Módulo 05),
- * canon Figma 1145:82832 en modo Solo.
+ * canon Figma 1145:82832 en mode Solo.
  *
- * Compone PanelCard, SearchBar, Chip, Button y Pagination del DS. El modo Solo
- * no tiene selector de sucursal (existencias del negocio).
+ * Compone PanelCard, SearchBar, Chip, Button y Pagination del DS. El mode Solo
+ * no tiene selector de branch (existencias del business).
  *
- * Ajustes, alertas y movimientos (INV-02/03/04/05/06/07/08) implementados.
- * Quedan las existencias por sucursal (INV-09..12) para cuando exista backend.
+ * Ajustes, alerts y movimientos (INV-02/03/04/05/06/07/08) implementados.
+ * Quedan las existencias por branch (INV-09..12) para cuando exista backend.
  */
 @Component({
   selector: 'sgfidm-inventario-organism',
@@ -60,12 +60,12 @@ export class SgfidmInventarioOrganismComponent {
   totalBajoStock = input<number>(0);
   totalAgotados = input<number>(0);
 
-  readonly accion = output<ProductoInventarioDto>();
+  readonly action = output<ProductoInventarioDto>();
   readonly registrarMovimiento = output<void>();
   readonly ajustar = output<void>();
-  readonly alertas = output<void>();
+  readonly alerts = output<void>();
 
-  readonly filtros: FiltroInventario[] = [
+  readonly filters: filterInventario[] = [
     'Todos',
     'Con stock',
     'Bajo stock',
@@ -78,26 +78,26 @@ export class SgfidmInventarioOrganismComponent {
   readonly categoria = signal('Todas las categorías');
 
   readonly busqueda = signal('');
-  readonly estadoFiltro = signal<FiltroInventario>('Todos');
+  readonly estadofilter = signal<filterInventario>('Todos');
   readonly pagina = signal(1);
 
   readonly stockCritico = computed(() =>
-    this.productos().filter((p) => p.estado === 'Bajo stock' || p.estado === 'Agotado'),
+    this.productos().filter((p) => p.status === 'Bajo stock' || p.status === 'Agotado'),
   );
   readonly mostrarEmptyState = computed(() => this.productos().length === 0);
 
   readonly filtrados = computed(() => {
     const q = this.busqueda().trim().toLowerCase();
-    const filtro = this.estadoFiltro();
+    const filter = this.estadofilter();
     return this.productos().filter((p) => {
       const coincide =
         !q ||
-        p.nombre.toLowerCase().includes(q) ||
-        p.codigo.toLowerCase().includes(q) ||
-        (p.codigoBarras ?? '').includes(q);
+        p.name.toLowerCase().includes(q) ||
+        p.code.toLowerCase().includes(q) ||
+        (p.codeBarras ?? '').includes(q);
       const porEstado =
-        filtro === 'Todos' ||
-        (filtro === 'Agotados' ? p.estado === 'Agotado' : p.estado === filtro);
+        filter === 'Todos' ||
+        (filter === 'Agotados' ? p.status === 'Agotado' : p.status === filter);
       return coincide && porEstado;
     });
   });
@@ -122,8 +122,8 @@ export class SgfidmInventarioOrganismComponent {
     return String(this.totalBajoStock() || this.stockCritico().length);
   }
 
-  seleccionarFiltro(filtro: FiltroInventario): void {
-    this.estadoFiltro.set(filtro);
+  selectFilter(filter: filterInventario): void {
+    this.estadofilter.set(filter);
     this.pagina.set(1);
   }
 
@@ -131,8 +131,8 @@ export class SgfidmInventarioOrganismComponent {
     this.pagina.set(pagina);
   }
 
-  onAccion(prod: ProductoInventarioDto): void {
-    this.accion.emit(prod);
+  onaction(prod: ProductoInventarioDto): void {
+    this.action.emit(prod);
   }
 }
 

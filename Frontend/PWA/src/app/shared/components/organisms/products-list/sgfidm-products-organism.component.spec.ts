@@ -7,9 +7,9 @@ describe('SgfidmProductosOrganismComponent (PROD-01 Solo)', () => {
   let component: SgfidmProductosOrganismComponent;
 
   const productos: ProductoCatalogDto[] = [
-    { id: 'P-018', codigo: 'PROD-018', codigoBarras: '7501031310012', nombre: 'Café de altura', categoria: 'Café y té', precioVenta: '$185.00', costo: '$92.00', existencias: 12, status: 'activo' },
-    { id: 'P-019', codigo: 'PROD-019', nombre: 'Grano de café', categoria: 'Café y té', precioVenta: '$220.00', costo: '$118.00', existencias: 3, bajoStock: true, status: 'activo' },
-    { id: 'P-031', codigo: 'PROD-031', nombre: 'Pan artesanal', categoria: 'Panadería', precioVenta: '$48.00', existencias: 2, bajoStock: true, status: 'activo' },
+    { id: 'P-018', code: 'PROD-018', codeBarras: '7501031310012', name: 'Café de altura', categoria: 'Café y té', precioVenta: '$185.00', costo: '$92.00', existencias: 12, status: 'activo' },
+    { id: 'P-019', code: 'PROD-019', name: 'Grano de café', categoria: 'Café y té', precioVenta: '$220.00', costo: '$118.00', existencias: 3, bajoStock: true, status: 'activo' },
+    { id: 'P-031', code: 'PROD-031', name: 'Pan artesanal', categoria: 'Panadería', precioVenta: '$48.00', existencias: 2, bajoStock: true, status: 'activo' },
   ];
 
   beforeEach(async () => {
@@ -45,18 +45,18 @@ describe('SgfidmProductosOrganismComponent (PROD-01 Solo)', () => {
 
   it('should filter by search and status', () => {
     component.busqueda.set('pan');
-    expect(component.filtrados().map((p) => p.nombre)).toEqual(['Pan artesanal']);
+    expect(component.filtrados().map((p) => p.name)).toEqual(['Pan artesanal']);
     component.busqueda.set('');
     component.seleccionar('Solo bajo stock');
-    expect(component.filtrados().map((p) => p.nombre)).toEqual(['Grano de café', 'Pan artesanal']);
+    expect(component.filtrados().map((p) => p.name)).toEqual(['Grano de café', 'Pan artesanal']);
   });
 
-  it('should emit accion on row click', () => {
+  it('should emit action on row click', () => {
     let emitido: ProductoCatalogDto | undefined;
-    component.accion.subscribe((p) => (emitido = p));
+    component.action.subscribe((p) => (emitido = p));
     const fila = fixture.debugElement.nativeElement.querySelector('tbody tr') as HTMLElement;
     fila.click();
-    expect(emitido?.codigo).toBe('PROD-018');
+    expect(emitido?.code).toBe('PROD-018');
   });
 
   it('should show EmptyState when nothing matches', () => {

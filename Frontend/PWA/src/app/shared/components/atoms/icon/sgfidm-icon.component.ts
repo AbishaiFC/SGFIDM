@@ -1,8 +1,10 @@
 import { Component, computed, input } from '@angular/core';
 import {
   LucideArchive,
+  LucideArrowDown,
   LucideArrowLeft,
   LucideArrowRight,
+  LucideArrowUp,
   LucideBell,
   LucideChartNoAxesColumnIncreasing,
   LucideCheck,
@@ -19,15 +21,18 @@ import {
   LucideHouse,
   LucideInfo,
   LucideLink,
+  LucideList,
   LucideLock,
   LucideLogIn,
   LucideLogOut,
+  LucideMail,
   LucideMonitor,
   LucideNetwork,
   LucidePackage2,
   LucidePanelLeftClose,
   LucidePanelLeftOpen,
   LucidePencil,
+  LucidePhone,
   LucidePlus,
   LucideReceiptText,
   LucideSave,
@@ -58,14 +63,18 @@ const LEGACY_ICON_NAMES: Record<string, string> = {
   help_outline: 'circle-question-mark',
   folder_off: 'folder-x',
   account_tree: 'network',
+  email: 'mail',
   add: 'plus',
   archive: 'archive',
   arrow_back: 'arrow-left',
   arrow_forward: 'arrow-right',
+  arrow_up: 'arrow-up',
+  arrow_down: 'arrow-down',
   attach_money: 'circle-dollar-sign',
   barcode_scanner: 'scan-barcode',
   cancel: 'circle-x',
   check: 'check',
+  'phone': 'phone',
   check_circle: 'circle-check',
   chevron_right: 'chevron-right',
   close: 'x',
@@ -77,6 +86,7 @@ const LEGACY_ICON_NAMES: Record<string, string> = {
   lock: 'lock',
   login: 'log-in',
   logout: 'log-out',
+  list: 'list',
   more_horiz: 'ellipsis',
   notifications: 'bell',
   payments: 'wallet-cards',
@@ -96,18 +106,17 @@ const LEGACY_ICON_NAMES: Record<string, string> = {
   visibility_off: 'eye-off',
 };
 
-/** Catálogo local de iconos para que el átomo funcione también en tests unitarios. */
 const ICONS = [
-  LucideHouse, LucideShoppingBag, LucidePackage2, LucideMonitor,
+  LucideHouse, LucideShoppingBag, LucidePackage2, LucideMonitor, LucideMail,
   LucideChartNoAxesColumnIncreasing, LucideUsersRound, LucideCircleQuestionMark,
   LucideFolderX, LucideNetwork, LucidePlus, LucideArchive, LucideArrowLeft,
-  LucideArrowRight, LucideCircleDollarSign, LucideScanBarcode, LucideCircleX,
+  LucideArrowRight, LucideArrowUp, LucideArrowDown, LucideCircleDollarSign, LucideScanBarcode, LucideCircleX,
   LucideCheck, LucideCircleCheck, LucideChevronRight, LucideX, LucidePencil,
   LucideCircleAlert, LucideInfo, LucideLink, LucideLock, LucideLogIn,
   LucideLogOut, LucideEllipsis, LucideBell, LucideWalletCards, LucideUserRound,
   LucideReceiptText, LucidePanelLeftClose, LucidePanelLeftOpen, LucideSave, LucideSearch, LucideSend,
   LucideSettings2, LucideShield, LucideSkipForward, LucideStore,
-  LucideTriangleAlert, LucideEye, LucideEyeOff,
+  LucideTriangleAlert, LucideEye, LucideEyeOff, LucidePhone, LucideList
 ];
 
 @Component({

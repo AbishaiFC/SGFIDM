@@ -36,14 +36,14 @@
 }
 
 .pasos-subtitle,
-.pasos-fecha {
+.pasos-date {
   font-family: var(--sgfidm-font-family);
   font-size: 12px;
   color: var(--sgfidm-color-text-secondary, #575757);
   margin: 0;
 }
 
-.pasos-modo {
+.pasos-mode {
   padding: 6px 12px;
   border: 1px solid var(--sgfidm-color-outline-variant, #dbdbdb);
   border-radius: 999px;
@@ -188,7 +188,7 @@
   }
 }
 
-.paso-abrir {
+.paso-open {
   display: inline-flex;
   align-items: center;
   gap: 2px;
@@ -204,7 +204,7 @@
   }
 }
 
-.pasos-acciones {
+.pasos-actions {
   display: flex;
   gap: var(--sgfidm-space-3);
   padding-top: var(--sgfidm-space-2);

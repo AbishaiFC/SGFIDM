@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-/** Módulo 04 — Productos. Solo se registra PROD-02 (modo Solo). */
+/** Módulo 04 — Productos. Solo se registra PROD-02 (mode Solo). */
 export const productsListRoutes: Routes = [
   {
     path: '',
@@ -27,14 +27,14 @@ export const productsListRoutes: Routes = [
       ),
   },
   {
-    path: ':codigo/editar',
+    path: ':code/edit',
     loadComponent: () =>
       import('./pages/edit-product/edit-product.component').then(
         (m) => m.EditarProductoComponent,
       ),
   },
   {
-    path: ':codigo',
+    path: ':code',
     loadComponent: () =>
       import('./pages/product-detail/product-detail.component').then(
         (m) => m.DetalleProductoComponent,

@@ -4,7 +4,7 @@ import { SgfidmPanelCardComponent } from '../../../../shared/components/molecule
 import { SgfidmSwitchComponent } from '../../../../shared/components/atoms/switch/sgfidm-switch.component';
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 
-/** CONF-04 — Seguridad (modo Solo). */
+/** CONF-04 — Seguridad (mode Solo). */
 @Component({
   selector: 'sgfidm-seguridad-config',
   standalone: true,
@@ -13,7 +13,7 @@ import { SgfidmButtonComponent } from '../../../../shared/components/atoms/butto
     <div class="config-subview">
       <header>
         <h1>Seguridad</h1>
-        <p>CONF-04 · políticas del negocio · modo Solo</p>
+        <p>CONF-04 · políticas del business · mode Solo</p>
       </header>
       <sgfidm-panel-card>
         <div class="config-subview__fila">
@@ -25,8 +25,8 @@ import { SgfidmButtonComponent } from '../../../../shared/components/atoms/butto
           <sgfidm-switch label="Bloqueo activo" [checked]="true" [disabled]="true" />
         </div>
         <div class="config-subview__fila">
-          <span><strong>Sesiones activas</strong><small>Consulta y cierra sesiones abiertas</small></span>
-          <sgfidm-button type="tertiary" size="sm" (click)="sesiones()">Ver sesiones</sgfidm-button>
+          <span><strong>Sessiones activas</strong><small>Consulta y cierra Sessiones abiertas</small></span>
+          <sgfidm-button type="tertiary" size="sm" (click)="Sessiones()">Ver Sessiones</sgfidm-button>
         </div>
         <footer><sgfidm-button type="secondary" size="sm" (click)="volver()">Volver</sgfidm-button></footer>
       </sgfidm-panel-card>
@@ -46,7 +46,7 @@ export class SeguridadConfigComponent {
   private readonly router = inject(Router);
   readonly pinActivo = signal(true);
 
-  sesiones(): void { this.router.navigate(['/dashboard/settings/sesiones']); }
+  Sessiones(): void { this.router.navigate(['/dashboard/settings/Sessiones']); }
   volver(): void { this.router.navigate(['/dashboard/settings']); }
 }
 

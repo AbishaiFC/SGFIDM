@@ -6,27 +6,27 @@ import { SgfidmBadgeComponent } from '../../molecules/../atoms/badge/sgfidm-badg
 import { SgfidmEmptyStateComponent } from '../../molecules/empty-state/sgfidm-empty-state.component';
 
 /**
- * DTO para un empleado en el organismo Empleados.
+ * DTO para un employee en el organismo Empleados.
  */
 export interface EmpleadoDto {
   id: string;
-  nombre: string;
+  name: string;
   rol: string;
   status?: 'activo' | 'suspendido' | 'archivado';
-  telefono?: string;
+  phone?: string;
 }
 
 /**
  * SgfidmEmpleadosOrganism — Organismo de Empleados (Módulo 03) del Design System SGFIDM.
  *
- * Organismo de listado de empleados: PanelCard con indicadores + lista.
+ * Organismo de listado de employees: PanelCard con indicadores + lista.
  * Compone PanelCard, IndicatorCard, SgfidmBadge, SgfidmButton, SgfidmEmptyState.
  *
  * Uso:
- *   <sgfidm-empleados-organism [empleados]="empleados()" (accion)="onAccion($event)" />
+ *   <sgfidm-employees-organism [employees]="employees()" (action)="onaction($event)" />
  */
 @Component({
-  selector: 'sgfidm-empleados-organism',
+  selector: 'sgfidm-employees-organism',
   standalone: true,
   imports: [CommonModule, SgfidmPanelCardComponent, SgfidmIndicatorCardComponent, SgfidmBadgeComponent, SgfidmEmptyStateComponent],
   templateUrl: './sgfidm-employees-organism.component.html',
@@ -34,24 +34,24 @@ export interface EmpleadoDto {
 })
 export class SgfidmEmpleadosOrganismComponent {
   // ── Inputs ─────────────────────────────────────────────────────────────────
-  empleados = input<EmpleadoDto[]>([]);
-  /** Texto del botón de acción rápida (ej. "Agregar empleado"). */
+  employees = input<EmpleadoDto[]>([]);
+  /** Texto del botón de acción rápida (ej. "Agregar employee"). */
   actionLabel = input<string>('');
 
   // ── Outputs ────────────────────────────────────────────────────────────────
-  /** Emite el empleado seleccionado con la acción (detalle/editar/suspender/archivar). */
-  accion = output<{ empleado: EmpleadoDto; tipo: 'detalle' | 'editar' | 'suspender' | 'archivar' }>();
-  /** Emite al registrar empleado (nuevo). */
+  /** Emite el employee seleccionado con la acción (detail/edit/suspender/archive). */
+  action = output<{ employee: EmpleadoDto; type: 'detail' | 'edit' | 'suspender' | 'archive' }>();
+  /** Emite al registrar employee (nuevo). */
   nuevo = output<void>();
 
   // ── Computed ──────────────────────────────────────────────────────────────
-  /** Total de empleados (eyebrow de IndicatorCard). */
+  /** Total de employees (eyebrow de IndicatorCard). */
   get totalEmpleados(): string {
-    return String(this.empleados().length);
+    return String(this.employees().length);
   }
 
   get empleadosActivos(): EmpleadoDto[] {
-    return this.empleados().filter((e) => (e.status ?? 'activo') === 'activo');
+    return this.employees().filter((e) => (e.status ?? 'activo') === 'activo');
   }
 
   get empleadosActivosCount(): string {
@@ -59,7 +59,7 @@ export class SgfidmEmpleadosOrganismComponent {
   }
 
   get deltaActivos(): string {
-    return this.empleadosActivos.length === 0 ? 'Sin empleados activos' : `${this.empleadosActivos.length} activos`;
+    return this.empleadosActivos.length === 0 ? 'Sin employees activos' : `${this.empleadosActivos.length} activos`;
   }
 }
 

@@ -15,13 +15,13 @@ describe('SgfidmFormFieldComponent', () => {
 
     fixture = TestBed.createComponent(SgfidmFormFieldComponent);
     component = fixture.componentInstance;
-    fixture.componentRef.setInput('label', 'Correo electrónico');
+    fixture.componentRef.setInput('label', 'email electrónico');
     fixture.detectChanges();
   });
 
   it('should render with the given label', () => {
     const label = fixture.debugElement.query(By.css('.sgfidm-form-field__label'));
-    expect(label.nativeElement.textContent).toContain('Correo electrónico');
+    expect(label.nativeElement.textContent).toContain('email electrónico');
   });
 
   it('should default to type text', () => {
@@ -52,7 +52,7 @@ describe('SgfidmFormFieldComponent', () => {
   });
 
   it('should show error state when errorMessage is set', () => {
-    fixture.componentRef.setInput('errorMessage', 'Correo inválido');
+    fixture.componentRef.setInput('errorMessage', 'email inválido');
     fixture.detectChanges();
     const wrapper = fixture.debugElement.query(By.css('.sgfidm-form-field'));
     expect(wrapper.nativeElement.classList).toContain('sgfidm-form-field--error');
@@ -119,10 +119,10 @@ describe('SgfidmFormFieldComponent', () => {
   });
 
   it('should show helper text when provided and no error', () => {
-    fixture.componentRef.setInput('helperText', 'Usa formato usuario@dominio.com');
+    fixture.componentRef.setInput('helperText', 'Usa formato User@dominio.com');
     fixture.detectChanges();
     const msg = fixture.debugElement.query(By.css('.sgfidm-form-field__message'));
-    expect(msg.nativeElement.textContent).toContain('Usa formato usuario@dominio.com');
+    expect(msg.nativeElement.textContent).toContain('Usa formato User@dominio.com');
   });
 
   it('should prioritize error message over helper text', () => {

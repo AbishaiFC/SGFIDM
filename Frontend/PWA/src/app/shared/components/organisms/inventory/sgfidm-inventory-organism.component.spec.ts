@@ -10,9 +10,9 @@ describe('SgfidmInventarioOrganismComponent (INV-01 Solo)', () => {
   let component: SgfidmInventarioOrganismComponent;
 
   const productos: ProductoInventarioDto[] = [
-    { id: 'P-001', codigo: 'PROD-018', codigoBarras: '7501031310012', nombre: 'Café de altura', categoria: 'Café y té', costo: '$120.00', precio: '$185.00', stock: 12, stockCritico: 5, estado: 'Con stock' },
-    { id: 'P-002', codigo: 'PROD-019', codigoBarras: '7501031310013', nombre: 'Grano de café', categoria: 'Café y té', costo: '$150.00', precio: '$220.00', stock: 3, stockCritico: 8, estado: 'Bajo stock' },
-    { id: 'P-003', codigo: 'PROD-022', nombre: 'Taza térmica', categoria: 'Accesorios', costo: '$170.00', precio: '$249.00', stock: 0, stockCritico: 2, estado: 'Agotado' },
+    { id: 'P-001', code: 'PROD-018', codeBarras: '7501031310012', name: 'Café de altura', categoria: 'Café y té', costo: '$120.00', precio: '$185.00', stock: 12, stockCritico: 5, status: 'Con stock' },
+    { id: 'P-002', code: 'PROD-019', codeBarras: '7501031310013', name: 'Grano de café', categoria: 'Café y té', costo: '$150.00', precio: '$220.00', stock: 3, stockCritico: 8, status: 'Bajo stock' },
+    { id: 'P-003', code: 'PROD-022', name: 'Taza térmica', categoria: 'Accesorios', costo: '$170.00', precio: '$249.00', stock: 0, stockCritico: 2, status: 'Agotado' },
   ];
 
   beforeEach(async () => {
@@ -37,7 +37,7 @@ describe('SgfidmInventarioOrganismComponent (INV-01 Solo)', () => {
     expect(text).toContain('Registrar movimiento');
     expect(
       fixture.debugElement.nativeElement.querySelector('sgfidm-search-bar input')?.getAttribute('placeholder'),
-    ).toBe('Código o nombre del producto');
+    ).toBe('Código o name del producto');
     expect(text).toContain('PRODUCTO');
     expect(text).toContain('PROD-018');
     expect(text).toContain('Café de altura');
@@ -47,10 +47,10 @@ describe('SgfidmInventarioOrganismComponent (INV-01 Solo)', () => {
 
   it('should filter by search text and by status', () => {
     component.busqueda.set('taza');
-    expect(component.filtrados().map((p) => p.nombre)).toEqual(['Taza térmica']);
+    expect(component.filtrados().map((p) => p.name)).toEqual(['Taza térmica']);
     component.busqueda.set('');
-    component.seleccionarFiltro('Bajo stock');
-    expect(component.filtrados().map((p) => p.nombre)).toEqual(['Grano de café']);
+    component.selectFilter('Bajo stock');
+    expect(component.filtrados().map((p) => p.name)).toEqual(['Grano de café']);
   });
 
   it('should paginate at six rows per page', () => {
@@ -59,9 +59,9 @@ describe('SgfidmInventarioOrganismComponent (INV-01 Solo)', () => {
     expect(component.rango()).toContain('1–3');
   });
 
-  it('should emit accion on row click', () => {
+  it('should emit action on row click', () => {
     let emitido: ProductoInventarioDto | undefined;
-    component.accion.subscribe((p) => (emitido = p));
+    component.action.subscribe((p) => (emitido = p));
     const fila = fixture.debugElement.nativeElement.querySelector(
       '.sgfidm-inventario-organism__fila',
     ) as HTMLElement;

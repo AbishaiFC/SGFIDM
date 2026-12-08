@@ -39,15 +39,15 @@ describe('RegistrarMovimientoComponent (INV-03 Solo)', () => {
 
   it('should compute the resulting stock', () => {
     expect(component.resultante()).toBe(12);
-    component.elegirTipo('Salida');
+    component.elegirtype('Salida');
     expect(component.resultante()).toBe(0);
   });
 
   it('should support ajustes and transferencias (INV-05/06/07)', () => {
-    component.elegirTipo('Ajuste');
-    expect(component.tipo()).toBe('Ajuste');
+    component.elegirtype('Ajuste');
+    expect(component.type()).toBe('Ajuste');
     expect(component.motivos()).toContain('Ajuste positivo');
-    component.elegirTipo('Transferencia');
+    component.elegirtype('Transferencia');
     expect(component.motivos()).toContain('Traslado entre ubicaciones');
     expect(component.motivos()).toHaveLength(2);
   });

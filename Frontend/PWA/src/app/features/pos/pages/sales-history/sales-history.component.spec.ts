@@ -18,7 +18,7 @@ describe('HistorialVentasComponent (POS-05)', () => {
     expect(el.querySelector('sgfidm-p3-tabla-administrativa')).toBeTruthy();
   });
 
-  it('debe abrir el detalle de una venta (POS-06)', () => {
+  it('debe open el detail de una venta (POS-06)', () => {
     const fixture = TestBed.createComponent(HistorialVentasComponent);
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     fixture.componentInstance.ver('VTA-1043');

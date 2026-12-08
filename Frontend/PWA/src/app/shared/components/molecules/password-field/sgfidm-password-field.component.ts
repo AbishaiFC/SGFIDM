@@ -3,9 +3,9 @@ import { CommonModule } from '@angular/common';
 import { SgfidmFormFieldComponent } from '../form-field/sgfidm-form-field.component';
 
 /**
- * SgfidmPasswordField — Molecula de campo de contrasena del Design System SGFIDM.
+ * SgfidmPasswordField — Molecula de field de contrasena del Design System SGFIDM.
  *
- * Extiende SgfidmFormField con toggle de visibilidad (ojo), estado show/hide
+ * Extiende SgfidmFormField con toggle de visibilidad (ojo), status show/hide
  * y los mismos estados de validacion. Cubre AUTH-01, AUTH-04, AUTH-11.
  *
  * Uso:
@@ -42,15 +42,15 @@ import { SgfidmFormFieldComponent } from '../form-field/sgfidm-form-field.compon
   `,
 })
 export class SgfidmPasswordFieldComponent {
-  label        = input.required<string>();
-  placeholder  = input<string>('');
-  value        = model<string>('');
+  label = input.required<string>();
+  placeholder = input<string>('');
+  value = model<string>('');
   errorMessage = input<string>('');
-  helperText   = input<string>('');
-  disabled     = input<boolean>(false);
-  required     = input<boolean>(false);
-  leadingIcon  = input<string>('lock');
-  inputId      = input<string>(`sgfidm-pf-${Math.random().toString(36).slice(2, 7)}`);
+  helperText = input<string>('');
+  disabled = input<boolean>(false);
+  required = input<boolean>(false);
+  leadingIcon = input<string>('lock');
+  inputId = input<string>(`sgfidm-pf-${Math.random().toString(36).slice(2, 7)}`);
   autocomplete = input<string>('current-password');
 
   focused = output<void>();

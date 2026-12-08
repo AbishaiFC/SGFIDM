@@ -57,13 +57,13 @@ describe('DetalleProductoComponent (PROD-03 Solo)', () => {
 
   it('should navigate to the edit view (PROD-04)', () => {
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
-    component.editar();
-    expect(spy).toHaveBeenCalledWith(['/products', component.codigo, 'editar']);
+    component.edit();
+    expect(spy).toHaveBeenCalledWith(['/products', component.code, 'edit']);
     spy.mockRestore();
   });
 
   it('should open the destructive archive dialog (PROD-06)', () => {
-    component.archivar();
+    component.archive();
     fixture.detectChanges();
     expect(component.confirmandoArchivar()).toBe(true);
     expect(fixture.debugElement.nativeElement.querySelector('sgfidm-dialog')).toBeTruthy();

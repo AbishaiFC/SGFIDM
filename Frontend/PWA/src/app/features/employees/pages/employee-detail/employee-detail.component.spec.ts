@@ -18,17 +18,17 @@ describe('DetalleEmpleadoComponent (EMP-03/05)', () => {
     expect(component.tabs).toHaveLength(3);
   });
 
-  it('debe archivar al empleado (EMP-08)', () => {
-    component.confirmando.set('archivar');
+  it('debe archive al employee (EMP-08)', () => {
+    component.confirmando.set('archive');
     component.confirmar();
-    expect(component.estado()).toBe('Archivado');
-    expect(component.aviso()).toContain('EMP-08');
+    expect(component.status()).toBe('Archivado');
+    expect(component.info()).toContain('EMP-08');
   });
 
   it('debe ejecutar una acción administrativa (EMP-12)', () => {
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
-    component.ejecutar('Revocar sesiones');
-    expect(component.aviso()).toContain('EMP-12');
+    component.ejecutar('Revocar Sessiones');
+    expect(component.info()).toContain('EMP-12');
     component.volver();
     expect(spy).toHaveBeenCalledWith(['/employees']);
   });

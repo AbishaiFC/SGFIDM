@@ -9,12 +9,12 @@ import { SgfidmSegmentedButtonComponent } from '../../../../shared/components/mo
 import { SgfidmSelectComponent } from '../../../../shared/components/molecules/select/sgfidm-select.component';
 
 /**
- * INV-03 — Inventario: Registrar movimiento (Módulo 05), modo Solo.
+ * INV-03 — Inventario: Registrar movimiento (Módulo 05), mode Solo.
  * Canon Figma 1045:132666. Entrada/salida manual; la existencia cambia solo
- * mediante movimientos inmutables. Sin sucursal ni EMP-XXX.
+ * mediante movimientos inmutables. Sin branch ni EMP-XXX.
  *
  * INV-04 historial, INV-05 ajustes e INV-06/07 transferencias implementados
- * reutilizando esta vista con `?tipo=ajuste|transferencia`. ToDo: motivos
+ * reutilizando esta vista con `?type=ajuste|transferencia`. ToDo: motivos
  * adicionales por rol.
  */
 @Component({
@@ -28,8 +28,8 @@ export class RegistrarMovimientoComponent {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
 
-  readonly tipos: string[] = ['Entrada', 'Salida', 'Ajuste', 'Transferencia'];
-  readonly motivosPorTipo: Record<string, string[]> = {
+  readonly types: string[] = ['Entrada', 'Salida', 'Ajuste', 'Transferencia'];
+  readonly motivosPortype: Record<string, string[]> = {
     Entrada: ['Compra / reposición', 'Devolución de cliente', 'Inicial'],
     Salida: ['Venta', 'Merma', 'Salida manual'],
     Ajuste: ['Ajuste positivo', 'Ajuste negativo', 'Conteo físico'],
@@ -37,38 +37,38 @@ export class RegistrarMovimientoComponent {
   };
   readonly productos = ['PROD-018', 'PROD-019', 'PROD-031'].map(etiquetaProductoMock);
 
-  private readonly tipoInicial = this.tipoDesdeQuery();
-  readonly tipo = signal(this.tipoInicial);
+  private readonly typeInicial = this.typeDesdeQuery();
+  readonly type = signal(this.typeInicial);
   readonly producto = signal(this.productos[0]);
-  readonly motivo = signal(this.motivosPorTipo[this.tipoInicial][0]);
+  readonly motivo = signal(this.motivosPortype[this.typeInicial][0]);
   readonly cantidad = signal('6');
   readonly notas = signal('Factura de reposición 0081');
   readonly error = signal('');
 
   readonly actuales = 6;
   readonly actualesTexto = '6';
-  readonly motivos = computed(() => this.motivosPorTipo[this.tipo()]);
+  readonly motivos = computed(() => this.motivosPortype[this.type()]);
 
   readonly cantidadValor = computed(() => Number(this.cantidad().replace(/,/g, '')) || 0);
   readonly suma = computed(
     () =>
-      this.tipo() === 'Entrada' ||
-      (this.tipo() === 'Ajuste' && this.motivo().toLowerCase().includes('positivo')),
+      this.type() === 'Entrada' ||
+      (this.type() === 'Ajuste' && this.motivo().toLowerCase().includes('positivo')),
   );
   readonly resultante = computed(() =>
     this.suma() ? this.actuales + this.cantidadValor() : this.actuales - this.cantidadValor(),
   );
 
-  elegirTipo(opcion: string): void {
-    const tipo = this.tipos.includes(opcion) ? opcion : 'Entrada';
-    this.tipo.set(tipo);
-    this.motivo.set(this.motivosPorTipo[tipo][0]);
+  elegirtype(opcion: string): void {
+    const type = this.types.includes(opcion) ? opcion : 'Entrada';
+    this.type.set(type);
+    this.motivo.set(this.motivosPortype[type][0]);
     this.error.set('');
   }
 
-  private tipoDesdeQuery(): string {
-    const valor = this.route.snapshot.queryParamMap.get('tipo')?.toLowerCase() ?? '';
-    const encontrado = this.tipos.find((t) => t.toLowerCase() === valor);
+  private typeDesdeQuery(): string {
+    const valor = this.route.snapshot.queryParamMap.get('type')?.toLowerCase() ?? '';
+    const encontrado = this.types.find((t) => t.toLowerCase() === valor);
     return encontrado ?? 'Entrada';
   }
 
@@ -89,7 +89,7 @@ export class RegistrarMovimientoComponent {
           ...movimientos,
           {
             producto: this.producto(),
-            tipo: this.tipo(),
+            type: this.type(),
             motivo: this.motivo(),
             cantidad: this.cantidadValor(),
             notas: this.notas(),

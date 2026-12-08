@@ -12,7 +12,7 @@ export interface ExportacionSolicitud {
   formato: string;
   separador: string;
   incluirTotales: string;
-  detalle: string;
+  detail: string;
   filas: number;
 }
 
@@ -32,9 +32,9 @@ export interface ExportacionSolicitud {
 })
 export class ExportarModalComponent {
   reporte = input('Reporte de ventas');
-  codigo = input('REP-02');
+  code = input('REP-02');
   periodo = input('1 oct – 31 oct 2025');
-  filtros = input('Método: Efectivo · Estado: Todas');
+  filters = input('Método: Efectivo · status: Todas');
   filas = input(1284);
 
   readonly cancelar = output<void>();
@@ -45,8 +45,8 @@ export class ExportarModalComponent {
   readonly incluirTotales = signal('Sí');
   readonly separadores = ['Coma', 'Punto y coma'];
   readonly opcionesSiNo = ['Sí', 'No'];
-  readonly incluirOpciones = ['Ambos (indicadores + detalle)', 'Solo indicadores', 'Solo detalle (tabla)'];
-  readonly detalle = signal('Ambos (indicadores + detalle)');
+  readonly incluirOpciones = ['Ambos (indicadores + detail)', 'Solo indicadores', 'Solo detail (tabla)'];
+  readonly detail = signal('Ambos (indicadores + detail)');
   readonly contextHeader = signal(true);
   readonly maxFilas = 50000;
 
@@ -61,7 +61,7 @@ export class ExportarModalComponent {
       formato: this.formato(),
       separador: this.separador(),
       incluirTotales: this.incluirTotales(),
-      detalle: this.detalle(),
+      detail: this.detail(),
       filas: this.filas(),
     };
     descargarExportacion(solicitud);

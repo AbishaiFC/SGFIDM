@@ -5,9 +5,9 @@ import { SgfidmButtonComponent } from '../../../../shared/components/atoms/butto
 import {
   P3Row,
   SgfidmP3TablaAdministrativaComponent,
-} from '../../../../shared/components/organisms/patterns/p3-admin-table/sgfidm-p3-admin-table.component';
+} from '../../../../shared/components/patterns/p3-admin-table/sgfidm-p3-admin-table.component';
 
-/** FIN-04 — Categorías financieras (modo Solo). */
+/** FIN-04 — Categorías financieras (mode Solo). */
 @Component({
   selector: 'sgfidm-categorias-financieras',
   standalone: true,
@@ -41,13 +41,13 @@ import {
 })
 export class CategoriasFinancierasComponent {
   private readonly router = inject(Router);
-  readonly columns = ['id', 'nombre', 'tipo', 'monto'];
+  readonly columns = ['id', 'name', 'type', 'monto'];
   readonly rows: P3Row[] = [
-    { id: 'CATF-001', nombre: 'Insumos y materia prima', tipo: 'Gasto', monto: '$14,800.00' },
-    { id: 'CATF-002', nombre: 'Servicios básicos', tipo: 'Gasto', monto: '$8,200.00' },
-    { id: 'CATF-003', nombre: 'Mantenimiento', tipo: 'Gasto', monto: '$5,600.00' },
-    { id: 'CATI-001', nombre: 'Ventas', tipo: 'Ingreso', monto: '$118,450.00' },
-    { id: 'CATI-002', nombre: 'Ingresos manuales', tipo: 'Ingreso', monto: '$10,000.00' },
+    { id: 'CATF-001', name: 'Insumos y materia prima', type: 'Gasto', monto: '$14,800.00' },
+    { id: 'CATF-002', name: 'Servicios básicos', type: 'Gasto', monto: '$8,200.00' },
+    { id: 'CATF-003', name: 'Mantenimiento', type: 'Gasto', monto: '$5,600.00' },
+    { id: 'CATI-001', name: 'Ventas', type: 'Ingreso', monto: '$118,450.00' },
+    { id: 'CATI-002', name: 'Ingresos manuales', type: 'Ingreso', monto: '$10,000.00' },
   ];
 
   volver(): void { this.router.navigate(['/finance']); }

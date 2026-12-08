@@ -18,8 +18,8 @@ export interface PosTotalsLineDto {
 }
 
 interface Producto {
-  nombre: string;
-  codigo: string;
+  name: string;
+  code: string;
   precio: number;
   stock: number;
 }
@@ -30,10 +30,10 @@ interface LineaCarrito {
 }
 
 /**
- * SgfidmPosTerminalOrganism — Terminal POS-01 en modo Solo (Figma 1145:82203).
+ * SgfidmPosTerminalOrganism — Terminal POS-01 en mode Solo (Figma 1145:82203).
  *
- * Sucursal implícita (SUC-001), sin filtro por empleado. El carrito, el
- * descuento global y los totales se calculan localmente con datos mock.
+ * branch implícita (SUC-001), sin filter por employee. El carrito, el
+ * descuento global y los totales se calculan localmente con data mock.
  */
 @Component({
   selector: 'sgfidm-pos-terminal-organism',
@@ -51,7 +51,7 @@ interface LineaCarrito {
 export class SgfidmPosTerminalOrganismComponent {
   private readonly router = inject(Router);
 
-  // Entradas conservadas por compatibilidad; la vista Solo usa el estado local.
+  // Entradas conservadas por compatibilidad; la vista Solo usa el status local.
   cartLines = input<{ label: string; empty?: boolean }[]>([]);
   totals = input<PosTotalsLineDto[]>([]);
   pagarDisabled = input(false);
@@ -60,10 +60,10 @@ export class SgfidmPosTerminalOrganismComponent {
   readonly pagar = output<number>();
 
   readonly sugerencias: Producto[] = [
-    { nombre: productoMock('PROD-018').nombre, codigo: `${productoMock('PROD-018').codigo} · ${productoMock('PROD-018').codigoBarras}`, precio: 180, stock: productoMock('PROD-018').existencias },
-    { nombre: productoMock('PROD-022').nombre, codigo: `${productoMock('PROD-022').codigo} · ${productoMock('PROD-022').codigoBarras}`, precio: 320, stock: productoMock('PROD-022').existencias },
-    { nombre: productoMock('PROD-031').nombre, codigo: `${productoMock('PROD-031').codigo} · ${productoMock('PROD-031').codigoBarras}`, precio: 45, stock: productoMock('PROD-031').existencias },
-    { nombre: 'Grano descafeinado', codigo: 'PROD-047 · 7501031310057', precio: 210, stock: 0 },
+    { name: productoMock('PROD-018').name, code: `${productoMock('PROD-018').code} · ${productoMock('PROD-018').codeBarras}`, precio: 180, stock: productoMock('PROD-018').existencias },
+    { name: productoMock('PROD-022').name, code: `${productoMock('PROD-022').code} · ${productoMock('PROD-022').codeBarras}`, precio: 320, stock: productoMock('PROD-022').existencias },
+    { name: productoMock('PROD-031').name, code: `${productoMock('PROD-031').code} · ${productoMock('PROD-031').codeBarras}`, precio: 45, stock: productoMock('PROD-031').existencias },
+    { name: 'Grano descafeinado', code: 'PROD-047 · 7501031310057', precio: 210, stock: 0 },
   ];
 
   readonly carrito = signal<LineaCarrito[]>([
@@ -147,8 +147,8 @@ export class SgfidmPosTerminalOrganismComponent {
     this.pagar.emit(this.total());
   }
 
-  ir(ruta: string): void {
-    this.router.navigate([ruta]);
+  ir(route: string): void {
+    this.router.navigate([route]);
   }
 
   /** F2 buscar · F4 escanear · F9 pagar · Esc cerrar sugerencias. */

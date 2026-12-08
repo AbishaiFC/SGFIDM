@@ -7,11 +7,11 @@ import {
 } from '../../../../shared/components/organisms/products-list/sgfidm-products-organism.component';
 
 /**
- * PROD-01 — Productos: Catálogo (Módulo 04), modo Solo.
- * Compone el organismo canónico del DS con datos mock del catálogo global.
+ * PROD-01 — Productos: Catálogo (Módulo 04), mode Solo.
+ * Compone el organismo canónico del DS con data mock del catálogo global.
  *
- * PROD-03/04/05/06 (detalle, edición, categorías y archivado) enlazados desde
- * el catálogo y el detalle. Queda la edición de categorías para otro alcance.
+ * PROD-03/04/05/06 (detail, edición, categorías y archivado) enlazados desde
+ * el catálogo y el detail. Queda la edición de categorías para otro alcance.
  */
 @Component({
   standalone: true,
@@ -23,16 +23,16 @@ import {
       [totalGeneral]="128"
       [totalActivos]="114"
       [totalBajoStock]="3"
-      (accion)="onAccion($event)"
+      (action)="onaction($event)"
       (agregarProducto)="agregarProducto()"
       (categorias)="abrirCategorias()"
     />
-    @if (aviso()) {
-      <p class="productos-page__aviso" role="status">{{ aviso() }}</p>
+    @if (info()) {
+      <p class="productos-page__info" role="status">{{ info() }}</p>
     }
   `,
   styles: `
-    .productos-page__aviso {
+    .productos-page__info {
       margin: 12px 0 0;
       font-size: 11px;
       color: var(--sgfidm-color-warning, #9a6b14);
@@ -43,15 +43,15 @@ import {
 export class ProductosComponent {
   private readonly router = inject(Router);
 
-  readonly aviso = signal('');
+  readonly info = signal('');
 
   readonly productos: ProductoCatalogDto[] = [
-    { id: 'P-018', codigo: 'PROD-018', codigoBarras: productoMock('PROD-018').codigoBarras, nombre: productoMock('PROD-018').nombre, categoria: productoMock('PROD-018').categoria, precioVenta: '$185.00', costo: '$92.00', existencias: productoMock('PROD-018').existencias, status: 'activo' },
-    { id: 'P-019', codigo: 'PROD-019', codigoBarras: productoMock('PROD-019').codigoBarras, nombre: productoMock('PROD-019').nombre, categoria: productoMock('PROD-019').categoria, precioVenta: '$220.00', costo: '$118.00', existencias: productoMock('PROD-019').existencias, bajoStock: true, status: 'activo' },
-    { id: 'P-022', codigo: 'PROD-022', codigoBarras: productoMock('PROD-022').codigoBarras, nombre: productoMock('PROD-022').nombre, categoria: productoMock('PROD-022').categoria, precioVenta: '$249.00', costo: '$140.00', existencias: productoMock('PROD-022').existencias, bajoStock: true, status: 'activo' },
-    { id: 'P-031', codigo: 'PROD-031', nombre: productoMock('PROD-031').nombre, categoria: productoMock('PROD-031').categoria, precioVenta: '$48.00', existencias: productoMock('PROD-031').existencias, bajoStock: true, status: 'activo' },
-    { id: 'P-020', codigo: 'PROD-020', nombre: 'Café soluble', categoria: 'Café y té', precioVenta: '$150.00', costo: '$98.00', existencias: 18, status: 'activo' },
-    { id: 'P-032', codigo: 'PROD-032', nombre: 'Pan de caja', categoria: 'Panadería', precioVenta: '$38.00', costo: '$25.00', existencias: 24, status: 'activo' },
+    { id: 'P-018', code: 'PROD-018', codeBarras: productoMock('PROD-018').codeBarras, name: productoMock('PROD-018').name, categoria: productoMock('PROD-018').categoria, precioVenta: '$185.00', costo: '$92.00', existencias: productoMock('PROD-018').existencias, status: 'activo' },
+    { id: 'P-019', code: 'PROD-019', codeBarras: productoMock('PROD-019').codeBarras, name: productoMock('PROD-019').name, categoria: productoMock('PROD-019').categoria, precioVenta: '$220.00', costo: '$118.00', existencias: productoMock('PROD-019').existencias, bajoStock: true, status: 'activo' },
+    { id: 'P-022', code: 'PROD-022', codeBarras: productoMock('PROD-022').codeBarras, name: productoMock('PROD-022').name, categoria: productoMock('PROD-022').categoria, precioVenta: '$249.00', costo: '$140.00', existencias: productoMock('PROD-022').existencias, bajoStock: true, status: 'activo' },
+    { id: 'P-031', code: 'PROD-031', name: productoMock('PROD-031').name, categoria: productoMock('PROD-031').categoria, precioVenta: '$48.00', existencias: productoMock('PROD-031').existencias, bajoStock: true, status: 'activo' },
+    { id: 'P-020', code: 'PROD-020', name: 'Café soluble', categoria: 'Café y té', precioVenta: '$150.00', costo: '$98.00', existencias: 18, status: 'activo' },
+    { id: 'P-032', code: 'PROD-032', name: 'Pan de cash', categoria: 'Panadería', precioVenta: '$38.00', costo: '$25.00', existencias: 24, status: 'activo' },
   ];
 
   agregarProducto(): void {
@@ -59,12 +59,12 @@ export class ProductosComponent {
   }
 
   abrirCategorias(): void {
-    this.aviso.set('');
+    this.info.set('');
     this.router.navigate(['/products/categories']);
   }
 
-  onAccion(producto: ProductoCatalogDto): void {
-    this.router.navigate(['/products', producto.codigo]);
+  onaction(producto: ProductoCatalogDto): void {
+    this.router.navigate(['/products', producto.code]);
   }
 }
 

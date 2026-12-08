@@ -5,26 +5,26 @@ import { SgfidmButtonComponent } from '../../../../shared/components/atoms/butto
 import {
   P3Row,
   SgfidmP3TablaAdministrativaComponent,
-} from '../../../../shared/components/organisms/patterns/p3-admin-table/sgfidm-p3-admin-table.component';
+} from '../../../../shared/components/patterns/p3-admin-table/sgfidm-p3-admin-table.component';
 
-/** SUC-01 — Listado de sucursales. */
+/** SUC-01 — Listado de branches. */
 @Component({
-  selector: 'sgfidm-sucursales-page',
+  selector: 'sgfidm-branches-page',
   standalone: true,
   imports: [SgfidmPanelCardComponent, SgfidmButtonComponent, SgfidmP3TablaAdministrativaComponent],
   template: `
-    <div class="sucursales-page">
+    <div class="branches-page">
       <header>
         <div>
-          <h1>Sucursales</h1>
-          <p>SUC-01 · modo Con sucursales</p>
+          <h1>branches</h1>
+          <p>SUC-01 · mode Con branches</p>
         </div>
-        <div class="sucursales-page__acciones">
+        <div class="branches-page__actions">
           <sgfidm-button type="secondary" size="md" [width]="'150px'" [height]="'44px'" (click)="seleccionar()">
             Seleccionar activa
           </sgfidm-button>
           <sgfidm-button type="primary" size="md" [width]="'150px'" [height]="'44px'" (click)="registrar()">
-            Registrar sucursal
+            Registrar branch
           </sgfidm-button>
         </div>
       </header>
@@ -39,20 +39,20 @@ import {
     </div>
   `,
   styles: `
-    .sucursales-page { display: flex; flex-direction: column; gap: 16px; font-family: var(--sgfidm-font-family); }
+    .branches-page { display: flex; flex-direction: column; gap: 16px; font-family: var(--sgfidm-font-family); }
     header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     h1 { font-size: 28px; font-weight: 600; margin: 0 0 4px; }
     p { margin: 0; font-size: 12px; color: var(--sgfidm-color-text-secondary); }
-    .sucursales-page__acciones { display: flex; flex-wrap: wrap; gap: 8px; }
+    .branches-page__actions { display: flex; flex-wrap: wrap; gap: 8px; }
   `,
 })
-export class SucursalesComponent {
+export class branchesComponent {
   private readonly router = inject(Router);
-  readonly columns = ['id', 'nombre', 'direccion', 'estado'];
+  readonly columns = ['id', 'name', 'direction', 'status'];
   readonly rows: P3Row[] = [
-    { id: 'SUC-001', nombre: 'Sucursal Centro', direccion: 'Av. Principal 123', estado: 'Activa' },
-    { id: 'SUC-002', nombre: 'Sucursal Norte', direccion: 'Calle Norte 45', estado: 'Activa' },
-    { id: 'SUC-003', nombre: 'Sucursal Sur', direccion: 'Blvd. Sur 89', estado: 'Archivada' },
+    { id: 'SUC-001', name: 'branch Centro', direction: 'Av. Principal 123', status: 'Activa' },
+    { id: 'SUC-002', name: 'branch Norte', direction: 'Calle Norte 45', status: 'Activa' },
+    { id: 'SUC-003', name: 'branch Sur', direction: 'Blvd. Sur 89', status: 'Archivada' },
   ];
 
   ver(id: string): void { this.router.navigate(['/branches', id]); }

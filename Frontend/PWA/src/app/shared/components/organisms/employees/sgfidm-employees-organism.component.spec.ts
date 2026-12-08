@@ -7,8 +7,8 @@ describe('SgfidmEmpleadosOrganismComponent', () => {
   let component: SgfidmEmpleadosOrganismComponent;
 
   const sample: EmpleadoDto[] = [
-    { id: 'E-001', nombre: 'Juan Pérez', rol: 'Administrador', status: 'activo' },
-    { id: 'E-002', nombre: 'Ana Gómez', rol: 'Cajero' },
+    { id: 'E-001', name: 'Juan Pérez', rol: 'Administrador', status: 'activo' },
+    { id: 'E-002', name: 'Ana Gómez', rol: 'Cajero' },
   ];
 
   beforeEach(async () => {
@@ -18,12 +18,12 @@ describe('SgfidmEmpleadosOrganismComponent', () => {
 
     fixture = TestBed.createComponent(SgfidmEmpleadosOrganismComponent);
     component = fixture.componentInstance;
-    fixture.componentRef.setInput('empleados', sample);
+    fixture.componentRef.setInput('employees', sample);
     fixture.detectChanges();
   });
 
   it('should render the title', () => {
-    const title = fixture.debugElement.query(By.css('.sgfidm-empleados-organism__title'));
+    const title = fixture.debugElement.query(By.css('.sgfidm-employees-organism__title'));
     expect(title.nativeElement.textContent).toContain('Empleados');
   });
 
@@ -36,17 +36,17 @@ describe('SgfidmEmpleadosOrganismComponent', () => {
     expect(component.totalEmpleados).toBe('2');
   });
 
-  it('should emit accion detalle on item click', () => {
-    let emitted: { empleado: EmpleadoDto; tipo: string } | undefined;
-    component.accion.subscribe((e) => (emitted = e));
-    const items = fixture.debugElement.queryAll(By.css('.sgfidm-empleados-organism__item'));
+  it('should emit action detail on item click', () => {
+    let emitted: { employee: EmpleadoDto; type: string } | undefined;
+    component.action.subscribe((e) => (emitted = e));
+    const items = fixture.debugElement.queryAll(By.css('.sgfidm-employees-organism__item'));
     items[0].triggerEventHandler('click', null);
-    expect(emitted?.tipo).toBe('detalle');
-    expect(emitted?.empleado.id).toBe('E-001');
+    expect(emitted?.type).toBe('detail');
+    expect(emitted?.employee.id).toBe('E-001');
   });
 
-  it('should render empty state when no empleados', () => {
-    fixture.componentRef.setInput('empleados', []);
+  it('should render empty state when no employees', () => {
+    fixture.componentRef.setInput('employees', []);
     fixture.detectChanges();
     const empty = fixture.debugElement.query(By.css('sgfidm-empty-state'));
     expect(empty).toBeTruthy();

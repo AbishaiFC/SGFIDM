@@ -34,9 +34,9 @@ export class MiPerfilComponent {
     this.router.navigate(['/dashboard/settings']);
   }
 
-  onCerrarSesion(): void {
-    this.auth.cerrarSesion().subscribe({
-      next: () => this.router.navigate(['/auth/login']),
+  onlogout(): void {
+    this.auth.logout().subscribe({
+      next: () => this.router.navigate(['/auth/admin/login']),
     });
   }
 
@@ -47,7 +47,7 @@ export class MiPerfilComponent {
     this.editandoPin.set(true);
   }
 
-  onGuardarPin(): void {
+  onSavePin(): void {
     const nuevo = this.nuevoPin();
     const confirmar = this.confirmarPin();
 
@@ -64,7 +64,7 @@ export class MiPerfilComponent {
     try {
       localStorage.setItem('sgfidm-pin', nuevo);
     } catch {
-      // Almacenamiento no disponible: el estado en memoria sigue siendo válido.
+      // Almacenamiento no disponible: el status en memoria sigue siendo válido.
     }
     this.pinConfigurado.set(true);
     this.editandoPin.set(false);

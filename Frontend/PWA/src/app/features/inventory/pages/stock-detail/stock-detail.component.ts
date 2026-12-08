@@ -8,29 +8,29 @@ import { SgfidmPaginationComponent } from '../../../../shared/components/molecul
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 
 interface Movimiento {
-  fecha: string;
-  tipo: string;
+  date: string;
+  type: string;
   cantidad: string;
   resultante: number;
-  usuario: string;
+  User: string;
 }
 
 /**
- * INV-02 — Inventario: Detalle de existencias (Módulo 05), modo Solo.
- * Canon Figma 1045:129726 adaptado: sin sucursal ni EMP-XXX en el registro.
+ * INV-02 — Inventario: detail de existencias (Módulo 05), mode Solo.
+ * Canon Figma 1045:129726 adaptado: sin branch ni EMP-XXX en el registro.
  *
  * INV-03/04/05/06/07 movimientos e historial implementados. ToDo: archivado
  * de existencias.
  */
 @Component({
   standalone: true,
-  imports: [SgfidmIconComponent, 
+  imports: [SgfidmIconComponent,
     SgfidmPanelCardComponent,
     SgfidmIndicatorCardComponent,
     SgfidmPaginationComponent,
     SgfidmButtonComponent,
   ],
-  selector: 'sgfidm-detalle-existencias',
+  selector: 'sgfidm-detail-existencias',
   templateUrl: './stock-detail.component.html',
   styleUrl: './stock-detail.component.scss',
 })
@@ -38,12 +38,12 @@ export class DetalleExistenciasComponent {
   private readonly router = inject(Router);
 
   readonly producto = productoMock('PROD-018');
-  readonly codigo = this.producto.codigo;
-  readonly nombre = this.producto.nombre;
-  readonly barras = this.producto.codigoBarras;
+  readonly code = this.producto.code;
+  readonly name = this.producto.name;
+  readonly barras = this.producto.codeBarras;
   readonly categoria = this.producto.categoria;
   readonly pagina = signal(1);
-  readonly aviso = signal('');
+  readonly info = signal('');
 
   readonly indicadores = [
     { eyebrow: 'EXISTENCIAS', value: String(this.producto.existencias) },
@@ -54,21 +54,21 @@ export class DetalleExistenciasComponent {
   ];
 
   readonly movimientos: Movimiento[] = [
-    { fecha: 'Hoy · 11:20', tipo: 'Salida · Venta', cantidad: '−2', resultante: 18, usuario: 'Ana Martínez' },
-    { fecha: 'Ayer · 17:05', tipo: 'Entrada · Compra', cantidad: '+4', resultante: 20, usuario: 'Ana Martínez' },
-    { fecha: 'Ayer · 15:40', tipo: 'Salida · Venta', cantidad: '−6', resultante: 16, usuario: 'Ana Martínez' },
-    { fecha: '08 nov', tipo: 'Entrada · Compra', cantidad: '+10', resultante: 22, usuario: 'Ana Martínez' },
-    { fecha: '04 nov', tipo: 'Salida · Venta', cantidad: '−2', resultante: 12, usuario: 'Ana Martínez' },
-    { fecha: '31 oct', tipo: 'Entrada · Inicial', cantidad: '+8', resultante: 14, usuario: 'Ana Martínez' },
+    { date: 'Hoy · 11:20', type: 'Salida · Venta', cantidad: '−2', resultante: 18, User: 'Ana Martínez' },
+    { date: 'Ayer · 17:05', type: 'Entrada · Compra', cantidad: '+4', resultante: 20, User: 'Ana Martínez' },
+    { date: 'Ayer · 15:40', type: 'Salida · Venta', cantidad: '−6', resultante: 16, User: 'Ana Martínez' },
+    { date: '08 nov', type: 'Entrada · Compra', cantidad: '+10', resultante: 22, User: 'Ana Martínez' },
+    { date: '04 nov', type: 'Salida · Venta', cantidad: '−2', resultante: 12, User: 'Ana Martínez' },
+    { date: '31 oct', type: 'Entrada · Inicial', cantidad: '+8', resultante: 14, User: 'Ana Martínez' },
   ];
 
   verHistorial(): void {
     this.router.navigate(['/inventory/movimientos']);
   }
 
-  registrar(tipo: 'entrada' | 'salida' | 'ajuste' | 'transferencia'): void {
+  registrar(type: 'entrada' | 'salida' | 'ajuste' | 'transferencia'): void {
     this.router.navigate(['/inventory/movimientos/registrar'], {
-      queryParams: { tipo },
+      queryParams: { type },
     });
   }
 
@@ -76,8 +76,8 @@ export class DetalleExistenciasComponent {
     this.router.navigate(['/inventory']);
   }
 
-  pendiente(id: string, nombre: string): void {
-    this.aviso.set(`ToDo ${id}: «${nombre}» pendiente de implementar.`);
+  pendiente(id: string, name: string): void {
+    this.info.set(`ToDo ${id}: «${name}» pendiente de implementar.`);
   }
 }
 

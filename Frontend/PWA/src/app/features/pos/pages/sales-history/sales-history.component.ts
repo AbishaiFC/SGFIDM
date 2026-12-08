@@ -5,9 +5,9 @@ import { SgfidmButtonComponent } from '../../../../shared/components/atoms/butto
 import {
   P3Row,
   SgfidmP3TablaAdministrativaComponent,
-} from '../../../../shared/components/organisms/patterns/p3-admin-table/sgfidm-p3-admin-table.component';
+} from '../../../../shared/components/patterns/p3-admin-table/sgfidm-p3-admin-table.component';
 
-/** POS-05 — Historial de ventas (modo Solo). */
+/** POS-05 — Historial de ventas (mode Solo). */
 @Component({
   selector: 'sgfidm-historial-ventas',
   standalone: true,
@@ -17,7 +17,7 @@ import {
       <header>
         <div>
           <h1>Historial de ventas</h1>
-          <p>Ventas del día · solo consulta · modo Solo</p>
+          <p>Ventas del día · solo consulta · mode Solo</p>
         </div>
         <sgfidm-button type="secondary" size="md" [width]="'110px'" [height]="'44px'" (click)="volver()">
           Volver al POS
@@ -42,12 +42,12 @@ import {
 })
 export class HistorialVentasComponent {
   private readonly router = inject(Router);
-  readonly columns = ['id', 'fecha', 'metodo', 'total', 'estado'];
+  readonly columns = ['id', 'date', 'metodo', 'total', 'status'];
   readonly rows: P3Row[] = [
-    { id: 'VTA-1043', fecha: '10:42', metodo: 'Efectivo', total: '$774.00', estado: 'Completada' },
-    { id: 'VTA-1042', fecha: '10:15', metodo: 'Tarjeta', total: '$1,250.00', estado: 'Completada' },
-    { id: 'VTA-1041', fecha: '09:58', metodo: 'Efectivo', total: '$340.00', estado: 'Completada' },
-    { id: 'VTA-1040', fecha: '09:30', metodo: 'Transferencia', total: '$580.00', estado: 'Cancelada' },
+    { id: 'VTA-1043', date: '10:42', metodo: 'Efectivo', total: '$774.00', status: 'Completada' },
+    { id: 'VTA-1042', date: '10:15', metodo: 'Tarjeta', total: '$1,250.00', status: 'Completada' },
+    { id: 'VTA-1041', date: '09:58', metodo: 'Efectivo', total: '$340.00', status: 'Completada' },
+    { id: 'VTA-1040', date: '09:30', metodo: 'Transferencia', total: '$580.00', status: 'Cancelada' },
   ];
 
   ver(folio: string): void { this.router.navigate(['/pos/ventas', folio]); }

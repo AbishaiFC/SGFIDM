@@ -4,7 +4,7 @@
   width: 100%;
 }
 
-// ── Block: contenedor del campo de formulario ─────────────────────────────────
+// ── Block: contenedor del field de formulario ─────────────────────────────────
 .sgfidm-form-field {
   // Estructura
   position: relative;
@@ -91,13 +91,6 @@
   }
 }
 
-.sgfidm-form-field__label--floated~.sgfidm-form-field__outline,
-.sgfidm-form-field--focus .sgfidm-form-field__outline {
-  .sgfidm-form-field__outline-legend {
-    max-width: 100%;
-  }
-}
-
 .sgfidm-form-field__input-wrap {
   flex: 1;
   position: relative;
@@ -108,27 +101,23 @@
 }
 
 .sgfidm-form-field__label {
-  // Posicionamiento
   position: absolute;
   top: 50%;
-  left: var(--sgfidm-space-3);
+  left: var(--sgfidm-space-2);
   transform: translateY(-50%);
   font-family: var(--sgfidm-font-family);
   font-size: var(--sgfidm-body-medium);
   line-height: 1.4;
-
   color: var(--sgfidm-color-text-muted);
   pointer-events: none;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: calc(100% - var(--sgfidm-space-6));
   z-index: 1;
-
   transition: top 0.2s ease, transform 0.2s ease, font-size 0.2s ease, color 0.2s ease;
 
   &--floated {
-    top: 0;
+    top: 0%;
     width: fit-content;
     transform: translateY(-50%);
     font-size: var(--sgfidm-label-small);
@@ -149,15 +138,15 @@
 
 // ── Element: input ────────────────────────────────────────────────────────────
 .sgfidm-form-field__input {
-  // Caja
+  // cash
   width: 100%;
   height: var(--sgfidm-hit-target);
-  padding: 18px 6px;
+  padding: 26px 12px;
   border: none;
   outline: none;
   background: transparent;
 
-  // Tipografía
+  // typegrafía
   font-family: var(--sgfidm-font-family);
   font-size: var(--sgfidm-body-medium);
   color: var(--sgfidm-color-text-primary);
@@ -225,7 +214,7 @@
   gap: var(--sgfidm-space-1);
   margin: var(--sgfidm-space-1) var(--sgfidm-space-3) 0;
   font-family: var(--sgfidm-font-family);
-  font-size: var(--sgfidm-data-medium);
+  font-size: 12px;
   color: var(--sgfidm-color-text-muted);
   line-height: 1.4;
 

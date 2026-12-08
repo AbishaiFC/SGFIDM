@@ -8,7 +8,7 @@ export type PinFieldState = 'idle' | 'loading' | 'error' | 'success';
 /**
  * SgfidmPinField — Molecula de ingreso de PIN del Design System SGFIDM.
  *
- * Envuelve SgfidmPinInputComponent con titulo, subtitulo contextual,
+ * Envuelve SgfidmPinInputComponent con title, subtitulo contextual,
  * mensaje de error visible y estados de carga/exito.
  * Cubre AUTH-08 (OTP), AUTH-15 (crear PIN), AUTH-16 (desbloqueo de terminal).
  *
@@ -44,7 +44,7 @@ export class SgfidmPinFieldComponent {
     this.pinComplete.emit(pin);
   }
 
-  /** Resetea el campo (usar tras fallo de autenticacion). */
+  /** Resetea el field (usar tras fallo de autenticacion). */
   clear(): void {
     this.pinInput()?.value.set('');
   }

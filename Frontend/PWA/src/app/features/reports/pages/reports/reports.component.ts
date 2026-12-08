@@ -6,68 +6,68 @@ import { SgfidmButtonComponent } from '../../../../shared/components/atoms/butto
 
 interface ReporteCard {
   id: string;
-  titulo: string;
-  descripcion: string;
+  title: string;
+  description: string;
 }
 
 /**
- * REP-01 — Reportes: Centro de reportes (Módulo 10), modo Solo (Figma 1145:86225).
+ * REP-01 — Reportes: Centro de reports (Módulo 10), mode Solo (Figma 1145:86225).
  *
- * Los reportes son de solo consulta (spec §12.2). Las tarjetas usan PanelCard
+ * Los reports son de solo consulta (spec §12.2). Las tarjetas usan PanelCard
  * (molécula) y el botón de encabezado usa Button (átomo, sin envoltorio superior).
  *
  * REP-02..05 y REP-06 están implementados y navegan desde esta pantalla.
- * REP-07 implementado: el historial descarga CSV/XLS local y registra metadatos.
- * OTROS MODOS: reports.view / reports.export por rol; en Sucursales el reporte de
- * inventario respeta la sucursal activa.
+ * REP-07 implementado: el historial descarga CSV/XLS local y registra metadata.
+ * OTROS MODOS: reports.view / reports.export por rol; en branches el reporte de
+ * inventario respeta la branch activa.
  */
 @Component({
   standalone: true,
   imports: [SgfidmIconComponent, SgfidmPanelCardComponent, SgfidmButtonComponent],
-  selector: 'sgfidm-reportes',
+  selector: 'sgfidm-reports',
   styleUrl: './reports.component.scss',
   templateUrl: './reports.component.html',
 })
 export class ReportesComponent {
   private readonly router = inject(Router);
 
-  readonly reportes: ReporteCard[] = [
+  readonly reports: ReporteCard[] = [
     {
       id: 'REP-02',
-      titulo: 'Ventas',
-      descripcion: 'Análisis de ventas por periodo, producto y método de pago.',
+      title: 'Ventas',
+      description: 'Análisis de ventas por periodo, producto y método de pago.',
     },
     {
       id: 'REP-03',
-      titulo: 'Inventario',
-      descripcion: 'Existencias, movimientos y ajustes por producto.',
+      title: 'Inventario',
+      description: 'Existencias, movimientos y ajustes por producto.',
     },
     {
       id: 'REP-04',
-      titulo: 'Caja',
-      descripcion: 'Sesiones, movimientos, cierres y diferencias de efectivo.',
+      title: 'cash',
+      description: 'Sessiones, movimientos, cierres y diferencias de efectivo.',
     },
     {
       id: 'REP-05',
-      titulo: 'Finanzas',
-      descripcion: 'Ingresos, gastos, utilidad y flujo de efectivo.',
+      title: 'Finanzas',
+      description: 'Ingresos, gastos, utilidad y flujo de efectivo.',
     },
   ];
 
-  readonly aviso = signal('');
+  readonly info = signal('');
 
-  abrir(id: string): void {
-    const rutas: Record<string, string> = {
+  open(id: string): void {
+    const routes: Record<string, string> = {
       'REP-02': '/reports/ventas',
       'REP-03': '/reports/inventory',
       'REP-04': '/reports/cash',
       'REP-05': '/reports/finance',
     };
-    if (rutas[id]) {
-      this.router.navigate([rutas[id]]);
+    if (routes[id]) {
+      this.router.navigate([routes[id]]);
       return;
     }
-    this.aviso.set(`ToDo ${id}: reporte pendiente de implementar.`);
+    this.info.set(`ToDo ${id}: reporte pendiente de implementar.`);
   }
 
   historial(): void {

@@ -5,7 +5,7 @@ import { SgfidmFormFieldComponent } from '../../../../shared/components/molecule
 import { SgfidmSelectComponent } from '../../../../shared/components/molecules/select/sgfidm-select.component';
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 
-/** FIN-07 — Registrar ingreso manual (modo Solo). */
+/** FIN-07 — Registrar ingreso manual (mode Solo). */
 @Component({
   selector: 'sgfidm-registrar-ingreso',
   standalone: true,
@@ -14,7 +14,7 @@ import { SgfidmButtonComponent } from '../../../../shared/components/atoms/butto
     <div class="registrar-ingreso-page">
       <header>
         <h1>Registrar ingreso</h1>
-        <p>FIN-07 · ingreso manual extraordinario · modo Solo</p>
+        <p>FIN-07 · ingreso manual extraordinario · mode Solo</p>
       </header>
       <sgfidm-panel-card>
         <div class="registrar-ingreso-page__grid">

@@ -10,23 +10,23 @@ import { SgfidmIndicatorCardComponent } from '../../molecules/indicator-card/sgf
  */
 export interface AlertaDto {
   id: string;
-  estado: 'alta' | 'media' | 'baja' | 'exito';
+  status: 'alta' | 'media' | 'baja' | 'exito';
   mensaje: string;
   href?: string;
   readonly?: boolean;
 }
 
 /**
- * SgfidmAlertasOrganism — Organismo de Alertas y notificaciones (Módulo 09) del Design System SGFIDM.
+ * SgfidmAlertasOrganism — Organismo de alerts y notificaciones (Módulo 09) del Design System SGFIDM.
  *
- * Organismo de alertas: listado de Notifications (4 variantes) en un PanelCard.
- * Anatomía (módulo 09): alertas operativas requieren acción inmediata (prioridad Alta/Media).
+ * Organismo de alerts: listado de Notifications (4 variantes) en un PanelCard.
+ * Anatomía (módulo 09): alerts operativas requieren acción inmediata (prioridad Alta/Media).
  *
  * Uso:
- *   <sgfidm-alertas-organism [alertas]="alertas()" (detalle)="onDetalle($event)" />
+ *   <sgfidm-alerts-organism [alerts]="alerts()" (detail)="onDetalle($event)" />
  */
 @Component({
-  selector: 'sgfidm-alertas-organism',
+  selector: 'sgfidm-alerts-organism',
   standalone: true,
   imports: [CommonModule, SgfidmNotificationComponent, SgfidmPanelCardComponent, SgfidmBadgeComponent, SgfidmIndicatorCardComponent],
   templateUrl: './sgfidm-alerts-organism.component.html',
@@ -34,20 +34,20 @@ export interface AlertaDto {
 })
 export class SgfidmAlertasOrganismComponent {
   // ── Inputs ─────────────────────────────────────────────────────────────────
-  alertas = input<AlertaDto[]>([]);
+  alerts = input<AlertaDto[]>([]);
 
   // ── Outputs ────────────────────────────────────────────────────────────────
-  /** Emite la alerta seleccionada para detalle. */
-  detalle = output<AlertaDto>();
+  /** Emite la alerta seleccionada para detail. */
+  detail = output<AlertaDto>();
 
-  /** Alertas por prioridad (para IndicatorCard de warning level). */
+  /** alerts por prioridad (para IndicatorCard de warning level). */
   get alertasAltas(): AlertaDto[] {
-    return this.alertas().filter((a) => a.estado === 'alta' || a.estado === 'media');
+    return this.alerts().filter((a) => a.status === 'alta' || a.status === 'media');
   }
 
   /** Getters para plantilla. */
   get totalAlertas(): string {
-    return String(this.alertas().length);
+    return String(this.alerts().length);
   }
   get altasCount(): string {
     return String(this.alertasAltas.length);
@@ -58,17 +58,17 @@ export class SgfidmAlertasOrganismComponent {
 
   /** Badge variant para una alerta. */
   badgeVariant(a: AlertaDto): 'error' | 'warning' | 'info' | 'success' | 'neutral' {
-    const map: Record<AlertaDto['estado'], 'error' | 'warning' | 'info' | 'success' | 'neutral'> = {
+    const map: Record<AlertaDto['status'], 'error' | 'warning' | 'info' | 'success' | 'neutral'> = {
       alta: 'error',
       media: 'warning',
       baja: 'info',
       exito: 'success',
     };
-    return map[a.estado];
+    return map[a.status];
   }
 
   onDetalle(a: AlertaDto): void {
-    this.detalle.emit(a);
+    this.detail.emit(a);
   }
 }
 

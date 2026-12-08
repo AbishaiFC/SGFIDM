@@ -4,7 +4,7 @@ import { SgfidmButtonComponent } from '../../../../shared/components/atoms/butto
 import { PagoConfirmado } from '../process-payment/process-payment.component';
 
 /**
- * POS-03 — Venta registrada (modal de confirmación), modo Solo.
+ * POS-03 — Venta registrada (modal de confirmación), mode Solo.
  * Canon Figma 1045:149650. Cierre automático a los 5 s (spec §3.8).
  *
  * POS-04 comprobante implementado como modal. ToDo: impresora térmica

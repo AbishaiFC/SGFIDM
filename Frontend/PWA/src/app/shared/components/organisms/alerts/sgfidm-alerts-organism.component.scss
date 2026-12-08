@@ -9,15 +9,15 @@
   width: 100%;
 }
 
-.sgfidm-alertas-organism {
+.sgfidm-alerts-organism {
   width: 100%;
 }
 
-.sgfidm-alertas-organism__header {
+.sgfidm-alerts-organism__header {
   margin-bottom: var(--sgfidm-space-4);
 }
 
-.sgfidm-alertas-organism__title {
+.sgfidm-alerts-organism__title {
   font-family: var(--sgfidm-font-family);
   font-size: 19px;
   font-weight: 600;
@@ -25,31 +25,31 @@
   margin: 0;
 }
 
-.sgfidm-alertas-organism__subtitle {
+.sgfidm-alerts-organism__subtitle {
   font-family: var(--sgfidm-font-family);
   font-size: 12.5px;
   color: var(--sgfidm-color-text-muted);
   margin: var(--sgfidm-space-2) 0 0;
 }
 
-.sgfidm-alertas-organism__indicators {
+.sgfidm-alerts-organism__indicators {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: var(--sgfidm-space-4);
   margin-bottom: var(--sgfidm-space-4);
 }
 
-.sgfidm-alertas-organism__panel {
+.sgfidm-alerts-organism__panel {
   max-height: 480px;
   overflow-y: auto;
 }
 
-.sgfidm-alertas-organism__list {
+.sgfidm-alerts-organism__list {
   display: flex;
   flex-direction: column;
 }
 
-.sgfidm-alertas-organism__item {
+.sgfidm-alerts-organism__item {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -68,16 +68,16 @@
   }
 }
 
-.sgfidm-alertas-organism__notification {
+.sgfidm-alerts-organism__notification {
   flex: 1;
   min-width: 0;
 }
 
-.sgfidm-alertas-organism__badge {
+.sgfidm-alerts-organism__badge {
   flex-shrink: 0;
 }
 
-.sgfidm-alertas-organism__empty {
+.sgfidm-alerts-organism__empty {
   display: flex;
   align-items: center;
   justify-content: center;

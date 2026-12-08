@@ -23,7 +23,7 @@ $sgfidm-color-inverse-surface: #1C1C1C;
 $sgfidm-color-primary: #2A2A2A;
 $sgfidm-color-on-primary: #FFFFFF;
 
-$sgfidm-color-secondary: #C6C6C6; 
+$sgfidm-color-secondary: #C6C6C6;
 $sgfidm-color-on-secondary: #1C1C1C;
 
 $sgfidm-color-outline: #C6C6C6;
@@ -64,17 +64,18 @@ $sgfidm-hit-target: 44px;
 $sgfidm-font-family: 'Inter', sans-serif;
 
 $sgfidm-headline-large: 28px / 36px, 600, -0.25px;
-$sgfidm-headline-small: 19px / 26px, 600, -0.1px;
-$sgfidm-title-medium: 15px / 22px, 600, 0px;
-$sgfidm-title-small: 13px / 19px, 600, +0.05px;
+$sgfidm-headline-small: 20px / 26px, 600, -0.1px;
+$sgfidm-title-medium: 16px / 22px, 600, 0px;
+$sgfidm-title-small: 14px / 20px, 600, +0.05px;
 $sgfidm-body-large: 16px / 24px, 400, 0px;
-$sgfidm-body-medium: 14px / 21px, 400, 0px;
+$sgfidm-body-medium: 14px / 22px, 400, 0px;
 $sgfidm-body-small: 12px / 18px, 400, 0px;
-$sgfidm-data-medium: 11px / 16px, 500, +0.1px;
+$sgfidm-data-medium: 12px / 16px, 500, +0.1px;
+$sgfidm-data-small: 10px / 12px, 500, +0.1px;
 $sgfidm-label-large: 14px / 20px, 500, 0px;
 $sgfidm-label-medium: 12px / 18px, 500, +0.1px;
-$sgfidm-label-small: 11px / 16px, 600, +0.2px;
-$sgfidm-table-header: 11px / 16px, 500, +0.2px;
+$sgfidm-label-small: 12px / 14px, 600, +0.2px;
+$sgfidm-table-header: 12px / 14px, 500, +0.2px;
 
 $sgfidm-border-width: 1px;
 $sgfidm-border-style: solid;
@@ -148,6 +149,7 @@ $sgfidm-color-off-ebebeb: #EBEBEB;
   // Bordes y foco
   --sgfidm-focus-ring-width: #{$sgfidm-focus-ring-width};
 
-  // Tipografía
+  // typegrafía
   --sgfidm-font-family: #{$sgfidm-font-family};
+
 }

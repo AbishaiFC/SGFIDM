@@ -12,7 +12,7 @@
     gap: 16px;
   }
 
-  &__acciones {
+  &__actions {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
@@ -32,7 +32,7 @@
     color: var(--sgfidm-color-text-secondary, #575757);
   }
 
-  &__filtros {
+  &__filters {
     display: flex;
     gap: 12px;
     flex-wrap: wrap;
@@ -99,7 +99,7 @@
     color: var(--sgfidm-color-text-secondary, #575757);
   }
 
-  &__aviso {
+  &__info {
     margin: 0;
     font-size: 11px;
     color: var(--sgfidm-color-warning, #9a6b14);

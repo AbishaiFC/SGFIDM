@@ -6,14 +6,14 @@ import { ExportacionSolicitud } from './exportar-modal.component';
  * se abre directamente en Excel (no hay dependencia de librería XLSX).
  */
 export function descargarExportacion(solicitud: ExportacionSolicitud): void {
-  const columnas = ['reporte', 'formato', 'separador', 'filas', 'incluirTotales', 'detalle'];
+  const columnas = ['reporte', 'formato', 'separador', 'filas', 'incluirTotales', 'detail'];
   const valores = [
     solicitud.reporte,
     solicitud.formato,
     solicitud.separador,
     String(solicitud.filas),
     solicitud.incluirTotales,
-    solicitud.detalle,
+    solicitud.detail,
   ];
 
   const esExcel = solicitud.formato.includes('Excel');
@@ -40,7 +40,7 @@ export function descargarExportacion(solicitud: ExportacionSolicitud): void {
   }
 }
 
-/** Registra los metadatos de la exportación para REP-06 (sin almacenar archivos). */
+/** Registra los metadata de la exportación para REP-06 (sin almacenar archivos). */
 export function registrarExportacion(solicitud: ExportacionSolicitud): void {
   try {
     const historial = JSON.parse(localStorage.getItem('sgfidm-exportaciones') || '[]');
@@ -54,8 +54,8 @@ export function registrarExportacion(solicitud: ExportacionSolicitud): void {
           formato: solicitud.formato.includes('Excel') ? 'XLSX' : 'CSV',
           separador: solicitud.separador,
           filas: solicitud.filas,
-          estado: 'COMPLETADA',
-          fecha: new Date().toISOString(),
+          status: 'COMPLETADA',
+          date: new Date().toISOString(),
         },
       ]),
     );

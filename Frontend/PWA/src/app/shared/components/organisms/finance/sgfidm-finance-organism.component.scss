@@ -26,8 +26,8 @@
     color: var(--sgfidm-color-text-secondary, #575757);
   }
 
-  &__header-acciones,
-  &__acciones-duo {
+  &__header-actions,
+  &__actions-duo {
     display: flex;
     gap: 8px;
   }
@@ -100,7 +100,7 @@
       gap: 2px;
     }
 
-    > span {
+    >span {
       font-weight: 600;
       white-space: nowrap;
 
@@ -115,11 +115,11 @@
     }
   }
 
-  &__fila-titulo {
+  &__fila-title {
     font-weight: 600;
   }
 
-  &__fila-detalle,
+  &__fila-detail,
   &__nota,
   &__ayudas {
     font-size: 9px;
@@ -130,7 +130,7 @@
     margin: 4px 0 0;
   }
 
-  &__aviso {
+  &__info {
     display: flex;
     gap: 8px;
     padding: 10px;
@@ -166,7 +166,7 @@
     }
   }
 
-  &__acciones {
+  &__actions {
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -178,7 +178,7 @@
     flex-wrap: wrap;
   }
 
-  .sgfidm-finanzas-organism__header-acciones {
+  .sgfidm-finanzas-organism__header-actions {
     flex-wrap: wrap;
   }
 }

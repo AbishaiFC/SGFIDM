@@ -10,7 +10,7 @@ describe('RegistrarGastoComponent (FIN-08 Solo)', () => {
   let component: RegistrarGastoComponent;
 
   beforeEach(async () => {
-    localStorage.removeItem('sgfidm-caja-abierta');
+    localStorage.removeItem('sgfidm-cash-open');
     await TestBed.configureTestingModule({
       imports: [
         RegistrarGastoComponent,
@@ -27,7 +27,7 @@ describe('RegistrarGastoComponent (FIN-08 Solo)', () => {
   afterEach(() => {
     localStorage.removeItem('sgfidm-gastos');
     localStorage.removeItem('sgfidm-primer-gasto');
-    localStorage.removeItem('sgfidm-caja-abierta');
+    localStorage.removeItem('sgfidm-cash-open');
   });
 
   it('should create and render the Figma expense drawer', () => {
@@ -43,7 +43,7 @@ describe('RegistrarGastoComponent (FIN-08 Solo)', () => {
     expect(text).toContain('Método de pago *');
     expect(text).toContain('Transferencia');
     expect(text).toContain('Referencia / ticket de comprobante (opcional)');
-    expect(text).toContain('Mi negocio (solo lectura)');
+    expect(text).toContain('Mi business (solo lectura)');
     expect(text).toContain('Quién registra (solo lectura)');
     expect(text).toContain('Efectivo sin sesión');
   });
@@ -66,23 +66,23 @@ describe('RegistrarGastoComponent (FIN-08 Solo)', () => {
 
     const gastos = JSON.parse(localStorage.getItem('sgfidm-gastos') || '[]');
     expect(gastos).toHaveLength(1);
-    expect(gastos[0].codigo).toBe('GAS-00049');
+    expect(gastos[0].code).toBe('GAS-00049');
     expect(gastos[0].monto).toBe(650);
     expect(gastos[0].metodo).toBe('Efectivo');
-    expect(gastos[0].vinculadoCaja).toBe(false);
+    expect(gastos[0].vinculadocash).toBe(false);
     expect(localStorage.getItem('sgfidm-primer-gasto')).toBe('true');
     expect(spy).toHaveBeenCalledWith(['/dashboard']);
     spy.mockRestore();
   });
 
-  it('should link a cash expense when a caja session is open', () => {
-    localStorage.setItem('sgfidm-caja-abierta', '{}');
-    const conCaja = TestBed.createComponent(RegistrarGastoComponent).componentInstance;
-    expect(conCaja.cajaAbierta).toBe(true);
-    expect(conCaja.sinCaja()).toBe(false);
-    conCaja.onRegistrar();
+  it('should link a cash expense when a cash session is open', () => {
+    localStorage.setItem('sgfidm-cash-open', '{}');
+    const concash = TestBed.createComponent(RegistrarGastoComponent).componentInstance;
+    expect(concash.cashOpen).toBe(true);
+    expect(concash.sincash()).toBe(false);
+    concash.onRegistrar();
     const gastos = JSON.parse(localStorage.getItem('sgfidm-gastos') || '[]');
-    expect(gastos[0].vinculadoCaja).toBe(true);
+    expect(gastos[0].vinculadocash).toBe(true);
   });
 
   it('should close the drawer back to the dashboard', () => {

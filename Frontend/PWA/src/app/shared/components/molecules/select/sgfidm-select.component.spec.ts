@@ -28,7 +28,7 @@ describe('SgfidmSelectComponent', () => {
     expect(disparador?.textContent).toContain('B');
   });
 
-  it('debe abrir la lista con role listbox y opciones', () => {
+  it('debe open la lista con role listbox y opciones', () => {
     const fixture = preparar(['A', 'B']);
     const disparador = (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>('[role="combobox"]');
 

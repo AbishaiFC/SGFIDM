@@ -26,7 +26,7 @@
     margin: 6px 0 0;
   }
 
-  &__acciones {
+  &__actions {
     display: flex;
     gap: 8px;
   }
@@ -47,7 +47,7 @@
     }
   }
 
-  &__filtros {
+  &__filters {
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
@@ -200,7 +200,7 @@
     cursor: pointer;
   }
 
-  &__aviso {
+  &__info {
     margin: 0;
     font-size: 11px;
     color: var(--sgfidm-color-warning, #9a6b14);

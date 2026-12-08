@@ -13,15 +13,15 @@ describe('EditarProductoComponent (PROD-04)', () => {
     component = TestBed.createComponent(EditarProductoComponent).componentInstance;
   });
 
-  it('debe crear el componente con el código de la ruta', () => {
+  it('debe crear el componente con el código de la route', () => {
     expect(component).toBeTruthy();
-    expect(component.codigo).toBeTruthy();
+    expect(component.code).toBeTruthy();
   });
 
-  it('debe volver al detalle al guardar', () => {
+  it('debe volver al detail al guardar', () => {
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     component.guardar();
-    expect(spy).toHaveBeenCalledWith(['/products', component.codigo]);
+    expect(spy).toHaveBeenCalledWith(['/products', component.code]);
   });
 });
 

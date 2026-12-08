@@ -1,4 +1,4 @@
-<!-- INV-03 en modo Solo: sin sucursal ni EMP-XXX en el movimiento. -->
+<!-- INV-03 en mode Solo: sin branch ni EMP-XXX en el movimiento. -->
 <div class="registrar-movimiento-page">
   <header class="registrar-movimiento-header">
     <h1 class="registrar-movimiento-title">Registrar movimiento</h1>
@@ -10,12 +10,8 @@
   <sgfidm-panel-card class="registrar-movimiento-panel">
     <h2 class="registrar-movimiento-seccion">Nuevo movimiento</h2>
 
-    <sgfidm-segmented-button
-      [options]="tipos"
-      [value]="tipo()"
-      ariaLabel="Tipo de movimiento"
-      (selectionChange)="elegirTipo($event)"
-    />
+    <sgfidm-segmented-button [options]="types" [value]="type()" ariaLabel="type de movimiento"
+      (selectionChange)="elegirtype($event)" />
 
     <div class="registrar-movimiento-grid">
       <sgfidm-select label="Producto" [options]="productos" [(value)]="producto" />
@@ -27,24 +23,24 @@
       <sgfidm-form-field label="Existencias actuales" [value]="actualesTexto" [disabled]="true" />
     </div>
 
-    <div class="registrar-movimiento-campo registrar-movimiento-campo--notas">
+    <div class="registrar-movimiento-field registrar-movimiento-field--notas">
       <label for="notas-mov">Notas</label>
       <textarea id="notas-mov" [(ngModel)]="notas" rows="2"></textarea>
     </div>
 
-    <div class="registrar-movimiento-resultado" role="status">
+    <div class="registrar-movimiento-result" role="status">
       <span class="registrar-movimiento-eyebrow">EXISTENCIAS RESULTANTES</span>
       <span class="registrar-movimiento-resultado__detalle">
-        {{ actuales }} actuales · {{ cantidadValor() }} {{ tipo() === 'Entrada' ? 'entrada' : 'salida' }}
+        {{ actuales }} actuales · {{ cantidadValor() }} {{ type() === 'Entrada' ? 'entrada' : 'salida' }}
       </span>
       <strong>{{ resultante() }}</strong>
     </div>
 
     @if (error()) {
-      <p class="registrar-movimiento-error" role="alert">{{ error() }}</p>
+    <p class="registrar-movimiento-error" role="alert">{{ error() }}</p>
     }
 
-    <footer class="registrar-movimiento-acciones">
+    <footer class="registrar-movimiento-actions">
       <sgfidm-button type="secondary" size="md" [width]="'120px'" [height]="'44px'" (click)="cancelar()">
         Cancelar
       </sgfidm-button>

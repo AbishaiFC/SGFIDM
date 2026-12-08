@@ -7,16 +7,16 @@ import { SgfidmChipComponent } from '../../../../shared/components/atoms/chip/sg
 import { productoMock } from '../../../../core/services/data/mock/catalogo.fixture';
 
 /**
- * INV-08 — Inventario: Alertas de stock (Módulo 05), modo Solo.
- * Canon Figma 1045:129243. Sin sucursal: alertas globales del negocio.
+ * INV-08 — Inventario: alerts de stock (Módulo 05), mode Solo.
+ * Canon Figma 1045:129243. Sin branch: alerts globales del business.
  *
  * INV-05 ajustes e INV-06/07 transferencias implementados en registrar-movimiento.
- * ToDo: filtros por rol de otros modos.
+ * ToDo: filters por rol de otros modos.
  */
 @Component({
   standalone: true,
   imports: [SgfidmIconComponent, SgfidmIconButtonComponent, SgfidmPanelCardComponent, SgfidmChipComponent],
-  selector: 'sgfidm-alertas-stock',
+  selector: 'sgfidm-alerts-stock',
   templateUrl: './stock-alerts.component.html',
   styleUrl: './stock-alerts.component.scss',
 })
@@ -26,17 +26,17 @@ export class AlertasStockComponent {
   readonly vista = signal<'Agotados' | 'Bajo stock'>('Agotados');
 
   readonly agotados = [
-    { nombre: productoMock('PROD-022').nombre, codigo: 'PROD-022', minimo: productoMock('PROD-022').minimo, entrada: '06 nov · +8' },
-    { nombre: 'Filtro de agua', codigo: 'PROD-043', minimo: 4, entrada: '05 nov · +6' },
+    { name: productoMock('PROD-022').name, code: 'PROD-022', minimo: productoMock('PROD-022').minimo, entrada: '06 nov · +8' },
+    { name: 'filter de agua', code: 'PROD-043', minimo: 4, entrada: '05 nov · +6' },
   ];
 
   readonly bajoStock = [
-    { nombre: productoMock('PROD-019').nombre, codigo: 'PROD-019', actual: productoMock('PROD-019').existencias, minimo: productoMock('PROD-019').minimo, deficit: productoMock('PROD-019').minimo - productoMock('PROD-019').existencias },
-    { nombre: 'Leche entera', codigo: 'PROD-041', actual: 2, minimo: 6, deficit: 4 },
+    { name: productoMock('PROD-019').name, code: 'PROD-019', actual: productoMock('PROD-019').existencias, minimo: productoMock('PROD-019').minimo, deficit: productoMock('PROD-019').minimo - productoMock('PROD-019').existencias },
+    { name: 'Leche entera', code: 'PROD-041', actual: 2, minimo: 6, deficit: 4 },
   ];
 
-  abrir(codigo: string): void {
-    this.router.navigate(['/inventory', codigo]);
+  open(code: string): void {
+    this.router.navigate(['/inventory', code]);
   }
 }
 

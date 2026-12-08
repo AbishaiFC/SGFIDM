@@ -6,9 +6,10 @@ import { SgfidmSidebarItemComponent } from '../../molecules/sidebar-item/sgfidm-
 import { SgfidmIconButtonComponent } from '../../atoms/icon-button/sgfidm-icon-button.component';
 import { SgfidmAvatarComponent } from '../../atoms/avatar/sgfidm-avatar.component';
 import { SgfidmDividerComponent } from '../../atoms/divider/sgfidm-divider.component';
+import { SgfidmButtonComponent } from '../../atoms/button/sgfidm-button.component';
 
-export type SidebarRol = 'Empleado' | 'Almacenista' | 'Supervisor' | 'Administrador';
-export type SidebarModo = 'solo' | 'empleados' | 'sucursales';
+export type SidebarRol = 'employee' | 'Almacenista' | 'Supervisor' | 'Administrador';
+export type SidebarModo = 'solo' | 'employees' | 'branches';
 export type SidebarEstado = 'expanded' | 'icon-only';
 
 interface NavItem {
@@ -19,76 +20,63 @@ interface NavItem {
   grupo: number;
 }
 
-/**
- * SgfidmSidebar — Organismo de navegación lateral del backoffice (Ficha 366:15636).
- *
- * Canónico: 248 px expandida / 80 px icon-only · INKO + nombre del negocio ·
- * tres grupos separados por divisores · pie con avatar, rol y notificaciones.
- * Los ítems son el molécula SgfidmSidebarItemComponent.
- *
- * Visibilidad: la definen el ROL (cuatro roles de la ficha) y el MODO de operación
- * (solo | empleados | sucursales). En modo Solo se ocultan Sucursales y Empleados.
- *
- * Finanzas apunta a FIN-01 (con FIN-08 desde sus acciones), Reportes a REP-01,
- * Inventario a INV-01, Empleados a EMP-01 y Sucursales a SUC-01.
- */
 @Component({
   selector: 'sgfidm-sidebar',
   standalone: true,
-  imports: [SgfidmIconComponent, SgfidmSidebarItemComponent, SgfidmIconButtonComponent, SgfidmDividerComponent, SgfidmAvatarComponent],
+  imports: [SgfidmIconComponent, SgfidmSidebarItemComponent, SgfidmIconButtonComponent, SgfidmDividerComponent, SgfidmAvatarComponent, SgfidmButtonComponent],
   templateUrl: './sgfidm-sidebar.component.html',
   styleUrl: './sgfidm-sidebar.component.scss',
   host: {
-    '[class.sgfidm-sidebar--icono]': "estado() === 'icon-only'",
-    '[style.width.px]': "estado() === 'icon-only' ? 80 : 248",
+    '[class.sgfidm-sidebar--icono]': "status() === 'icon-only'",
+    '[style.width.px]': "status() === 'icon-only' ? 80 : 248",
   },
 })
 export class SgfidmSidebarComponent {
   private readonly router = inject(Router);
 
   rol = input<SidebarRol | string>('Administrador');
-  modo = input<SidebarModo | string>('solo');
-  nombreNegocio = input('Mi negocio');
-  nombreUsuario = input('Ana López');
-  codigoEmpleado = input('EMP-003');
-  estado = input<SidebarEstado>('expanded');
+  mode = input<SidebarModo | string>('solo');
+  nameNegocio = input('Mi business');
+  nameUser = input('Ana López');
+  codeEmpleado = input('EMP-003');
+  status = input<SidebarEstado>('expanded');
   notificaciones = input(7);
 
   readonly alternar = output<void>();
-  readonly cerrarSesion = output<void>();
+  readonly logout = output<void>();
   readonly url = signal(this.router.url);
 
   private readonly items: NavItem[] = [
-    { id: 'inicio', label: 'Inicio', icon: 'home', route: '/dashboard', grupo: 1 },
-    { id: 'productos', label: 'Productos', icon: 'shopping_bag', route: '/products', grupo: 1 },
-    { id: 'inventario', label: 'Inventario', icon: 'inventory_2', route: '/inventory', grupo: 1 },
+    { id: 'home', label: 'Inicio', icon: 'home', route: '/dashboard', grupo: 1 },
+    { id: 'products', label: 'Productos', icon: 'shopping_bag', route: '/products', grupo: 1 },
+    { id: 'inventory', label: 'Inventario', icon: 'inventory_2', route: '/inventory', grupo: 1 },
     { id: 'pos', label: 'POS', icon: 'point_of_sale', route: '/pos', grupo: 1 },
-    { id: 'caja', label: 'Caja', icon: 'payments', route: '/cash', grupo: 1 },
-    { id: 'reportes', label: 'Reportes', icon: 'bar_chart', route: '/reports', grupo: 2 },
-    { id: 'finanzas', label: 'Finanzas', icon: 'attach_money', route: '/finance', grupo: 2 },
-    { id: 'sucursales', label: 'Sucursales', icon: 'storefront', route: '/branches', grupo: 3 },
-    { id: 'empleados', label: 'Empleados', icon: 'groups', route: '/employees', grupo: 3 },
-    { id: 'configuracion', label: 'Configuración', icon: 'settings', route: '/dashboard/settings', grupo: 3 },
+    { id: 'cash', label: 'Caja', icon: 'payments', route: '/cash', grupo: 1 },
+    { id: 'reports', label: 'Reportes', icon: 'bar_chart', route: '/reports', grupo: 2 },
+    { id: 'finance', label: 'Finanzas', icon: 'attach_money', route: '/finance', grupo: 2 },
+    { id: 'branches', label: 'Sucursales', icon: 'storefront', route: '/branches', grupo: 3 },
+    { id: 'employees', label: 'Empleados', icon: 'groups', route: '/employees', grupo: 3 },
+    { id: 'settings', label: 'Configuración', icon: 'settings', route: '/dashboard/settings', grupo: 3 },
   ];
 
   /** Visibilidad por rol según la ficha de Figma (28 variantes). */
   private readonly porRol: Record<string, string[]> = {
-    Empleado: ['inicio', 'productos', 'inventario', 'pos', 'caja'],
-    Almacenista: ['inicio', 'productos', 'inventario'],
-    Supervisor: ['inicio', 'productos', 'inventario', 'pos', 'caja', 'reportes', 'finanzas'],
+    employee: ['home', 'products', 'inventory', 'pos', 'cash'],
+    Almacenista: ['home', 'products', 'inventory'],
+    Supervisor: ['home', 'products', 'inventory', 'pos', 'cash', 'reports', 'finance'],
     Administrador: this.items.map((i) => i.id),
   };
 
-  /** Visibilidad por modo: Solo no tiene empleados ni sucursales. */
+  /** Visibilidad por mode: Solo no tiene employees ni branches. */
   private readonly ocultosPorModo: Record<string, string[]> = {
-    solo: ['sucursales', 'empleados'],
-    empleados: ['sucursales'],
-    sucursales: [],
+    solo: ['branches', 'employees'],
+    employees: ['branches'],
+    branches: [],
   };
 
   readonly visibles = computed(() => {
-    const permitidos = this.porRol[this.rol()] ?? this.porRol['Empleado'];
-    const ocultos = this.ocultosPorModo[this.modo()] ?? [];
+    const permitidos = this.porRol[this.rol()] ?? this.porRol['employee'];
+    const ocultos = this.ocultosPorModo[this.mode()] ?? [];
     return this.items.filter((i) => permitidos.includes(i.id) && !ocultos.includes(i.id));
   });
 
@@ -100,9 +88,9 @@ export class SgfidmSidebarComponent {
       .map((grupo, indice) => ({ ...grupo, divisor: indice > 0 }));
   });
 
-  readonly layout = computed<SidebarEstado>(() => this.estado());
+  readonly layout = computed<SidebarEstado>(() => this.status());
   readonly iniciales = computed(() =>
-    this.nombreUsuario()
+    this.nameUser()
       .split(' ')
       .map((parte) => parte[0])
       .join('')
@@ -111,7 +99,7 @@ export class SgfidmSidebarComponent {
   );
   readonly rolMostrado = computed(() => {
     const rol = this.rol();
-    return rol === 'Empleado' ? 'Empleado' : rol;
+    return rol === 'employee' ? 'employee' : rol;
   });
 
   constructor() {

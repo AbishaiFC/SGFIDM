@@ -3,23 +3,23 @@ import { By } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 import { vi } from 'vitest';
-import { ConfiguracionComponent } from './settings.component';
+import { SettingsComponent } from './settings.component';
 
-describe('ConfiguracionComponent (CONF-01)', () => {
-  let fixture: ComponentFixture<ConfiguracionComponent>;
-  let component: ConfiguracionComponent;
+describe('SettingsComponent (CONF-01)', () => {
+  let fixture: ComponentFixture<SettingsComponent>;
+  let component: SettingsComponent;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [
-        ConfiguracionComponent,
+        SettingsComponent,
         RouterTestingModule.withRoutes([
-          { path: 'dashboard/settings/my-profile', component: ConfiguracionComponent },
+          { path: 'dashboard/settings/my-profile', component: SettingsComponent },
         ]),
       ],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(ConfiguracionComponent);
+    fixture = TestBed.createComponent(SettingsComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
@@ -31,8 +31,8 @@ describe('ConfiguracionComponent (CONF-01)', () => {
   it('should render the canonical configuration rows', () => {
     const text = fixture.debugElement.nativeElement.textContent;
     expect(text).toContain('Configuración');
-    expect(text).toContain('Administra tu negocio, la seguridad y los métodos de pago.');
-    expect(text).toContain('Negocio');
+    expect(text).toContain('Administra tu business, la seguridad y los métodos de pago.');
+    expect(text).toContain('business');
     expect(text).toContain('Seguridad');
     expect(text).toContain('Métodos de pago');
     expect(text).toContain('Categorías de productos');
@@ -51,29 +51,29 @@ describe('ConfiguracionComponent (CONF-01)', () => {
 
   it('should navigate to Mi perfil from its row', () => {
     const spy = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
-    component.abrir(component.opciones[6]);
+    component.open(component.opciones[6]);
     expect(spy).toHaveBeenCalledWith('/dashboard/settings/my-profile');
     spy.mockRestore();
   });
 
-  it('should link Negocio to the business configuration page', () => {
+  it('should link business to the business configuration page', () => {
     const spy = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
-    component.abrir(component.opciones[0]);
+    component.open(component.opciones[0]);
     expect(spy).toHaveBeenCalledWith('/home/configurar');
     spy.mockRestore();
   });
 
   it('should link Seguridad to its configuration page', () => {
     const spy = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
-    component.abrir(component.opciones[1]);
+    component.open(component.opciones[1]);
     expect(spy).toHaveBeenCalledWith('/dashboard/settings/security');
     spy.mockRestore();
   });
 
   it('should show a ToDo notice for options without a route', () => {
-    component.abrir({ id: 'CONF-09', titulo: 'Cambiar modo', descripcion: '' });
+    component.open({ id: 'CONF-09', title: 'Cambiar mode', description: '' });
     fixture.detectChanges();
-    expect(component.aviso()).toContain('CONF-09');
+    expect(component.info()).toContain('CONF-09');
     expect(fixture.debugElement.nativeElement.textContent).toContain('pendiente de implementar');
   });
 });

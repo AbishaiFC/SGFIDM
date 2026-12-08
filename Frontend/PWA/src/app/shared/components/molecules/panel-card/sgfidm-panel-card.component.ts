@@ -5,7 +5,7 @@ import { CommonModule } from '@angular/common';
  * SgfidmPanelCard — Molécula de panel del Design System SGFIDM.
  *
  * Contenedor estándar con encabezado fijo y cuerpo liberado (texto, listas,
- * tablas o acciones). Anatomía (Figma `SGFIDM/Panel card` 195:2710):
+ * tablas o actions). Anatomía (Figma `SGFIDM/Panel card` 195:2710):
  * 420×150 px · radio-lg (10 px) · fill/stroke de superficie estándar.
  *
  * Uso:

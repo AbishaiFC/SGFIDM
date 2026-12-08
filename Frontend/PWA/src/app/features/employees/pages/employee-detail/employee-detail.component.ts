@@ -5,17 +5,16 @@ import { SgfidmButtonComponent } from '../../../../shared/components/atoms/butto
 import { SgfidmDialogComponent } from '../../../../shared/components/molecules/dialog/sgfidm-dialog.component';
 import { SgfidmTabsComponent } from '../../../../shared/components/atoms/tabs/sgfidm-tabs.component';
 
-/** EMP-03/05 — Detalle y gestión del empleado (EMP-08..12). */
 @Component({
-  selector: 'sgfidm-detalle-empleado',
+  selector: 'sgfidm-detail-employee',
   standalone: true,
   imports: [SgfidmPanelCardComponent, SgfidmButtonComponent, SgfidmDialogComponent, SgfidmTabsComponent],
   template: `
-    <div class="detalle-empleado">
+    <div class="detail-employee">
       <header>
         <div>
-          <h1>{{ codigo }} · {{ nombre }}</h1>
-          <p>EMP-03 / EMP-05 · gestión del empleado</p>
+          <h1>{{ code }} · {{ name }}</h1>
+          <p>EMP-03 / EMP-05 · gestión del employee</p>
         </div>
         <sgfidm-button type="tertiary" size="sm" (click)="volver()">Volver</sgfidm-button>
       </header>
@@ -24,15 +23,15 @@ import { SgfidmTabsComponent } from '../../../../shared/components/atoms/tabs/sg
 
       <sgfidm-panel-card>
         @switch (tab()) {
-          @case ('Datos') {
+          @case ('data') {
             <dl>
               <div><dt>Rol</dt><dd>Cajero</dd></div>
-              <div><dt>Sucursal</dt><dd>SUC-001 · Centro</dd></div>
-              <div><dt>Correo</dt><dd>carlos@minedgio.com</dd></div>
-              <div><dt>Estado</dt><dd>{{ estado() }}</dd></div>
+              <div><dt>branch</dt><dd>SUC-001 · Centro</dd></div>
+              <div><dt>email</dt><dd>carlos@minedgio.com</dd></div>
+              <div><dt>status</dt><dd>{{ status() }}</dd></div>
             </dl>
           }
-          @case ('Estado de cuenta') {
+          @case ('status de cuenta') {
             <p>EMP-10 · PIN activo, teléfono vinculado, intentos fallidos: 0.</p>
           }
           @case ('Historial de seguridad') {
@@ -40,20 +39,20 @@ import { SgfidmTabsComponent } from '../../../../shared/components/atoms/tabs/sg
           }
         }
         <footer>
-          <sgfidm-button type="secondary" size="sm" (click)="confirmando.set('editar')">Editar</sgfidm-button>
-          <sgfidm-button type="secondary" size="sm" (click)="confirmando.set('archivar')">Archivar</sgfidm-button>
+          <sgfidm-button type="secondary" size="sm" (click)="confirmando.set('edit')">edit</sgfidm-button>
+          <sgfidm-button type="secondary" size="sm" (click)="confirmando.set('archive')">archive</sgfidm-button>
           <sgfidm-button type="secondary" size="sm" (click)="confirmando.set('credenciales')">Credenciales</sgfidm-button>
-          <sgfidm-button type="primary" size="sm" (click)="accionesAbiertas.set(true)">Acción administrativa</sgfidm-button>
+          <sgfidm-button type="primary" size="sm" (click)="actionsAbiertas.set(true)">Acción administrativa</sgfidm-button>
         </footer>
       </sgfidm-panel-card>
 
-      @if (aviso()) { <p role="status">{{ aviso() }}</p> }
+      @if (info()) { <p role="status">{{ info() }}</p> }
 
       @if (confirmando()) {
-        <div class="detalle-empleado__dialog">
+        <div class="detail-empleado__dialog">
           <sgfidm-dialog
-            [variant]="confirmando() === 'archivar' ? 'destructive' : 'confirm'"
-            [title]="titulo()"
+            [variant]="confirmando() === 'archive' ? 'destructive' : 'confirm'"
+            [title]="title()"
             [message]="mensaje()"
             [confirmLabel]="confirmLabel()"
             (confirm)="confirmar()"
@@ -62,21 +61,21 @@ import { SgfidmTabsComponent } from '../../../../shared/components/atoms/tabs/sg
         </div>
       }
 
-      @if (accionesAbiertas()) {
-        <div class="detalle-empleado__dialog">
-          <div class="detalle-empleado__acciones">
+      @if (actionsAbiertas()) {
+        <div class="detail-empleado__dialog">
+          <div class="detail-empleado__actions">
             <h2>EMP-12 · Acción administrativa</h2>
-            @for (accion of acciones; track accion) {
-              <sgfidm-button type="secondary" size="sm" [fullWidth]="true" (click)="ejecutar(accion)">{{ accion }}</sgfidm-button>
+            @for (action of actions; track action) {
+              <sgfidm-button type="secondary" size="sm" [fullWidth]="true" (click)="ejecutar(action)">{{ action }}</sgfidm-button>
             }
-            <sgfidm-button type="tertiary" size="sm" (click)="accionesAbiertas.set(false)">Cancelar</sgfidm-button>
+            <sgfidm-button type="tertiary" size="sm" (click)="actionsAbiertas.set(false)">Cancelar</sgfidm-button>
           </div>
         </div>
       }
     </div>
   `,
   styles: `
-    .detalle-empleado { display: flex; flex-direction: column; gap: 16px; font-family: var(--sgfidm-font-family); }
+    .detail-employee { display: flex; flex-direction: column; gap: 16px; font-family: var(--sgfidm-font-family); }
     header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     h1 { font-size: 28px; font-weight: 600; margin: 0 0 4px; }
     h2 { font-size: 16px; margin: 0 0 8px; }
@@ -85,41 +84,41 @@ import { SgfidmTabsComponent } from '../../../../shared/components/atoms/tabs/sg
     dt { font-size: 10px; color: var(--sgfidm-color-text-muted); }
     dd { margin: 2px 0 0; font-size: 14px; color: var(--sgfidm-color-text-primary); }
     footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 8px; }
-    .detalle-empleado__dialog { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.4); }
-    .detalle-empleado__acciones { display: flex; flex-direction: column; gap: 8px; width: min(360px, 100%); padding: 20px; border-radius: 12px; background: var(--sgfidm-color-surface); }
+    .detail-empleado__dialog { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.4); }
+    .detail-empleado__actions { display: flex; flex-direction: column; gap: 8px; width: min(360px, 100%); padding: 20px; border-radius: 12px; background: var(--sgfidm-color-surface); }
   `,
 })
 export class DetalleEmpleadoComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
 
-  readonly codigo = this.route.snapshot.paramMap.get('codigo') ?? 'EMP-003';
-  readonly nombre = 'Carlos Mendoza';
-  readonly tabs = ['Datos', 'Estado de cuenta', 'Historial de seguridad'];
-  readonly tab = signal('Datos');
-  readonly estado = signal('Activo');
-  readonly confirmando = signal<'editar' | 'archivar' | 'credenciales' | null>(null);
-  readonly accionesAbiertas = signal(false);
-  readonly aviso = signal('');
-  readonly acciones = ['Desbloquear', 'Deshabilitar', 'Revocar sesiones', 'Restablecer PIN'];
+  readonly code = this.route.snapshot.paramMap.get('code') ?? 'EMP-003';
+  readonly name = 'Carlos Mendoza';
+  readonly tabs = ['data', 'status de cuenta', 'Historial de seguridad'];
+  readonly tab = signal('data');
+  readonly status = signal('Activo');
+  readonly confirmando = signal<'edit' | 'archive' | 'credenciales' | null>(null);
+  readonly actionsAbiertas = signal(false);
+  readonly info = signal('');
+  readonly actions = ['Desbloquear', 'Deshabilitar', 'Revocar Sessiones', 'Restablecer PIN'];
 
-  readonly titulo = () =>
-    ({ editar: '¿Editar este empleado?', archivar: '¿Archivar este empleado?', credenciales: '¿Ver credenciales?' })[this.confirmando() ?? 'editar'];
+  readonly title = () =>
+    ({ edit: '¿edit este employee?', archive: '¿archive este employee?', credenciales: '¿Ver credenciales?' })[this.confirmando() ?? 'edit'];
   readonly mensaje = () =>
-    ({ editar: 'Podrás ajustar rol, sucursal y datos de contacto.', archivar: 'El empleado dejará de acceder al sistema. Puedes reactivarlo después.', credenciales: 'Se mostrarán las credenciales vigentes del empleado.' })[this.confirmando() ?? 'editar'];
+    ({ edit: 'Podrás ajustar rol, branch y data de contacto.', archive: 'El employee dejará de acceder al sistema. Puedes reactivarlo después.', credenciales: 'Se mostrarán las credenciales vigentes del employee.' })[this.confirmando() ?? 'edit'];
   readonly confirmLabel = () =>
-    ({ editar: 'Editar', archivar: 'Archivar', credenciales: 'Ver credenciales' })[this.confirmando() ?? 'editar'];
+    ({ edit: 'edit', archive: 'archive', credenciales: 'Ver credenciales' })[this.confirmando() ?? 'edit'];
 
   confirmar(): void {
-    const accion = this.confirmando();
+    const action = this.confirmando();
     this.confirmando.set(null);
-    if (accion === 'archivar') this.estado.set('Archivado');
-    this.aviso.set(accion ? `EMP-${accion === 'editar' ? '04' : accion === 'archivar' ? '08' : '09'}: ${accion} completado.` : '');
+    if (action === 'archive') this.status.set('Archivado');
+    this.info.set(action ? `EMP-${action === 'edit' ? '04' : action === 'archive' ? '08' : '09'}: ${action} completado.` : '');
   }
 
-  ejecutar(accion: string): void {
-    this.accionesAbiertas.set(false);
-    this.aviso.set(`EMP-12: «${accion}» aplicado a ${this.codigo}.`);
+  ejecutar(action: string): void {
+    this.actionsAbiertas.set(false);
+    this.info.set(`EMP-12: «${action}» aplicado a ${this.code}.`);
   }
 
   volver(): void { this.router.navigate(['/employees']); }

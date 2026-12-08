@@ -14,8 +14,8 @@ export interface PagoConfirmado {
 }
 
 /**
- * POS-02 — Procesar pago (modal sobre la terminal), modo Solo (Figma 1045:147208).
- * Sin sucursal ni EMP-XXX; el cliente es texto libre opcional.
+ * POS-02 — Procesar pago (modal sobre la terminal), mode Solo (Figma 1045:147208).
+ * Sin branch ni EMP-XXX; el cliente es texto libre opcional.
  *
  * POS-03 confirmación y POS-04 comprobante implementados. ToDo: cálculo de
  * cambio por denominaciones.
@@ -40,7 +40,7 @@ export class ProcesarPagoComponent {
   readonly metodo = signal('Efectivo');
   readonly montoTexto = signal('1000');
   readonly cliente = signal('María López');
-  readonly avisoVisible = signal(true);
+  readonly infoVisible = signal(true);
   readonly error = signal('');
 
   readonly monto = computed(() => Number(this.montoTexto().replace(/,/g, '')) || 0);

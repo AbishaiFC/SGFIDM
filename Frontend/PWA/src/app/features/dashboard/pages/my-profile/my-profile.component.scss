@@ -61,7 +61,7 @@
   background: var(--sgfidm-color-surface, #ffffff);
   border-radius: 24px;
 
-  &--datos {
+  &--data {
     gap: 14px;
   }
 }
@@ -139,11 +139,11 @@
   }
 }
 
-.perfil-chip__icono {
+.perfil-chip__icon {
   font-size: 14px;
 }
 
-.perfil-acciones {
+.perfil-actions {
   display: flex;
   gap: 10px;
 

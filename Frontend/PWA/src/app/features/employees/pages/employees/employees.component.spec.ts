@@ -10,7 +10,7 @@ describe('EmpleadosComponent (EMP-01)', () => {
     }).compileComponents();
   });
 
-  it('debe listar empleados', () => {
+  it('debe listar employees', () => {
     const fixture = TestBed.createComponent(EmpleadosComponent);
     fixture.detectChanges();
     const el = fixture.nativeElement as HTMLElement;
@@ -18,7 +18,7 @@ describe('EmpleadosComponent (EMP-01)', () => {
     expect(el.querySelector('sgfidm-p3-tabla-administrativa')).toBeTruthy();
   });
 
-  it('debe navegar a registrar, roles y detalle', () => {
+  it('debe navegar a registrar, roles y detail', () => {
     const fixture = TestBed.createComponent(EmpleadosComponent);
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     fixture.componentInstance.registrar();

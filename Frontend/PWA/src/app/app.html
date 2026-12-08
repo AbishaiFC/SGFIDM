@@ -1,24 +1,13 @@
 <div class="sgfidm-theme root-layout">
   <!-- Auth, configuración inicial y POS son pantallas a todo ancho, sin Sidebar -->
   @if (!isAuthRoute()) {
-    <sgfidm-sidebar
-      [rol]="contexto().rol"
-      [modo]="contexto().modo"
-      [nombreNegocio]="contexto().nombreNegocio"
-      [nombreUsuario]="contexto().nombreUsuario"
-      [codigoEmpleado]="contexto().codigoEmpleado"
-      [estado]="estadoSidebar()"
-      (alternar)="alternarSidebar()"
-      (cerrarSesion)="cerrarSesion()"
-    />
-    @if (estadoSidebar() === 'expanded') {
-      <button
-        type="button"
-        class="sidebar-backdrop"
-        aria-label="Cerrar panel de navegación"
-        (click)="alternarSidebar()"
-      ></button>
-    }
+  <sgfidm-sidebar [rol]="contexto().rol" [mode]="contexto().mode" [nameNegocio]="contexto().nameNegocio"
+    [nameUser]="contexto().nameUser" [codeEmpleado]="contexto().codeEmpleado" [status]="estadoSidebar()"
+    (alternar)="alternarSidebar()" (logout)="logout()" />
+  @if (estadoSidebar() === 'expanded') {
+  <button type="button" class="sidebar-backdrop" aria-label="Cerrar panel de navegación"
+    (click)="alternarSidebar()"></button>
+  }
   }
 
   <!-- Contenido principal -->

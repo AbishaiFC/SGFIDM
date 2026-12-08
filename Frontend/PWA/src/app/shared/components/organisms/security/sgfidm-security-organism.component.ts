@@ -10,8 +10,8 @@ import { SgfidmSwitchComponent } from '../../molecules/../atoms/switch/sgfidm-sw
  */
 export interface SeguridadParamDto {
   id: string;
-  nombre: string;
-  descripcion: string;
+  name: string;
+  description: string;
   valorActual: string;
   enabled: boolean;
 }
@@ -23,7 +23,7 @@ export interface SeguridadParamDto {
  * Anatomía (§13): "Cambiar seguridad no afecta retroactivamente", parámetros con valores por defecto sensatos.
  *
  * Uso:
- *   <sgfidm-seguridad-organism [params]="params()" (accion)="onAccion($event)" />
+ *   <sgfidm-seguridad-organism [params]="params()" (action)="onaction($event)" />
  */
 @Component({
   selector: 'sgfidm-seguridad-organism',
@@ -37,8 +37,8 @@ export class SgfidmSeguridadOrganismComponent {
   params = input<SeguridadParamDto[]>([]);
 
   // ── Outputs ────────────────────────────────────────────────────────────────
-  /** Emite el parámetro con la acción: toggle o detalle. */
-  accion = output<{ param: SeguridadParamDto; accion: 'toggle' | 'detalle' }>();
+  /** Emite el parámetro con la acción: toggle o detail. */
+  action = output<{ param: SeguridadParamDto; action: 'toggle' | 'detail' }>();
 
   // ── Computed ──────────────────────────────────────────────────────────────
   /** Total de parámetros. */
@@ -56,11 +56,11 @@ export class SgfidmSeguridadOrganismComponent {
   }
 
   onToggle(param: SeguridadParamDto): void {
-    this.accion.emit({ param, accion: 'toggle' });
+    this.action.emit({ param, action: 'toggle' });
   }
 
   onDetail(param: SeguridadParamDto): void {
-    this.accion.emit({ param, accion: 'detalle' });
+    this.action.emit({ param, action: 'detail' });
   }
 }
 

@@ -7,12 +7,12 @@ import {
 } from '../../../../shared/components/organisms/inventory/sgfidm-inventory-organism.component';
 
 /**
- * INV-01 — Inventario: Existencias generales (Módulo 05), modo Solo.
- * Compone el organismo canónico del DS con datos mock del catálogo.
+ * INV-01 — Inventario: Existencias generales (Módulo 05), mode Solo.
+ * Compone el organismo canónico del DS con data mock del catálogo.
  *
- * INV-02 detalle, INV-03/05/06/07 movimientos, INV-04 historial e INV-08
- * alertas implementados. ToDo: existencias por sucursal cuando el negocio
- * opere con sucursales.
+ * INV-02 detail, INV-03/05/06/07 movimientos, INV-04 historial e INV-08
+ * alerts implementados. ToDo: existencias por branch cuando el business
+ * opere con branches.
  */
 @Component({
   standalone: true,
@@ -24,8 +24,8 @@ import {
       [totalGeneral]="totalGeneral"
       [totalBajoStock]="totalBajoStock"
       [totalAgotados]="totalAgotados"
-      (accion)="onAccion($event)"
-      (alertas)="verAlertas()"
+      (action)="onaction($event)"
+      (alerts)="verAlertas()"
       (ajustar)="registrar('ajuste')"
       (registrarMovimiento)="registrar('entrada')"
     />
@@ -39,26 +39,26 @@ export class InventarioComponent {
   readonly totalAgotados = 2;
 
   readonly productos: ProductoInventarioDto[] = [
-    { id: 'P-018', codigo: 'PROD-018', codigoBarras: productoMock('PROD-018').codigoBarras, nombre: productoMock('PROD-018').nombre, categoria: productoMock('PROD-018').categoria, costo: '$120.00', precio: '$185.00', stock: productoMock('PROD-018').existencias, stockCritico: productoMock('PROD-018').minimo, estado: productoMock('PROD-018').estado },
-    { id: 'P-019', codigo: 'PROD-019', codigoBarras: productoMock('PROD-019').codigoBarras, nombre: productoMock('PROD-019').nombre, categoria: productoMock('PROD-019').categoria, costo: '$150.00', precio: '$220.00', stock: productoMock('PROD-019').existencias, stockCritico: productoMock('PROD-019').minimo, estado: productoMock('PROD-019').estado },
-    { id: 'P-022', codigo: 'PROD-022', codigoBarras: productoMock('PROD-022').codigoBarras, nombre: productoMock('PROD-022').nombre, categoria: productoMock('PROD-022').categoria, costo: '$170.00', precio: '$249.00', stock: productoMock('PROD-022').existencias, stockCritico: productoMock('PROD-022').minimo, estado: productoMock('PROD-022').estado },
-    { id: 'P-031', codigo: 'PROD-031', nombre: productoMock('PROD-031').nombre, categoria: productoMock('PROD-031').categoria, costo: '$32.00', precio: '$48.00', stock: productoMock('PROD-031').existencias, stockCritico: productoMock('PROD-031').minimo, estado: productoMock('PROD-031').estado },
-    { id: 'P-020', codigo: 'PROD-020', codigoBarras: '7501031310014', nombre: 'Café soluble', categoria: 'Café y té', costo: '$98.00', precio: '$150.00', stock: 18, stockCritico: 6, estado: 'Con stock' },
-    { id: 'P-032', codigo: 'PROD-032', codigoBarras: '7501031310045', nombre: 'Pan de caja', categoria: 'Panadería', costo: '$25.00', precio: '$38.00', stock: 24, stockCritico: 6, estado: 'Con stock' },
-    { id: 'P-033', codigo: 'PROD-033', nombre: 'Azúcar 1kg', categoria: 'Panadería', costo: '$18.00', precio: '$29.00', stock: 4, stockCritico: 5, estado: 'Bajo stock' },
-    { id: 'P-034', codigo: 'PROD-034', nombre: 'Servilleta', categoria: 'Accesorios', costo: '$12.00', precio: '$22.00', stock: 0, stockCritico: 3, estado: 'Agotado' },
+    { id: 'P-018', code: 'PROD-018', codeBarras: productoMock('PROD-018').codeBarras, name: productoMock('PROD-018').name, categoria: productoMock('PROD-018').categoria, costo: '$120.00', precio: '$185.00', stock: productoMock('PROD-018').existencias, stockCritico: productoMock('PROD-018').minimo, status: productoMock('PROD-018').status },
+    { id: 'P-019', code: 'PROD-019', codeBarras: productoMock('PROD-019').codeBarras, name: productoMock('PROD-019').name, categoria: productoMock('PROD-019').categoria, costo: '$150.00', precio: '$220.00', stock: productoMock('PROD-019').existencias, stockCritico: productoMock('PROD-019').minimo, status: productoMock('PROD-019').status },
+    { id: 'P-022', code: 'PROD-022', codeBarras: productoMock('PROD-022').codeBarras, name: productoMock('PROD-022').name, categoria: productoMock('PROD-022').categoria, costo: '$170.00', precio: '$249.00', stock: productoMock('PROD-022').existencias, stockCritico: productoMock('PROD-022').minimo, status: productoMock('PROD-022').status },
+    { id: 'P-031', code: 'PROD-031', name: productoMock('PROD-031').name, categoria: productoMock('PROD-031').categoria, costo: '$32.00', precio: '$48.00', stock: productoMock('PROD-031').existencias, stockCritico: productoMock('PROD-031').minimo, status: productoMock('PROD-031').status },
+    { id: 'P-020', code: 'PROD-020', codeBarras: '7501031310014', name: 'Café soluble', categoria: 'Café y té', costo: '$98.00', precio: '$150.00', stock: 18, stockCritico: 6, status: 'Con stock' },
+    { id: 'P-032', code: 'PROD-032', codeBarras: '7501031310045', name: 'Pan de cash', categoria: 'Panadería', costo: '$25.00', precio: '$38.00', stock: 24, stockCritico: 6, status: 'Con stock' },
+    { id: 'P-033', code: 'PROD-033', name: 'Azúcar 1kg', categoria: 'Panadería', costo: '$18.00', precio: '$29.00', stock: 4, stockCritico: 5, status: 'Bajo stock' },
+    { id: 'P-034', code: 'PROD-034', name: 'Servilleta', categoria: 'Accesorios', costo: '$12.00', precio: '$22.00', stock: 0, stockCritico: 3, status: 'Agotado' },
   ];
 
-  onAccion(producto: ProductoInventarioDto): void {
-    this.router.navigate(['/inventory', producto.codigo]);
+  onaction(producto: ProductoInventarioDto): void {
+    this.router.navigate(['/inventory', producto.code]);
   }
 
   verAlertas(): void {
     this.router.navigate(['/inventory/alerts']);
   }
 
-  registrar(tipo: string): void {
-    this.router.navigate(['/inventory/movimientos/registrar'], { queryParams: { tipo } });
+  registrar(type: string): void {
+    this.router.navigate(['/inventory/movimientos/registrar'], { queryParams: { type } });
   }
 }
 

@@ -3,121 +3,112 @@ import { Router } from '@angular/router';
 import { SgfidmPanelCardComponent } from '../../../../shared/components/molecules/panel-card/sgfidm-panel-card.component';
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 import { SgfidmDividerComponent } from '../../../../shared/components/atoms/divider/sgfidm-divider.component';
+import { SgfidmIconComponent } from '../../../../shared/components/atoms/icon/sgfidm-icon.component';
 
 interface ConfiguracionOpcion {
   id: string;
-  titulo: string;
-  descripcion: string;
+  title: string;
+  description: string;
   meta?: string;
-  ruta?: string;
+  route?: string;
 }
 
-/**
- * CONF-01 — Configuración (hub), canon Figma 1145:86760 en modo Solo.
- *
- * Las 8 filas del prototipo Solo se amplían con CONF-07 y CONF-11. Todas tienen
- * destino implementado; "Mi perfil" (AUTH-06) ya no figura como pendiente.
- * CONF-09 queda fuera del hub: el cambio de modo no aplica en Solo.
- *
- * OTROS MODOS (ToDo): CONF-06, CONF-08 y CONF-09. EMP-01..12 ya están
- * implementados con mocks en /employees.
- */
 @Component({
   standalone: true,
-  imports: [SgfidmPanelCardComponent, SgfidmButtonComponent, SgfidmDividerComponent],
+  imports: [SgfidmPanelCardComponent, SgfidmButtonComponent, SgfidmDividerComponent, SgfidmIconComponent],
   selector: 'sgfidm-configuracion',
   styleUrl: './settings.component.scss',
   templateUrl: './settings.component.html',
 })
-export class ConfiguracionComponent {
+export class SettingsComponent {
+  // ToDo: Traducir Métodos, funciones y variables a Inglés
   private readonly router = inject(Router);
-  private readonly modo = ConfiguracionComponent.leerModo();
+  private readonly mode = SettingsComponent.readMode();
 
-  readonly aviso = signal('');
+  readonly info = signal('');
 
+  // ToDo: En el modo Con Empleados se activa la opción Roles Y Permisos
   readonly opciones: ConfiguracionOpcion[] = [
     {
       id: 'CONF-02',
-      titulo: 'Negocio',
-      descripcion: 'Nombre, moneda, modo de operación y datos de contacto.',
-      meta: `Mi negocio · ${this.modo === 'solo' ? 'Solo' : this.modo === 'empleados' ? 'Con empleados' : 'Con sucursales'}`,
-      ruta: '/home/configurar',
+      title: 'Negocio',
+      description: 'Nombre, Moneda, Modo de operación y datos de contacto.',
+      meta: `Mi negocio · ${this.mode === 'solo' ? 'Solo' : this.mode === 'employees' ? 'Con Empleados' : 'Con Sucursales'}`,
+      route: '/home/configure',
     },
     {
       id: 'CONF-04',
-      titulo: 'Seguridad',
-      descripcion: 'Contraseñas, bloqueo y sesiones activas.',
+      title: 'Seguridad',
+      description: 'Contraseñas, Bloqueos y Sessiones activas.',
       meta: 'Políticas predeterminadas',
-      ruta: '/dashboard/settings/security',
+      route: '/dashboard/settings/security',
     },
     {
       id: 'CONF-03',
-      titulo: 'Métodos de pago',
-      descripcion: 'Métodos disponibles en el punto de venta.',
+      title: 'Métodos de pago',
+      description: 'Métodos disponibles en el punto de venta.',
       meta: '3 métodos activos',
-      ruta: '/dashboard/settings/payment-methods',
+      route: '/dashboard/settings/payment-methods',
     },
     {
       id: 'PROD-05',
-      titulo: 'Categorías de productos',
-      descripcion: 'Organiza tu catálogo por categorías.',
-      ruta: '/products/categories',
+      title: 'Categorías de productos',
+      description: 'Organiza tu catálogo por categorías.',
+      route: '/products/categories',
     },
     {
       id: 'FIN-04',
-      titulo: 'Categorías financieras',
-      descripcion: 'Agrupa tus ingresos y gastos.',
-      ruta: '/finance/categories',
+      title: 'Categorías financieras',
+      description: 'Agrupa tus ingresos y gastos.',
+      route: '/finance/categories',
     },
     {
       id: 'NOT-03',
-      titulo: 'Preferencias de notificaciones',
-      descripcion: 'Configura qué alertas recibes y cuándo.',
-      ruta: '/dashboard/settings/notifications',
+      title: 'Preferencias de notificaciones',
+      description: 'Configura qué alerts recibes y cuándo.',
+      route: '/dashboard/settings/notifications',
     },
     {
       id: 'AUTH-06',
-      titulo: 'Mi perfil',
-      descripcion: 'Tu cuenta, correo y teléfono vinculado.',
-      meta: 'AUTH-06 · Implementado',
-      ruta: '/dashboard/settings/my-profile',
+      title: 'Mi perfil',
+      description: 'Tu cuenta, email y teléfono vinculado.',
+      route: '/dashboard/settings/my-profile',
     },
     {
       id: 'CONF-05',
-      titulo: 'Auditoría',
-      descripcion: 'Historial de operaciones sensibles.',
-      meta: 'Permiso: audit.view',
-      ruta: '/dashboard/settings/audit',
+      title: 'Auditoría',
+      description: 'Historial de operaciones sensibles.',
+      route: '/dashboard/settings/audit',
     },
     {
       id: 'CONF-07',
-      titulo: 'Sesiones activas',
-      descripcion: 'Terminales con sesión vigente.',
-      ruta: '/dashboard/settings/sesiones',
+      title: 'Sessiones activas',
+      description: 'Terminales con sesión vigente.',
+      route: '/dashboard/settings/sessions',
     },
     {
       id: 'CONF-11',
-      titulo: 'Comprobantes e impresión',
-      descripcion: 'Papel, formato e impresión automática.',
-      ruta: '/dashboard/settings/comprobantes',
+      title: 'Comprobantes e impresión',
+      description: 'Papel, formato e impresión automática.',
+      route: '/dashboard/settings/comprobantes',
     },
   ];
 
-  private static leerModo(): string {
+  private static readMode(): string {
     try {
-      return JSON.parse(localStorage.getItem('sgfidm-negocio') || '{}').modo || 'solo';
+      return JSON.parse(localStorage.getItem('sgfidm-business') || '{}').mode || 'solo';
     } catch {
       return 'solo';
     }
   }
 
-  abrir(opcion: ConfiguracionOpcion): void {
-    if (opcion.ruta) {
-      this.aviso.set('');
-      this.router.navigateByUrl(opcion.ruta);
+  open(opcion: ConfiguracionOpcion): void {
+    if (opcion.route) {
+      this.info.set('');
+      this.router.navigateByUrl(opcion.route);
       return;
     }
-    this.aviso.set(`ToDo ${opcion.id}: «${opcion.titulo}» pendiente de implementar.`);
+    this.info.set(`ToDo ${opcion.id}: «${opcion.title}» pendiente de implementar.`);
   }
 }
 

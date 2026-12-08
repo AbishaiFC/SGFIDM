@@ -1,12 +1,12 @@
-/* REP-01 Centro de reportes — Figma 1145:86225 */
-.reportes-page {
+/* REP-01 Centro de reports — Figma 1145:86225 */
+.reports-page {
   width: 100%;
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
-.reportes-header {
+.reports-header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -18,7 +18,7 @@
     gap: 6px;
   }
 
-  &__acciones {
+  &__actions {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
@@ -32,7 +32,7 @@
   }
 }
 
-.reportes-eyebrow {
+.reports-eyebrow {
   font-family: var(--sgfidm-font-family);
   font-size: 11px;
   font-weight: 600;
@@ -40,7 +40,7 @@
   color: var(--sgfidm-color-text-muted, #8b8b8b);
 }
 
-.reportes-titulo {
+.reports-title {
   font-family: var(--sgfidm-font-family);
   font-size: 36px;
   font-weight: 600;
@@ -49,14 +49,14 @@
   margin: 0;
 }
 
-.reportes-subtitulo {
+.reports-subtitulo {
   font-family: var(--sgfidm-font-family);
   font-size: 12px;
   color: var(--sgfidm-color-text-secondary, #575757);
   margin: 0;
 }
 
-.reportes-grid {
+.reports-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
@@ -66,7 +66,7 @@
   }
 }
 
-.reportes-card {
+.reports-card {
   width: 100%;
 
   ::ng-deep .sgfidm-panel-card {
@@ -125,7 +125,7 @@
   }
 }
 
-.reportes-aviso {
+.reports-info {
   display: flex;
   align-items: flex-start;
   gap: var(--sgfidm-space-3);
@@ -151,10 +151,8 @@
   }
 }
 
-.reportes-aviso {
+.reports-info {
   margin: 0;
   font-size: 11px;
   color: var(--sgfidm-color-warning, #9a6b14);
 }
-
-

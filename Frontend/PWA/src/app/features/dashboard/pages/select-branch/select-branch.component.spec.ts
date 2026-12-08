@@ -4,7 +4,7 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { vi } from 'vitest';
 import { SelectBranchComponent } from './select-branch.component';
 
-function configurar(modo?: string): ComponentFixture<SelectBranchComponent> {
+function configurar(mode?: string): ComponentFixture<SelectBranchComponent> {
   TestBed.configureTestingModule({
     imports: [
       SelectBranchComponent,
@@ -17,7 +17,7 @@ function configurar(modo?: string): ComponentFixture<SelectBranchComponent> {
       {
         provide: ActivatedRoute,
         useValue: {
-          snapshot: { queryParamMap: convertToParamMap(modo ? { modo } : {}) },
+          snapshot: { queryParamMap: convertToParamMap(mode ? { mode } : {}) },
         },
       },
     ],
@@ -32,7 +32,7 @@ describe('SelectBranchComponent (AUTH-13)', () => {
     const fixture = configurar();
     const text = fixture.debugElement.nativeElement.textContent;
     expect(fixture.componentInstance).toBeTruthy();
-    expect(text).toContain('Seleccionar sucursal');
+    expect(text).toContain('Seleccionar branch');
     expect(text).toContain('SUC-001');
     expect(text).toContain('SUC-002');
     expect(text).toContain('SUC-003');
@@ -40,9 +40,9 @@ describe('SelectBranchComponent (AUTH-13)', () => {
   });
 
   it('should use the Figma filter subtitle in filter mode', () => {
-    const fixture = configurar('filtro');
-    expect(fixture.componentInstance.esFiltro).toBe(true);
-    expect(fixture.componentInstance.subtitulo).toBe('Filtro de consulta, no contexto operativo');
+    const fixture = configurar('filter');
+    expect(fixture.componentInstance.esfilter).toBe(true);
+    expect(fixture.componentInstance.subtitulo).toBe('filter de consulta, no contexto operativo');
   });
 
   it('should navigate to the dashboard with the selected active branch', () => {
@@ -51,7 +51,7 @@ describe('SelectBranchComponent (AUTH-13)', () => {
     fixture.componentInstance.seleccionar('SUC-002');
     fixture.componentInstance.onContinuar();
     expect(spy).toHaveBeenCalledWith(['/dashboard'], {
-      state: { sucursalActiva: 'SUC-002' },
+      state: { activeBranch: 'SUC-002' },
     });
     spy.mockRestore();
   });

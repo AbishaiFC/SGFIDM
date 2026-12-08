@@ -12,9 +12,9 @@ import { SgfidmButtonComponent } from '../../atoms/button/sgfidm-button.componen
 
 export interface ProductoCatalogDto {
   id: string;
-  codigo: string;
-  codigoBarras?: string;
-  nombre: string;
+  code: string;
+  codeBarras?: string;
+  name: string;
   categoria: string;
   precioVenta: string;
   costo?: string;
@@ -23,15 +23,15 @@ export interface ProductoCatalogDto {
   status: 'activo' | 'archivado';
 }
 
-export type FiltroProducto = 'Activos' | 'Todos' | 'Archivados' | 'Solo bajo stock';
+export type filterProducto = 'Activos' | 'Todos' | 'Archivados' | 'Solo bajo stock';
 
 /**
- * SgfidmProductosOrganism — Catálogo de productos (PROD-01, Módulo 04) en modo Solo.
- * Canon Figma 1045:138457 adaptado: sin sucursal ni precios por sucursal.
+ * SgfidmProductosOrganism — Catálogo de productos (PROD-01, Módulo 04) en mode Solo.
+ * Canon Figma 1045:138457 adaptado: sin branch ni precios por branch.
  * Compone PanelCard, SearchBar, Chip, Button y Pagination del DS.
  *
  * Las filas enlazan a PROD-03 y el encabezado a PROD-02/PROD-05; PROD-04 y
- * PROD-06 se resuelven en la vista de detalle. Menú de acciones por definir.
+ * PROD-06 se resuelven en la vista de detail. Menú de actions por definir.
  */
 @Component({
   selector: 'sgfidm-productos-organism',
@@ -54,16 +54,16 @@ export class SgfidmProductosOrganismComponent {
   totalActivos = input<number>(0);
   totalBajoStock = input<number>(0);
 
-  readonly accion = output<ProductoCatalogDto>();
+  readonly action = output<ProductoCatalogDto>();
   readonly agregarProducto = output<void>();
   readonly categorias = output<void>();
 
-  readonly filtros: FiltroProducto[] = ['Activos', 'Todos', 'Archivados', 'Solo bajo stock'];
+  readonly filters: filterProducto[] = ['Activos', 'Todos', 'Archivados', 'Solo bajo stock'];
   readonly porPagina = 4;
 
   readonly busqueda = signal('');
   readonly categoria = signal('Todas las categorías');
-  readonly filtro = signal<FiltroProducto>('Activos');
+  readonly filter = signal<filterProducto>('Activos');
   readonly pagina = signal(1);
 
   readonly categoriasDisponibles = computed(() => [
@@ -74,16 +74,16 @@ export class SgfidmProductosOrganismComponent {
   readonly filtrados = computed(() => {
     const q = this.busqueda().trim().toLowerCase();
     const cat = this.categoria();
-    const filtro = this.filtro();
+    const filter = this.filter();
     return this.productos().filter((p) => {
-      const texto = !q || p.nombre.toLowerCase().includes(q) || p.codigo.toLowerCase().includes(q) || (p.codigoBarras ?? '').includes(q);
+      const texto = !q || p.name.toLowerCase().includes(q) || p.code.toLowerCase().includes(q) || (p.codeBarras ?? '').includes(q);
       const porCategoria = cat === 'Todas las categorías' || p.categoria === cat;
-      const porFiltro =
-        filtro === 'Todos' ||
-        (filtro === 'Activos' && p.status === 'activo') ||
-        (filtro === 'Archivados' && p.status === 'archivado') ||
-        (filtro === 'Solo bajo stock' && !!p.bajoStock);
-      return texto && porCategoria && porFiltro;
+      const porfilter =
+        filter === 'Todos' ||
+        (filter === 'Activos' && p.status === 'activo') ||
+        (filter === 'Archivados' && p.status === 'archivado') ||
+        (filter === 'Solo bajo stock' && !!p.bajoStock);
+      return texto && porCategoria && porfilter;
     });
   });
 
@@ -105,8 +105,8 @@ export class SgfidmProductosOrganismComponent {
     return String(this.totalActivos() || this.productos().filter((p) => p.status === 'activo').length);
   }
 
-  seleccionar(filtro: FiltroProducto): void {
-    this.filtro.set(filtro);
+  seleccionar(filter: filterProducto): void {
+    this.filter.set(filter);
     this.pagina.set(1);
   }
 

@@ -5,9 +5,9 @@ import { SgfidmButtonComponent } from '../../../../shared/components/atoms/butto
 import {
   P3Row,
   SgfidmP3TablaAdministrativaComponent,
-} from '../../../../shared/components/organisms/patterns/p3-admin-table/sgfidm-p3-admin-table.component';
+} from '../../../../shared/components/patterns/p3-admin-table/sgfidm-p3-admin-table.component';
 
-/** CONF-05 — Auditoría de operaciones sensibles (modo Solo). */
+/** CONF-05 — Auditoría de operations sensibles (mode Solo). */
 @Component({
   selector: 'sgfidm-auditoria-config',
   standalone: true,
@@ -17,7 +17,7 @@ import {
       <header>
         <div>
           <h1>Auditoría</h1>
-          <p>CONF-05 · permiso audit.view · modo Solo</p>
+          <p>CONF-05 · permiso audit.view · mode Solo</p>
         </div>
         <sgfidm-button type="secondary" size="sm" (click)="volver()">Volver</sgfidm-button>
       </header>
@@ -35,12 +35,12 @@ import {
 })
 export class AuditoriaConfigComponent {
   private readonly router = inject(Router);
-  readonly columns = ['id', 'fecha', 'accion', 'autor', 'resultado'];
+  readonly columns = ['id', 'date', 'action', 'autor', 'result'];
   readonly rows: P3Row[] = [
-    { id: 'AUD-014', fecha: '10 nov 10:44', accion: 'Cierre de caja', autor: 'Ana Martínez', resultado: 'OK' },
-    { id: 'AUD-013', fecha: '09 nov 18:02', accion: 'Archivar producto', autor: 'Ana Martínez', resultado: 'OK' },
-    { id: 'AUD-012', fecha: '09 nov 17:55', accion: 'Cambio de PIN', autor: 'Ana Martínez', resultado: 'OK' },
-    { id: 'AUD-011', fecha: '08 nov 09:12', accion: 'Apertura de caja', autor: 'Ana Martínez', resultado: 'OK' },
+    { id: 'AUD-014', date: '10 nov 10:44', action: 'Cierre de cash', autor: 'Ana Martínez', result: 'OK' },
+    { id: 'AUD-013', date: '09 nov 18:02', action: 'archive producto', autor: 'Ana Martínez', result: 'OK' },
+    { id: 'AUD-012', date: '09 nov 17:55', action: 'Cambio de PIN', autor: 'Ana Martínez', result: 'OK' },
+    { id: 'AUD-011', date: '08 nov 09:12', action: 'Apertura de cash', autor: 'Ana Martínez', result: 'OK' },
   ];
 
   volver(): void { this.router.navigate(['/dashboard/settings']); }

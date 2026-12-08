@@ -26,7 +26,7 @@
     margin: 6px 0 0;
   }
 
-  &__acciones {
+  &__actions {
     display: flex;
     gap: 8px;
   }
@@ -47,7 +47,7 @@
     }
   }
 
-  &__filtros {
+  &__filters {
     display: flex;
     gap: 8px;
     padding: 10px;
@@ -139,7 +139,7 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  &__aviso-info {
+  &__info-info {
     padding: 10px 14px;
     border-radius: 8px;
     background: var(--sgfidm-color-warning-container, #f5e8c8);
@@ -243,7 +243,7 @@
     text-align: center;
     font-size: 11px;
 
-    &[data-estado='Anulado'] {
+    &[data-status='Anulado'] {
       background: var(--sgfidm-color-error-container, #f6ded9);
       color: #7a2d20;
     }
@@ -255,7 +255,7 @@
     color: var(--sgfidm-color-text-muted, #8b8b8b);
   }
 
-  &__aviso {
+  &__info {
     margin: 0;
     font-size: 11px;
     color: var(--sgfidm-color-warning, #9a6b14);

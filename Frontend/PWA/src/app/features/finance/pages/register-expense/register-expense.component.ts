@@ -11,19 +11,19 @@ import { SgfidmSelectComponent } from '../../../../shared/components/molecules/s
 import { SgfidmSegmentedButtonComponent } from '../../../../shared/components/molecules/segmented-button/sgfidm-segmented-button.component';
 
 interface Gasto {
-  codigo: string;
+  code: string;
   monto: number;
   concepto: string;
-  descripcion?: string;
+  description?: string;
   categoria?: string;
   metodo: string;
   referencia?: string;
-  vinculadoCaja: boolean;
+  vinculadocash: boolean;
   fechaCreacion: string;
 }
 
 /**
- * FIN-08 — Finanzas: Registrar gasto (Módulo 08), drawer en modo Solo
+ * FIN-08 — Finanzas: Registrar gasto (Módulo 08), drawer en mode Solo
  * (Figma 1145:85135). Se muestra sobre el listado de Gastos (FIN-03).
  *
  * El shell del drawer y el control segmentado de método se construyen con
@@ -40,17 +40,17 @@ interface Gasto {
 export class RegistrarGastoComponent {
   private readonly router = inject(Router);
 
-  readonly codigo = signal('GAS-00049');
+  readonly code = signal('GAS-00049');
   readonly monto = signal('650.00');
   readonly concepto = signal('Compra urgente de leche entera y café de grano para barra');
-  readonly descripcion = signal(
+  readonly description = signal(
     'Surtido de emergencia en tienda local por agotamiento de insumos turno de la tarde.',
   );
   readonly categoria = signal('Insumos y materia prima (CATF-001)');
   readonly metodo = signal('Efectivo');
   readonly referencia = signal('Ticket OXXO #44921 / Don Pedro Café');
 
-  readonly negocio = 'Mi negocio';
+  readonly business = 'Mi business';
   readonly registrador = 'Ana Martínez';
   readonly metodos = ['Efectivo', 'Tarjeta', 'Transferencia', 'Otro'];
   readonly categoriasGasto = ['Sin categoría', 'Insumos y materia prima (CATF-001)', 'Servicios básicos (CATF-002)', 'Mantenimiento (CATF-003)'];
@@ -58,11 +58,11 @@ export class RegistrarGastoComponent {
   readonly maxDescripcion = 500;
   readonly error = signal('');
 
-  readonly cajaAbierta = RegistrarGastoComponent.leerCajaAbierta();
-  readonly sinCaja = computed(() => this.metodo() === 'Efectivo' && !this.cajaAbierta);
+  readonly cashOpen = RegistrarGastoComponent.readCashOpen();
+  readonly sincash = computed(() => this.metodo() === 'Efectivo' && !this.cashOpen);
 
   get descripcionLength(): number {
-    return this.descripcion().length;
+    return this.description().length;
   }
 
   onRegistrar(): void {
@@ -86,14 +86,14 @@ export class RegistrarGastoComponent {
     }
 
     const gasto: Gasto = {
-      codigo: this.codigo(),
+      code: this.code(),
       monto,
       concepto,
-      descripcion: this.descripcion().trim() || undefined,
+      description: this.description().trim() || undefined,
       categoria: this.categoria() === 'Sin categoría' ? undefined : this.categoria(),
       metodo: this.metodo(),
       referencia: this.referencia().trim() || undefined,
-      vinculadoCaja: this.metodo() === 'Efectivo' && this.cajaAbierta,
+      vinculadocash: this.metodo() === 'Efectivo' && this.cashOpen,
       fechaCreacion: new Date().toISOString(),
     };
 
@@ -112,9 +112,9 @@ export class RegistrarGastoComponent {
     this.router.navigate(['/dashboard']);
   }
 
-  private static leerCajaAbierta(): boolean {
+  private static readCashOpen(): boolean {
     try {
-      return !!localStorage.getItem('sgfidm-caja-abierta');
+      return !!localStorage.getItem('sgfidm-cash-open');
     } catch {
       return false;
     }

@@ -5,9 +5,9 @@ import { SgfidmButtonComponent } from '../../../../shared/components/atoms/butto
 import {
   P3Row,
   SgfidmP3TablaAdministrativaComponent,
-} from '../../../../shared/components/organisms/patterns/p3-admin-table/sgfidm-p3-admin-table.component';
+} from '../../../../shared/components/patterns/p3-admin-table/sgfidm-p3-admin-table.component';
 
-/** FIN-05 — Movimientos financieros (modo Solo). */
+/** FIN-05 — Movimientos financieros (mode Solo). */
 @Component({
   selector: 'sgfidm-movimientos-financieros',
   standalone: true,
@@ -17,7 +17,7 @@ import {
       <header>
         <div>
           <h1>Movimientos financieros</h1>
-          <p>Ingresos, gastos y ventas del periodo · modo Solo</p>
+          <p>Ingresos, gastos y ventas del periodo · mode Solo</p>
         </div>
         <sgfidm-button type="secondary" size="md" [width]="'110px'" [height]="'44px'" (click)="volver()">
           Volver
@@ -42,12 +42,12 @@ import {
 })
 export class MovimientosFinancierosComponent {
   private readonly router = inject(Router);
-  readonly columns = ['id', 'fecha', 'tipo', 'concepto', 'estado', 'monto'];
+  readonly columns = ['id', 'date', 'type', 'concepto', 'status', 'monto'];
   readonly rows: P3Row[] = [
-    { id: 'VTA-00231', fecha: '31 oct', tipo: 'Venta', concepto: 'Venta POS: Café de altura', estado: 'Activo', monto: '+$580.00' },
-    { id: 'GAS-00048', fecha: '30 oct', tipo: 'Gasto', concepto: 'Compra de leche', estado: 'Activo', monto: '−$384.00' },
-    { id: 'ING-00018', fecha: '29 oct', tipo: 'Ingreso', concepto: 'Venta de mobiliario', estado: 'Activo', monto: '+$4,500.00' },
-    { id: 'VTA-00228', fecha: '28 oct', tipo: 'Venta', concepto: 'Venta POS: Cold brew', estado: 'Anulado', monto: '$330.00' },
+    { id: 'VTA-00231', date: '31 oct', type: 'Venta', concepto: 'Venta POS: Café de altura', status: 'Activo', monto: '+$580.00' },
+    { id: 'GAS-00048', date: '30 oct', type: 'Gasto', concepto: 'Compra de leche', status: 'Activo', monto: '−$384.00' },
+    { id: 'ING-00018', date: '29 oct', type: 'Ingreso', concepto: 'Venta de mobiliario', status: 'Activo', monto: '+$4,500.00' },
+    { id: 'VTA-00228', date: '28 oct', type: 'Venta', concepto: 'Venta POS: Cold brew', status: 'Anulado', monto: '$330.00' },
   ];
 
   ver(id: string): void { this.router.navigate(['/finance/movimientos', id]); }

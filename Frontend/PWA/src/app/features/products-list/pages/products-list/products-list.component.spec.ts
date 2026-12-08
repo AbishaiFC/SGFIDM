@@ -27,7 +27,7 @@ describe('ProductosComponent (PROD-01 Solo)', () => {
   it('should open the product detail from a row', () => {
     const fixture = TestBed.createComponent(ProductosComponent);
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
-    fixture.componentInstance.onAccion(fixture.componentInstance.productos[0]);
+    fixture.componentInstance.onaction(fixture.componentInstance.productos[0]);
     expect(spy).toHaveBeenCalledWith(['/products', 'PROD-018']);
     spy.mockRestore();
   });

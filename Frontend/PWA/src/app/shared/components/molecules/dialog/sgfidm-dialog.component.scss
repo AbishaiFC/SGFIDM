@@ -80,12 +80,10 @@ $icon-circle: 44px;
   color: var(--sgfidm-color-text-secondary, #575757);
 }
 
-// ── Acciones ────────────────────────────────────────────────────────────────
+// ── actions ────────────────────────────────────────────────────────────────
 .sgfidm-dialog__actions {
   display: flex;
   justify-content: flex-end;
   gap: var(--sgfidm-space-2);
   margin-top: auto;
 }
-
-

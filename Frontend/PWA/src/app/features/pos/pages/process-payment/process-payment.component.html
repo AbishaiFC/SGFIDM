@@ -1,4 +1,4 @@
-<!-- POS-02 en modo Solo: modal sobre la terminal, sin sucursal ni EMP-XXX. -->
+<!-- POS-02 en mode Solo: modal sobre la terminal, sin branch ni EMP-XXX. -->
 <div class="pago-overlay" (click)="cancelar.emit()"></div>
 
 <section class="pago-modal" role="dialog" aria-modal="true" aria-label="Procesar pago">
@@ -7,20 +7,20 @@
     <sgfidm-icon-button class="pago-modal__cerrar" [ariaLabel]="'Cerrar'" (click)="cancelar.emit()">
       <sgfidm-icon class="sgfidm-icon" name="close" />
     </sgfidm-icon-button>
-    <p class="pago-modal__subtitulo">Venta en curso · Mi negocio · CAJ-002</p>
+    <p class="pago-modal__subtitulo">Venta en curso · Mi business · CAJ-002</p>
   </header>
 
   <div class="pago-modal__cuerpo">
-    @if (avisoVisible()) {
-      <div class="pago-modal__aviso" role="status">
-        <span>
-          <strong>Tu negocio no tiene dirección registrada.</strong> Los comprobantes se emitirán sin
-          dirección. Aviso descartable · no bloquea la emisión del comprobante.
-        </span>
-        <button type="button" aria-label="Descartar aviso" (click)="avisoVisible.set(false)">
-          <sgfidm-icon class="sgfidm-icon" [name]="'close'"></sgfidm-icon>
-        </button>
-      </div>
+    @if (infoVisible()) {
+    <div class="pago-modal__info" role="status">
+      <span>
+        <strong>Tu business no tiene dirección registrada.</strong> Los comprobantes se emitirán sin
+        dirección. info descartable · no bloquea la emisión del comprobante.
+      </span>
+      <button type="button" aria-label="Descartar info" (click)="infoVisible.set(false)">
+        <sgfidm-icon class="sgfidm-icon" [name]="'close'"></sgfidm-icon>
+      </button>
+    </div>
     }
 
     <div class="pago-modal__resumen">
@@ -32,23 +32,14 @@
 
     <div class="pago-modal__grupo">
       <span class="pago-modal__label">MÉTODO DE PAGO</span>
-      <sgfidm-segmented-button
-        [options]="metodos"
-        [value]="metodo()"
-        ariaLabel="Método de pago"
-        (selectionChange)="elegir($event)"
-      />
+      <sgfidm-segmented-button [options]="metodos" [value]="metodo()" ariaLabel="Método de pago"
+        (selectionChange)="elegir($event)" />
     </div>
 
     <div class="pago-modal__grupo pago-modal__grupo--monto">
       <div>
         <span class="pago-modal__label">MONTO RECIBIDO</span>
-        <sgfidm-form-field
-          label="Monto recibido"
-          type="number"
-          [(value)]="montoTexto"
-          placeholder="0.00"
-        />
+        <sgfidm-form-field label="Monto recibido" type="number" [(value)]="montoTexto" placeholder="0.00" />
         <span class="pago-modal__moneda">MXN</span>
       </div>
       <sgfidm-button type="secondary" size="sm" [width]="'80px'" [height]="'44px'" (click)="exacto()">
@@ -65,28 +56,24 @@
       <span class="pago-modal__label">DENOMINACIONES COMUNES</span>
       <div class="pago-modal__denominaciones">
         @for (valor of denominaciones; track valor) {
-          <sgfidm-button type="secondary" size="sm" [width]="'90px'" [height]="'40px'" (click)="usarDenominacion(valor)">
-            ${{ valor }}
-          </sgfidm-button>
+        <sgfidm-button type="secondary" size="sm" [width]="'90px'" [height]="'40px'" (click)="usarDenominacion(valor)">
+          ${{ valor }}
+        </sgfidm-button>
         }
       </div>
     </div>
 
     <div class="pago-modal__grupo">
-      <span class="pago-modal__label">DATOS OPCIONALES</span>
-      <sgfidm-form-field
-        label="Nombre del cliente (opcional)"
-        [(value)]="cliente"
-        placeholder="Nombre del cliente"
-      />
+      <span class="pago-modal__label">data OPCIONALES</span>
+      <sgfidm-form-field label="name del cliente (opcional)" [(value)]="cliente" placeholder="name del cliente" />
     </div>
 
     @if (error()) {
-      <p class="pago-modal__error" role="alert">{{ error() }}</p>
+    <p class="pago-modal__error" role="alert">{{ error() }}</p>
     }
   </div>
 
-  <footer class="pago-modal__acciones">
+  <footer class="pago-modal__actions">
     <sgfidm-button type="secondary" size="md" [width]="'120px'" [height]="'44px'" (click)="cancelar.emit()">
       Cancelar
     </sgfidm-button>

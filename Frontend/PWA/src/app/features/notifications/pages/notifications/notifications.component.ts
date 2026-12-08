@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { SgfidmPanelCardComponent } from '../../../../shared/components/molecules/panel-card/sgfidm-panel-card.component';
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 
-/** NOT-01 — Centro de notificaciones (modo Solo). */
+/** NOT-01 — Centro de notificaciones (mode Solo). */
 @Component({
   selector: 'sgfidm-notificaciones',
   standalone: true,
@@ -12,15 +12,15 @@ import { SgfidmButtonComponent } from '../../../../shared/components/atoms/butto
     <div class="notificaciones-page">
       <header>
         <h1>Notificaciones</h1>
-        <p>NOT-01 · {{ notificaciones.length }} avisos · modo Solo</p>
+        <p>NOT-01 · {{ notificaciones.length }} infos · mode Solo</p>
       </header>
       <sgfidm-panel-card>
         @for (n of notificaciones; track n.id) {
-          <button type="button" class="notificaciones-page__fila" (click)="abrir(n.id)">
+          <button type="button" class="notificaciones-page__fila" (click)="open(n.id)">
             <span class="notificaciones-page__punto" [class.notificaciones-page__punto--leida]="n.leida" aria-hidden="true"></span>
             <span>
-              <strong>{{ n.titulo }}</strong>
-              <small>{{ n.detalle }} · {{ n.fecha }}</small>
+              <strong>{{ n.title }}</strong>
+              <small>{{ n.detail }} · {{ n.date }}</small>
             </span>
           </button>
         }
@@ -45,12 +45,12 @@ import { SgfidmButtonComponent } from '../../../../shared/components/atoms/butto
 export class NotificacionesComponent {
   private readonly router = inject(Router);
   readonly notificaciones = [
-    { id: 'NOT-101', titulo: 'Productos con bajo stock', detalle: '8 productos por debajo del mínimo', fecha: 'Hoy 10:42', leida: false },
-    { id: 'NOT-102', titulo: 'Caja pendiente de cierre', detalle: 'La caja de ayer sigue abierta', fecha: 'Hoy 09:15', leida: false },
-    { id: 'NOT-103', titulo: 'Venta registrada', detalle: 'VTA-1043 por $774.00', fecha: 'Ayer 18:02', leida: true },
+    { id: 'NOT-101', title: 'Productos con bajo stock', detail: '8 productos por debajo del mínimo', date: 'Hoy 10:42', leida: false },
+    { id: 'NOT-102', title: 'cash pendiente de cierre', detail: 'La cash de ayer sigue open', date: 'Hoy 09:15', leida: false },
+    { id: 'NOT-103', title: 'Venta registrada', detail: 'VTA-1043 por $774.00', date: 'Ayer 18:02', leida: true },
   ];
 
-  abrir(id: string): void { this.router.navigate(['/notifications', id]); }
+  open(id: string): void { this.router.navigate(['/notifications', id]); }
   preferencias(): void { this.router.navigate(['/dashboard/settings/notifications']); }
 }
 

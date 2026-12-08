@@ -4,6 +4,12 @@ export const environment = {
   production: false,
   useMockData: true,
   apiBaseUrl: 'http://localhost:3000/api',
+  // API mock en cliente: intercepta apiBaseUrl y persiste en IndexedDB.
+  // false ⇒ las mismas llamadas HttpClient van al backend real.
+  mockApiLatencyMs: 250,
+  cacheEnabled: true,
+  indexedDbName: 'sgfidm-pwa',
+  indexedDbVersion: 1,
   pwaEnabled: true,
   sessionInactivityMinutes: 15,
   pinLength: 6,

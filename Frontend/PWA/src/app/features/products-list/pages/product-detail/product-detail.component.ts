@@ -9,38 +9,38 @@ import { SgfidmButtonComponent } from '../../../../shared/components/atoms/butto
 import { SgfidmDialogComponent } from '../../../../shared/components/molecules/dialog/sgfidm-dialog.component';
 
 interface Fila {
-  fecha: string;
-  campo: string;
+  date: string;
+  field: string;
   anterior: string;
   nuevo: string;
-  usuario: string;
+  User: string;
 }
 
 interface Movimiento {
-  fecha: string;
-  tipo: string;
-  detalle: string;
+  date: string;
+  type: string;
+  detail: string;
   cantidad: string;
   saldo: string;
 }
 
 /**
- * PROD-03 — Productos: Detalle (5 pestañas), modo Solo.
- * Canon Figma 1045:136701 y variantes de pestañas, adaptado sin sucursal ni EMP.
+ * PROD-03 — Productos: detail (5 pestañas), mode Solo.
+ * Canon Figma 1045:136701 y variantes de pestañas, adaptado sin branch ni EMP.
  *
  * PROD-04 edición, PROD-06 archivado e INV-02 vínculo implementados.
  * ToDo: vínculos a REP-03 reporte de inventario.
  */
 @Component({
   standalone: true,
-  imports: [SgfidmIconComponent, 
+  imports: [SgfidmIconComponent,
     SgfidmPanelCardComponent,
     SgfidmIndicatorCardComponent,
     SgfidmTabsComponent,
     SgfidmButtonComponent,
     SgfidmDialogComponent,
   ],
-  selector: 'sgfidm-detalle-producto',
+  selector: 'sgfidm-detail-producto',
   templateUrl: './product-detail.component.html',
   styleUrl: './product-detail.component.scss',
 })
@@ -48,9 +48,9 @@ export class DetalleProductoComponent {
   private readonly router = inject(Router);
 
   readonly producto = productoMock('PROD-018');
-  readonly codigo = this.producto.codigo;
-  readonly nombre = this.producto.nombre;
-  readonly barras = this.producto.codigoBarras;
+  readonly code = this.producto.code;
+  readonly name = this.producto.name;
+  readonly barras = this.producto.codeBarras;
   readonly categoria = this.producto.categoria;
 
   readonly tabs = [
@@ -70,56 +70,56 @@ export class DetalleProductoComponent {
     { eyebrow: 'STOCK MÍNIMO', value: String(this.producto.minimo) },
   ];
 
-  readonly datos = [
-    { etiqueta: 'NOMBRE', valor: this.nombre },
+  readonly data = [
+    { etiqueta: 'name', valor: this.name },
     { etiqueta: 'CÓDIGO DE BARRAS', valor: this.barras },
     { etiqueta: 'CATEGORÍA', valor: this.categoria },
   ];
-  readonly datosDerecha = [
+  readonly dataDerecha = [
     { etiqueta: 'UNIDAD DE MEDIDA', valor: 'Unidad' },
     { etiqueta: 'STOCK MÍNIMO', valor: String(this.producto.minimo) },
-    { etiqueta: 'ESTADO', valor: 'Activo' },
+    { etiqueta: 'status', valor: 'Activo' },
   ];
 
   readonly historial: Fila[] = [
-    { fecha: '12 nov 2026', campo: 'Precio base', anterior: '$165.00', nuevo: '$185.00', usuario: 'Ana Martínez' },
-    { fecha: '28 oct 2026', campo: 'Costo', anterior: '$84.00', nuevo: '$92.00', usuario: 'Ana Martínez' },
-    { fecha: '03 oct 2026', campo: 'Precio base', anterior: '$150.00', nuevo: '$165.00', usuario: 'Ana Martínez' },
-    { fecha: '19 sep 2026', campo: 'Costo', anterior: '$78.50', nuevo: '$84.00', usuario: 'Ana Martínez' },
-    { fecha: '29 ago 2026', campo: 'Precio base', anterior: '$135.00', nuevo: '$150.00', usuario: 'Ana Martínez' },
+    { date: '12 nov 2026', field: 'Precio base', anterior: '$165.00', nuevo: '$185.00', User: 'Ana Martínez' },
+    { date: '28 oct 2026', field: 'Costo', anterior: '$84.00', nuevo: '$92.00', User: 'Ana Martínez' },
+    { date: '03 oct 2026', field: 'Precio base', anterior: '$150.00', nuevo: '$165.00', User: 'Ana Martínez' },
+    { date: '19 sep 2026', field: 'Costo', anterior: '$78.50', nuevo: '$84.00', User: 'Ana Martínez' },
+    { date: '29 ago 2026', field: 'Precio base', anterior: '$135.00', nuevo: '$150.00', User: 'Ana Martínez' },
   ];
 
   readonly movimientos: Movimiento[] = [
-    { fecha: '12 nov 2026', tipo: 'Venta', detalle: 'POS · ticket #0441', cantidad: '−2', saldo: '18' },
-    { fecha: '08 nov 2026', tipo: 'Entrada', detalle: 'Recepción de compra', cantidad: '+6', saldo: '20' },
-    { fecha: '02 nov 2026', tipo: 'Venta', detalle: 'POS · ticket #0428', cantidad: '−1', saldo: '14' },
-    { fecha: '25 oct 2026', tipo: 'Venta', detalle: 'POS · ticket #0410', cantidad: '−2', saldo: '15' },
-    { fecha: '21 oct 2026', tipo: 'Ajuste', detalle: 'Conteo físico · diferencia', cantidad: '−1', saldo: '17' },
+    { date: '12 nov 2026', type: 'Venta', detail: 'POS · ticket #0441', cantidad: '−2', saldo: '18' },
+    { date: '08 nov 2026', type: 'Entrada', detail: 'Recepción de compra', cantidad: '+6', saldo: '20' },
+    { date: '02 nov 2026', type: 'Venta', detail: 'POS · ticket #0428', cantidad: '−1', saldo: '14' },
+    { date: '25 oct 2026', type: 'Venta', detail: 'POS · ticket #0410', cantidad: '−2', saldo: '15' },
+    { date: '21 oct 2026', type: 'Ajuste', detail: 'Conteo físico · diferencia', cantidad: '−1', saldo: '17' },
   ];
 
   readonly margenes = [
     { etiqueta: 'Precio de venta', valor: '$185.00' },
     { etiqueta: 'Costo', valor: '− $92.00' },
-    { etiqueta: 'Utilidad bruta por unidad', valor: '$93.00' },
+    { etiqueta: 'Utilidad broute por unidad', valor: '$93.00' },
     { etiqueta: 'Margen bruto (sobre precio)', valor: '50.3%' },
     { etiqueta: 'Markup (sobre costo)', valor: '101.1%' },
-    { etiqueta: `Utilidad bruta en existencias (${this.producto.existencias} uds)`, valor: '$1,674.00' },
+    { etiqueta: `Utilidad broute en existencias (${this.producto.existencias} uds)`, valor: '$1,674.00' },
   ];
 
-  readonly aviso = signal('');
+  readonly info = signal('');
   readonly confirmandoArchivar = signal(false);
 
-  editar(): void {
-    this.router.navigate(['/products', this.codigo, 'editar']);
+  edit(): void {
+    this.router.navigate(['/products', this.code, 'edit']);
   }
 
-  archivar(): void {
+  archive(): void {
     this.confirmandoArchivar.set(true);
   }
 
   onArchivado(): void {
     this.confirmandoArchivar.set(false);
-    this.aviso.set(`PROD-06: ${this.nombre} archivado. Puedes reactivarlo más adelante.`);
+    this.info.set(`PROD-06: ${this.name} archivado. Puedes reactivarlo más adelante.`);
   }
 
   volver(): void {
@@ -130,8 +130,8 @@ export class DetalleProductoComponent {
     this.router.navigate(['/inventory']);
   }
 
-  pendiente(id: string, nombre: string): void {
-    this.aviso.set(`ToDo ${id}: «${nombre}» pendiente de implementar.`);
+  pendiente(id: string, name: string): void {
+    this.info.set(`ToDo ${id}: «${name}» pendiente de implementar.`);
   }
 }
 

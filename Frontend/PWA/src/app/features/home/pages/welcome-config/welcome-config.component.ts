@@ -5,81 +5,81 @@ import { Router } from '@angular/router';
 import { SgfidmFormFieldComponent } from '../../../../shared/components/molecules/form-field/sgfidm-form-field.component';
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 
-type ModoOperacion = 'solo' | 'empleados' | 'sucursales';
+type operationMode = 'solo' | 'employees' | 'branches';
 
-/** INICIO-01 — Bienvenida y configuración (estado pending_config, §3.2). */
+/** INICIO-01 — Bienvenida y configuración (status pending_config, §3.2). */
 @Component({
   standalone: true,
   imports: [SgfidmIconComponent, FormsModule, SgfidmFormFieldComponent, SgfidmButtonComponent],
-  selector: 'sgfidm-bienvenida-configuracion',
+  selector: 'sgfidm-welcome-configuracion',
   styleUrl: './welcome-config.component.scss',
   templateUrl: './welcome-config.component.html',
 })
 export class BienvenidaConfiguracionComponent {
   private readonly router = inject(Router);
 
-  readonly modos: Array<{ id: ModoOperacion; titulo: string; descripcion: string; icono: string }> = [
+  readonly modos: Array<{ id: operationMode; title: string; description: string; icono: string }> = [
     {
       id: 'solo',
-      titulo: 'Trabajo solo',
-      descripcion: 'Ideal si tú atiendes y administras tu negocio.',
+      title: 'Trabajo Solo',
+      description: 'Ideal si tú atiendes y administras tu business.',
       icono: 'person',
     },
     {
-      id: 'empleados',
-      titulo: 'Tengo empleados',
-      descripcion: 'Ideal si varias personas trabajan contigo.',
+      id: 'employees',
+      title: 'Tengo Empleados',
+      description: 'Ideal si varias personas trabajan contigo.',
       icono: 'groups',
     },
     {
-      id: 'sucursales',
-      titulo: 'Tengo sucursales',
-      descripcion: 'Ideal si operas en dos o más locales.',
+      id: 'branches',
+      title: 'Tengo Sucursales',
+      description: 'Ideal si operas en dos o más locales.',
       icono: 'storefront',
     },
   ];
 
-  nombre = '';
+  name = '';
   readonly moneda = 'MXN · Peso mexicano';
-  readonly modo = signal<ModoOperacion>('solo');
-  readonly errorNombre = signal('');
+  readonly mode = signal<operationMode>('solo');
+  readonly errorname = signal('');
 
-  get nombreValido(): boolean {
-    return this.nombre.trim().length > 0 && this.nombre.length <= 60;
+  get isValidName(): boolean {
+    return this.name.trim().length > 0 && this.name.length <= 60;
   }
 
-  seleccionarModo(id: ModoOperacion): void {
-    this.modo.set(id);
+  selectMode(id: operationMode): void {
+    this.mode.set(id);
   }
 
-  onGuardar(): void {
-    if (!this.nombreValido) {
-      this.errorNombre.set('El campo está vacío o supera los 60 caracteres.');
+  onSave(): void {
+    if (!this.isValidName) {
+      this.errorname.set('El field está vacío o supera los 60 caracteres.');
       return;
     }
-    this.finalizar();
+    this.finalize();
   }
 
   onOmitir(): void {
-    this.nombre = 'Mi negocio';
-    this.modo.set('solo');
-    this.finalizar();
+    this.name = 'Mi business';
+    this.mode.set('solo');
+    this.finalize();
   }
 
-  private finalizar(): void {
-    // Valores por defecto y sucursal implícita SUC-001 (decisión §3.2).
+  private finalize(): void {
+    // Valores por defecto y branch implícita SUC-001 (decisión §3.2).
     try {
       localStorage.setItem(
-        'sgfidm-negocio',
+        'sgfidm-business',
         JSON.stringify({
-          nombre: this.nombre,
+          name: this.name,
           moneda: this.moneda,
-          modo: this.modo(),
-          sucursalActiva: 'SUC-001',
+          mode: this.mode(),
+          activeBranch: 'SUC-001',
         }),
       );
     } catch {
-      // Sin almacenamiento: la navegación continúa con el estado en memoria.
+      // Sin almacenamiento: la navegación continúa con el status en memoria.
     }
     this.router.navigate(['/home/first-steps']);
   }

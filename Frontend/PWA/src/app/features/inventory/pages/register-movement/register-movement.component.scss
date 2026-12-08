@@ -63,7 +63,7 @@
   }
 }
 
-.registrar-movimiento-campo {
+.registrar-movimiento-field {
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -89,7 +89,7 @@
   }
 }
 
-.registrar-movimiento-resultado {
+.registrar-movimiento-result {
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -120,7 +120,7 @@
   color: var(--sgfidm-color-error, #a9442e);
 }
 
-.registrar-movimiento-acciones {
+.registrar-movimiento-actions {
   display: flex;
   justify-content: flex-end;
   gap: 8px;

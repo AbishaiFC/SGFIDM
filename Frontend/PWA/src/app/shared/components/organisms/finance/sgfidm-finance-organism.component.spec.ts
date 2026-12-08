@@ -20,7 +20,7 @@ describe('SgfidmFinanzasOrganismComponent (FIN-01 Solo)', () => {
     const text = fixture.debugElement.nativeElement.textContent;
     expect(component).toBeTruthy();
     expect(text).toContain('Resumen financiero');
-    expect(text).toContain('Mi negocio · Periodo: Este mes');
+    expect(text).toContain('Mi business · Periodo: Este mes');
     expect(text).toContain('Ver movimientos →');
     expect(text).toContain('$128,450.00');
     expect(text).toContain('$34,200.00');
@@ -29,8 +29,8 @@ describe('SgfidmFinanzasOrganismComponent (FIN-01 Solo)', () => {
     expect(text).toContain('DESGLOSE COMERCIAL');
     expect(text).toContain('DESGLOSE DE FLUJO DE EFECTIVO');
     expect(text).toContain('DESGLOSE DE GASTOS POR CATEGORÍA');
-    expect(text).toContain('ACCIONES RÁPIDAS');
-    expect(text).toContain('no están vinculados a una sesión de caja');
+    expect(text).toContain('actions RÁPIDAS');
+    expect(text).toContain('no están vinculados a una sesión de cash');
     expect(fixture.debugElement.nativeElement.querySelectorAll('sgfidm-indicator-card')).toHaveLength(4);
   });
 
@@ -48,7 +48,7 @@ describe('SgfidmFinanzasOrganismComponent (FIN-01 Solo)', () => {
     let emitido = false;
     component.registrarGasto.subscribe(() => (emitido = true));
     const botones: HTMLButtonElement[] = Array.from(
-      fixture.debugElement.nativeElement.querySelectorAll('.sgfidm-finanzas-organism__acciones button'),
+      fixture.debugElement.nativeElement.querySelectorAll('.sgfidm-finanzas-organism__actions button'),
     );
     const registrar = botones.find((b) => b.textContent?.includes('Registrar gasto')) as HTMLButtonElement;
     registrar.click();

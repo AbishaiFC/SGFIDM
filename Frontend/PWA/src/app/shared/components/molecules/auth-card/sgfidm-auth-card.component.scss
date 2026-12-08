@@ -14,8 +14,8 @@
   background: var(--sgfidm-surface, #fff);
   border-radius: var(--sgfidm-radius-4, 8px);
   box-shadow: var(--sgfidm-elevation-dialog,
-    0 2px 8px rgba(0, 0, 0, 0.08),
-    0 0 1px rgba(0, 0, 0, 0.06));
+      0 2px 8px rgba(0, 0, 0, 0.08),
+      0 0 1px rgba(0, 0, 0, 0.06));
   padding: 32px 24px;
   display: flex;
   flex-direction: column;
@@ -82,7 +82,6 @@
     gap: 16px;
   }
 
-  // Variante Figma AUTH: tarjeta de 560px con borde y tipografía de pantalla.
   &--wide {
     box-sizing: border-box;
     max-width: 560px;

@@ -1,3 +1,447 @@
-// La plantilla solo compone el organismo SgfidmDashboardOrganism; los estilos
-// del dashboard viven en el organismo. El antiguo `.dashboard-sucursal-link`
-// no tenia contraparte en el HTML (modo solo oculta el selector de sucursal).
+:host {
+    display: block;
+    width: 100%;
+}
+
+.sgfidm-dashboard-organism__empty {
+    ::ng-deep .sgfidm-empty-state {
+        width: 100%;
+        padding: 16px;
+        border: 0;
+    }
+
+    ::ng-deep .sgfidm-empty-state__icon {
+        width: 40px;
+        height: 40px;
+
+        .sgfidm-icon {
+            font-size: 22px;
+        }
+    }
+
+    ::ng-deep .sgfidm-empty-state__title {
+        font-size: 13px;
+    }
+
+    ::ng-deep .sgfidm-empty-state__message {
+        font-size: 11px;
+    }
+}
+
+.sgfidm-dashboard-organism {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.25rem, 2.4vw, 2rem);
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+
+    &__header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: var(--sgfidm-space-4);
+        margin-bottom: 4px;
+    }
+
+    &__textos {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    &__meta {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+    }
+
+    &__title {
+        font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+        font-weight: 600;
+        line-height: 1.15;
+        letter-spacing: -0.04em;
+        color: var(--sgfidm-color-text-primary);
+        margin: 0;
+    }
+
+    &__subtitle,
+    &__fecha {
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--sgfidm-color-text-secondary);
+        margin: 0;
+    }
+
+    &__modo {
+        padding: 6px 12px;
+        border: 1px solid var(--sgfidm-color-outline-variant);
+        border-radius: 999px;
+        min-height: 36px;
+        display: inline-flex;
+        align-items: center;
+        font-size: 12px;
+        color: var(--sgfidm-color-text-secondary);
+    }
+
+    &__eyebrow {
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        color: var(--sgfidm-color-text-muted);
+    }
+
+    &__cash {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--sgfidm-space-4);
+        padding: clamp(1.25rem, 2vw, 2rem);
+        border-radius: var(--sgfidm-radius-2xl, 16px);
+        background: var(--sgfidm-color-surface);
+        border: 1px solid var(--sgfidm-color-outline-variant);
+    }
+
+    &__cash-title {
+        font-size: 20px;
+        line-height: 1.3;
+        font-weight: 600;
+        color: var(--sgfidm-color-text-primary);
+        margin: 4px 0;
+    }
+
+    &__cash-detail {
+        max-width: 62ch;
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--sgfidm-color-text-secondary);
+        margin: 0 0 8px;
+    }
+
+    &__chip {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--sgfidm-color-success-container);
+        color: var(--sgfidm-color-on-success-container);
+        font-size: 12px;
+        font-weight: 600;
+
+        &--cerrada {
+            background: var(--sgfidm-color-warning-container);
+            color: var(--sgfidm-color-on-warning-container);
+        }
+    }
+
+    &__cash-actions {
+        display: flex;
+        gap: var(--sgfidm-space-2);
+    }
+
+    &__indicators-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+        gap: 16px;
+
+    }
+
+    &__paneles {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+
+        @media (max-width: 1000px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__panel {
+        width: 100%;
+
+        ::ng-deep .sgfidm-panel-card {
+            width: 100%;
+            min-height: 250px;
+            padding: 24px;
+            border-radius: var(--sgfidm-radius-2xl, 16px);
+        }
+
+        ::ng-deep .sgfidm-panel-card__body {
+            gap: 0;
+        }
+    }
+
+    &__panel-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    &__panel-title {
+        font-size: 18px;
+        line-height: 1.35;
+        font-weight: 600;
+        color: var(--sgfidm-color-text-primary);
+        margin: 0;
+    }
+
+    &__panel-subtitulo {
+        font-size: 13px;
+        color: var(--sgfidm-color-text-secondary);
+        margin: 4px 0 12px;
+    }
+
+    &__fila {
+        display: flex;
+        align-items: center;
+        gap: var(--sgfidm-space-2);
+        padding: 12px 0;
+        border-bottom: 1px solid var(--sgfidm-color-outline-variant, #dbdbdb);
+    }
+
+    &__punto {
+        width: 8px;
+        height: 8px;
+        flex-shrink: 0;
+        border-radius: 999px;
+        background: var(--sgfidm-color-warning);
+    }
+
+    &__fila-info {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    &__fila-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--sgfidm-color-text-primary, #1c1c1c);
+    }
+
+    &__fila-detail {
+        font-size: 13px;
+        line-height: 1.45;
+        color: var(--sgfidm-color-text-secondary, #575757);
+    }
+
+    &__fila-link,
+    &__panel-link {
+        display: inline-flex;
+        min-height: 40px;
+        align-items: center;
+        font-size: 13px;
+        color: var(--sgfidm-color-text-secondary);
+        gap: var(--sgfidm-space-1);
+        text-decoration: underline;
+        cursor: pointer;
+    }
+
+    // El <a> conserva su estilo de enlace; las actions usan sgfidm-button.
+    &__panel-link,
+    &__panel-action {
+        margin-top: 12px;
+    }
+
+    &__panel-link {
+        align-items: center;
+        justify-content: center;
+        text-decoration: underline;
+        gap: var(--sgfidm-space-2);
+    }
+
+    &__actions-lista {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--sgfidm-space-3);
+
+        sgfidm-button {
+            min-width: min(100%, 220px);
+        }
+    }
+
+    // INICIO-06: drawer lateral de activity reciente (mode Solo).
+    &__drawer-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: flex;
+        justify-content: flex-end;
+        background: rgba(0, 0, 0, 0.35);
+    }
+
+    &__drawer {
+        width: min(520px, 100%);
+        max-width: 100%;
+        height: 100%;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        background: var(--sgfidm-color-surface, #ffffff);
+        box-shadow: -8px 0 24px rgba(0, 0, 0, 0.12);
+    }
+
+    &__drawer-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: var(--sgfidm-space-3);
+    }
+
+    &__drawer-title {
+        font-size: 19px;
+        font-weight: 600;
+        color: var(--sgfidm-color-text-primary, #1c1c1c);
+        margin: 0;
+    }
+
+    &__drawer-subtitulo {
+        font-size: 12px;
+        color: var(--sgfidm-color-text-secondary, #575757);
+        margin: 4px 0 0;
+    }
+
+
+    // filters de activity: molécula SgfidmSegmentedButton (5 opciones máx.).
+    &__filters {
+        width: 100%;
+    }
+
+    &__drawer-tabla {
+        flex: 1;
+        overflow-y: auto;
+    }
+
+    &__drawer-thead {
+        display: flex;
+        justify-content: space-between;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--sgfidm-color-outline-variant, #dbdbdb);
+        font-size: 10px;
+        font-weight: 600;
+        color: var(--sgfidm-color-text-muted, #8b8b8b);
+    }
+
+    &__drawer-fila {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: var(--sgfidm-space-3);
+        padding: 12px 0;
+        border-bottom: 1px solid var(--sgfidm-color-outline-variant, #dbdbdb);
+    }
+
+    &__drawer-op {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    &__drawer-chip {
+        align-self: flex-start;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--sgfidm-color-surface-container, #fafafa);
+        font-size: 9px;
+        font-weight: 600;
+        letter-spacing: 0.4px;
+        color: var(--sgfidm-color-text-secondary, #575757);
+
+        &[data-type='VENTA'] {
+            background: var(--sgfidm-color-success-container, #e1ede5);
+            color: var(--sgfidm-color-on-success-container, #24402f);
+        }
+
+        &[data-type='GASTO'] {
+            background: var(--sgfidm-color-warning-container, #f5e8c8);
+            color: var(--sgfidm-color-text-primary, #1c1c1c);
+        }
+    }
+
+    &__drawer-title-op {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--sgfidm-color-text-primary, #1c1c1c);
+    }
+
+    &__drawer-detail {
+        font-size: 13px;
+        color: var(--sgfidm-color-text-secondary, #575757);
+    }
+
+    &__drawer-importe {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--sgfidm-color-text-primary, #1c1c1c);
+        white-space: nowrap;
+    }
+
+    &__drawer-footer {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 13px;
+        color: var(--sgfidm-color-text-secondary, #575757);
+    }
+}
+
+@media (max-width: 720px) {
+    .sgfidm-dashboard-organism {
+        &__header {
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        &__meta {
+            align-items: flex-start;
+            flex-direction: row;
+            flex-wrap: wrap;
+        }
+
+        &__cash {
+            align-items: stretch;
+            flex-direction: column;
+        }
+
+        &__cash-actions {
+            flex-wrap: wrap;
+        }
+
+        &__cash-actions sgfidm-button {
+            flex: 1 1 160px;
+        }
+
+        &__paneles {
+            grid-template-columns: 1fr;
+        }
+
+        &__drawer {
+            padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
+        }
+    }
+}
+
+@media (max-width: 420px) {
+    .sgfidm-dashboard-organism {
+        &__indicators-grid {
+            grid-template-columns: 1fr;
+        }
+
+        &__panel ::ng-deep .sgfidm-panel-card {
+            padding: 20px 16px;
+        }
+
+        &__drawer-overlay {
+            align-items: flex-end;
+        }
+
+        &__drawer {
+            width: 100%;
+            max-height: 92dvh;
+            border-radius: 16px 16px 0 0;
+        }
+    }
+}

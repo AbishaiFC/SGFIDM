@@ -1,13 +1,9 @@
-<div
-  class="sgfidm-dialog"
-  [class.sgfidm-dialog--destructive]="variant() === 'destructive'"
-  role="alertdialog"
-  aria-modal="true"
-  [attr.aria-label]="title()"
->
+<div class="sgfidm-dialog" [class.sgfidm-dialog--destructive]="variant() === 'destructive'" role="alertdialog"
+  aria-modal="true" [attr.aria-label]="title()">
   <!-- Círculo-icono -->
   <div class="sgfidm-dialog__icon" aria-hidden="true">
-    <sgfidm-icon class="sgfidm-icon sgfidm-dialog__icon-glyph" [name]="variant() === 'destructive' ? 'error_outline' : 'help_outline'"></sgfidm-icon>
+    <sgfidm-icon class="sgfidm-icon sgfidm-dialog__icon-glyph"
+      [name]="variant() === 'destructive' ? 'error_outline' : 'help_outline'"></sgfidm-icon>
   </div>
 
   <!-- Título -->
@@ -15,26 +11,21 @@
 
   <!-- Cuerpo -->
   @if (message()) {
-    <p class="sgfidm-dialog__message">{{ message() }}</p>
+  <p class="sgfidm-dialog__message">{{ message() }}</p>
   }
 
-  <!-- Acciones -->
+  <!-- actions -->
   <div class="sgfidm-dialog__actions">
     <!-- Cancelar: siempre disponible (decisión impresa) -->
     @if (showCancel()) {
-      <sgfidm-button type="secondary" size="sm" [height]="'38px'" (click)="cancel.emit()">
-        {{ cancelLabel() || 'Cancelar' }}
-      </sgfidm-button>
+    <sgfidm-button type="secondary" size="sm" [height]="'38px'" (click)="cancel.emit()">
+      {{ cancelLabel() || 'Cancelar' }}
+    </sgfidm-button>
     }
     <!-- Confirmar / Eliminar: acción primaria/destructiva -->
-    <sgfidm-button
-      [type]="variant() === 'destructive' ? 'destructive' : 'primary'"
-      size="sm"
-      [height]="'38px'"
-      (click)="confirm.emit()"
-    >
+    <sgfidm-button [type]="variant() === 'destructive' ? 'destructive' : 'primary'" size="sm" [height]="'38px'"
+      (click)="confirm.emit()">
       {{ confirmLabel() || (variant() === 'destructive' ? 'Eliminar' : 'Confirmar') }}
     </sgfidm-button>
   </div>
 </div>
-

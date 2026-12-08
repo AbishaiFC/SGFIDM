@@ -12,10 +12,10 @@ import {
 import { registrarExportacion } from '../exportar-modal/exportar.utils';
 
 /**
- * REP-06 — Reportes: Exportaciones (historial y configuración), modo Solo.
- * Canon Figma 1045:139955. Solo metadatos: los archivos no se almacenan (spec §12.2).
+ * REP-06 — Reportes: Exportaciones (historial y configuración), mode Solo.
+ * Canon Figma 1045:139955. Solo metadata: los archivos no se almacenan (spec §12.2).
  *
- * REP-07 descarga CSV/XLS local y registra los metadatos aquí; el almacenamiento
+ * REP-07 descarga CSV/XLS local y registra los metadata aquí; el almacenamiento
  * remoto queda para cuando exista backend.
  */
 @Component({
@@ -44,11 +44,11 @@ export class ExportacionesComponent {
   readonly regenerando = signal<string | null>(null);
 
   readonly exportaciones = [
-    { id: 'EXP-014', descripcion: 'Ventas · Oct · Centro · Efectivo', fecha: '05 nov', reporte: 'Ventas', formato: 'XLSX', estado: 'COMPLETADA' },
-    { id: 'EXP-013', descripcion: 'Inventario · Oct · Todas · Activos', fecha: '04 nov', reporte: 'Inventario', formato: 'CSV', estado: 'COMPLETADA' },
-    { id: 'EXP-012', descripcion: 'Finanzas · Oct · Todas · Todos', fecha: '02 nov', reporte: 'Finanzas', formato: 'XLSX', estado: 'FALLIDA' },
-    { id: 'EXP-011', descripcion: 'Caja · Sep · Centro', fecha: '28 oct', reporte: 'Caja', formato: 'CSV', estado: 'COMPLETADA' },
-    { id: 'EXP-010', descripcion: 'Ventas · Sep · Centro · Tarjeta', fecha: '21 oct', reporte: 'Ventas', formato: 'XLSX', estado: 'EXPIRADA' },
+    { id: 'EXP-014', description: 'Ventas · Oct · Centro · Efectivo', date: '05 nov', reporte: 'Ventas', formato: 'XLSX', status: 'COMPLETADA' },
+    { id: 'EXP-013', description: 'Inventario · Oct · Todas · Activos', date: '04 nov', reporte: 'Inventario', formato: 'CSV', status: 'COMPLETADA' },
+    { id: 'EXP-012', description: 'Finanzas · Oct · Todas · Todos', date: '02 nov', reporte: 'Finanzas', formato: 'XLSX', status: 'FALLIDA' },
+    { id: 'EXP-011', description: 'cash · Sep · Centro', date: '28 oct', reporte: 'cash', formato: 'CSV', status: 'COMPLETADA' },
+    { id: 'EXP-010', description: 'Ventas · Sep · Centro · Tarjeta', date: '21 oct', reporte: 'Ventas', formato: 'XLSX', status: 'EXPIRADA' },
   ];
 
   guardar(): void {

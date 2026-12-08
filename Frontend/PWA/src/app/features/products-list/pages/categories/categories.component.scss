@@ -26,7 +26,7 @@
     color: var(--sgfidm-color-text-secondary, #575757);
   }
 
-  &__acciones {
+  &__actions {
     display: flex;
     gap: 8px;
   }
@@ -92,7 +92,7 @@
     color: var(--sgfidm-color-text-secondary, #575757);
   }
 
-  &__aviso {
+  &__info {
     margin: 0;
     font-size: 11px;
     color: var(--sgfidm-color-warning, #9a6b14);

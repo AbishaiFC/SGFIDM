@@ -4,7 +4,7 @@ import { SgfidmPanelCardComponent } from '../../../../shared/components/molecule
 import { SgfidmSwitchComponent } from '../../../../shared/components/atoms/switch/sgfidm-switch.component';
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 
-/** NOT-03 — Preferencias de notificaciones (modo Solo). */
+/** NOT-03 — Preferencias de notificaciones (mode Solo). */
 @Component({
   selector: 'sgfidm-preferencias-notificaciones',
   standalone: true,
@@ -13,16 +13,16 @@ import { SgfidmButtonComponent } from '../../../../shared/components/atoms/butto
     <div class="config-subview">
       <header>
         <h1>Preferencias de notificaciones</h1>
-        <p>NOT-03 · qué alertas recibes · modo Solo</p>
+        <p>NOT-03 · qué alerts recibes · mode Solo</p>
       </header>
       <sgfidm-panel-card>
         <div class="config-subview__fila">
-          <span><strong>Bajo stock</strong><small>Aviso cuando un producto baje del mínimo</small></span>
+          <span><strong>Bajo stock</strong><small>info cuando un producto baje del mínimo</small></span>
           <sgfidm-switch label="Bajo stock" [checked]="true" />
         </div>
         <div class="config-subview__fila">
-          <span><strong>Caja pendiente</strong><small>Cierre de caja del día anterior</small></span>
-          <sgfidm-switch label="Caja pendiente" [checked]="true" />
+          <span><strong>cash pendiente</strong><small>Cierre de cash del día anterior</small></span>
+          <sgfidm-switch label="cash pendiente" [checked]="true" />
         </div>
         <div class="config-subview__fila">
           <span><strong>Ventas del día</strong><small>Resumen al final del día</small></span>

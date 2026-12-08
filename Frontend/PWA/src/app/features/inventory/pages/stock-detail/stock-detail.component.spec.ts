@@ -53,19 +53,19 @@ describe('DetalleExistenciasComponent (INV-02 Solo)', () => {
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     component.registrar('entrada');
     expect(spy).toHaveBeenCalledWith(['/inventory/movimientos/registrar'], {
-      queryParams: { tipo: 'entrada' },
+      queryParams: { type: 'entrada' },
     });
     component.registrar('ajuste');
     expect(spy).toHaveBeenCalledWith(['/inventory/movimientos/registrar'], {
-      queryParams: { tipo: 'ajuste' },
+      queryParams: { type: 'ajuste' },
     });
     component.registrar('transferencia');
     expect(spy).toHaveBeenCalledWith(['/inventory/movimientos/registrar'], {
-      queryParams: { tipo: 'transferencia' },
+      queryParams: { type: 'transferencia' },
     });
     component.registrar('salida');
     expect(spy).toHaveBeenCalledWith(['/inventory/movimientos/registrar'], {
-      queryParams: { tipo: 'salida' },
+      queryParams: { type: 'salida' },
     });
     spy.mockRestore();
   });

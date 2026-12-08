@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-/** Módulo 10 — Reportes. Solo se registra REP-01 (centro de reportes, modo Solo). */
+/** Módulo 10 — Reportes. Solo se registra REP-01 (centro de reports, mode Solo). */
 export const reportesRoutes: Routes = [
   {
     path: '',
@@ -20,9 +20,9 @@ export const reportesRoutes: Routes = [
       ),
   },
   {
-    path: 'caja',
+    path: 'cash',
     loadComponent: () =>
-      import('./pages/cash-report/cash-report.component').then((m) => m.ReporteCajaComponent),
+      import('./pages/cash-report/cash-report.component').then((m) => m.ReportecashComponent),
   },
   {
     path: 'inventario',
@@ -32,7 +32,7 @@ export const reportesRoutes: Routes = [
       ),
   },
   {
-    path: 'caja/:codigo',
+    path: 'cash/:code',
     loadComponent: () =>
       import('./pages/closing-summary/closing-summary.component').then((m) => m.ResumenCierreComponent),
   },

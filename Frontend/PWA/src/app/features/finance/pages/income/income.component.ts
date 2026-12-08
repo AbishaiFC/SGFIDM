@@ -5,9 +5,9 @@ import { SgfidmButtonComponent } from '../../../../shared/components/atoms/butto
 import {
   P3Row,
   SgfidmP3TablaAdministrativaComponent,
-} from '../../../../shared/components/organisms/patterns/p3-admin-table/sgfidm-p3-admin-table.component';
+} from '../../../../shared/components/patterns/p3-admin-table/sgfidm-p3-admin-table.component';
 
-/** FIN-02 — Listado de ingresos (modo Solo). */
+/** FIN-02 — Listado de ingresos (mode Solo). */
 @Component({
   selector: 'sgfidm-ingresos',
   standalone: true,
@@ -17,7 +17,7 @@ import {
       <header>
         <div>
           <h1>Ingresos</h1>
-          <p>Ventas e ingresos manuales del periodo · modo Solo</p>
+          <p>Ventas e ingresos manuales del periodo · mode Solo</p>
         </div>
         <sgfidm-button type="primary" size="md" [width]="'180px'" [height]="'44px'" (click)="registrar()">
           Registrar ingreso
@@ -31,7 +31,7 @@ import {
           (action)="ver($event.id)"
         />
       </sgfidm-panel-card>
-      @if (aviso()) { <p role="status">{{ aviso() }}</p> }
+      @if (info()) { <p role="status">{{ info() }}</p> }
     </div>
   `,
   styles: `
@@ -43,13 +43,13 @@ import {
 })
 export class IngresosComponent {
   private readonly router = inject(Router);
-  readonly columns = ['id', 'concepto', 'monto', 'origen', 'fecha'];
+  readonly columns = ['id', 'concepto', 'monto', 'origen', 'date'];
   readonly rows: P3Row[] = [
-    { id: 'ING-00018', concepto: 'Venta de mobiliario en desuso', monto: '+$4,500.00', origen: 'Manual', fecha: '29 oct' },
-    { id: 'ING-00017', concepto: 'Préstamo recibido', monto: '+$3,000.00', origen: 'Manual', fecha: '22 oct' },
-    { id: 'VTA-00231', concepto: 'Venta POS', monto: '+$580.00', origen: 'POS', fecha: '31 oct' },
+    { id: 'ING-00018', concepto: 'Venta de mobiliario en desuso', monto: '+$4,500.00', origen: 'Manual', date: '29 oct' },
+    { id: 'ING-00017', concepto: 'Préstamo recibido', monto: '+$3,000.00', origen: 'Manual', date: '22 oct' },
+    { id: 'VTA-00231', concepto: 'Venta POS', monto: '+$580.00', origen: 'POS', date: '31 oct' },
   ];
-  readonly aviso = signal('');
+  readonly info = signal('');
 
   registrar(): void { this.router.navigate(['/finance/income/registrar']); }
   ver(id: string): void { this.router.navigate(['/finance/movimientos', id]); }

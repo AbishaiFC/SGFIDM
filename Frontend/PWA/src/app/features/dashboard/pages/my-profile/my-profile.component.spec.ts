@@ -23,7 +23,7 @@ describe('MiPerfilComponent (AUTH-06)', () => {
           { path: 'auth/login', component: MiPerfilComponent },
         ]),
       ],
-      providers: [{ provide: AuthRepository, useValue: { cerrarSesion: vi.fn() } }],
+      providers: [{ provide: AuthRepository, useValue: { logout: vi.fn() } }],
     }).compileComponents();
 
     fixture = TestBed.createComponent(MiPerfilComponent);
@@ -44,9 +44,9 @@ describe('MiPerfilComponent (AUTH-06)', () => {
   it('should render the Figma header, cards and read-only owner data', () => {
     const text = fixture.debugElement.nativeElement.textContent;
     expect(text).toContain('Mi perfil');
-    expect(text).toContain('Tu cuenta personal en modo Solo.');
+    expect(text).toContain('Tu cuenta personal en mode Solo.');
     expect(text).toContain('Cuenta del Propietario');
-    expect(text).toContain('NOMBRE COMPLETO');
+    expect(text).toContain('name COMPLETO');
     expect(text).toContain('Ana Martínez');
     expect(text).toContain('ana@minegocio.com');
     expect(text).toContain('MXN · Fija tras el primer movimiento');
@@ -73,7 +73,7 @@ describe('MiPerfilComponent (AUTH-06)', () => {
 
     component.nuevoPin.set('123456');
     component.confirmarPin.set('123456');
-    component.onGuardarPin();
+    component.onSavePin();
     fixture.detectChanges();
 
     expect(component.pinConfigurado()).toBe(true);
@@ -84,7 +84,7 @@ describe('MiPerfilComponent (AUTH-06)', () => {
     component.onEditarPin();
     component.nuevoPin.set('123456');
     component.confirmarPin.set('654321');
-    component.onGuardarPin();
+    component.onSavePin();
     expect(component.errorPin()).toBe('Los PIN no coinciden.');
   });
 
@@ -101,13 +101,13 @@ describe('MiPerfilComponent (AUTH-06)', () => {
   });
 
   it('should close the session and navigate to login', () => {
-    vi.spyOn(auth, 'cerrarSesion').mockReturnValue(of(undefined));
+    vi.spyOn(auth, 'logout').mockReturnValue(of(undefined));
     const spy = vi.spyOn(router, 'navigate').mockResolvedValue(true);
 
-    component.onCerrarSesion();
+    component.onlogout();
 
-    expect(auth.cerrarSesion).toHaveBeenCalled();
-    expect(spy).toHaveBeenCalledWith(['/auth/login']);
+    expect(auth.logout).toHaveBeenCalled();
+    expect(spy).toHaveBeenCalledWith(['/auth/admin/login']);
     spy.mockRestore();
   });
 });

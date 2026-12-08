@@ -11,10 +11,10 @@ import { registrarExportacion } from '../exportar-modal/exportar.utils';
 import { enUltimos7Dias } from '../../reports-filters.utils';
 
 /**
- * REP-05 — Reportes: Finanzas (Módulo 10), modo Solo. Canon Figma 1045:140893.
- * Distingue resultado comercial (valor económico) de flujo de efectivo (caja).
+ * REP-05 — Reportes: Finanzas (Módulo 10), mode Solo. Canon Figma 1045:140893.
+ * Distingue result comercial (valor económico) de flujo de efectivo (cash).
  *
- * REP-06/07, FIN-09 y POS-06 implementados: las filas enlazan al detalle
+ * REP-06/07, FIN-09 y POS-06 implementados: las filas enlazan al detail
  * correspondiente. Queda la exportación remota cuando exista backend.
  */
 @Component({
@@ -27,79 +27,79 @@ import { enUltimos7Dias } from '../../reports-filters.utils';
 export class ReporteFinanzasComponent {
   private readonly router = inject(Router);
 
-  readonly aviso = signal('');
+  readonly info = signal('');
   readonly exportando = signal(false);
 
   readonly rangos = ['Todo el periodo', 'Últimos 7 días'];
-  readonly tipos = ['Todos', 'Venta', 'Gasto', 'Ingreso'];
+  readonly types = ['Todos', 'Venta', 'Gasto', 'Ingreso'];
   readonly estados = ['Todos', 'Activo', 'Anulado'];
   readonly rango = signal(this.rangos[0]);
-  readonly categoriaFiltro = signal('Todas');
-  readonly tipoFiltro = signal('Todos');
-  readonly estadoFiltro = signal('Todos');
+  readonly categoriafilter = signal('Todas');
+  readonly typefilter = signal('Todos');
+  readonly estadofilter = signal('Todos');
 
-  readonly categoriasFiltro = computed(() => ['Todas', ...new Set(this.movimientos.map((m) => m.categoria))]);
+  readonly categoriasfilter = computed(() => ['Todas', ...new Set(this.movimientos.map((m) => m.categoria))]);
   readonly movimientosFiltrados = computed(() => {
-    const categoria = this.categoriaFiltro();
-    const tipo = this.tipoFiltro();
-    const estado = this.estadoFiltro();
+    const categoria = this.categoriafilter();
+    const type = this.typefilter();
+    const status = this.estadofilter();
     const rango = this.rango();
-    const fechas = this.movimientos.map((m) => m.fecha);
+    const fechas = this.movimientos.map((m) => m.date);
     return this.movimientos.filter(
       (m) =>
         (categoria === 'Todas' || m.categoria === categoria) &&
-        (tipo === 'Todos' || m.tipo === tipo) &&
-        (estado === 'Todos' || m.estado === estado) &&
-        (rango === 'Todo el periodo' || enUltimos7Dias(m.fecha, fechas)),
+        (type === 'Todos' || m.type === type) &&
+        (status === 'Todos' || m.status === status) &&
+        (rango === 'Todo el periodo' || enUltimos7Dias(m.date, fechas)),
     );
   });
 
-  readonly resultado = [
+  readonly result = [
     { etiqueta: 'INGRESOS POR VENTAS', valor: '$118,450' },
     { etiqueta: 'INGRESOS MANUALES', valor: '$10,000' },
     { etiqueta: 'INGRESOS TOTALES', valor: '$128,450' },
     { etiqueta: 'CMV', valor: '$52,100' },
-    { etiqueta: 'UTILIDAD BRUTA', valor: '$76,350', estimada: true },
+    { etiqueta: 'UTILIDAD Broute', valor: '$76,350', estimada: true },
     { etiqueta: 'MARGEN BRUTO', valor: '59.4%' },
     { etiqueta: 'GASTOS', valor: '$34,200' },
     { etiqueta: 'UTILIDAD NETA', valor: '$42,150', estimada: true },
   ];
 
   readonly flujo = [
-    { etiqueta: 'ENTRADAS DE CAJA', valor: '+$64,200.00' },
-    { etiqueta: 'SALIDAS DE CAJA', valor: '−$45,550.00' },
+    { etiqueta: 'ENTRADAS DE cash', valor: '+$64,200.00' },
+    { etiqueta: 'SALIDAS DE cash', valor: '−$45,550.00' },
     { etiqueta: 'FLUJO NETO DE EFECTIVO', valor: '+$18,650.00' },
   ];
 
   readonly ingresos = [
-    { nombre: 'Ventas', monto: '$118,450', porcentaje: '92.2%' },
-    { nombre: 'Manuales', monto: '$10,000', porcentaje: '7.8%' },
+    { name: 'Ventas', monto: '$118,450', porcentaje: '92.2%' },
+    { name: 'Manuales', monto: '$10,000', porcentaje: '7.8%' },
   ];
 
   readonly gastos = [
-    { nombre: 'Insumos y mat. prima', monto: '$14,800', porcentaje: '43.3%' },
-    { nombre: 'Servicios básicos', monto: '$8,200', porcentaje: '24.0%' },
-    { nombre: 'Mantenimiento', monto: '$5,600', porcentaje: '16.4%' },
-    { nombre: 'Sin categoría', monto: '$5,600', porcentaje: '16.3%' },
+    { name: 'Insumos y mat. prima', monto: '$14,800', porcentaje: '43.3%' },
+    { name: 'Servicios básicos', monto: '$8,200', porcentaje: '24.0%' },
+    { name: 'Mantenimiento', monto: '$5,600', porcentaje: '16.4%' },
+    { name: 'Sin categoría', monto: '$5,600', porcentaje: '16.3%' },
   ];
 
   readonly movimientos = [
-    { codigo: 'VTA-00231', fecha: '31 oct', tipo: 'Venta', categoria: 'Ventas', concepto: 'Venta POS: Prensa francesa, Café altura', metodo: 'Efectivo', estado: 'Activo', monto: '+$580.00' },
-    { codigo: 'GAS-00048', fecha: '30 oct', tipo: 'Gasto', categoria: 'Insumos y mat. prima', concepto: 'Compra leche entera y deslactosada', metodo: 'Efectivo', estado: 'Activo', monto: '−$384.00' },
-    { codigo: 'ING-00018', fecha: '29 oct', tipo: 'Ingreso', categoria: 'Ingresos manuales', concepto: 'Venta de mobiliario y mesas en desuso', metodo: 'Transfer.', estado: 'Activo', monto: '+$4,500.00' },
-    { codigo: 'VTA-00228', fecha: '28 oct', tipo: 'Venta', categoria: 'Ventas', concepto: 'Venta POS: Cold brew, Pan artesanal', metodo: 'Efectivo', estado: 'Anulado', monto: '$330.00' },
+    { code: 'VTA-00231', date: '31 oct', type: 'Venta', categoria: 'Ventas', concepto: 'Venta POS: Prensa francesa, Café altura', metodo: 'Efectivo', status: 'Activo', monto: '+$580.00' },
+    { code: 'GAS-00048', date: '30 oct', type: 'Gasto', categoria: 'Insumos y mat. prima', concepto: 'Compra leche entera y deslactosada', metodo: 'Efectivo', status: 'Activo', monto: '−$384.00' },
+    { code: 'ING-00018', date: '29 oct', type: 'Ingreso', categoria: 'Ingresos manuales', concepto: 'Venta de mobiliario y mesas en desuso', metodo: 'Transfer.', status: 'Activo', monto: '+$4,500.00' },
+    { code: 'VTA-00228', date: '28 oct', type: 'Venta', categoria: 'Ventas', concepto: 'Venta POS: Cold brew, Pan artesanal', metodo: 'Efectivo', status: 'Anulado', monto: '$330.00' },
   ];
 
   limpiar(): void {
     this.rango.set(this.rangos[0]);
-    this.categoriaFiltro.set('Todas');
-    this.tipoFiltro.set('Todos');
-    this.estadoFiltro.set('Todos');
-    this.aviso.set('Filtros restablecidos a los valores por defecto.');
+    this.categoriafilter.set('Todas');
+    this.typefilter.set('Todos');
+    this.estadofilter.set('Todos');
+    this.info.set('filters restablecidos a los valores por defecto.');
   }
 
   exportar(): void {
-    this.aviso.set('');
+    this.info.set('');
     this.exportando.set(true);
   }
 
@@ -110,17 +110,17 @@ export class ReporteFinanzasComponent {
   confirmarExportar(solicitud: ExportacionSolicitud): void {
     registrarExportacion(solicitud);
     this.exportando.set(false);
-    this.aviso.set(`Exportación de ${solicitud.reporte} registrada en el historial (REP-06).`);
+    this.info.set(`Exportación de ${solicitud.reporte} registrada en el historial (REP-06).`);
   }
 
-  verDetalle(codigo: string): void {
-    this.aviso.set('');
-    // Las ventas POS tienen detalle propio; el resto son movimientos financieros.
-    if (codigo.startsWith('VTA-')) {
-      this.router.navigate(['/pos/ventas', codigo]);
+  verDetalle(code: string): void {
+    this.info.set('');
+    // Las ventas POS tienen detail propio; el resto son movimientos financieros.
+    if (code.startsWith('VTA-')) {
+      this.router.navigate(['/pos/ventas', code]);
       return;
     }
-    this.router.navigate(['/finance/movimientos', codigo]);
+    this.router.navigate(['/finance/movimientos', code]);
   }
 
   volver(): void {

@@ -3,7 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { SgfidmPanelCardComponent } from '../../../../shared/components/molecules/panel-card/sgfidm-panel-card.component';
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 
-/** CAJ-06 — Resumen de cierre de una sesión (modo Solo). */
+/** CAJ-06 — Resumen de cierre de una sesión (mode Solo). */
 @Component({
   selector: 'sgfidm-resumen-cierre',
   standalone: true,
@@ -11,8 +11,8 @@ import { SgfidmButtonComponent } from '../../../../shared/components/atoms/butto
   template: `
     <div class="resumen-cierre-page">
       <header>
-        <h1>Resumen de cierre · {{ codigo }}</h1>
-        <p>CAJ-06 · modo Solo</p>
+        <h1>Resumen de cierre · {{ code }}</h1>
+        <p>CAJ-06 · mode Solo</p>
       </header>
 
       <sgfidm-panel-card>
@@ -25,7 +25,7 @@ import { SgfidmButtonComponent } from '../../../../shared/components/atoms/butto
         </dl>
         <footer>
           <sgfidm-button type="secondary" size="md" [width]="'160px'" [height]="'44px'" (click)="volver()">
-            Ver detalle de sesión
+            Ver detail de sesión
           </sgfidm-button>
           <sgfidm-button type="secondary" size="md" [width]="'110px'" [height]="'44px'" (click)="aReportes()">
             Reportes
@@ -49,10 +49,10 @@ export class ResumenCierreComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
 
-  readonly codigo = this.route.snapshot.paramMap.get('codigo') ?? 'CAJ-018';
+  readonly code = this.route.snapshot.paramMap.get('code') ?? 'CAJ-018';
 
   volver(): void {
-    this.router.navigate(['/cash/sesiones', this.codigo]);
+    this.router.navigate(['/cash/Sessiones', this.code]);
   }
 
   aReportes(): void {

@@ -6,22 +6,22 @@ import { SgfidmPanelCardComponent } from '../../../../shared/components/molecule
 import { SgfidmFormFieldComponent } from '../../../../shared/components/molecules/form-field/sgfidm-form-field.component';
 import { SgfidmButtonComponent } from '../../../../shared/components/atoms/button/sgfidm-button.component';
 
-/** CAJ-02 Abrir caja — nueva sesión de caja en modo Solo (Figma 1145:86450). */
+/** CAJ-02 Abrir cash — nueva sesión de cash en mode Solo (Figma 1145:86450). */
 @Component({
   standalone: true,
   imports: [SgfidmIconComponent, FormsModule, SgfidmPanelCardComponent, SgfidmFormFieldComponent, SgfidmButtonComponent],
-  selector: 'sgfidm-abrir-caja',
+  selector: 'sgfidm-open-cash',
   styleUrl: './open-cash.component.scss',
   templateUrl: './open-cash.component.html',
 })
-export class AbrirCajaComponent {
+export class AbrircashComponent {
   private readonly router = inject(Router);
 
-  readonly negocio = 'Mi negocio';
+  readonly business = 'Mi business';
   readonly cajero = 'Ana Martínez · Propietaria';
 
   fondo = '1,500.00';
-  notas = 'Fondo compuesto por 10 billetes de $100 y 10 de $50 para cambio inicial en caja.';
+  notas = 'Fondo compuesto por 10 billetes de $100 y 10 de $50 para cambio inicial en cash.';
   readonly maxNotas = 200;
   readonly error = signal('');
 
@@ -42,11 +42,11 @@ export class AbrirCajaComponent {
 
     try {
       localStorage.setItem(
-        'sgfidm-caja-abierta',
+        'sgfidm-cash-open',
         JSON.stringify({ fondo: Number(this.fondo.replace(/,/g, '')), notas: this.notas }),
       );
     } catch {
-      // Sin almacenamiento: la navegación continúa con el estado en memoria.
+      // Sin almacenamiento: la navegación continúa con el status en memoria.
     }
     this.router.navigate(['/cash']);
   }

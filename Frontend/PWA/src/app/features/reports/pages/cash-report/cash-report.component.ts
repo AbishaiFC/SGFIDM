@@ -12,10 +12,10 @@ import { registrarExportacion } from '../exportar-modal/exportar.utils';
 import { enUltimos7Dias } from '../../reports-filters.utils';
 
 /**
- * REP-04 — Reportes: Caja (Módulo 10), modo Solo. Canon Figma 1045:120203.
+ * REP-04 — Reportes: cash (Módulo 10), mode Solo. Canon Figma 1045:120203.
  * Las diferencias se muestran por sesión: un faltante no compensa un sobrante.
  *
- * CAJ-06 resumen de cierre y CAJ-08 detalle de sesión implementados.
+ * CAJ-06 resumen de cierre y CAJ-08 detail de sesión implementados.
  * REP-05/06/07 están implementados (REP-07 genera CSV/XLS local).
  */
 @Component({
@@ -27,38 +27,38 @@ import { enUltimos7Dias } from '../../reports-filters.utils';
     SgfidmSelectComponent,
     ExportarModalComponent,
   ],
-  selector: 'sgfidm-reporte-caja',
+  selector: 'sgfidm-reporte-cash',
   templateUrl: './cash-report.component.html',
   styleUrl: './cash-report.component.scss',
 })
-export class ReporteCajaComponent {
+export class ReportecashComponent {
   private readonly router = inject(Router);
 
-  readonly aviso = signal('');
+  readonly info = signal('');
   readonly exportando = signal(false);
 
   readonly rangos = ['Todo el periodo', 'Últimos 7 días'];
-  readonly resultados = ['Todos', 'Cuadrada', 'Faltante', 'Sobrante', 'Abierta'];
-  readonly estadosSesion = ['Todas', 'Cerrada', 'Abierta'];
+  readonly resultados = ['Todos', 'Cuadrada', 'Faltante', 'Sobrante', 'open'];
+  readonly estadosSession = ['Todas', 'Cerrada', 'open'];
   readonly rango = signal(this.rangos[0]);
-  readonly resultadoFiltro = signal('Todos');
-  readonly estadoSesion = signal('Todas');
+  readonly resultadofilter = signal('Todos');
+  readonly estadoSession = signal('Todas');
 
-  readonly sesionesFiltradas = computed(() => {
-    const resultado = this.resultadoFiltro();
-    const estado = this.estadoSesion();
+  readonly SessionesFiltradas = computed(() => {
+    const result = this.resultadofilter();
+    const status = this.estadoSession();
     const rango = this.rango();
-    const fechas = this.sesiones.map((s) => s.fecha);
-    return this.sesiones.filter(
+    const fechas = this.Sessiones.map((s) => s.date);
+    return this.Sessiones.filter(
       (s) =>
-        (resultado === 'Todos' || s.estado === resultado) &&
-        (estado === 'Todas' || (estado === 'Abierta' ? s.estado === 'Abierta' : s.estado !== 'Abierta')) &&
-        (rango === 'Todo el periodo' || enUltimos7Dias(s.fecha, fechas)),
+        (result === 'Todos' || s.status === result) &&
+        (status === 'Todas' || (status === 'open' ? s.status === 'open' : s.status !== 'open')) &&
+        (rango === 'Todo el periodo' || enUltimos7Dias(s.date, fechas)),
     );
   });
 
   readonly indicadores = [
-    { eyebrow: 'SESIONES CERRADAS', value: '44' },
+    { eyebrow: 'SessionES CERRADAS', value: '44' },
     { eyebrow: 'CON DIFERENCIA', value: '9 · 20.5%' },
     { eyebrow: 'DIFERENCIAS TOT.', value: '−$340.00' },
     { eyebrow: 'FALTANTES', value: '−$810.00' },
@@ -67,29 +67,29 @@ export class ReporteCajaComponent {
     { eyebrow: 'CONTADO TOTAL', value: '$57,860' },
   ];
 
-  readonly sesiones = [
-    { codigo: 'CAJ-018', fecha: '31 oct', esperado: '$2,240.00', contado: '$2,000.00', dif: '−$240.00', estado: 'Faltante' },
-    { codigo: 'CAJ-017', fecha: '30 oct', esperado: '$1,860.00', contado: '$1,860.00', dif: '$0.00', estado: 'Cuadrada' },
-    { codigo: 'CAJ-016', fecha: '29 oct', esperado: '$1,520.00', contado: '$1,700.00', dif: '+$180.00', estado: 'Sobrante' },
-    { codigo: 'CAJ-015', fecha: '28 oct', esperado: '—', contado: '—', dif: '—', estado: 'Abierta' },
-    { codigo: 'CAJ-014', fecha: '27 oct', esperado: '$2,080.00', contado: '$1,910.00', dif: '−$170.00', estado: 'Faltante' },
+  readonly Sessiones = [
+    { code: 'CAJ-018', date: '31 oct', esperado: '$2,240.00', contado: '$2,000.00', dif: '−$240.00', status: 'Faltante' },
+    { code: 'CAJ-017', date: '30 oct', esperado: '$1,860.00', contado: '$1,860.00', dif: '$0.00', status: 'Cuadrada' },
+    { code: 'CAJ-016', date: '29 oct', esperado: '$1,520.00', contado: '$1,700.00', dif: '+$180.00', status: 'Sobrante' },
+    { code: 'CAJ-015', date: '28 oct', esperado: '—', contado: '—', dif: '—', status: 'open' },
+    { code: 'CAJ-014', date: '27 oct', esperado: '$2,080.00', contado: '$1,910.00', dif: '−$170.00', status: 'Faltante' },
   ];
 
   readonly movimientos = [
-    { codigo: 'MOVC-0107', fecha: '31 oct', motivo: 'Salida · Corrección de error', monto: '−$60.00', origen: 'AUTO' },
-    { codigo: 'MOVC-0106', fecha: '28 oct', motivo: 'Entrada · Ingreso manual', monto: '+$120.00', origen: 'MANUAL' },
-    { codigo: 'MOVC-0105', fecha: '24 oct', motivo: 'Salida · Gasto en efectivo', monto: '−$250.00', origen: 'MANUAL' },
+    { code: 'MOVC-0107', date: '31 oct', motivo: 'Salida · Corrección de error', monto: '−$60.00', origen: 'AUTO' },
+    { code: 'MOVC-0106', date: '28 oct', motivo: 'Entrada · Ingreso manual', monto: '+$120.00', origen: 'MANUAL' },
+    { code: 'MOVC-0105', date: '24 oct', motivo: 'Salida · Gasto en efectivo', monto: '−$250.00', origen: 'MANUAL' },
   ];
 
   limpiar(): void {
     this.rango.set(this.rangos[0]);
-    this.resultadoFiltro.set('Todos');
-    this.estadoSesion.set('Todas');
-    this.aviso.set('Filtros restablecidos a los valores por defecto.');
+    this.resultadofilter.set('Todos');
+    this.estadoSession.set('Todas');
+    this.info.set('filters restablecidos a los valores por defecto.');
   }
 
   exportar(): void {
-    this.aviso.set('');
+    this.info.set('');
     this.exportando.set(true);
   }
 
@@ -100,11 +100,11 @@ export class ReporteCajaComponent {
   confirmarExportar(solicitud: ExportacionSolicitud): void {
     registrarExportacion(solicitud);
     this.exportando.set(false);
-    this.aviso.set(`Exportación de ${solicitud.reporte} registrada en el historial (REP-06).`);
+    this.info.set(`Exportación de ${solicitud.reporte} registrada en el historial (REP-06).`);
   }
 
-  verSesion(codigo: string): void {
-    this.router.navigate(['/cash/sesiones', codigo]);
+  verSession(code: string): void {
+    this.router.navigate(['/cash/Sessiones', code]);
   }
 
   volver(): void {

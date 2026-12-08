@@ -24,7 +24,7 @@ describe('AlertasStockComponent (INV-08 Solo)', () => {
   it('should render both alert panels', () => {
     const text = fixture.debugElement.nativeElement.textContent;
     expect(component).toBeTruthy();
-    expect(text).toContain('Alertas de stock');
+    expect(text).toContain('alerts de stock');
     expect(text).toContain('2 productos agotados · 6 con bajo stock');
     expect(text).toContain('Agotados · prioridad alta');
     expect(text).toContain('Taza térmica');
@@ -43,7 +43,7 @@ describe('AlertasStockComponent (INV-08 Solo)', () => {
 
   it('should open the stock detail from a product', () => {
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
-    component.abrir('PROD-022');
+    component.open('PROD-022');
     expect(spy).toHaveBeenCalledWith(['/inventory', 'PROD-022']);
     spy.mockRestore();
   });

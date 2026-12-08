@@ -1,47 +1,43 @@
-<div class="sucursal-page">
-  <header class="sucursal-header">
-    <div class="sucursal-header__textos">
-      <h1 class="sucursal-title">Seleccionar sucursal</h1>
-      <p class="sucursal-subtitle">{{ subtitulo }}</p>
+<div class="branch-page">
+  <header class="branch-header">
+    <div class="branch-header__textos">
+      <h1 class="branch-title">Seleccionar branch</h1>
+      <p class="branch-subtitle">{{ subtitulo }}</p>
     </div>
-    <sgfidm-button type="secondary" size="lg" class="sucursal-volver" [width]="'245px'" [height]="'56px'" (click)="onVolver()">
-      <sgfidm-icon class="sgfidm-icon sucursal-icono" [name]="'arrow_back'"></sgfidm-icon>
+    <sgfidm-button type="secondary" size="lg" class="branch-volver" [width]="'245px'" [height]="'56px'"
+      (click)="onVolver()">
+      <sgfidm-icon class="sgfidm-icon branch-icono" [name]="'arrow_back'"></sgfidm-icon>
       Volver a Configuración
     </sgfidm-button>
   </header>
 
-  <div class="sucursal-aviso" role="status">
-    <sgfidm-icon class="sgfidm-icon sucursal-aviso__icono" [name]="'info'"></sgfidm-icon>
+  <div class="branch-info" role="status">
+    <sgfidm-icon class="sgfidm-icon branch-info__icon" [name]="'info'"></sgfidm-icon>
     <span>
-      @if (esFiltro) {
-        El selector filtra las consultas; no cambia tu contexto operativo.
+      @if (esfilter) {
+      El selector filtra las consultas; no cambia tu contexto operativo.
       } @else {
-        Solo puedes cambiar de sucursal si no tienes una caja abierta ni operaciones en curso.
+      Solo puedes cambiar de branch si no tienes una cash open ni operations en curso.
       }
     </span>
   </div>
 
-  <div class="sucursal-lista" role="radiogroup" aria-label="Sucursales disponibles">
-    @for (sucursal of sucursales; track sucursal.id) {
-      <button
-        type="button"
-        class="sucursal-opcion"
-        [class.sucursal-opcion--seleccionada]="seleccionada === sucursal.id"
-        [attr.aria-checked]="seleccionada === sucursal.id"
-        role="radio"
-        (click)="seleccionar(sucursal.id)"
-      >
-        <span class="sucursal-opcion__radio" aria-hidden="true"></span>
-        <span class="sucursal-opcion__info">
-          <span class="sucursal-opcion__nombre">{{ sucursal.nombre }}</span>
-          <span class="sucursal-opcion__detalle">{{ sucursal.id }} · {{ sucursal.detalle }}</span>
-        </span>
-      </button>
+  <div class="branch-lista" role="radiogroup" aria-label="branches disponibles">
+    @for (branch of branches; track branch.id) {
+    <button type="button" class="branch-opcion" [class.branch-opcion--seleccionada]="seleccionada === branch.id"
+      [attr.aria-checked]="seleccionada === branch.id" role="radio" (click)="seleccionar(branch.id)">
+      <span class="branch-opcion__radio" aria-hidden="true"></span>
+      <span class="branch-opcion__info">
+        <span class="branch-opcion__name">{{ branch.name }}</span>
+        <span class="branch-opcion__detalle">{{ branch.id }} · {{ branch.detail }}</span>
+      </span>
+    </button>
     }
   </div>
 
-  <div class="sucursal-continuar">
-    <sgfidm-button type="primary" size="md" [width]="'180px'" [height]="'56px'" [disabled]="!seleccionada" (click)="onContinuar()">
+  <div class="branch-continuar">
+    <sgfidm-button type="primary" size="md" [width]="'180px'" [height]="'56px'" [disabled]="!seleccionada"
+      (click)="onContinuar()">
       Continuar
     </sgfidm-button>
   </div>

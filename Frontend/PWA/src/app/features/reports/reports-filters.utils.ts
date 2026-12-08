@@ -1,10 +1,10 @@
 /**
- * Utilidades de filtrado temporal para los reportes.
+ * Utilidades de filtrado temporal para los reports.
  *
  * Las vistas trabajan con fechas en formato `DD mon` (p. ej. `31 oct`).
  * En vez de asumir un día fijo, calculamos la referencia a partir de la
- * propia colección: así el filtro "Últimos 7 días" sigue siendo correcto
- * cuando cambien los datos mock o lleguen datos reales del backend.
+ * propia colección: así el filter "Últimos 7 días" sigue siendo correcto
+ * cuando cambien los data mock o lleguen data reales del backend.
  */
 
 const MESES: Record<string, number> = {
@@ -16,8 +16,8 @@ const MESES: Record<string, number> = {
 const DIAS_ACUMULADOS = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
 
 /** Convierte `DD mon` a día del año, comparable aunque cruce de mes. */
-export function claveFecha(fecha: string): number | null {
-  const coincidencia = fecha.trim().match(/^(\d{1,2})\s+([a-z]+)/i);
+export function claveFecha(date: string): number | null {
+  const coincidencia = date.trim().match(/^(\d{1,2})\s+([a-z]+)/i);
   if (!coincidencia) {
     return null;
   }
@@ -28,9 +28,9 @@ export function claveFecha(fecha: string): number | null {
   return DIAS_ACUMULADOS[mes - 1] + Number(coincidencia[1]);
 }
 
-/** `true` cuando la fecha está dentro de los 7 días de la más reciente. */
-export function enUltimos7Dias(fecha: string, fechas: string[]): boolean {
-  const valor = claveFecha(fecha);
+/** `true` cuando la date está dentro de los 7 días de la más reciente. */
+export function enUltimos7Dias(date: string, fechas: string[]): boolean {
+  const valor = claveFecha(date);
   const referencia = Math.max(
     ...fechas.map(claveFecha).filter((clave): clave is number => clave !== null),
   );

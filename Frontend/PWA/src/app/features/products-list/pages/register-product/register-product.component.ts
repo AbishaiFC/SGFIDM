@@ -10,7 +10,7 @@ import { SgfidmSelectComponent } from '../../../../shared/components/molecules/s
 import { Producto } from '../../../../models/producto.model';
 
 /**
- * PROD-02 — Productos: Registrar (Módulo 04), en modo Solo (Figma 1145:84769).
+ * PROD-02 — Productos: Registrar (Módulo 04), en mode Solo (Figma 1145:84769).
  *
  * Reutiliza el PanelCard (molécula), FormField (molécula que envuelve el input)
  * y Button. Para el selector y el textarea no existe una molécula en el DS:
@@ -26,36 +26,36 @@ import { Producto } from '../../../../models/producto.model';
 export class RegistrarProductoComponent {
   private readonly router = inject(Router);
 
-  readonly codigo = signal('PROD-129');
-  readonly nombre = signal('');
-  readonly codigoBarras = signal('');
+  readonly code = signal('PROD-129');
+  readonly name = signal('');
+  readonly codeBarras = signal('');
   readonly categoria = signal('Sin categoría');
   readonly precio = signal('');
   readonly costo = signal('');
-  readonly descripcion = signal('');
+  readonly description = signal('');
   readonly unidadMedida = signal('Unidad');
   readonly stockMinimo = signal('0');
 
-  readonly unidades = ['Unidad', 'Caja', 'Paquete', 'Kilogramo', 'Litro', 'Metro'];
+  readonly unidades = ['Unidad', 'cash', 'Paquete', 'Kilogramo', 'Litro', 'Metro'];
   readonly categorias = ['Sin categoría'];
-  readonly maxNombre = 120;
-  readonly maxCodigoBarras = 50;
+  readonly maxname = 120;
+  readonly maxcodeBarras = 50;
   readonly maxDescripcion = 500;
 
   readonly error = signal('');
 
   get descripcionLength(): number {
-    return this.descripcion().length;
+    return this.description().length;
   }
 
   onRegistrar(): void {
-    const nombre = this.nombre().trim();
-    if (!nombre) {
-      this.error.set('El nombre del producto es obligatorio.');
+    const name = this.name().trim();
+    if (!name) {
+      this.error.set('El name del producto es obligatorio.');
       return;
     }
-    if (nombre.length > this.maxNombre) {
-      this.error.set(`El nombre no puede superar los ${this.maxNombre} caracteres.`);
+    if (name.length > this.maxname) {
+      this.error.set(`El name no puede superar los ${this.maxname} caracteres.`);
       return;
     }
 
@@ -80,13 +80,13 @@ export class RegistrarProductoComponent {
     }
 
     const producto: Producto = {
-      codigo: this.codigo().trim() || 'PROD-129',
-      nombre,
-      codigoBarras: this.codigoBarras().trim() || undefined,
+      code: this.code().trim() || 'PROD-129',
+      name,
+      codeBarras: this.codeBarras().trim() || undefined,
       categoria: this.categoria() === 'Sin categoría' ? undefined : this.categoria(),
       precioVenta: precio,
       costoAdquisicion: costo,
-      descripcion: this.descripcion().trim() || undefined,
+      description: this.description().trim() || undefined,
       stockMinimo: stock,
       stockActual: 0,
       unidadMedida: this.unidadMedida(),

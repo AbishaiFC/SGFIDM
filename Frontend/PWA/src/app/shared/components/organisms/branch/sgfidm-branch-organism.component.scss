@@ -10,15 +10,15 @@
   width: 100%;
 }
 
-.sgfidm-sucursal-organism {
+.sgfidm-branch-organism {
   width: 100%;
 }
 
-.sgfidm-sucursal-organism__header {
+.sgfidm-branch-organism__header {
   margin-bottom: var(--sgfidm-space-4);
 }
 
-.sgfidm-sucursal-organism__title {
+.sgfidm-branch-organism__title {
   font-family: var(--sgfidm-font-family);
   font-size: 19px;
   font-weight: 600;
@@ -26,31 +26,31 @@
   margin: 0;
 }
 
-.sgfidm-sucursal-organism__subtitle {
+.sgfidm-branch-organism__subtitle {
   font-family: var(--sgfidm-font-family);
   font-size: 12.5px;
   color: var(--sgfidm-color-text-muted);
   margin: var(--sgfidm-space-2) 0 0;
 }
 
-.sgfidm-sucursal-organism__indicators {
+.sgfidm-branch-organism__indicators {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: var(--sgfidm-space-4);
   margin-bottom: var(--sgfidm-space-4);
 }
 
-.sgfidm-sucursal-organism__panel {
+.sgfidm-branch-organism__panel {
   max-height: 480px;
   overflow-y: auto;
 }
 
-.sgfidm-sucursal-organism__list {
+.sgfidm-branch-organism__list {
   display: flex;
   flex-direction: column;
 }
 
-.sgfidm-sucursal-organism__item {
+.sgfidm-branch-organism__item {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -63,7 +63,7 @@
     background: var(--sgfidm-color-surface-variant, #f5f5f5);
   }
 
-  &--archivada .sgfidm-sucursal-organism__name {
+  &--archivada .sgfidm-branch-organism__name {
     color: var(--sgfidm-color-text-muted);
   }
 
@@ -73,14 +73,14 @@
   }
 }
 
-.sgfidm-sucursal-organism__info {
+.sgfidm-branch-organism__info {
   display: flex;
   flex-direction: column;
   gap: var(--sgfidm-space-1);
   min-width: 0;
 }
 
-.sgfidm-sucursal-organism__name {
+.sgfidm-branch-organism__name {
   font-family: var(--sgfidm-font-family);
   font-size: 12px;
   font-weight: 500;
@@ -90,13 +90,13 @@
   text-overflow: ellipsis;
 }
 
-.sgfidm-sucursal-organism__sub {
+.sgfidm-branch-organism__sub {
   font-family: var(--sgfidm-font-family);
   font-size: 11px;
   color: var(--sgfidm-color-text-muted);
 }
 
-.sgfidm-sucursal-organism__status {
+.sgfidm-branch-organism__status {
   flex-shrink: 0;
   font-family: var(--sgfidm-font-family);
   font-size: 10px;
@@ -106,7 +106,7 @@
   color: var(--sgfidm-color-text-muted);
 }
 
-.sgfidm-sucursal-organism__empty {
+.sgfidm-branch-organism__empty {
   display: flex;
   align-items: center;
   justify-content: center;

@@ -8,7 +8,7 @@ import { VentaRegistradaComponent } from '../sale-registered/sale-registered.com
 import { ComprobanteVentaComponent } from '../sales-voucher/sales-voucher.component';
 
 /**
- * PosTerminalPage — POS-01 + modal POS-02 (modo Solo, sucursal implícita).
+ * PosTerminalPage — POS-01 + modal POS-02 (mode Solo, branch implícita).
  * El carrito vive en el organismo; la página solo gestiona la apertura del pago.
  */
 @Component({

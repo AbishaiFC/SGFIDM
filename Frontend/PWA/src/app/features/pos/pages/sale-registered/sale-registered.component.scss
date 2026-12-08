@@ -28,7 +28,7 @@
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.18);
   text-align: center;
 
-  &__icono {
+  &__icon {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -78,7 +78,7 @@
     color: var(--sgfidm-color-text-secondary, #575757);
   }
 
-  &__acciones {
+  &__actions {
     display: flex;
     gap: 8px;
     flex-wrap: wrap;

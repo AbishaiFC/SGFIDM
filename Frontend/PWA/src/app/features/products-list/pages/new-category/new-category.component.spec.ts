@@ -19,7 +19,7 @@ describe('NuevaCategoriaComponent (PROD-05a)', () => {
 
   it('debe volver al listado al crear', () => {
     const spy = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
-    component.nombre.set('Bebidas frías');
+    component.name.set('Bebidas frías');
     component.guardar();
     expect(spy).toHaveBeenCalledWith(['/products/categories']);
   });

@@ -31,7 +31,7 @@ Estados: `pendiente` · `en_curso` · `hecho` · `bloqueado`.
 | FL-F1-11 | F1   | repositorio  | Repositorio de caja                             | hecho     | fitGlow     | 2026-12-09  | [abrir](TICKETS/FL-F1-11.md) |
 | FL-F1-12 | F1   | repositorio  | Repositorio de finanzas                         | hecho     | fitGlow     | 2026-12-09  | [abrir](TICKETS/FL-F1-12.md) |
 | FL-F1-13 | F1   | repositorio  | Repositorio del dashboard                       | hecho     | fitGlow     | 2026-12-09  | [abrir](TICKETS/FL-F1-13.md) |
-| FL-F1-14 | F1   | repositorio  | Repositorio de reportes y exportaciones         | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F1-14.md) |
+| FL-F1-14 | F1   | repositorio  | Repositorio de reportes y exportaciones         | hecho     | fitGlow     | 2026-12-09  | [abrir](TICKETS/FL-F1-14.md) |
 | FL-F1-15 | F1   | repositorio  | Repositorio de notificaciones                   | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F1-15.md) |
 | FL-F1-16 | F1   | datos        | Caché local con Drift                           | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F1-16.md) |
 | FL-F1-17 | F1   | viewmodel    | ViewModel de sesión, rol y permisos             | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F1-17.md) |
@@ -106,5 +106,5 @@ Estados: `pendiente` · `en_curso` · `hecho` · `bloqueado`.
 
 ## Resumen
 - Total de tickets: 87
-- Hechos: 13
-- Pendientes: 74
+- Hechos: 14
+- Pendientes: 73

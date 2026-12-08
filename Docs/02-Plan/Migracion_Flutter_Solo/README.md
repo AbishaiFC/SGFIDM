@@ -17,4 +17,4 @@ Modo **Solo** del Administrador: 14 frames prototipados en Figma (`ADM - Solo`) 
 
 Reglas de trabajo: ver `Frontend/Mobile/AGENTS.md`. Referencias: Specs v2.3, Inventario de vistas, PWA (`Frontend/PWA/src/app`) y Figma SGFIDM.
 
-Progreso actual: 2/87 tickets hechos (F0 completo).
+Progreso actual: 3/87 tickets hechos (F0 completo + FL-F1-01).

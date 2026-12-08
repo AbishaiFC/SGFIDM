@@ -21,7 +21,7 @@ Estados: `pendiente` · `en_curso` · `hecho` · `bloqueado`.
 | FL-F1-01 | F1 | datos | Exportar semilla mock a JSON | hecho | OpenCode | 2026-12-07 | [abrir](TICKETS/FL-F1-01.md) |
 | FL-F1-02 | F1 | modelo | Modelos de identidad, roles y permisos | hecho | OpenCode | 2026-12-07 | [abrir](TICKETS/FL-F1-02.md) |
 | FL-F1-03 | F1 | modelo | Modelos de organización y catálogo | hecho | OpenCode | 2026-12-07 | [abrir](TICKETS/FL-F1-03.md) |
-| FL-F1-04 | F1 | modelo | Modelos de operaciones | pendiente |  | 2026-12-07 | [abrir](TICKETS/FL-F1-04.md) |
+| FL-F1-04 | F1 | modelo | Modelos de operaciones | hecho | Copilot | 2026-12-08 | [abrir](TICKETS/FL-F1-04.md) |
 | FL-F1-05 | F1 | modelo | Modelos de dashboard, notificaciones y reportes | pendiente |  | 2026-12-07 | [abrir](TICKETS/FL-F1-05.md) |
 | FL-F1-06 | F1 | datos | Cliente HTTP, rutas API e interceptor mock | pendiente |  | 2026-12-07 | [abrir](TICKETS/FL-F1-06.md) |
 | FL-F1-07 | F1 | repositorio | Repositorio de autenticación | pendiente |  | 2026-12-07 | [abrir](TICKETS/FL-F1-07.md) |

@@ -31,8 +31,8 @@ describe('EmployeeLoginComponent (AUTH-07)', () => {
   it('should create and render the Figma texts', () => {
     const text = fixture.debugElement.nativeElement.textContent;
     expect(component).toBeTruthy();
-    expect(text).toContain('Acceso de employee');
-    expect(text).toContain('Ingresa tu código de employee y contraseña para acceder.');
+    expect(text).toContain('Acceso de empleado');
+    expect(text).toContain('Ingresa tu código de empleado y contraseña para acceder.');
     expect(text).toContain('Formato: EMP-XXX');
     expect(text).toContain('Recuperar contraseña');
     expect(text).toContain('Verificación por OTP');
@@ -46,7 +46,7 @@ describe('EmployeeLoginComponent (AUTH-07)', () => {
 
     component.onLogin();
 
-    expect(spy).toHaveBeenCalledWith(['/auth/employee/verify-phone'], {
+    expect(spy).toHaveBeenCalledWith(['/dashboard'], {
       state: { code: 'EMP-001' },
     });
     spy.mockRestore();

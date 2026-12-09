@@ -42,7 +42,7 @@ describe('RecoverAccountComponent', () => {
 
     component.onSendInstructions();
 
-    expect(spy).toHaveBeenCalledWith(['/auth/recovery-sent'], {
+    expect(spy).toHaveBeenCalledWith(['/auth/admin/recovery-sent'], {
       state: { email: 'ana@empresa.com' },
     });
     spy.mockRestore();

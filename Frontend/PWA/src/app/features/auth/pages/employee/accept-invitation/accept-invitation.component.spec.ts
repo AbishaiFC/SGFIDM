@@ -29,7 +29,7 @@ describe('EmployeeAcceptInvitationComponent (AUTH-12)', () => {
     expect(component).toBeTruthy();
     expect(text).toContain('Únete a INKO');
     expect(text).toContain('Invitación para: María López');
-    expect(text).toContain('Código de employee asignado: EMP-006');
+    expect(text).toContain('Código de empleado asignado: EMP-006');
     expect(text).toContain('Crea tu contraseña para activar tu cuenta.');
     expect(text).toContain('Aceptar invitación y crear cuenta');
   });

@@ -31,8 +31,8 @@ describe('SettingsComponent (CONF-01)', () => {
   it('should render the canonical configuration rows', () => {
     const text = fixture.debugElement.nativeElement.textContent;
     expect(text).toContain('Configuración');
-    expect(text).toContain('Administra tu business, la seguridad y los métodos de pago.');
-    expect(text).toContain('business');
+    expect(text).toContain('Administra tu negocio, la seguridad y los métodos de pago.');
+    expect(text).toContain('negocio');
     expect(text).toContain('Seguridad');
     expect(text).toContain('Métodos de pago');
     expect(text).toContain('Categorías de productos');
@@ -59,7 +59,7 @@ describe('SettingsComponent (CONF-01)', () => {
   it('should link business to the business configuration page', () => {
     const spy = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
     component.open(component.opciones[0]);
-    expect(spy).toHaveBeenCalledWith('/home/configurar');
+    expect(spy).toHaveBeenCalledWith('/home/configure');
     spy.mockRestore();
   });
 

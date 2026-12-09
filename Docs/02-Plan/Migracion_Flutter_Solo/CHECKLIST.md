@@ -47,7 +47,7 @@ Estados: `pendiente` · `en_curso` · `hecho` · `bloqueado`.
 | FL-F2-04 | F2   | widget       | Widget SfTextField                              | hecho     | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F2-04.md) |
 | FL-F2-05 | F2   | widget       | Widget SfPasswordField                          | hecho     | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F2-05.md) |
 | FL-F2-06 | F2   | widget       | Widget SfPinField                               | hecho     | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F2-06.md) |
-| FL-F2-07 | F2   | widget       | Widget SfCheckbox                               | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F2-07.md) |
+| FL-F2-07 | F2   | widget       | Widget SfCheckbox                               | hecho     | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F2-07.md) |
 | FL-F2-08 | F2   | widget       | Widget SfSegmentedButton                        | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F2-08.md) |
 | FL-F2-09 | F2   | widget       | Widget SfSelect                                 | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F2-09.md) |
 | FL-F2-10 | F2   | widget       | Widget SfSearchBar                              | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F2-10.md) |
@@ -106,5 +106,5 @@ Estados: `pendiente` · `en_curso` · `hecho` · `bloqueado`.
 
 ## Resumen
 - Total de tickets: 87
-- Hechos: 23
-- Pendientes: 64
+- Hechos: 24
+- Pendientes: 63

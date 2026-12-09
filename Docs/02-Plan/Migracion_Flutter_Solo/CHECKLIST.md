@@ -70,7 +70,7 @@ Estados: `pendiente` · `en_curso` · `hecho` · `bloqueado`.
 | FL-F2-27 | F2   | widget       | Widget SfSidebarItem                            | hecho     | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F2-27.md) |
 | FL-F2-28 | F2   | widget       | Widget SfSidebar                                | hecho     | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F2-28.md) |
 | FL-F2-29 | F2   | widget       | Widget SfFirstUseTour                           | hecho     | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F2-29.md) |
-| FL-F2-30 | F2   | widget       | Widget SfReportHeader                           | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F2-30.md) |
+| FL-F2-30 | F2   | widget       | Widget SfReportHeader                           | hecho     | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F2-30.md) |
 | FL-F2-31 | F2   | widget       | Widget SfConfirmationSheet                      | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F2-31.md) |
 | FL-F3-01 | F3   | navegación   | Router go_router del MVP Solo                   | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F3-01.md) |
 | FL-F3-02 | F3   | shell        | Shell con sidebar y topbar                      | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F3-02.md) |
@@ -106,5 +106,5 @@ Estados: `pendiente` · `en_curso` · `hecho` · `bloqueado`.
 
 ## Resumen
 - Total de tickets: 87
-- Hechos: 46
-- Pendientes: 41
+- Hechos: 47
+- Pendientes: 40

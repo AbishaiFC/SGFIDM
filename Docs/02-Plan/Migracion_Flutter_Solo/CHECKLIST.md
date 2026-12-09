@@ -65,7 +65,7 @@ Estados: `pendiente` · `en_curso` · `hecho` · `bloqueado`.
 | FL-F2-22 | F2   | widget       | Widget SfHeaderTable                            | hecho     | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F2-22.md) |
 | FL-F2-23 | F2   | widget       | Widget SfRowTable                               | hecho     | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F2-23.md) |
 | FL-F2-24 | F2   | widget       | Widget SfPaginatedTable                         | hecho     | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F2-24.md) |
-| FL-F2-25 | F2   | widget       | Widget SfAdminTable                             | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F2-25.md) |
+| FL-F2-25 | F2   | widget       | Widget SfAdminTable                             | hecho     | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F2-25.md) |
 | FL-F2-26 | F2   | widget       | Widget SfTopBar                                 | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F2-26.md) |
 | FL-F2-27 | F2   | widget       | Widget SfSidebarItem                            | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F2-27.md) |
 | FL-F2-28 | F2   | widget       | Widget SfSidebar                                | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F2-28.md) |
@@ -106,5 +106,5 @@ Estados: `pendiente` · `en_curso` · `hecho` · `bloqueado`.
 
 ## Resumen
 - Total de tickets: 87
-- Hechos: 41
-- Pendientes: 46
+- Hechos: 42
+- Pendientes: 45

@@ -29,7 +29,7 @@ describe('RegisterComponent', () => {
   it('should render Figma title and subtitle', () => {
     const card = fixture.debugElement.query(By.css('.sgfidm-auth-card'));
     expect(card.nativeElement.textContent).toContain('Crea tu cuenta');
-    expect(card.nativeElement.textContent).toContain('Registra la cuenta del administrador principal del business.');
+    expect(card.nativeElement.textContent).toContain('Registra la cuenta del administrador principal del negocio.');
   });
 
   it('should render four fields and the Crear cuenta button', () => {

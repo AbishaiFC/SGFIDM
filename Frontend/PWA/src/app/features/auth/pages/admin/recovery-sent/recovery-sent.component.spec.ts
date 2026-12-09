@@ -17,6 +17,7 @@ describe('RecoverySentComponent', () => {
         RecoverySentComponent,
         RouterTestingModule.withRoutes([
           { path: 'auth/login', component: RecoverySentComponent },
+          { path: 'auth/admin/login', component: RecoverySentComponent },
         ]),
       ],
     }).compileComponents();
@@ -41,7 +42,7 @@ describe('RecoverySentComponent', () => {
     expect(text).toContain(
       'Si el email está registrado, enviamos un enlace para restablecer la contraseña a:',
     );
-    expect(text).toContain('email ingresado');
+    expect(text).toContain('Correo ingresado');
     expect(text).toContain('Si no lo encuentras, revisa la carpeta de email no deseado.');
     expect(text).toContain('Enviar de nuevo');
     expect(text).toContain('Volver al inicio de sesión');
@@ -62,7 +63,7 @@ describe('RecoverySentComponent', () => {
   });
 
   it('should navigate to login from the footer link', async () => {
-    const link = fixture.debugElement.query(By.css('.recovery-sent-link'));
+    const link = fixture.debugElement.query(By.css('.navigation-link'));
     link.nativeElement.click();
     await fixture.whenStable();
     expect(TestBed.inject(Router).url).toBe('/auth/admin/login');

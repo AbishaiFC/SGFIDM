@@ -44,7 +44,7 @@ describe('EmployeeVerifyPhoneComponent (AUTH-08)', () => {
     component.onVerify('123456');
 
     expect(otpSpy).toHaveBeenCalledWith('EMP-001', '123456');
-    expect(navSpy).toHaveBeenCalledWith(['/auth/employee/access-setup']);
+    expect(navSpy).toHaveBeenCalledWith(['/auth/employee/login']);
     otpSpy.mockRestore();
     navSpy.mockRestore();
   });

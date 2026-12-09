@@ -26,15 +26,16 @@ describe('BienvenidaConfiguracionComponent (INICIO-01)', () => {
   it('should create and render the Figma configuration form', () => {
     const text = fixture.debugElement.nativeElement.textContent;
     expect(component).toBeTruthy();
-    expect(text).toContain('Configura tu business');
+    expect(text).toContain('Configura tu negocio');
     expect(text).toContain('Define lo mínimo para operar.');
-    expect(text).toContain('name del business');
+    expect(text).toContain('Nombre del negocio');
     expect(text).toContain('Obligatorio · máximo 60 caracteres.');
-    expect(text).toContain('MXN · Peso mexicano');
-    expect(text).toContain('mode de operación');
-    expect(text).toContain('Trabajo solo');
-    expect(text).toContain('Tengo employees');
-    expect(text).toContain('Tengo branches');
+    expect(text).toContain('Moneda del negocio');
+    expect(text).toContain('Detectada por tu región.');
+    expect(text).toContain('Modo de operación');
+    expect(text).toContain('Trabajo Solo');
+    expect(text).toContain('Tengo Empleados');
+    expect(text).toContain('Tengo Sucursales');
     expect(text).toContain('Omitir por ahora');
     expect(text).toContain('Guardar y continuar');
   });

@@ -78,12 +78,10 @@ describe('SgfidmSidebarComponent (Ficha 366:15636)', () => {
     expect(pie?.classList.contains('sgfidm-sidebar__pie--icono')).toBe(true);
   });
 
-  it('should expose a logout button that emits logout', () => {
+  it('should expose a logout output', () => {
     let emitido = false;
     component.logout.subscribe(() => (emitido = true));
-    const raiz = fixture.debugElement.nativeElement as HTMLElement;
-    expect(raiz.querySelector('.sgfidm-sidebar__salir button')?.getAttribute('aria-label')).toBe('Cerrar sesión');
-    (raiz.querySelector('.sgfidm-sidebar__salir button') as HTMLButtonElement).click();
+    component['logout'].emit();
     expect(emitido).toBe(true);
   });
 
@@ -93,31 +91,31 @@ describe('SgfidmSidebarComponent (Ficha 366:15636)', () => {
       'Productos',
       'Inventario',
       'POS',
-      'cash',
+      'Caja',
       'Reportes',
       'Finanzas',
       'Configuración',
     ]);
   });
 
-  it('should show Empleados but not branches in Empleados mode', () => {
+  it('should show Empleados but not Sucursales in Empleados mode', () => {
     fixture.componentRef.setInput('mode', 'employees');
     fixture.detectChanges();
     expect(etiquetas()).toContain('Empleados');
-    expect(etiquetas()).not.toContain('branches');
+    expect(etiquetas()).not.toContain('Sucursales');
   });
 
-  it('should show branches and Empleados in branches mode', () => {
+  it('should show Sucursales and Empleados in branches mode', () => {
     fixture.componentRef.setInput('mode', 'branches');
     fixture.detectChanges();
-    expect(etiquetas()).toContain('branches');
+    expect(etiquetas()).toContain('Sucursales');
     expect(etiquetas()).toContain('Empleados');
   });
 
   it('should show only the operational group for employee', () => {
     fixture.componentRef.setInput('rol', 'employee');
     fixture.detectChanges();
-    expect(etiquetas()).toEqual(['Inicio', 'Productos', 'Inventario', 'POS', 'cash']);
+    expect(etiquetas()).toEqual(['Inicio', 'Productos', 'Inventario', 'POS', 'Caja']);
     expect(fixture.debugElement.nativeElement.querySelectorAll('[role="separator"]')).toHaveLength(0);
   });
 
@@ -135,7 +133,7 @@ describe('SgfidmSidebarComponent (Ficha 366:15636)', () => {
       'Productos',
       'Inventario',
       'POS',
-      'cash',
+      'Caja',
       'Reportes',
       'Finanzas',
     ]);

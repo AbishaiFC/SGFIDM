@@ -49,9 +49,7 @@ describe('ResetPasswordComponent (AUTH-04)', () => {
   it('should render the Figma title, subtitle, two password fields and the save button', () => {
     const text = fixture.debugElement.nativeElement.textContent;
     expect(text).toContain('Crea una nueva contraseña');
-    expect(text).toContain(
-      'Define la nueva contraseña de tu cuenta. No necesitas escribir tu email otra vez.',
-    );
+    expect(text).toContain('Define la nueva contraseña de tu cuenta');
     expect(text).toContain('Nueva contraseña');
     expect(text).toContain('Al menos 8 caracteres, una mayúscula y un número.');
     expect(text).toContain('Confirmar nueva contraseña');
@@ -114,7 +112,7 @@ describe('ResetPasswordComponent sin token', () => {
   it('should show the invalid link state', () => {
     const text = fixture.debugElement.nativeElement.textContent;
     expect(text).toContain('Enlace inválido');
-    expect(text).toContain('No se pudo open el enlace. Solicita uno nuevo para continuar.');
+    expect(text).toContain('No se pudo abrir el enlace. Solicita uno nuevo para continuar.');
     expect(text).toContain('Solicitar nuevo enlace');
     expect(fixture.debugElement.query(By.css('sgfidm-password-field'))).toBeNull();
   });

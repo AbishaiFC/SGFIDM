@@ -39,7 +39,7 @@ Estados: `pendiente` · `en_curso` · `hecho` · `bloqueado`.
 | FL-F1-19 | F1   | viewmodel    | ViewModel de productos                          | hecho     | Kilo        | 2026-12-08  | [abrir](TICKETS/FL-F1-19.md) |
 | FL-F1-20 | F1   | viewmodel    | ViewModel del POS                               | hecho     | Kilo        | 2026-12-08  | [abrir](TICKETS/FL-F1-20.md) |
 | FL-F1-21 | F1   | viewmodel    | ViewModel de caja                               | hecho     | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F1-21.md) |
-| FL-F1-22 | F1   | viewmodel    | ViewModel de finanzas                           | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F1-22.md) |
+| FL-F1-22 | F1   | viewmodel    | ViewModel de finanzas                           | hecho     | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F1-22.md) |
 | FL-F1-23 | F1   | viewmodel    | ViewModel de reportes                           | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F1-23.md) |
 | FL-F2-01 | F2   | widget       | Tema y tokens                                   | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F2-01.md) |
 | FL-F2-02 | F2   | widget       | Widget SfButton                                 | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F2-02.md) |
@@ -106,5 +106,5 @@ Estados: `pendiente` · `en_curso` · `hecho` · `bloqueado`.
 
 ## Resumen
 - Total de tickets: 87
-- Hechos: 15
-- Pendientes: 72
+- Hechos: 16
+- Pendientes: 71

@@ -150,7 +150,11 @@ class _AppShellState extends ConsumerState<AppShell> {
   @override
   Widget build(BuildContext context) {
     final asyncContext = ref.watch(shellContextProvider);
-    final shell = asyncContext.valueOrNull ??
+    // Sin identidad cargada (carga o error de lectura) no se muestra un menú
+    // gobernado por un rol supuesto: el drawer queda sin opciones hasta que
+    // shellContextProvider entrega el contexto real desde repositorios.
+    final loaded = asyncContext.valueOrNull;
+    final shell = loaded ??
         const ShellContext(
           nameNegocio: '',
           nameUser: '',
@@ -158,7 +162,9 @@ class _AppShellState extends ConsumerState<AppShell> {
           mode: 'solo',
           unreadCount: 0,
         );
-    final items = _visibleItems(shell);
+    final items = loaded == null
+        ? const <SfSidebarNavItem>[]
+        : _visibleItems(loaded);
     final currentPath =
         GoRouter.maybeOf(context)?.state.uri.path ?? widget.initialRoute;
     final current = items.where((item) => item.route == currentPath);

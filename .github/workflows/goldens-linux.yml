@@ -8,6 +8,10 @@ name: Regenerar goldens Linux
 
 on:
   workflow_dispatch:
+  # El dispatch solo ve workflows de la rama por defecto (main); esta rama
+  # técnica permite regenerar los goldens desde develop.
+  push:
+    branches: [ci/goldens-linux]
 
 jobs:
   update-goldens:

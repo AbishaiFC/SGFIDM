@@ -13,6 +13,7 @@ class CashPage extends StatelessWidget {
     this.onClose,
     this.onMovement,
     this.errorMessage,
+    this.warningMessage,
     this.movementLines = const <String>[],
   });
 
@@ -22,6 +23,9 @@ class CashPage extends StatelessWidget {
   final VoidCallback? onClose;
   final VoidCallback? onMovement;
   final String? errorMessage;
+
+  /// Aviso de caja huérfana (FL-F5-04); no bloquea la operación.
+  final String? warningMessage;
   final List<String> movementLines;
 
   @override
@@ -38,6 +42,13 @@ class CashPage extends StatelessWidget {
                 eyebrow: isOpen ? 'Caja abierta' : 'Caja cerrada',
                 child: Text('Saldo: $balance'),
               ),
+              if (warningMessage != null) ...[
+                const SizedBox(height: 12),
+                Text(
+                  warningMessage!,
+                  style: const TextStyle(color: Colors.orange),
+                ),
+              ],
               if (errorMessage != null) ...[
                 const SizedBox(height: 16),
                 Text(

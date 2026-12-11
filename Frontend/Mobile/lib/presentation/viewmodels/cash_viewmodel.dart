@@ -4,6 +4,7 @@
 import 'package:sgfidm_mobile/data/repositories/cash_repository.dart';
 import 'package:sgfidm_mobile/domain/entities/identity.dart';
 import 'package:sgfidm_mobile/domain/entities/operations.dart';
+import 'package:sgfidm_mobile/domain/usecases/orphan_cash_policy.dart';
 import 'package:sgfidm_mobile/presentation/viewmodels/session_viewmodel.dart';
 
 class CashViewModel {
@@ -23,6 +24,17 @@ class CashViewModel {
   CashCloseResult? get lastCloseResult => _lastCloseResult;
 
   bool get hasOpenSession => _sesionAbierta != null;
+
+  static const OrphanCashPolicy _orphanPolicy = OrphanCashPolicy();
+
+  /// Nivel de caja huérfana de la sesión abierta (FL-F5-04, R1-R7):
+  /// nunca provoca cierre automático, solo aviso.
+  OrphanCashLevel get orphanLevel =>
+      _orphanPolicy.levelForSession(_sesionAbierta, DateTime.now());
+
+  /// Texto de aviso de caja huérfana, o null si no aplica.
+  String? get orphanWarning =>
+      _orphanPolicy.messageForLevel(orphanLevel);
 
   bool get canCloseVoluntarily =>
       _sesionAbierta != null &&

@@ -95,7 +95,7 @@ Estados: `pendiente` · `en_curso` · `hecho` · `bloqueado`.
 | FL-F5-01 | F5   | regla        | Flags de modo del negocio                       | hecho     | Kilo       | 2026-12-11 | [abrir](TICKETS/FL-F5-01.md) |
 | FL-F5-02 | F5   | regla        | Matriz de roles y permisos                      | hecho     | Kilo       | 2026-12-11 | [abrir](TICKETS/FL-F5-02.md) |
 | FL-F5-03 | F5   | regla        | Estado vacío T39 por sin sucursal               | hecho     | Kilo       | 2026-12-11 | [abrir](TICKETS/FL-F5-03.md) |
-| FL-F5-04 | F5   | regla        | Caja huérfana R1-R7                             | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F5-04.md) |
+| FL-F5-04 | F5   | regla        | Caja huérfana R1-R7                             | hecho     | Kilo       | 2026-12-11 | [abrir](TICKETS/FL-F5-04.md) |
 | FL-F5-05 | F5   | regla        | PIN y bloqueo de terminal                       | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F5-05.md) |
 | FL-F5-06 | F5   | regla        | Ingreso comercial vs flujo de efectivo          | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F5-06.md) |
 | FL-F5-07 | F5   | regla        | Comprobante térmico y leyenda                   | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F5-07.md) |

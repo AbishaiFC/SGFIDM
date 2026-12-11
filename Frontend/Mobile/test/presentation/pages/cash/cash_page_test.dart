@@ -274,6 +274,54 @@ void main() {
       expect(find.text('Entrada manual — \$50'), findsOneWidget);
     });
 
+    testWidgets('caja abierta hace más de 24 h muestra aviso sin bloquear',
+        (tester) async {
+      final openedAt = DateTime.now()
+          .toUtc()
+          .subtract(const Duration(hours: 25))
+          .toIso8601String();
+      final aged = CashSession(
+        code: 'CAJ-OLD',
+        employeeCode: 'EMP-003',
+        branchCode: 'SUC-001',
+        openedAt: openedAt,
+        initialFund: 500,
+        status: CashSessionStatus.abierta,
+        createdAt: openedAt,
+      );
+      await tester.pumpWidget(_wiredApp(_FakeCash(session: aged)));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.textContaining('Tu caja lleva abierta más de 24 horas'),
+        findsOneWidget,
+      );
+      // La caja huérfana nunca se cierra sola: sigue operativa.
+      expect(find.text('Caja abierta'), findsOneWidget);
+      expect(find.text('Cerrar caja'), findsOneWidget);
+    });
+
+    testWidgets('caja recién abierta no muestra aviso de huérfana',
+        (tester) async {
+      final openedAt = DateTime.now()
+          .toUtc()
+          .subtract(const Duration(minutes: 30))
+          .toIso8601String();
+      final fresh = CashSession(
+        code: 'CAJ-NEW',
+        employeeCode: 'EMP-003',
+        branchCode: 'SUC-001',
+        openedAt: openedAt,
+        initialFund: 500,
+        status: CashSessionStatus.abierta,
+        createdAt: openedAt,
+      );
+      await tester.pumpWidget(_wiredApp(_FakeCash(session: fresh)));
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining('Tu caja lleva'), findsNothing);
+    });
+
     testWidgets('fallo al registrar movimiento muestra error',
         (tester) async {
       final cash = _FakeCash(

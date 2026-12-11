@@ -712,6 +712,7 @@ class _CashRouteState extends ConsumerState<_CashRoute> {
           balance: _balance,
           movementLines: _movementLines,
           errorMessage: _error,
+          warningMessage: ref.read(cashViewModelProvider).orphanWarning,
           onOpen: () => _go(context, '/cash/open'),
           onClose: () => _go(context, '/cash/close'),
           onMovement: _isOpen ? _addMovement : null,

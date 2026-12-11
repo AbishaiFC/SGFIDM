@@ -8,6 +8,9 @@ on:
 
 jobs:
   analyze-test-build:
+    # La rama técnica de regeneración de goldens no ejecuta la suite (aún no
+    # existen los PNG de Linux); el job de goldens-linux se encarga de ella.
+    if: github.ref != 'refs/heads/ci/goldens-linux'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

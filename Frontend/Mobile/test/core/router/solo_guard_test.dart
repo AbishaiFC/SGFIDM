@@ -7,12 +7,42 @@ import 'package:go_router/go_router.dart';
 import 'package:sgfidm_mobile/core/router/app_router.dart';
 import 'package:sgfidm_mobile/core/router/solo_guard.dart';
 import 'package:sgfidm_mobile/data/remote/api_client.dart';
+import 'package:sgfidm_mobile/data/repositories/auth_repository.dart';
 import 'package:sgfidm_mobile/data/repositories/notifications_repository.dart';
+import 'package:sgfidm_mobile/domain/entities/identity.dart';
 import 'package:sgfidm_mobile/presentation/pages/inventory/inventory_page.dart';
 import 'package:sgfidm_mobile/presentation/shell/app_shell.dart';
 
+class _FakeAuth extends HttpAuthRepository {
+  _FakeAuth() : super(apiClient: ApiClient());
+
+  @override
+  Future<AuthUser?> getCurrentUser() async => const AuthUser(
+        code: 'EMP-003',
+        name: 'Ana',
+        rol: 'Propietario',
+        branches: <String>['SUC-001'],
+        cuentaBloqueada: false,
+        intentosFallidos: 0,
+      );
+
+  @override
+  Future<Session?> getCurrentSession() async => const Session(
+        id: 'SES-TEST',
+        accountCode: 'EMP-003',
+        roleCode: 'ROL-OWNER',
+        activeBranchCode: 'SUC-001',
+        terminalCode: 'POS-001',
+        startedAt: '2026-12-11T00:00:00.000Z',
+        expiresAt: '2026-12-12T00:00:00.000Z',
+        lastActivityAt: '2026-12-11T00:00:00.000Z',
+        status: SessionStatus.active,
+      );
+}
+
 Widget _host(GoRouter router) => ProviderScope(
       overrides: [
+        shellAuthProvider.overrideWithValue(_FakeAuth()),
         shellContextProvider.overrideWith(
           (ref) => Future.value(
             const ShellContext(

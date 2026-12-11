@@ -288,6 +288,7 @@ class _PosRoute extends ConsumerStatefulWidget {
 class _PosRouteState extends ConsumerState<_PosRoute> {
   late Future<void> _ready;
   bool _hasOpenCash = false;
+  bool _noBranch = false;
   String? _error;
   String? _terminalCode;
   List<Product> _products = const <Product>[];
@@ -310,6 +311,10 @@ class _PosRouteState extends ConsumerState<_PosRoute> {
     final auth = ref.read(shellAuthProvider);
     final session = ref.read(sessionViewModelProvider(auth));
     await session.load();
+    if (session.isModuleBlocked('pos')) {
+      _noBranch = true;
+      return;
+    }
     final user = await auth.getCurrentUser();
     final currentSession = await auth.getCurrentSession();
     _terminalCode = currentSession?.terminalCode;
@@ -472,6 +477,16 @@ class _PosRouteState extends ConsumerState<_PosRoute> {
         if (!snapshot.hasData && snapshot.connectionState != ConnectionState.done) {
           return const _RouteLoading(title: 'POS');
         }
+        if (_noBranch) {
+          return _NoBranchState(
+            title: 'POS',
+            message: ref
+                .read(
+                  sessionViewModelProvider(ref.read(shellAuthProvider)),
+                )
+                .noBranchMessage,
+          );
+        }
         if (!_hasOpenCash) {
           return Scaffold(
             appBar: AppBar(title: const Text('POS')),
@@ -532,6 +547,7 @@ class _CashRoute extends ConsumerStatefulWidget {
 class _CashRouteState extends ConsumerState<_CashRoute> {
   late Future<void> _ready;
   bool _isOpen = false;
+  bool _noBranch = false;
   String _balance = '0.00';
   List<String> _movementLines = const <String>[];
   String? _error;
@@ -582,6 +598,10 @@ class _CashRouteState extends ConsumerState<_CashRoute> {
     final auth = ref.read(shellAuthProvider);
     final session = ref.read(sessionViewModelProvider(auth));
     await session.load();
+    if (session.isModuleBlocked('cash')) {
+      _noBranch = true;
+      return;
+    }
     final user = await auth.getCurrentUser();
     if (user == null) return;
     final vm = ref.read(cashViewModelProvider);
@@ -676,6 +696,16 @@ class _CashRouteState extends ConsumerState<_CashRoute> {
         }
         if (snapshot.connectionState != ConnectionState.done) {
           return const _RouteLoading(title: 'Caja');
+        }
+        if (_noBranch) {
+          return _NoBranchState(
+            title: 'Caja',
+            message: ref
+                .read(
+                  sessionViewModelProvider(ref.read(shellAuthProvider)),
+                )
+                .noBranchMessage,
+          );
         }
         return CashPage(
           isOpen: _isOpen,
@@ -1312,6 +1342,94 @@ class _SettingsRouteState extends ConsumerState<_SettingsRoute> {
   }
 }
 
+/// Estado vacío estándar y bloqueante T39 (B12): sin sucursal asignada.
+class _NoBranchState extends StatelessWidget {
+  const _NoBranchState({required this.title, required this.message});
+
+  final String title;
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text(title)),
+      body: SafeArea(
+        child: SfEmptyState(
+          icon: Icons.store_outlined,
+          title: 'Sin sucursal asignada',
+          message: message,
+        ),
+      ),
+    );
+  }
+}
+
+class _InventoryRoute extends ConsumerStatefulWidget {
+  const _InventoryRoute();
+
+  @override
+  ConsumerState<_InventoryRoute> createState() => _InventoryRouteState();
+}
+
+class _InventoryRouteState extends ConsumerState<_InventoryRoute> {
+  late Future<void> _ready;
+  bool _blocked = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _ready = _load();
+  }
+
+  Future<void> _load() async {
+    final auth = ref.read(shellAuthProvider);
+    final session = ref.read(sessionViewModelProvider(auth));
+    await session.load();
+    _blocked = session.isModuleBlocked('inventory');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<void>(
+      future: _ready,
+      builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          return _RouteError(
+            title: 'Existencias',
+            onRetry: () => setState(() => _ready = _load()),
+          );
+        }
+        if (snapshot.connectionState != ConnectionState.done) {
+          return const _RouteLoading(title: 'Existencias');
+        }
+        if (_blocked) {
+          return _NoBranchState(
+            title: 'Existencias',
+            message: ref
+                .read(
+                  sessionViewModelProvider(ref.read(shellAuthProvider)),
+                )
+                .noBranchMessage,
+          );
+        }
+        return Consumer(
+          builder: (context, ref, _) {
+            final data = ref.watch(inventoryItemsProvider);
+            return data.when(
+              data: (items) => InventoryPage(items: items),
+              loading: () => const _RouteLoading(title: 'Existencias'),
+              error: (_, _) => _RouteError(
+                title: 'Existencias',
+                onRetry: () => ref.invalidate(inventoryItemsProvider),
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+}
+
 class _RouteLoading extends StatelessWidget {
   const _RouteLoading({required this.title});
 
@@ -1540,19 +1658,7 @@ GoRouter createAppRouter({String initialLocation = loginPath}) {
           ),
           GoRoute(
             path: '/inventory',
-            builder: (context, state) => Consumer(
-              builder: (context, ref, _) {
-                final data = ref.watch(inventoryItemsProvider);
-                return data.when(
-                  data: (items) => InventoryPage(items: items),
-                  loading: () => const _RouteLoading(title: 'Existencias'),
-                  error: (_, _) => _RouteError(
-                    title: 'Existencias',
-                    onRetry: () => ref.invalidate(inventoryItemsProvider),
-                  ),
-                );
-              },
-            ),
+            builder: (context, state) => const _InventoryRoute(),
           ),
           GoRoute(
             path: '/pos',

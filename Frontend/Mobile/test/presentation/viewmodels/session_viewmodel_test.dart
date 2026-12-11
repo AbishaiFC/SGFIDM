@@ -318,6 +318,39 @@ void main() {
       expect(vm.canDeleteRole, isFalse);
     });
 
+    test('sin sucursal bloquea módulos T39 y con sucursal permite', () async {
+      final withBranch = SessionViewModel(MockAuthRepository(
+        user: _singleBranchUser(),
+        session: _activeSession('ROL-CAJERO'),
+      ));
+      await withBranch.load();
+      expect(withBranch.hasBranch, isTrue);
+      expect(withBranch.isModuleBlocked('inventory'), isFalse);
+
+      const noBranchSession = Session(
+        id: 'SES-000',
+        accountCode: 'EMP-001',
+        roleCode: 'ROL-CAJERO',
+        activeBranchCode: '',
+        terminalCode: 'POS-001',
+        startedAt: '2026-12-08T09:00:00.000Z',
+        expiresAt: '2026-12-08T18:00:00.000Z',
+        lastActivityAt: '2026-12-08T09:00:00.000Z',
+        status: SessionStatus.active,
+      );
+      final noBranch = SessionViewModel(MockAuthRepository(
+        user: _singleBranchUser(),
+        session: noBranchSession,
+      ));
+      await noBranch.load();
+      expect(noBranch.hasBranch, isFalse);
+      expect(noBranch.isModuleBlocked('pos'), isTrue);
+      expect(noBranch.isModuleBlocked('cash'), isTrue);
+      expect(noBranch.isModuleBlocked('inventory'), isTrue);
+      expect(noBranch.isModuleBlocked('products'), isFalse);
+      expect(noBranch.noBranchMessage, contains('Sin sucursal asignada'));
+    });
+
     test('can true cuando rol tiene el permiso', () {
       final vm = SessionViewModel(MockAuthRepository(
         user: _multiBranchUser(),

@@ -5,12 +5,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sgfidm_mobile/data/repositories/auth_repository.dart';
 import 'package:sgfidm_mobile/domain/entities/identity.dart';
+import 'package:sgfidm_mobile/domain/usecases/branch_access_policy.dart';
 import 'package:sgfidm_mobile/domain/usecases/permissions_policy.dart';
 
 class SessionViewModel {
   SessionViewModel(this._auth);
 
   static const PermissionsPolicy _permissionsPolicy = PermissionsPolicy();
+
+  static const BranchAccessPolicy _branchPolicy = BranchAccessPolicy();
 
   final AuthRepository _auth;
 
@@ -32,6 +35,16 @@ class SessionViewModel {
   bool get isAuthenticated => _session != null && _session!.isActive;
 
   String? get activeBranch => _session?.activeBranchCode;
+
+  /// Hay sucursal activa utilizable (T39): código presente y no vacío.
+  bool get hasBranch => activeBranch != null && activeBranch!.isNotEmpty;
+
+  /// ¿El módulo está bloqueado por falta de sucursal? (FL-F5-03, B12/T39).
+  bool isModuleBlocked(String module) =>
+      _branchPolicy.isBlocked(module, hasBranch);
+
+  /// Leyenda estándar del estado vacío bloqueante por falta de sucursal.
+  String get noBranchMessage => _branchPolicy.emptyMessage('inventory');
 
   bool get shouldBlockOperations => _account?.isBlocked ?? false;
 

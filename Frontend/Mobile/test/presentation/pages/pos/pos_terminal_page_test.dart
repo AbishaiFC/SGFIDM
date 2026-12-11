@@ -29,7 +29,9 @@ const Product _coca = Product(
 );
 
 class _FakeAuth extends HttpAuthRepository {
-  _FakeAuth() : super(apiClient: ApiClient());
+  _FakeAuth({this.branchCode = 'SUC-001'}) : super(apiClient: ApiClient());
+
+  final String branchCode;
 
   @override
   Future<AuthUser?> getCurrentUser() async => const AuthUser(
@@ -42,11 +44,11 @@ class _FakeAuth extends HttpAuthRepository {
       );
 
   @override
-  Future<Session?> getCurrentSession() async => const Session(
+  Future<Session?> getCurrentSession() async => Session(
         id: 'SES-TEST',
         accountCode: 'EMP-003',
         roleCode: 'ROL-OWNER',
-        activeBranchCode: 'SUC-001',
+        activeBranchCode: branchCode,
         terminalCode: 'POS-001',
         startedAt: '2026-12-11T00:00:00.000Z',
         expiresAt: '2026-12-12T00:00:00.000Z',
@@ -146,10 +148,11 @@ class _FakeBusiness extends HttpBusinessRepository {
 Widget _wiredApp({
   required _FakeSales sales,
   required bool hasOpenCash,
+  String branchCode = 'SUC-001',
 }) =>
     ProviderScope(
       overrides: [
-        shellAuthProvider.overrideWithValue(_FakeAuth()),
+        shellAuthProvider.overrideWithValue(_FakeAuth(branchCode: branchCode)),
         shellBusinessProvider.overrideWithValue(_FakeBusiness()),
         salesRepositoryProvider.overrideWithValue(sales),
         cashRepositoryProvider.overrideWithValue(_FakeCash(hasOpenCash)),
@@ -314,6 +317,17 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('Carrito vacío'), findsOneWidget);
+    });
+
+    testWidgets('sin sucursal muestra el estado bloqueante T39',
+        (tester) async {
+      await tester.pumpWidget(
+        _wiredApp(sales: _FakeSales(), hasOpenCash: true, branchCode: ''),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Sin sucursal asignada'), findsOneWidget);
+      expect(find.byType(PosTerminalPage), findsNothing);
     });
 
     testWidgets('cobrar con carrito vacío muestra error', (tester) async {

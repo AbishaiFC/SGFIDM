@@ -5,6 +5,7 @@
 import 'package:dio/dio.dart';
 
 import '../../domain/entities/catalog.dart';
+import '../../domain/usecases/business_mode.dart' as mode_policy;
 import '../remote/api_client.dart';
 
 // ---------------------------------------------------------------------------
@@ -206,15 +207,19 @@ class HttpBusinessRepository implements BusinessRepository {
     );
     final Branch created = Branch.fromJson(_asMap(response.data));
 
-    // §1.6: crear la segunda sucursal activa `sucursalesMultiples`.
+    // §1.6: crear la segunda sucursal activa `sucursalesMultiples`
+    // a través de la regla FL-F5-01 (sin reversión al archivar, E20).
     final Business business = await getBusiness();
     final List<Branch> activeBranches = await listBranches(activeOnly: true);
-    if (activeBranches.length >= 2 && !business.flags.sucursalesMultiples) {
+    final policyFlags =
+        mode_policy.BusinessModeFlags.fromCatalog(business.flags);
+    final updated = mode_policy.BusinessModeFlags.onBranchCreated(
+      policyFlags,
+      activeBranches.length,
+    );
+    if (updated.multipleBranches != policyFlags.multipleBranches) {
       await updateBusiness(<String, dynamic>{
-        'flags': BusinessModeFlags(
-          sucursalesMultiples: true,
-          empleadosRegistrados: business.flags.empleadosRegistrados,
-        ).toJson(),
+        'flags': updated.toCatalog().toJson(),
       });
     }
 

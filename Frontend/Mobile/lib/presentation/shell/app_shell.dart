@@ -8,6 +8,7 @@ import 'package:sgfidm_mobile/data/remote/api_client.dart';
 import 'package:sgfidm_mobile/data/repositories/auth_repository.dart';
 import 'package:sgfidm_mobile/data/repositories/business_repository.dart';
 import 'package:sgfidm_mobile/data/repositories/notifications_repository.dart';
+import 'package:sgfidm_mobile/domain/usecases/business_mode.dart';
 import 'package:sgfidm_mobile/presentation/widgets/molecules/sf_top_bar.dart';
 import 'package:sgfidm_mobile/presentation/widgets/organisms/sf_sidebar.dart';
 
@@ -58,9 +59,10 @@ final shellContextProvider = FutureProvider<ShellContext>((ref) async {
           .watch(shellNotificationsProvider)
           .unreadCount(assignedBranchCodes: user.branches);
   final flags = business.flags;
-  final mode = flags.sucursalesMultiples || flags.empleadosRegistrados
-      ? 'extendido'
-      : 'solo';
+  final mode =
+      BusinessModeFlags.fromCatalog(flags).mode == BusinessMode.multi
+          ? 'extendido'
+          : 'solo';
   return ShellContext(
     nameNegocio: business.name,
     nameUser: user?.name ?? '',

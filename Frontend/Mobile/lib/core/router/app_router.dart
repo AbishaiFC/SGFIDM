@@ -6,6 +6,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sgfidm_mobile/core/router/solo_guard.dart';
 import 'package:sgfidm_mobile/domain/entities/engagement.dart' as domain;
+import 'package:sgfidm_mobile/data/repositories/cash_repository.dart';
+import 'package:sgfidm_mobile/data/repositories/finance_repository.dart';
+import 'package:sgfidm_mobile/data/repositories/products_repository.dart';
+import 'package:sgfidm_mobile/data/repositories/sales_repository.dart';
+import 'package:sgfidm_mobile/domain/entities/catalog.dart';
 import 'package:sgfidm_mobile/presentation/pages/auth/login_page.dart';
 import 'package:sgfidm_mobile/presentation/pages/cash/cash_page.dart';
 import 'package:sgfidm_mobile/presentation/pages/cash/close_cash_page.dart';
@@ -57,6 +62,108 @@ const Set<String> _supportPaths = <String>{
   '/auth/admin/reset-password',
   '/notifications',
 };
+
+/// Títulos de los 4 pasos de INICIO-02 (mismos que el panel del PWA).
+const List<String> firstStepTitles = <String>[
+  'Agrega tu primer producto',
+  'Abre tu cash',
+  'Registra tu primera venta',
+  'Registra tu primer gasto',
+];
+
+/// Rutas destino de cada paso de primeros pasos (mismo orden que [firstStepTitles]).
+const List<String> firstStepRoutes = <String>[
+  '/products/registrar',
+  '/cash/open',
+  '/pos',
+  '/finance/gastos/registrar',
+];
+
+/// Datos de la guía de primeros pasos: títulos fijos del MVP y estado por
+/// paso derivado de repositorios (nunca de SharedPreferences).
+typedef FirstStepsData = ({List<String> steps, List<bool> done});
+
+/// Derivación pura del progreso de primeros pasos (INICIO-02).
+FirstStepsData deriveFirstSteps({
+  required bool hasProduct,
+  required bool hasCashSession,
+  required bool firstSaleDone,
+  required bool hasExpense,
+}) =>
+    (
+      steps: firstStepTitles,
+      done: <bool>[hasProduct, hasCashSession, firstSaleDone, hasExpense],
+    );
+
+final productsRepositoryProvider = Provider<ProductsRepository>(
+  (ref) => HttpProductsRepository(apiClient: ref.watch(shellApiProvider)),
+);
+final cashRepositoryProvider = Provider<CashRepository>(
+  (ref) => HttpCashRepository(apiClient: ref.watch(shellApiProvider)),
+);
+final salesRepositoryProvider = Provider<SalesRepository>(
+  (ref) => HttpSalesRepository(apiClient: ref.watch(shellApiProvider)),
+);
+final financeRepositoryProvider = Provider<FinanceRepository>(
+  (ref) => HttpFinanceRepository(apiClient: ref.watch(shellApiProvider)),
+);
+
+/// Progreso real de INICIO-02 desde los repositorios. El paso 3 se marca
+/// cuando el negocio ya transitó a `operational` (primera venta confirmada).
+final firstStepsProvider = FutureProvider<FirstStepsData>((ref) async {
+  final business = await ref.watch(shellBusinessProvider).getBusiness();
+  final products =
+      await ref.watch(productsRepositoryProvider).listProducts(activeOnly: true);
+  final sessions = await ref.watch(cashRepositoryProvider).listSessions();
+  final sales =
+      await ref.watch(salesRepositoryProvider).listSales(confirmedOnly: true);
+  final expenses = await ref.watch(financeRepositoryProvider).listExpenses();
+  return deriveFirstSteps(
+    hasProduct: products.isNotEmpty,
+    hasCashSession: sessions.isNotEmpty,
+    firstSaleDone:
+        business.state == BusinessState.operational || sales.isNotEmpty,
+    hasExpense: expenses.isNotEmpty,
+  );
+});
+
+class _RouteLoading extends StatelessWidget {
+  const _RouteLoading({required this.title});
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: Text(title)),
+        body: const Center(child: CircularProgressIndicator()),
+      );
+}
+
+class _RouteError extends StatelessWidget {
+  const _RouteError({required this.title, required this.onRetry});
+
+  final String title;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: Text(title)),
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24.0),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Text('No se pudieron cargar los datos.'),
+                const SizedBox(height: 16),
+                ElevatedButton(
+                    onPressed: onRetry, child: const Text('Reintentar')),
+              ],
+            ),
+          ),
+        ),
+      );
+}
 
 bool _isKnown(String path) =>
     mvpPaths.contains(path) || _supportPaths.contains(path);
@@ -140,7 +247,27 @@ GoRouter createAppRouter({String initialLocation = loginPath}) {
           ),
           GoRoute(
             path: '/home/first-steps',
-            builder: (context, state) => const FirstStepsPage(),
+            builder: (context, state) => Consumer(
+              builder: (context, ref, _) {
+                final data = ref.watch(firstStepsProvider);
+                return data.when(
+                  data: (d) => FirstStepsPage(
+                    steps: d.steps,
+                    stepDone: d.done,
+                    onStepTap: (index) {
+                      if (index < firstStepRoutes.length) {
+                        _go(context, firstStepRoutes[index]);
+                      }
+                    },
+                  ),
+                  loading: () => const _RouteLoading(title: 'Primeros pasos'),
+                  error: (_, _) => _RouteError(
+                    title: 'Primeros pasos',
+                    onRetry: () => ref.invalidate(firstStepsProvider),
+                  ),
+                );
+              },
+            ),
           ),
           GoRoute(
             path: '/dashboard',

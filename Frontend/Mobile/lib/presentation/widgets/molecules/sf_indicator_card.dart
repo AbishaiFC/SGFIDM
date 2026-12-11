@@ -2,6 +2,7 @@
 // Refs: PWA molecules/indicator-card; eyebrow/value/delta; rejilla 1-2 columnas según ancho.
 
 import 'package:flutter/material.dart';
+import 'package:sgfidm_mobile/core/theme/app_theme.dart';
 
 /// Widget de tarjeta de indicador reutilizable con API declarativa y Material 3 móvil.
 ///
@@ -31,7 +32,7 @@ class SfIndicatorCard extends StatelessWidget {
     return Card(
       elevation: 0,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(10.0),
+        borderRadius: context.shape.radiusLg,
         side: BorderSide(color: colorScheme.outlineVariant),
       ),
       color: colorScheme.surface,

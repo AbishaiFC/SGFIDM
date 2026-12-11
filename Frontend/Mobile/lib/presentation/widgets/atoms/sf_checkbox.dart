@@ -2,6 +2,7 @@
 // Refs: PWA atoms/checkbox; estados idle/error/success; área táctil 48 dp.
 
 import 'package:flutter/material.dart';
+import 'package:sgfidm_mobile/core/theme/app_theme.dart';
 
 /// Estados del checkbox SfCheckbox.
 enum SfCheckboxState {
@@ -70,7 +71,7 @@ class _SfCheckboxState extends State<SfCheckbox> {
           height: widget.size,
           decoration: BoxDecoration(
             color: _backgroundColor(c),
-            borderRadius: BorderRadius.circular(4),
+            borderRadius: context.shape.radiusSm,
             border: _border(c),
           ),
           child: Center(

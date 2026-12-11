@@ -2,6 +2,7 @@
 // Refs: PWA molecules/notification; prioridad, leída y descartable; lista desplazable.
 
 import 'package:flutter/material.dart';
+import 'package:sgfidm_mobile/core/theme/app_theme.dart';
 
 /// Variantes de notificación SfNotification.
 enum SfNotificationVariant {
@@ -82,7 +83,7 @@ class SfNotification extends StatelessWidget {
       child: Card(
         elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8.0),
+          borderRadius: BorderRadius.circular(context.shape.md),
           side: BorderSide(color: colorScheme.outlineVariant),
         ),
         color: colorScheme.surface,
@@ -94,9 +95,9 @@ class SfNotification extends StatelessWidget {
                 width: 4.0,
                 decoration: BoxDecoration(
                   color: accent,
-                  borderRadius: const BorderRadius.only(
-                    topLeft: Radius.circular(8.0),
-                    bottomLeft: Radius.circular(8.0),
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(context.shape.md),
+                    bottomLeft: Radius.circular(context.shape.md),
                   ),
                 ),
               ),

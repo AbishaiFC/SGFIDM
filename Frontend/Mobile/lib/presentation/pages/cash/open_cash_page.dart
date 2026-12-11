@@ -1,6 +1,8 @@
 // Ticket FL-F4-11 — CAJ-02 Abrir caja.
 
 import 'package:flutter/material.dart';
+import 'package:sgfidm_mobile/presentation/widgets/atoms/sf_button.dart';
+import 'package:sgfidm_mobile/core/theme/app_theme.dart';
 import 'package:sgfidm_mobile/presentation/widgets/atoms/sf_text_field.dart';
 
 /// Página de apertura de caja (MVP Solo).
@@ -51,7 +53,7 @@ class _OpenCashPageState extends State<OpenCashPage> {
       appBar: AppBar(title: const Text('Abrir caja')),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(16.0),
+          padding: EdgeInsets.all(context.spacing.lg),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -61,18 +63,18 @@ class _OpenCashPageState extends State<OpenCashPage> {
                 keyboardType: SfTextFieldKeyboardType.number,
               ),
               if (widget.errorMessage != null) ...[
-                const SizedBox(height: 12),
+                SizedBox(height: context.spacing.md),
                 Text(
                   widget.errorMessage!,
-                  style: const TextStyle(color: Colors.red),
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.error),
                 ),
               ],
-              const SizedBox(height: 24),
-              ElevatedButton(
-                onPressed: _loading ? null : _submit,
-                child: _loading
-                    ? const CircularProgressIndicator()
-                    : const Text('Abrir'),
+              SizedBox(height: context.spacing.xl),
+              SfButton(
+                fullWidth: true,
+                loading: _loading,
+                onPressed: _submit,
+                child: const Text('Abrir'),
               ),
             ],
           ),

@@ -2,6 +2,7 @@
 // Refs: PWA molecules/segmented-button; filtros Hoy/Semana/Mes; colapsable en 360 dp; targets ≥ 48 dp.
 
 import 'package:flutter/material.dart';
+import 'package:sgfidm_mobile/core/theme/app_theme.dart';
 
 /// Estados del botón segmentado.
 enum SfSegmentedButtonState {
@@ -64,7 +65,8 @@ class SfSegmentedButton<T> extends StatelessWidget {
   double get _height => 48;
 
   /// Radio de borde del contenedor y de los extremos.
-  BorderRadius get _borderRadius => BorderRadius.circular(8);
+  BorderRadius _borderRadius(BuildContext context) =>
+      context.shape.radiusMd;
 
   /// Color de fondo del segmento según su estado de selección.
   Color _segmentColor(ColorScheme c, bool isSelected) {
@@ -91,7 +93,7 @@ class SfSegmentedButton<T> extends StatelessWidget {
       height: _height,
       decoration: BoxDecoration(
         color: c.surfaceContainerHighest.withValues(alpha: 0.2),
-        borderRadius: _borderRadius,
+        borderRadius: _borderRadius(context),
       ),
       child: Row(
         children: List.generate(segments.length, (index) {
@@ -111,13 +113,13 @@ class SfSegmentedButton<T> extends StatelessWidget {
                   color: isSelected ? _segmentColor(c, true) : Colors.transparent,
                   borderRadius: index == 0
                       ? BorderRadius.only(
-                          topLeft: _borderRadius.topLeft,
-                          bottomLeft: _borderRadius.bottomLeft,
+                          topLeft: _borderRadius(context).topLeft,
+                          bottomLeft: _borderRadius(context).bottomLeft,
                         )
                     : index == segments.length - 1
                         ? BorderRadius.only(
-                            topRight: _borderRadius.topRight,
-                            bottomRight: _borderRadius.bottomRight,
+                            topRight: _borderRadius(context).topRight,
+                            bottomRight: _borderRadius(context).bottomRight,
                           )
                         : null,
                 ),

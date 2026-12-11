@@ -1,6 +1,8 @@
 // Ticket FL-F4-09 — POS-01 Terminal de venta.
 
 import 'package:flutter/material.dart';
+import 'package:sgfidm_mobile/presentation/widgets/atoms/sf_button.dart';
+import 'package:sgfidm_mobile/core/theme/app_theme.dart';
 
 /// Página de terminal de venta POS (MVP Solo).
 class PosTerminalPage extends StatefulWidget {
@@ -59,30 +61,30 @@ class _PosTerminalPageState extends State<PosTerminalPage> {
             ),
             // Total & actions
             Padding(
-              padding: const EdgeInsets.all(16.0),
+              padding: EdgeInsets.all(context.spacing.lg),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
                     'Total: ${widget.total}',
-                    style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
                     textAlign: TextAlign.center,
                   ),
                   if (widget.errorMessage != null) ...[
-                    const SizedBox(height: 8),
+                    SizedBox(height: context.spacing.sm),
                     Text(
                       widget.errorMessage!,
-                      style: const TextStyle(color: Colors.red),
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.error),
                       textAlign: TextAlign.center,
                     ),
                   ],
-                  const SizedBox(height: 8),
+                  SizedBox(height: context.spacing.sm),
                   OutlinedButton.icon(
                     onPressed: widget.onAddProduct,
                     icon: const Icon(Icons.add_shopping_cart),
                     label: const Text('Agregar producto'),
                   ),
-                  const SizedBox(height: 8),
+                  SizedBox(height: context.spacing.sm),
                   Row(
                     children: [
                       Expanded(
@@ -92,9 +94,9 @@ class _PosTerminalPageState extends State<PosTerminalPage> {
                           label: const Text('Escanear'),
                         ),
                       ),
-                      const SizedBox(width: 8),
+                      SizedBox(width: context.spacing.sm),
                       Expanded(
-                        child: ElevatedButton(
+                        child: SfButton(
                           onPressed: widget.onCheckout,
                           child: const Text('Cobrar'),
                         ),

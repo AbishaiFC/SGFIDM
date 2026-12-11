@@ -2,6 +2,7 @@
 // Refs: PWA atoms/button; Figma DS Button; primary/secondary/tertiary · sm/md/lg · disabled/loading; targets ≥ 48 dp.
 
 import 'package:flutter/material.dart';
+import 'package:sgfidm_mobile/core/theme/app_theme.dart';
 
 /// Variantes visuales del botón SfButton.
 enum SfButtonVariant {
@@ -114,13 +115,12 @@ class SfButton extends StatelessWidget {
   }
 
   /// Radio de borde según el tamaño.
-  BorderRadius get _borderRadius {
-    final radius = switch (size) {
-      SfButtonSize.sm => 6.0,
-      SfButtonSize.md => 8.0,
-      SfButtonSize.lg => 10.0,
+  BorderRadius _borderRadius(BuildContext context) {
+    return switch (size) {
+      SfButtonSize.sm => context.shape.radiusSm,
+      SfButtonSize.md => context.shape.radiusMd,
+      SfButtonSize.lg => context.shape.radiusLg,
     };
-    return BorderRadius.circular(radius);
   }
 
   /// Color de fondo según variante y estado.
@@ -166,14 +166,14 @@ class SfButton extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: _isInteractive ? onPressed : null,
-        borderRadius: _borderRadius,
+        borderRadius: _borderRadius(context),
         child: Container(
           width: fullWidth ? double.infinity : null,
           height: _height,
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: _backgroundColor(c),
-            borderRadius: _borderRadius,
+            borderRadius: _borderRadius(context),
             border: _border(c),
           ),
           padding: EdgeInsets.symmetric(horizontal: _horizontalPadding),
@@ -188,41 +188,50 @@ class SfButton extends StatelessWidget {
   }
 
   Widget _buildContent(ColorScheme c) {
-    final content = Row(
-      mainAxisSize: MainAxisSize.min,
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: <Widget>[
-        if (icon != null) ...<Widget>[
-          IconTheme(
-            data: IconThemeData(
-              color: _foregroundColor(c),
-              size: _fontSize - 2,
-            ),
-            child: icon!,
-          ),
-          SizedBox(width: _iconSpacing),
-        ],
-        if (loading)
-          SizedBox(
-            width: _fontSize,
-            height: _fontSize,
-            child: CircularProgressIndicator(
-              strokeWidth: 2,
-              color: _foregroundColor(c),
-            ),
-          )
-        else
-          DefaultTextStyle(
-            style: TextStyle(
-              color: _foregroundColor(c),
-              fontSize: _fontSize,
-              fontWeight: FontWeight.w500,
-            ),
-            child: child,
-          ),
-      ],
+    final Widget label = DefaultTextStyle(
+      style: TextStyle(
+        color: _foregroundColor(c),
+        fontSize: _fontSize,
+        fontWeight: FontWeight.w500,
+        overflow: TextOverflow.ellipsis,
+      ),
+      child: child,
     );
 
-    return content;
+    // Con ancho acotado el label se envuelve en Flexible para no desbordar
+    // la fila (etiquetas largas a 320 dp); sin cota se deja intrínseco.
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return Row(
+          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            if (icon != null) ...<Widget>[
+              IconTheme(
+                data: IconThemeData(
+                  color: _foregroundColor(c),
+                  size: _fontSize - 2,
+                ),
+                child: icon!,
+              ),
+              SizedBox(width: _iconSpacing),
+            ],
+            if (loading)
+              SizedBox(
+                width: _fontSize,
+                height: _fontSize,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  color: _foregroundColor(c),
+                ),
+              )
+            else if (constraints.maxWidth.isFinite)
+              Flexible(child: label)
+            else
+              label,
+          ],
+        );
+      },
+    );
   }
 }

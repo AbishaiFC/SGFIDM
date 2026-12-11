@@ -1,6 +1,7 @@
 // Ticket FL-F4-14 — REP-01 Centro de reportes.
 
 import 'package:flutter/material.dart';
+import 'package:sgfidm_mobile/core/theme/app_theme.dart';
 import 'package:sgfidm_mobile/presentation/widgets/patterns/p8_report_header.dart';
 
 /// Página del centro de reportes (MVP Solo).
@@ -34,15 +35,15 @@ class ReportsPage extends StatelessWidget {
             const SfReportHeader(title: 'Centro de reportes'),
             if (errorMessage != null)
               Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                padding: EdgeInsets.fromLTRB(context.spacing.lg, context.spacing.md, context.spacing.lg, context.shape.none),
                 child: Text(
                   errorMessage!,
-                  style: const TextStyle(color: Colors.red),
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.error),
                 ),
               ),
             if (noticeMessage != null)
               Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                padding: EdgeInsets.fromLTRB(context.spacing.lg, context.spacing.md, context.spacing.lg, context.shape.none),
                 child: Text(noticeMessage!),
               ),
             Expanded(

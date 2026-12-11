@@ -1,6 +1,8 @@
 // Ticket FL-F4-12 — CAJ-03/05 Cerrar caja y resumen.
 
 import 'package:flutter/material.dart';
+import 'package:sgfidm_mobile/presentation/widgets/atoms/sf_button.dart';
+import 'package:sgfidm_mobile/core/theme/app_theme.dart';
 import 'package:sgfidm_mobile/presentation/widgets/atoms/sf_text_field.dart';
 
 /// Página de cierre de caja (MVP Solo).
@@ -64,22 +66,23 @@ class _CloseCashPageState extends State<CloseCashPage> {
         appBar: AppBar(title: const Text('Resumen de cierre')),
         body: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.all(16.0),
+            padding: EdgeInsets.all(context.spacing.lg),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text('Monto esperado: ${widget.summaryExpected}'),
-                const SizedBox(height: 8),
+                SizedBox(height: context.spacing.sm),
                 Text('Monto contado: ${widget.summaryCounted ?? ''}'),
-                const SizedBox(height: 8),
+                SizedBox(height: context.spacing.sm),
                 Text('Diferencia: ${widget.summaryDifference ?? ''}'),
                 if (widget.summaryReason != null &&
                     widget.summaryReason!.isNotEmpty) ...[
-                  const SizedBox(height: 8),
+                  SizedBox(height: context.spacing.sm),
                   Text('Motivo: ${widget.summaryReason}'),
                 ],
-                const SizedBox(height: 24),
-                ElevatedButton(
+                SizedBox(height: context.spacing.xl),
+                SfButton(
+                  fullWidth: true,
                   onPressed: widget.onDone,
                   child: const Text('Volver a caja'),
                 ),
@@ -93,35 +96,35 @@ class _CloseCashPageState extends State<CloseCashPage> {
       appBar: AppBar(title: const Text('Cerrar caja')),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(16.0),
+          padding: EdgeInsets.all(context.spacing.lg),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text('Monto esperado: ${widget.expectedAmount}'),
               if (widget.errorMessage != null) ...[
-                const SizedBox(height: 12),
+                SizedBox(height: context.spacing.md),
                 Text(
                   widget.errorMessage!,
-                  style: const TextStyle(color: Colors.red),
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.error),
                 ),
               ],
-              const SizedBox(height: 16),
+              SizedBox(height: context.spacing.lg),
               SfTextField(
                 controller: _countedController,
                 label: 'Monto contado',
                 keyboardType: SfTextFieldKeyboardType.number,
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: context.spacing.lg),
               SfTextField(
                 controller: _reasonController,
                 label: 'Motivo de diferencia (si aplica)',
               ),
-              const SizedBox(height: 24),
-              ElevatedButton(
-                onPressed: _loading ? null : _submit,
-                child: _loading
-                    ? const CircularProgressIndicator()
-                    : const Text('Cerrar'),
+              SizedBox(height: context.spacing.xl),
+              SfButton(
+                fullWidth: true,
+                loading: _loading,
+                onPressed: _submit,
+                child: const Text('Cerrar'),
               ),
             ],
           ),

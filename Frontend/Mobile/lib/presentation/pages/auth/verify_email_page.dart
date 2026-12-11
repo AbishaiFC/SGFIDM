@@ -4,6 +4,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:sgfidm_mobile/presentation/widgets/atoms/sf_button.dart';
+import 'package:sgfidm_mobile/core/theme/app_theme.dart';
 import 'package:sgfidm_mobile/presentation/widgets/atoms/sf_text_field.dart';
 
 /// Espera de reenvío, igual que el recordatorio del PWA (60 s).
@@ -130,13 +132,12 @@ class _VerifyEmailPageState extends State<VerifyEmailPage> {
   }
 
   Widget _resendButton() {
-    final bool enabled =
-        widget.email.trim().isNotEmpty && !_resending && _cooldown == 0;
-    return ElevatedButton(
-      onPressed: enabled ? _resend : null,
-      child: _resending
-          ? const CircularProgressIndicator()
-          : const Text('Reenviar correo'),
+    return SfButton(
+      fullWidth: true,
+      loading: _resending,
+      enabled: widget.email.trim().isNotEmpty && _cooldown == 0,
+      onPressed: _resend,
+      child: const Text('Reenviar correo'),
     );
   }
 
@@ -149,7 +150,8 @@ class _VerifyEmailPageState extends State<VerifyEmailPage> {
     );
   }
 
-  Widget _loginButton(String label) => TextButton(
+  Widget _loginButton(String label) => SfButton(
+        variant: SfButtonVariant.tertiary,
         onPressed: widget.onBackToLogin,
         child: Text(label),
       );
@@ -159,33 +161,34 @@ class _VerifyEmailPageState extends State<VerifyEmailPage> {
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24.0),
+          padding: EdgeInsets.all(context.spacing.xl),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               if (_verifying) ...[
                 const CircularProgressIndicator(),
-                const SizedBox(height: 16),
+                SizedBox(height: context.spacing.lg),
                 const Text(
                   'Verificando tu correo…',
                   textAlign: TextAlign.center,
                 ),
               ] else if (_verified) ...[
                 const Icon(Icons.verified, size: 56),
-                const SizedBox(height: 16),
-                const Text(
+                SizedBox(height: context.spacing.lg),
+                Text(
                   'Correo verificado',
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
                 ),
-                const SizedBox(height: 8),
+                SizedBox(height: context.spacing.sm),
                 const Text(
                   'Tu correo quedó confirmado. Ya puedes iniciar sesión.',
                   textAlign: TextAlign.center,
                 ),
-                const SizedBox(height: 24),
-                ElevatedButton(
+                SizedBox(height: context.spacing.xl),
+                SfButton(
+                  fullWidth: true,
                   onPressed: widget.onBackToLogin,
                   child: const Text('Ir a iniciar sesión'),
                 ),
@@ -195,12 +198,9 @@ class _VerifyEmailPageState extends State<VerifyEmailPage> {
                       ? 'Enlace inválido o expirado'
                       : 'Confirma tu correo electrónico',
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
                 ),
-                const SizedBox(height: 8),
+                SizedBox(height: context.spacing.sm),
                 Text(
                   _verifyFailed
                       ? 'El enlace de verificación no es válido o ya expiró. '
@@ -209,7 +209,7 @@ class _VerifyEmailPageState extends State<VerifyEmailPage> {
                           'dirección:',
                   textAlign: TextAlign.center,
                 ),
-                const SizedBox(height: 16),
+                SizedBox(height: context.spacing.lg),
                 if (widget.email.isNotEmpty)
                   SfTextField(
                     controller: _emailController,
@@ -217,18 +217,18 @@ class _VerifyEmailPageState extends State<VerifyEmailPage> {
                     readOnly: true,
                   ),
                 if (_error != null) ...[
-                  const SizedBox(height: 8),
-                  Text(_error!, style: const TextStyle(color: Colors.red)),
+                  SizedBox(height: context.spacing.sm),
+                  Text(_error!, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.error)),
                 ],
                 if (_info != null) ...[
-                  const SizedBox(height: 8),
+                  SizedBox(height: context.spacing.sm),
                   Text(_info!, textAlign: TextAlign.center),
                 ],
-                const SizedBox(height: 24),
+                SizedBox(height: context.spacing.xl),
                 _resendButton(),
-                const SizedBox(height: 8),
+                SizedBox(height: context.spacing.sm),
                 _cooldownHint(),
-                const SizedBox(height: 16),
+                SizedBox(height: context.spacing.lg),
                 _loginButton(
                   _verifyFailed
                       ? 'Volver al inicio de sesión'

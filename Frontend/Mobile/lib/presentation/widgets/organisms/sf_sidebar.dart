@@ -2,6 +2,7 @@
 // Refs: PWA organisms/sidebar (248 px solo referencia visual); en Android NavigationDrawer, nunca sidebar fijo; SafeArea y back gesture.
 
 import 'package:flutter/material.dart';
+import 'package:sgfidm_mobile/core/theme/app_theme.dart';
 
 /// Item de navegación para el sidebar.
 class SfSidebarNavItem {
@@ -84,7 +85,7 @@ class SfSidebar extends StatelessWidget {
                       height: 32.0,
                       decoration: BoxDecoration(
                         color: colorScheme.primary,
-                        borderRadius: BorderRadius.circular(8.0),
+                        borderRadius: BorderRadius.circular(context.shape.md),
                       ),
                       child: Center(
                         child: Text(

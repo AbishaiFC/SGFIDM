@@ -1,6 +1,8 @@
 // Ticket FL-F4-02 — INICIO-01 Bienvenida y configuración.
 
 import 'package:flutter/material.dart';
+import 'package:sgfidm_mobile/presentation/widgets/atoms/sf_button.dart';
+import 'package:sgfidm_mobile/core/theme/app_theme.dart';
 import 'package:sgfidm_mobile/presentation/widgets/atoms/sf_text_field.dart';
 
 /// Página de bienvenida y configuración inicial del negocio (MVP Solo).
@@ -52,41 +54,41 @@ class _WelcomeConfigPageState extends State<WelcomeConfigPage> {
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(24.0),
+          padding: EdgeInsets.all(context.spacing.xl),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Text(
+              Text(
                 'Bienvenido a SGFIDM',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: context.spacing.sm),
               const Text(
                 'Configura tu negocio para comenzar',
                 textAlign: TextAlign.center,
               ),
-              const SizedBox(height: 32),
+              SizedBox(height: context.spacing.xxl),
               SfTextField(
                 controller: _nameController,
                 label: 'Nombre del negocio',
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: context.spacing.lg),
               SfTextField(
                 controller: _currencyController,
                 label: 'Moneda',
               ),
               if (_error != null) ...[
-                const SizedBox(height: 8),
-                Text(_error!, style: const TextStyle(color: Colors.red)),
+                SizedBox(height: context.spacing.sm),
+                Text(_error!, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.error)),
               ],
-              const SizedBox(height: 24),
-              ElevatedButton(
-                onPressed: _loading ? null : _submit,
-                child: _loading
-                    ? const CircularProgressIndicator()
-                    : const Text('Guardar y continuar'),
+              SizedBox(height: context.spacing.xl),
+              SfButton(
+                fullWidth: true,
+                loading: _loading,
+                onPressed: _submit,
+                child: const Text('Guardar y continuar'),
               ),
             ],
           ),

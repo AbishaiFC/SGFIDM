@@ -2,6 +2,7 @@
 // Refs: PWA molecules/select; selector por código + nombre (T2); bottom sheet en Android; targets ≥ 48 dp.
 
 import 'package:flutter/material.dart';
+import 'package:sgfidm_mobile/core/theme/app_theme.dart';
 
 /// Estados del selector SfSelect.
 enum SfSelectState {
@@ -110,7 +111,7 @@ class _SfSelectState<T> extends State<SfSelect<T>> {
             height: 56,
             decoration: BoxDecoration(
               color: _backgroundColor(c),
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: context.shape.radiusMd,
               border: _border(c),
             ),
             padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -179,9 +180,9 @@ class _SfSelectState<T> extends State<SfSelect<T>> {
         return Container(
           decoration: BoxDecoration(
             color: Theme.of(context).colorScheme.surfaceContainer,
-            borderRadius: const BorderRadius.only(
-              topLeft: Radius.circular(16),
-              topRight: Radius.circular(16),
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(context.shape.xl),
+              topRight: Radius.circular(context.shape.xl),
             ),
           ),
           child: Material(

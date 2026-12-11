@@ -1,6 +1,8 @@
 // Ticket FL-F4-13 — FIN-08 Registrar gasto.
 
 import 'package:flutter/material.dart';
+import 'package:sgfidm_mobile/presentation/widgets/atoms/sf_button.dart';
+import 'package:sgfidm_mobile/core/theme/app_theme.dart';
 import 'package:sgfidm_mobile/presentation/widgets/atoms/sf_text_field.dart';
 
 /// Página de registro de gasto (MVP Solo).
@@ -77,7 +79,7 @@ class _RegisterExpensePageState extends State<RegisterExpensePage> {
       appBar: AppBar(title: const Text('Registrar gasto')),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(16.0),
+          padding: EdgeInsets.all(context.spacing.lg),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -85,13 +87,13 @@ class _RegisterExpensePageState extends State<RegisterExpensePage> {
                 controller: _conceptController,
                 label: 'Concepto / Proveedor',
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: context.spacing.lg),
               SfTextField(
                 controller: _amountController,
                 label: 'Monto',
                 keyboardType: SfTextFieldKeyboardType.number,
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: context.spacing.lg),
               if (widget.categories.isNotEmpty)
                 DropdownButtonFormField<String>(
                   initialValue: _category,
@@ -112,7 +114,7 @@ class _RegisterExpensePageState extends State<RegisterExpensePage> {
                   label: 'Categoría',
                 ),
               if (widget.paymentMethods.isNotEmpty) ...[
-                const SizedBox(height: 16),
+                SizedBox(height: context.spacing.lg),
                 DropdownButtonFormField<String>(
                   initialValue: _method,
                   decoration:
@@ -129,18 +131,18 @@ class _RegisterExpensePageState extends State<RegisterExpensePage> {
                 ),
               ],
               if (widget.errorMessage != null) ...[
-                const SizedBox(height: 16),
+                SizedBox(height: context.spacing.lg),
                 Text(
                   widget.errorMessage!,
-                  style: const TextStyle(color: Colors.red),
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.error),
                 ),
               ],
-              const SizedBox(height: 24),
-              ElevatedButton(
-                onPressed: _loading ? null : _submit,
-                child: _loading
-                    ? const CircularProgressIndicator()
-                    : const Text('Guardar'),
+              SizedBox(height: context.spacing.xl),
+              SfButton(
+                fullWidth: true,
+                loading: _loading,
+                onPressed: _submit,
+                child: const Text('Guardar'),
               ),
             ],
           ),

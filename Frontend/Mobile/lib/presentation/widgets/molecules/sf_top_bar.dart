@@ -2,6 +2,7 @@
 // Refs: PWA molecules/top-bar; campana NOT-01 con badge; AppBar de Material 3.
 
 import 'package:flutter/material.dart';
+import 'package:sgfidm_mobile/core/theme/app_theme.dart';
 
 /// Widget de barra superior reutilizable con API declarativa y Material 3 móvil.
 ///
@@ -94,7 +95,7 @@ class SfTopBar extends StatelessWidget {
                   prefixIcon: const Icon(Icons.search, size: 18.0),
                   isDense: true,
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8.0),
+                    borderRadius: BorderRadius.circular(context.shape.md),
                   ),
                 ),
                 onChanged: onSearchChanged,

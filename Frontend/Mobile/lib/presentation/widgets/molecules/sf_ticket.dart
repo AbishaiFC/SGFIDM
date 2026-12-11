@@ -2,6 +2,7 @@
 // Refs: PWA molecules/ticket; B1 ticket 80 mm adaptativo 58 mm; leyenda T17; impresión nativa Android en FL-F5-07.
 
 import 'package:flutter/material.dart';
+import 'package:sgfidm_mobile/core/theme/app_theme.dart';
 
 /// Widget de ticket (comprobante) reutilizable con API declarativa y Material 3 móvil.
 ///
@@ -54,7 +55,7 @@ class SfTicket extends StatelessWidget {
         decoration: BoxDecoration(
           color: colorScheme.surface,
           border: Border.all(color: colorScheme.outlineVariant),
-          borderRadius: BorderRadius.circular(4.0),
+          borderRadius: context.shape.radiusSm,
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,

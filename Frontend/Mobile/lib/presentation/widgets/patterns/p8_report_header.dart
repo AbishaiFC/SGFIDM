@@ -2,6 +2,7 @@
 // Refs: PWA patterns/p8-report-header; T20 encabezado contextual; filtros colapsables.
 
 import 'package:flutter/material.dart';
+import 'package:sgfidm_mobile/core/theme/app_theme.dart';
 
 /// Filter del encabezado de reporte.
 class SfReportFilter {
@@ -60,7 +61,7 @@ class SfReportHeader extends StatelessWidget {
     return Card(
       elevation: 0,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(8.0),
+        borderRadius: BorderRadius.circular(context.shape.md),
         side: BorderSide(color: colorScheme.outlineVariant),
       ),
       color: colorScheme.surface,

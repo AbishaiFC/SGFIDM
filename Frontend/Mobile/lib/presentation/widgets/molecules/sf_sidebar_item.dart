@@ -2,6 +2,7 @@
 // Refs: PWA molecules/sidebar-item; NavigationDrawerItem de Material 3 con rol y modo.
 
 import 'package:flutter/material.dart';
+import 'package:sgfidm_mobile/core/theme/app_theme.dart';
 
 /// Variante visual del sidebar item.
 enum SfSidebarVariant {
@@ -79,13 +80,13 @@ class SfSidebarItem extends StatelessWidget {
       selected: isActive,
       child: InkWell(
         onTap: isDisabled ? null : () => onNav?.call(route),
-        borderRadius: BorderRadius.circular(6.0),
+        borderRadius: context.shape.radiusSm,
         child: Container(
           height: 38.0,
           padding: const EdgeInsets.symmetric(horizontal: 12.0),
           decoration: BoxDecoration(
             color: backgroundColor,
-            borderRadius: BorderRadius.circular(6.0),
+            borderRadius: context.shape.radiusSm,
           ),
           child: Row(
             mainAxisSize: _isIconOnly ? MainAxisSize.min : MainAxisSize.max,

@@ -1,6 +1,7 @@
 // Ticket FL-F4-03 — INICIO-02 Primeros pasos.
 
 import 'package:flutter/material.dart';
+import 'package:sgfidm_mobile/core/theme/app_theme.dart';
 import 'package:sgfidm_mobile/presentation/widgets/atoms/sf_progress.dart';
 
 /// Página de primeros pasos con checklist de progreso (MVP Solo).
@@ -33,7 +34,7 @@ class FirstStepsPage extends StatelessWidget {
       appBar: AppBar(title: const Text('Primeros pasos')),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(16.0),
+          padding: EdgeInsets.all(context.spacing.lg),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -41,9 +42,9 @@ class FirstStepsPage extends StatelessWidget {
                 value: progress.toDouble(),
                 label: 'Progreso',
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: context.spacing.lg),
               Text('$doneCount de $total pasos completados'),
-              const SizedBox(height: 16),
+              SizedBox(height: context.spacing.lg),
               Expanded(
                 child: ListView.builder(
                   itemCount: steps.length,
@@ -52,7 +53,7 @@ class FirstStepsPage extends StatelessWidget {
                     return ListTile(
                       leading: Icon(
                         done ? Icons.check_circle : Icons.radio_button_unchecked,
-                        color: done ? Colors.green : Colors.grey,
+                        color: done ? Theme.of(context).colorScheme.primary : Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
                       title: Text(steps[index]),
                       onTap: onStepTap != null ? () => onStepTap!(index) : null,

@@ -2,6 +2,8 @@
 // Refs: PWA features/auth/pages/admin/recovery-sent (Instrucciones enviadas).
 
 import 'package:flutter/material.dart';
+import 'package:sgfidm_mobile/presentation/widgets/atoms/sf_button.dart';
+import 'package:sgfidm_mobile/core/theme/app_theme.dart';
 import 'package:sgfidm_mobile/presentation/pages/auth/auth_validators.dart';
 
 /// Página de confirmación tras solicitar la recuperación de cuenta.
@@ -57,56 +59,57 @@ class _RecoverySentPageState extends State<RecoverySentPage> {
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24.0),
+          padding: EdgeInsets.all(context.spacing.xl),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Text(
+              Text(
                 'Instrucciones enviadas',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+                style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w700),
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: context.spacing.sm),
               const Text(
                 'Si el email está registrado, enviamos un enlace para '
                 'restablecer la contraseña a:',
                 textAlign: TextAlign.center,
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: context.spacing.lg),
               const Text(
                 'Correo ingresado',
                 textAlign: TextAlign.center,
                 style: TextStyle(fontWeight: FontWeight.w600),
               ),
-              const SizedBox(height: 4),
+              SizedBox(height: context.spacing.xs),
               Text(
                 maskAuthEmail(email),
                 textAlign: TextAlign.center,
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: context.spacing.sm),
               const Text(
                 'Si no lo encuentras, revisa la carpeta de correo no deseado.',
                 textAlign: TextAlign.center,
               ),
               if (_error != null) ...[
-                const SizedBox(height: 8),
-                Text(_error!, style: const TextStyle(color: Colors.red)),
+                SizedBox(height: context.spacing.sm),
+                Text(_error!, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.error)),
               ],
               if (_info != null) ...[
-                const SizedBox(height: 8),
+                SizedBox(height: context.spacing.sm),
                 Text(_info!, textAlign: TextAlign.center),
               ],
-              const SizedBox(height: 24),
+              SizedBox(height: context.spacing.xl),
               if (email.isNotEmpty)
-                ElevatedButton(
-                  onPressed: _sending ? null : _resend,
-                  child: _sending
-                      ? const CircularProgressIndicator()
-                      : const Text('Enviar de nuevo'),
+                SfButton(
+                  fullWidth: true,
+                  loading: _sending,
+                  onPressed: _resend,
+                  child: const Text('Enviar de nuevo'),
                 ),
-              const SizedBox(height: 16),
-              TextButton(
+              SizedBox(height: context.spacing.lg),
+              SfButton(
+                variant: SfButtonVariant.tertiary,
                 onPressed: widget.onBackToLogin,
                 child: const Text('Volver al inicio de sesión'),
               ),

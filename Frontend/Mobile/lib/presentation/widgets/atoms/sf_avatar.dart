@@ -32,8 +32,6 @@ class SfAvatar extends StatelessWidget {
 
   double get _dimension => size == SfAvatarSize.sm ? 32.0 : 40.0;
 
-  double get _radius => size == SfAvatarSize.sm ? 16.0 : 20.0;
-
   double get _fontSize => size == SfAvatarSize.sm ? 12.0 : 14.0;
 
   @override
@@ -50,7 +48,7 @@ class SfAvatar extends StatelessWidget {
         height: _dimension,
         decoration: BoxDecoration(
           color: colorScheme.primary,
-          borderRadius: BorderRadius.circular(_radius),
+          borderRadius: BorderRadius.circular(_dimension / 2),
         ),
         alignment: Alignment.center,
         child: ExcludeSemantics(

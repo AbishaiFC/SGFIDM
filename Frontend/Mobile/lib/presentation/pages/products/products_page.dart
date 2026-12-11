@@ -1,6 +1,7 @@
 // Ticket FL-F4-06 — PROD-01 Catálogo de productos.
 
 import 'package:flutter/material.dart';
+import 'package:sgfidm_mobile/core/theme/app_theme.dart';
 import 'package:sgfidm_mobile/presentation/widgets/molecules/sf_search_bar.dart';
 
 /// Página de catálogo de productos (MVP Solo).
@@ -37,7 +38,7 @@ class _ProductsPageState extends State<ProductsPage> {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.all(8.0),
+              padding: EdgeInsets.all(context.spacing.sm),
               child:               SfSearchBar(
                 hintText: 'Buscar producto…',
                 onChanged: widget.onSearch,

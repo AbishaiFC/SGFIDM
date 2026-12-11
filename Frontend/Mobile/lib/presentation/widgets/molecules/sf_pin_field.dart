@@ -2,6 +2,7 @@
 // Refs: PWA molecules/pin-field; 6 dígitos (AUTH-15); nunca texto plano; targets ≥ 48 dp.
 
 import 'package:flutter/material.dart';
+import 'package:sgfidm_mobile/core/theme/app_theme.dart';
 
 /// Estados del campo PIN.
 enum SfPinFieldState {
@@ -176,7 +177,7 @@ class _SfPinFieldState extends State<SfPinField> {
             color: widget.state == SfPinFieldState.error
                 ? c.errorContainer
                 : c.surfaceContainer,
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: context.shape.radiusMd,
             border: widget.state == SfPinFieldState.error
                 ? Border.all(color: c.error, width: 1.5)
                 : null,
@@ -197,7 +198,7 @@ class _SfPinFieldState extends State<SfPinField> {
                   margin: const EdgeInsets.symmetric(horizontal: 4),
                   decoration: BoxDecoration(
                     color: c.surface,
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: context.shape.radiusMd,
                     border: Border.all(
                       color: filled || interactive
                           ? c.primary

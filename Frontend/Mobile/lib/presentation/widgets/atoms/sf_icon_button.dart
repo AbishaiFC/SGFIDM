@@ -2,6 +2,7 @@
 // Refs: PWA atoms/icon-button; iconos Lucide del app.config.ts; targets ≥ 48 dp.
 
 import 'package:flutter/material.dart';
+import 'package:sgfidm_mobile/core/theme/app_theme.dart';
 
 /// Variantes visuales del botón SfIconButton.
 enum SfIconButtonVariant {
@@ -86,13 +87,12 @@ class SfIconButton extends StatelessWidget {
   }
 
   /// Radio de borde según el tamaño.
-  BorderRadius get _borderRadius {
-    final radius = switch (size) {
-      SfIconButtonSize.sm => 8.0,
-      SfIconButtonSize.md => 10.0,
-      SfIconButtonSize.lg => 12.0,
+  BorderRadius _borderRadius(BuildContext context) {
+    return switch (size) {
+      SfIconButtonSize.sm => context.shape.radiusMd,
+      SfIconButtonSize.md => context.shape.radiusLg,
+      SfIconButtonSize.lg => context.shape.radiusLg,
     };
-    return BorderRadius.circular(radius);
   }
 
   /// Color de fondo según variante y estado.
@@ -139,14 +139,14 @@ class SfIconButton extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: _isInteractive ? onPressed : null,
-        borderRadius: _borderRadius,
+        borderRadius: _borderRadius(context),
         child: Container(
           width: size,
           height: size,
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: _backgroundColor(c),
-            borderRadius: _borderRadius,
+            borderRadius: _borderRadius(context),
             border: _border(c),
           ),
           child: _buildContent(c),

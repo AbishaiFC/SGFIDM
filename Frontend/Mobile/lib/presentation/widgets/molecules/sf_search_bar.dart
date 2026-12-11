@@ -2,6 +2,7 @@
 // Refs: PWA molecules/search-bar; búsqueda local; targets ≥ 48 dp.
 
 import 'package:flutter/material.dart';
+import 'package:sgfidm_mobile/core/theme/app_theme.dart';
 
 /// Estados del campo de búsqueda SfSearchBar.
 enum SfSearchBarState {
@@ -120,7 +121,7 @@ class _SfSearchBarState extends State<SfSearchBar> {
             height: 56,
             decoration: BoxDecoration(
               color: _backgroundColor(c),
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: context.shape.radiusLg,
               border: _border(c),
             ),
             child: Row(

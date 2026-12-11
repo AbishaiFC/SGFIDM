@@ -1,6 +1,7 @@
 // Ticket FL-F4-04 — INICIO-03 Dashboard operativo.
 
 import 'package:flutter/material.dart';
+import 'package:sgfidm_mobile/core/theme/app_theme.dart';
 import 'package:sgfidm_mobile/presentation/widgets/molecules/sf_empty_state.dart';
 import 'package:sgfidm_mobile/presentation/widgets/molecules/sf_indicator_card.dart';
 
@@ -56,7 +57,7 @@ class _DashboardPageState extends State<DashboardPage> {
       appBar: AppBar(title: const Text('Dashboard')),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(16.0),
+          padding: EdgeInsets.all(context.spacing.lg),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -71,7 +72,7 @@ class _DashboardPageState extends State<DashboardPage> {
                   );
                 }).toList(),
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: context.spacing.lg),
               // Indicators grid
               GridView.builder(
                 shrinkWrap: true,
@@ -91,7 +92,7 @@ class _DashboardPageState extends State<DashboardPage> {
                   );
                 },
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: context.spacing.lg),
               // Alerts
               if (widget.alerts.isNotEmpty) ...[
                 const Text('Alertas', style: TextStyle(fontWeight: FontWeight.bold)),

@@ -395,12 +395,41 @@ class SgfidmSemanticColors extends ThemeExtension<SgfidmSemanticColors> {
 }
 
 /// Accesos cortos a las extensiones del DS desde cualquier [BuildContext].
+///
+/// Sin tema del DS (tests o previews con `MaterialApp` pelado) se usa la
+/// escala por defecto de [AppThemeTokens.light] para no romper el árbol.
 extension SgfidmThemeContext on BuildContext {
   SgfidmSpacingTheme get spacing =>
-      Theme.of(this).extension<SgfidmSpacingTheme>()!;
-  SgfidmShapeTheme get shape => Theme.of(this).extension<SgfidmShapeTheme>()!;
+      Theme.of(this).extension<SgfidmSpacingTheme>() ??
+      const SgfidmSpacingTheme(
+        xs: 4,
+        sm: 8,
+        md: 12,
+        lg: 16,
+        xl: 24,
+        xxl: 32,
+        xxxl: 48,
+      );
+
+  SgfidmShapeTheme get shape =>
+      Theme.of(this).extension<SgfidmShapeTheme>() ??
+      const SgfidmShapeTheme(
+        none: 0,
+        sm: 4,
+        md: 8,
+        lg: 12,
+        xl: 16,
+        full: double.infinity,
+      );
+
   SgfidmSemanticColors get semanticColors =>
-      Theme.of(this).extension<SgfidmSemanticColors>()!;
+      Theme.of(this).extension<SgfidmSemanticColors>() ??
+      const SgfidmSemanticColors(
+        warning: Color(0xFF8A6414),
+        onWarning: Color(0xFFFFFFFF),
+        warningContainer: Color(0xFFF4ECD8),
+        onWarningContainer: Color(0xFF54400D),
+      );
 }
 
 /// Conjunto completo de tokens de diseño (colores, tipografía, espaciado, forma).

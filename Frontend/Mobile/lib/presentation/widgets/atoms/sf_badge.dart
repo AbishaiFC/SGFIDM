@@ -2,6 +2,7 @@
 // Refs: PWA atoms/badge; prioridades alta/media/baja y estados; targets ≥ 48 dp.
 
 import 'package:flutter/material.dart';
+import 'package:sgfidm_mobile/core/theme/app_theme.dart';
 
 /// Variantes visuales del badge SfBadge.
 enum SfBadgeVariant {
@@ -97,13 +98,12 @@ class SfBadge extends StatelessWidget {
   }
 
   /// Radio de borde según el tamaño.
-  BorderRadius get _borderRadius {
-    final radius = switch (size) {
-      SfBadgeSize.sm => 6.0,
-      SfBadgeSize.md => 8.0,
-      SfBadgeSize.lg => 10.0,
+  BorderRadius _borderRadius(BuildContext context) {
+    return switch (size) {
+      SfBadgeSize.sm => context.shape.radiusSm,
+      SfBadgeSize.md => context.shape.radiusMd,
+      SfBadgeSize.lg => context.shape.radiusLg,
     };
-    return BorderRadius.circular(radius);
   }
 
   /// Tamaño del ícono según el tamaño del badge.
@@ -168,7 +168,7 @@ class SfBadge extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: _backgroundColor(c),
-        borderRadius: _borderRadius,
+        borderRadius: _borderRadius(context),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

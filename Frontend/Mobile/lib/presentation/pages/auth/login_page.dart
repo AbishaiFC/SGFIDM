@@ -2,6 +2,8 @@
 // Refs: features/auth/pages/admin/login/login.component.ts; Docs/01-Specs/Specs_v2.3.md §2.1.
 
 import 'package:flutter/material.dart';
+import 'package:sgfidm_mobile/presentation/widgets/atoms/sf_button.dart';
+import 'package:sgfidm_mobile/core/theme/app_theme.dart';
 import 'package:sgfidm_mobile/presentation/widgets/atoms/sf_text_field.dart';
 import 'package:sgfidm_mobile/presentation/widgets/molecules/sf_password_field.dart';
 
@@ -52,44 +54,46 @@ class _LoginPageState extends State<LoginPage> {
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(24.0),
+          padding: EdgeInsets.all(context.spacing.xl),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Text(
+              Text(
                 'SGFIDM',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+                style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w700),
               ),
-              const SizedBox(height: 32),
+              SizedBox(height: context.spacing.xxl),
               SfTextField(
                 controller: _emailController,
                 label: 'Correo electrónico',
                 keyboardType: SfTextFieldKeyboardType.email,
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: context.spacing.lg),
               SfPasswordField(
                 controller: _passwordController,
                 label: 'Contraseña',
               ),
               if (_error != null) ...[
-                const SizedBox(height: 8),
-                Text(_error!, style: const TextStyle(color: Colors.red)),
+                SizedBox(height: context.spacing.sm),
+                Text(_error!, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.error)),
               ],
-              const SizedBox(height: 24),
-              ElevatedButton(
-                onPressed: _loading ? null : _submit,
-                child: _loading
-                    ? const CircularProgressIndicator()
-                    : const Text('Iniciar sesión'),
+              SizedBox(height: context.spacing.xl),
+              SfButton(
+                fullWidth: true,
+                loading: _loading,
+                onPressed: _submit,
+                child: const Text('Iniciar sesión'),
               ),
-              const SizedBox(height: 16),
-              TextButton(
+              SizedBox(height: context.spacing.lg),
+              SfButton(
+                variant: SfButtonVariant.tertiary,
                 onPressed: widget.onRegister,
                 child: const Text('Registrarse'),
               ),
-              TextButton(
+              SfButton(
+                variant: SfButtonVariant.tertiary,
                 onPressed: widget.onRecover,
                 child: const Text('Recuperar contraseña'),
               ),

@@ -2,6 +2,7 @@
 // Refs: PWA atoms/text-field; etiqueta, placeholder, contador y error; teclado móvil; targets ≥ 48 dp.
 
 import 'package:flutter/material.dart';
+import 'package:sgfidm_mobile/core/theme/app_theme.dart';
 
 /// Tipo de teclado móvil para el campo de texto.
 enum SfTextFieldKeyboardType {
@@ -113,7 +114,8 @@ class SfTextField extends StatelessWidget {
   double get _height => 56;
 
   /// Radio de borde del campo.
-  BorderRadius get _borderRadius => BorderRadius.circular(8);
+  BorderRadius _borderRadius(BuildContext context) =>
+      context.shape.radiusMd;
 
   /// Color de fondo según variante y estado.
   Color _backgroundColor(ColorScheme c) {
@@ -204,13 +206,13 @@ class SfTextField extends StatelessWidget {
           color: Colors.transparent,
           child: InkWell(
             onTap: interactive ? null : null,
-            borderRadius: _borderRadius,
+            borderRadius: _borderRadius(context),
             child: Container(
               width: double.infinity,
               height: _height,
               decoration: BoxDecoration(
                 color: _backgroundColor(c),
-                borderRadius: _borderRadius,
+                borderRadius: _borderRadius(context),
                 border: _border(c),
               ),
               padding: const EdgeInsets.symmetric(horizontal: 16),

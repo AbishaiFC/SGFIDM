@@ -2,6 +2,7 @@
 // Refs: PWA molecules/panel-card; Figma 195:2710; en Android una columna, ancho completo.
 
 import 'package:flutter/material.dart';
+import 'package:sgfidm_mobile/core/theme/app_theme.dart';
 
 /// Widget de panel card reutilizable con API declarativa y Material 3 móvil.
 ///
@@ -31,7 +32,7 @@ class SfPanelCard extends StatelessWidget {
     return Card(
       elevation: 0,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(10.0),
+        borderRadius: context.shape.radiusLg,
         side: BorderSide(color: colorScheme.outlineVariant),
       ),
       color: colorScheme.surface,

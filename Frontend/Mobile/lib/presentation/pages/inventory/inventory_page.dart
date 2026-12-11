@@ -1,6 +1,7 @@
 // Ticket FL-F4-08 — INV-01 Existencias generales.
 
 import 'package:flutter/material.dart';
+import 'package:sgfidm_mobile/core/theme/app_theme.dart';
 
 /// Página de existencias generales (MVP Solo).
 class InventoryPage extends StatelessWidget {
@@ -26,7 +27,7 @@ class InventoryPage extends StatelessWidget {
                     title: Text(item.productName),
                     subtitle: Text('Stock: ${item.stock}'),
                     trailing: item.lowStock
-                        ? const Icon(Icons.warning, color: Colors.orange)
+                        ? Icon(Icons.warning, color: context.semanticColors.warning)
                         : null,
                   );
                 },

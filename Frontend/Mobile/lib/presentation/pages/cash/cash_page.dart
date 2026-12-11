@@ -1,6 +1,8 @@
 // Ticket FL-F4-10 — CAJ-01 Caja / sesión activa.
 
 import 'package:flutter/material.dart';
+import 'package:sgfidm_mobile/presentation/widgets/atoms/sf_button.dart';
+import 'package:sgfidm_mobile/core/theme/app_theme.dart';
 import 'package:sgfidm_mobile/presentation/widgets/molecules/sf_panel_card.dart';
 
 /// Página de caja / sesión activa (MVP Solo).
@@ -34,7 +36,7 @@ class CashPage extends StatelessWidget {
       appBar: AppBar(title: const Text('Caja')),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(16.0),
+          padding: EdgeInsets.all(context.spacing.lg),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -43,20 +45,20 @@ class CashPage extends StatelessWidget {
                 child: Text('Saldo: $balance'),
               ),
               if (warningMessage != null) ...[
-                const SizedBox(height: 12),
+                SizedBox(height: context.spacing.md),
                 Text(
                   warningMessage!,
-                  style: const TextStyle(color: Colors.orange),
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: context.semanticColors.warning),
                 ),
               ],
               if (errorMessage != null) ...[
-                const SizedBox(height: 16),
+                SizedBox(height: context.spacing.lg),
                 Text(
                   errorMessage!,
-                  style: const TextStyle(color: Colors.red),
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.error),
                 ),
               ],
-              const SizedBox(height: 16),
+              SizedBox(height: context.spacing.lg),
               if (movementLines.isNotEmpty)
                 Expanded(
                   child: ListView.builder(
@@ -69,19 +71,23 @@ class CashPage extends StatelessWidget {
                 )
               else
                 const Spacer(),
-              const SizedBox(height: 16),
+              SizedBox(height: context.spacing.lg),
               if (!isOpen)
-                ElevatedButton(
+                SfButton(
+                  fullWidth: true,
                   onPressed: onOpen,
                   child: const Text('Abrir caja'),
                 )
               else ...[
-                ElevatedButton(
+                SfButton(
+                  fullWidth: true,
                   onPressed: onMovement,
                   child: const Text('Registrar movimiento'),
                 ),
-                const SizedBox(height: 8),
-                OutlinedButton(
+                SizedBox(height: context.spacing.sm),
+                SfButton(
+                  fullWidth: true,
+                  variant: SfButtonVariant.secondary,
                   onPressed: onClose,
                   child: const Text('Cerrar caja'),
                 ),

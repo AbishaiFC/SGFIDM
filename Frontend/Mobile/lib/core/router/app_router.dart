@@ -184,7 +184,12 @@ GoRouter createAppRouter({String initialLocation = loginPath}) {
     ],
     redirect: (context, state) {
       final path = state.uri.path;
-      final guarded = soloGuard(path);
+      // Modo derivado de flags del negocio (repositorio), nunca local.
+      // Sin contexto cargado se asume el modo restrictivo (solo).
+      final shell = ProviderScope.containerOf(context, listen: false)
+          .read(shellContextProvider)
+          .valueOrNull;
+      final guarded = soloGuard(path, isSoloMode: shell?.mode != 'extendido');
       if (guarded != null) return guarded;
       if (state.error != null || !_isKnown(path)) return loginPath;
       return null;

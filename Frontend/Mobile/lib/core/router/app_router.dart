@@ -1196,6 +1196,122 @@ class _ReportsRouteState extends ConsumerState<_ReportsRoute> {
   }
 }
 
+class _SettingsRoute extends ConsumerStatefulWidget {
+  const _SettingsRoute();
+
+  @override
+  ConsumerState<_SettingsRoute> createState() => _SettingsRouteState();
+}
+
+class _SettingsRouteState extends ConsumerState<_SettingsRoute> {
+  late Future<void> _ready;
+  Business? _business;
+
+  @override
+  void initState() {
+    super.initState();
+    _ready = _load();
+  }
+
+  Future<void> _load() async {
+    _business = await ref.read(shellBusinessProvider).getBusiness();
+  }
+
+  void _showNotice(String title, String message) {
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(title),
+        content: Text(message),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: const Text('Cerrar'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _onItemTap(int index) {
+    switch (index) {
+      case 0:
+        _go(context, '/home/configure');
+      case 5:
+        _showNotice(
+          'Sucursal',
+          'En el MVP Solo se usa una sucursal única; su administración '
+          'pertenece a CONF-02.',
+        );
+      default:
+        final titles = <String>[
+          'Negocio',
+          'Métodos de pago',
+          'Seguridad',
+          'Auditoría',
+          'Comprobantes',
+          'Sucursal',
+        ];
+        _showNotice(
+          titles[index],
+          'Esta opción no está disponible en el MVP Solo.',
+        );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<void>(
+      future: _ready,
+      builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          return _RouteError(
+            title: 'Configuración',
+            onRetry: () => setState(() => _ready = _load()),
+          );
+        }
+        if (snapshot.connectionState != ConnectionState.done) {
+          return const _RouteLoading(title: 'Configuración');
+        }
+        final business = _business;
+        return SettingsPage(
+          items: <SettingsItem>[
+            SettingsItem(
+              title: 'Negocio',
+              icon: Icons.business,
+              subtitle: business == null
+                  ? null
+                  : '${business.name} · ${business.currency}',
+            ),
+            const SettingsItem(
+              title: 'Métodos de pago',
+              icon: Icons.payment,
+            ),
+            const SettingsItem(
+              title: 'Seguridad',
+              icon: Icons.security,
+            ),
+            const SettingsItem(
+              title: 'Auditoría',
+              icon: Icons.fact_check,
+            ),
+            const SettingsItem(
+              title: 'Comprobantes',
+              icon: Icons.receipt_long,
+            ),
+            SettingsItem(
+              title: 'Sucursal',
+              icon: Icons.store,
+              subtitle: business?.implicitBranchCode,
+            ),
+          ],
+          onItemTap: _onItemTap,
+        );
+      },
+    );
+  }
+}
+
 class _RouteLoading extends StatelessWidget {
   const _RouteLoading({required this.title});
 
@@ -1464,7 +1580,7 @@ GoRouter createAppRouter({String initialLocation = loginPath}) {
           ),
           GoRoute(
             path: '/dashboard/settings',
-            builder: (context, state) => const SettingsPage(),
+            builder: (context, state) => const _SettingsRoute(),
           ),
         ],
       ),

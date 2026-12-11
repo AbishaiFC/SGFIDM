@@ -44,16 +44,20 @@ class SfNotification extends StatelessWidget {
   /// Callback de cierre.
   final VoidCallback? onClose;
 
-  Color _accentColor(ColorScheme colorScheme) {
+  /// Acento lateral por prioridad (spec §04.2.7): error / warning / info /
+  /// success. `tertiary` ya no se usa: el DS no define ese rol.
+  Color _accentColor(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final semantic = context.semanticColors;
     switch (variant) {
       case SfNotificationVariant.alta:
         return colorScheme.error;
       case SfNotificationVariant.media:
-        return colorScheme.tertiary;
+        return semantic.warning;
       case SfNotificationVariant.baja:
-        return colorScheme.primary;
+        return semantic.info;
       case SfNotificationVariant.exito:
-        return colorScheme.secondary;
+        return semantic.success;
     }
   }
 
@@ -76,7 +80,7 @@ class SfNotification extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    final accent = _accentColor(colorScheme);
+    final accent = _accentColor(context);
 
     return Semantics(
       label: _eyebrowText,

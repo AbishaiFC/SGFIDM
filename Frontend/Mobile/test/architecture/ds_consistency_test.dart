@@ -98,6 +98,20 @@ void main() {
       );
     });
 
+    test('sin uso de colorScheme.tertiary en presentation (rol deprecado)', () {
+      final offenders = _offenders(
+        presentationFiles,
+        RegExp(r'(colorScheme|c|colors)\.tertiary\b'),
+        (_) => false,
+      );
+      expect(
+        offenders,
+        isEmpty,
+        reason: 'El DS no define tertiary: usa context.semanticColors.\n'
+            '${offenders.join('\n')}',
+      );
+    });
+
     test('tokens de espaciado alineados con la escala PWA', () {
       final spacing = AppThemeTokens.light.spacing;
       expect(
@@ -117,30 +131,54 @@ void main() {
       expect(darkSpacing.xl, spacing.xl);
     });
 
-    test('tokens de forma alineados con la escala PWA', () {
+    test('tokens de forma alineados con la escala PWA (0/4/6/10/12/16/999)', () {
       final shape = AppThemeTokens.light.shape;
       expect(
-        [shape.none, shape.sm, shape.md, shape.lg, shape.xl],
-        [0.0, 4.0, 8.0, 12.0, 16.0],
+        [shape.none, shape.sm, shape.md, shape.lg, shape.xl, shape.xxl,
+          shape.full],
+        [0.0, 4.0, 6.0, 10.0, 12.0, 16.0, 999.0],
       );
-      expect(shape.full, double.infinity);
       final darkShape = AppThemeTokens.dark.shape;
       expect(darkShape.md, shape.md);
       expect(darkShape.lg, shape.lg);
     });
 
-    test('warning semántico claro y oscuro según tokens PWA', () {
-      final light = AppThemeTokens.light.colors;
-      expect(light.warning.toARGB32(), 0xFF8A6414);
-      expect(light.onWarning.toARGB32(), 0xFFFFFFFF);
-      expect(light.warningContainer.toARGB32(), 0xFFF4ECD8);
-      expect(light.onWarningContainer.toARGB32(), 0xFF54400D);
+    test('feedback semántico claro y oscuro según la spec', () {
+      for (final colors in <AppColorScheme>[
+        AppThemeTokens.light.colors,
+        AppThemeTokens.dark.colors,
+      ]) {
+        expect(colors.warning.toARGB32(), 0xFF8A6414);
+        expect(colors.onWarning.toARGB32(), 0xFFFFFFFF);
+        expect(colors.warningContainer.toARGB32(), 0xFFF4ECD8);
+        expect(colors.onWarningContainer.toARGB32(), 0xFF54400D);
+        expect(colors.success.toARGB32(), 0xFF3E6B4F);
+        expect(colors.successContainer.toARGB32(), 0xFFE1EDE5);
+        expect(colors.info.toARGB32(), 0xFF33566E);
+        expect(colors.infoContainer.toARGB32(), 0xFFE3EAF0);
+      }
+    });
 
-      final dark = AppThemeTokens.dark.colors;
-      expect(dark.warning.toARGB32(), 0xFFE8B44A);
-      expect(dark.onWarning.toARGB32(), 0xFF3A2A04);
-      expect(dark.warningContainer.toARGB32(), 0xFF5C4712);
-      expect(dark.onWarningContainer.toARGB32(), 0xFFF9E7C3);
+    test('sin hex de la paleta baseline M3 en lib (anti-morado)', () {
+      final forbidden = RegExp(
+        r'0xFF(6750A4|625B71|7D5260|ADD8FF|E8DEF8|FFD8E4|B3261E|F9DEDC|'
+        r'410E0B|E7E0EC|49454F|79747E|C7C5CF|313033|D0BCFF|CCC2DC|'
+        r'EFB8C8|4F378B|633B48|1C1B1F|331B23|492532|601410|8C1D18|'
+        r'5C4712|E8B44A|3A2A04|F9E7C3)\b',
+        caseSensitive: false,
+      );
+      final lib = Directory(p.join(Directory.current.path, 'lib'));
+      final offenders = _offenders(
+        _dartFiles(lib),
+        forbidden,
+        (_) => false,
+      );
+      expect(
+        offenders,
+        isEmpty,
+        reason: 'Ningún color del baseline M3 debe aparecer en lib/.\n'
+            '${offenders.join('\n')}',
+      );
     });
   });
 }

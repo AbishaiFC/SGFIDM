@@ -115,6 +115,7 @@ Estados: `pendiente` · `en_curso` · `hecho` · `bloqueado`.
 | FL-DT-03 | DT | correctivo | Resto de issues de analyze (casts, variables, hex) | hecho     | Kilo       | 2026-12-11 | [abrir](TICKETS/FL-DT-03.md) |
 | FL-DT-04 | DT | correctivo | Issues de analyze restantes con Flutter 3.47.7 | hecho     | OpenCode   | 2026-12-11 | [abrir](TICKETS/FL-DT-04.md) |
 | FL-DT-05 | DT | correctivo | Goldens por plataforma para CI verde en Ubuntu | hecho     | OpenCode   | 2026-12-11 | [abrir](TICKETS/FL-DT-05.md) |
+| FL-DT-06 | DT | correctivo | Alineación del tema Flutter con el DS SGFIDM | hecho     | OpenCode   | 2026-12-11 | [abrir](TICKETS/FL-DT-06.md) |
 
 ## Resumen
 - Total de tickets: 87

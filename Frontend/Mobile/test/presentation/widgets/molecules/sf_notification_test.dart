@@ -3,6 +3,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sgfidm_mobile/core/theme/app_theme.dart';
 import 'package:sgfidm_mobile/presentation/widgets/molecules/sf_notification.dart';
 
 Widget _wrap(Widget child) => MaterialApp(
@@ -142,6 +143,47 @@ void main() {
       );
 
       expect(find.byType(SfNotification), findsOneWidget);
+    });
+
+    testWidgets('acento lateral por prioridad usa el feedback del DS',
+        (WidgetTester tester) async {
+      final expected = <SfNotificationVariant, int>{
+        SfNotificationVariant.alta: 0xFFA9442E, // error
+        SfNotificationVariant.media: 0xFF8A6414, // warning
+        SfNotificationVariant.baja: 0xFF33566E, // info
+        SfNotificationVariant.exito: 0xFF3E6B4F, // success
+      };
+      for (final entry in expected.entries) {
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.light(),
+            home: Scaffold(body: SfNotification(variant: entry.key)),
+          ),
+        );
+        final accent = tester.widget<Container>(find.byType(Container).first);
+        final decoration = accent.decoration! as BoxDecoration;
+        expect(
+          decoration.color?.toARGB32(),
+          entry.value,
+          reason: '${entry.key} debe usar el rol de feedback del DS',
+        );
+      }
+    });
+
+    testWidgets('ninguna variante usa el tertiary morado de M3',
+        (WidgetTester tester) async {
+      for (final variant in SfNotificationVariant.values) {
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.light(),
+            home: Scaffold(body: SfNotification(variant: variant)),
+          ),
+        );
+        final accent = tester.widget<Container>(find.byType(Container).first);
+        final decoration = accent.decoration! as BoxDecoration;
+        expect(decoration.color?.toARGB32(), isNot(0xFF7D5260));
+        expect(decoration.color?.toARGB32(), isNot(0xFF6750A4));
+      }
     });
   });
 }

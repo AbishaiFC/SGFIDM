@@ -17,6 +17,7 @@ class _WelcomeConfigPageState extends State<WelcomeConfigPage> {
   final _nameController = TextEditingController();
   final _currencyController = TextEditingController(text: 'MXN');
   bool _loading = false;
+  String? _error;
 
   @override
   void dispose() {
@@ -26,12 +27,21 @@ class _WelcomeConfigPageState extends State<WelcomeConfigPage> {
   }
 
   Future<void> _submit() async {
-    setState(() => _loading = true);
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
     try {
       await widget.onSave?.call(
         _nameController.text.trim(),
         _currencyController.text.trim(),
       );
+    } catch (_) {
+      if (mounted) {
+        setState(
+          () => _error = 'No se pudo guardar la configuración. Inténtalo de nuevo.',
+        );
+      }
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -67,6 +77,10 @@ class _WelcomeConfigPageState extends State<WelcomeConfigPage> {
                 controller: _currencyController,
                 label: 'Moneda',
               ),
+              if (_error != null) ...[
+                const SizedBox(height: 8),
+                Text(_error!, style: const TextStyle(color: Colors.red)),
+              ],
               const SizedBox(height: 24),
               ElevatedButton(
                 onPressed: _loading ? null : _submit,

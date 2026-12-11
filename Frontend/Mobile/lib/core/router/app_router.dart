@@ -118,8 +118,24 @@ GoRouter createAppRouter({String initialLocation = loginPath}) {
         routes: <RouteBase>[
           GoRoute(
             path: '/home/configure',
-            builder: (context, state) => WelcomeConfigPage(
-              onSave: (_, _) async => _go(context, '/home/first-steps'),
+            builder: (context, state) => Consumer(
+              builder: (context, ref, _) => WelcomeConfigPage(
+                // FL-F4-02: guardar en BusinessRepository (nada en
+                // SharedPreferences) y asegurar la sucursal implícita
+                // SUC-001 antes de continuar a primeros pasos.
+                onSave: (name, currency) async {
+                  if (name.isEmpty) {
+                    throw ArgumentError('El nombre del negocio es requerido');
+                  }
+                  final business = ref.read(shellBusinessProvider);
+                  await business.updateBusiness(<String, dynamic>{
+                    'name': name,
+                    'currency': currency,
+                  });
+                  await business.getImplicitBranch();
+                  if (context.mounted) _go(context, '/home/first-steps');
+                },
+              ),
             ),
           ),
           GoRoute(

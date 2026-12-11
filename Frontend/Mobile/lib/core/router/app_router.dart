@@ -19,6 +19,11 @@ import 'package:sgfidm_mobile/domain/entities/operations.dart' as ops;
 import 'package:sgfidm_mobile/domain/usecases/pos_confirmation_policy.dart';
 import 'package:sgfidm_mobile/domain/usecases/receipt_policy.dart';
 import 'package:sgfidm_mobile/presentation/pages/auth/login_page.dart';
+import 'package:sgfidm_mobile/presentation/pages/auth/recover_account_page.dart';
+import 'package:sgfidm_mobile/presentation/pages/auth/recovery_sent_page.dart';
+import 'package:sgfidm_mobile/presentation/pages/auth/register_page.dart';
+import 'package:sgfidm_mobile/presentation/pages/auth/reset_password_page.dart';
+import 'package:sgfidm_mobile/presentation/pages/auth/verify_email_page.dart';
 import 'package:sgfidm_mobile/presentation/pages/cash/cash_page.dart';
 import 'package:sgfidm_mobile/presentation/pages/cash/close_cash_page.dart';
 import 'package:sgfidm_mobile/presentation/pages/cash/open_cash_page.dart';
@@ -1541,17 +1546,90 @@ GoRouter createAppRouter({String initialLocation = loginPath}) {
           ),
         ),
       ),
-      for (final path in <String>[
-        '/auth/admin/register',
-        '/auth/admin/verify-email',
-        '/auth/admin/recover-account',
-        '/auth/admin/recovery-sent',
-        '/auth/admin/reset-password',
-      ])
-        GoRoute(
-          path: path,
-          builder: (context, state) => _AuthFallback(title: path.split('/').last),
+      GoRoute(
+        path: '/auth/admin/register',
+        builder: (context, state) => Consumer(
+          builder: (context, ref, _) => RegisterPage(
+            onRegister: (name, email, password) async {
+              await ref.read(shellAuthProvider).createAccount(
+                    name: name,
+                    email: email,
+                    password: password,
+                  );
+              if (context.mounted) {
+                context.go('/auth/admin/verify-email', extra: email);
+              }
+            },
+            onBackToLogin: () => _go(context, loginPath),
+          ),
         ),
+      ),
+      GoRoute(
+        path: '/auth/admin/verify-email',
+        builder: (context, state) {
+          final String email = (state.extra as String?) ??
+              state.uri.queryParameters['email'] ??
+              '';
+          final String? token = state.uri.queryParameters['token'];
+          return Consumer(
+            builder: (context, ref, _) => VerifyEmailPage(
+              email: email,
+              token: token,
+              onVerifyToken: (token) =>
+                  ref.read(shellAuthProvider).verifyEmail(token: token),
+              onResend: (email) =>
+                  ref.read(shellAuthProvider).resendVerification(email),
+              onBackToLogin: () => _go(context, loginPath),
+            ),
+          );
+        },
+      ),
+      GoRoute(
+        path: '/auth/admin/recover-account',
+        builder: (context, state) => Consumer(
+          builder: (context, ref, _) => RecoverAccountPage(
+            onRecover: (email) async {
+              await ref.read(shellAuthProvider).recoveryAccount(email);
+              if (context.mounted) {
+                context.go('/auth/admin/recovery-sent', extra: email);
+              }
+            },
+            onBackToLogin: () => _go(context, loginPath),
+          ),
+        ),
+      ),
+      GoRoute(
+        path: '/auth/admin/recovery-sent',
+        builder: (context, state) {
+          final String email = (state.extra as String?) ?? '';
+          return Consumer(
+            builder: (context, ref, _) => RecoverySentPage(
+              email: email,
+              onResend: (email) =>
+                  ref.read(shellAuthProvider).recoveryAccount(email),
+              onBackToLogin: () => _go(context, loginPath),
+            ),
+          );
+        },
+      ),
+      GoRoute(
+        path: '/auth/admin/reset-password',
+        builder: (context, state) {
+          final String? token = state.uri.queryParameters['token'];
+          return Consumer(
+            builder: (context, ref, _) => ResetPasswordPage(
+              token: token,
+              onReset: (token, newPassword) =>
+                  ref.read(shellAuthProvider).resetPassword(
+                        token: token,
+                        newPassword: newPassword,
+                      ),
+              onBackToLogin: () => _go(context, loginPath),
+              onRequestNewLink: () => _go(context, '/auth/admin/recover-account'),
+            ),
+          );
+        },
+      ),
 
       // NOT-01: pantalla completa (los modales del PWA son rutas en Android).
       GoRoute(

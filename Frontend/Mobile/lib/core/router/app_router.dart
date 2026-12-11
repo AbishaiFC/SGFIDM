@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:sgfidm_mobile/core/router/solo_guard.dart';
 import 'package:sgfidm_mobile/domain/entities/engagement.dart' as domain;
 import 'package:sgfidm_mobile/data/repositories/cash_repository.dart';
+import 'package:sgfidm_mobile/data/repositories/dashboard_repository.dart';
 import 'package:sgfidm_mobile/data/repositories/finance_repository.dart';
 import 'package:sgfidm_mobile/data/repositories/products_repository.dart';
 import 'package:sgfidm_mobile/data/repositories/sales_repository.dart';
@@ -27,6 +28,8 @@ import 'package:sgfidm_mobile/presentation/pages/products/register_product_page.
 import 'package:sgfidm_mobile/presentation/pages/reports/reports_page.dart';
 import 'package:sgfidm_mobile/presentation/pages/settings/settings_page.dart';
 import 'package:sgfidm_mobile/presentation/shell/app_shell.dart';
+import 'package:sgfidm_mobile/presentation/viewmodels/dashboard_viewmodel.dart';
+import 'package:sgfidm_mobile/presentation/viewmodels/session_viewmodel.dart';
 import 'package:sgfidm_mobile/presentation/widgets/molecules/sf_empty_state.dart';
 
 /// Ruta de entrada del MVP Solo (idéntica al PWA).
@@ -126,6 +129,40 @@ final firstStepsProvider = FutureProvider<FirstStepsData>((ref) async {
     hasExpense: expenses.isNotEmpty,
   );
 });
+
+final dashboardRepositoryProvider = Provider<DashboardRepository>(
+  (ref) => HttpDashboardRepository(apiClient: ref.watch(shellApiProvider)),
+);
+
+/// Periodo seleccionado en INICIO-03 (Hoy por defecto, RF6).
+final dashboardRangeProvider =
+    StateProvider<domain.DateRangeKey>((ref) => domain.DateRangeKey.hoy);
+
+/// Datos reales del dashboard: sesión + indicadores/alertas del repositorio.
+final dashboardDataProvider = FutureProvider<DashboardViewModel>((ref) async {
+  final auth = ref.watch(shellAuthProvider);
+  final session = ref.watch(sessionViewModelProvider(auth));
+  await session.load();
+  final vm = ref.watch(
+    dashboardViewModelProvider((ref.watch(dashboardRepositoryProvider), session)),
+  );
+  final user = await auth.getCurrentUser();
+  if (user != null) vm.setAccountCode(user.code);
+  await vm.load(range: ref.watch(dashboardRangeProvider));
+  return vm;
+});
+
+String _rangeLabel(domain.DateRangeKey range) => switch (range) {
+      domain.DateRangeKey.hoy => 'Hoy',
+      domain.DateRangeKey.semana => 'Semana',
+      domain.DateRangeKey.mes => 'Mes',
+    };
+
+domain.DateRangeKey _rangeFromLabel(String label) => switch (label) {
+      'Semana' => domain.DateRangeKey.semana,
+      'Mes' => domain.DateRangeKey.mes,
+      _ => domain.DateRangeKey.hoy,
+    };
 
 class _RouteLoading extends StatelessWidget {
   const _RouteLoading({required this.title});
@@ -271,7 +308,40 @@ GoRouter createAppRouter({String initialLocation = loginPath}) {
           ),
           GoRoute(
             path: '/dashboard',
-            builder: (context, state) => const DashboardPage(),
+            builder: (context, state) => Consumer(
+              builder: (context, ref, _) {
+                final data = ref.watch(dashboardDataProvider);
+                return data.when(
+                  data: (vm) => DashboardPage(
+                    indicators: vm.indicators
+                        .map(
+                          (ind) => DashboardIndicator(
+                            label: ind.eyebrow,
+                            value: ind.value,
+                          ),
+                        )
+                        .toList(),
+                    alerts: vm.alerts
+                        .map(
+                          (a) => a.detail.isEmpty
+                              ? a.title
+                              : '${a.title} — ${a.detail}',
+                        )
+                        .toList(),
+                    period: _rangeLabel(ref.watch(dashboardRangeProvider)),
+                    isEmpty: vm.indicators.isEmpty && vm.alerts.isEmpty,
+                    onPeriodChanged: (label) => ref
+                        .read(dashboardRangeProvider.notifier)
+                        .state = _rangeFromLabel(label),
+                  ),
+                  loading: () => const _RouteLoading(title: 'Dashboard'),
+                  error: (_, _) => _RouteError(
+                    title: 'Dashboard',
+                    onRetry: () => ref.invalidate(dashboardDataProvider),
+                  ),
+                );
+              },
+            ),
           ),
           GoRoute(
             path: '/dashboard/activity',

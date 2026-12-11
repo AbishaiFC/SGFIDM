@@ -1,0 +1,29 @@
+name: Regenerar goldens Linux
+
+# Utilidad de mantenimiento (FL-DT-05): los goldens se capturan con el
+# rasterizado de texto del sistema operativo. Los de `Frontend/Mobile` se
+# generaron en Windows; GitHub Actions corre en Ubuntu. Este job genera los
+# goldens en el mismo SO que la CI y los publica como artefacto.
+# Solo se ejecuta manualmente (workflow_dispatch); no se dispara en push/PR.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  update-goldens:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.7'
+      - name: Install dependencies
+        run: cd Frontend/Mobile && flutter pub get
+      - name: Regenerar goldens en Linux
+        run: cd Frontend/Mobile && flutter test --update-goldens test/golden/golden_bundle_test.dart
+      - name: Subir goldens Linux
+        uses: actions/upload-artifact@v4
+        with:
+          name: goldens-linux
+          path: Frontend/Mobile/test/golden/goldens/
+          retention-days: 7

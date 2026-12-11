@@ -11,6 +11,7 @@ class PosTerminalPage extends StatefulWidget {
     this.onAddProduct,
     this.onCheckout,
     this.onScan,
+    this.errorMessage,
   });
 
   final List<PosCartItem> cartItems;
@@ -18,6 +19,7 @@ class PosTerminalPage extends StatefulWidget {
   final VoidCallback? onAddProduct;
   final VoidCallback? onCheckout;
   final VoidCallback? onScan;
+  final String? errorMessage;
 
   @override
   State<PosTerminalPage> createState() => _PosTerminalPageState();
@@ -65,6 +67,20 @@ class _PosTerminalPageState extends State<PosTerminalPage> {
                     'Total: ${widget.total}',
                     style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                     textAlign: TextAlign.center,
+                  ),
+                  if (widget.errorMessage != null) ...[
+                    const SizedBox(height: 8),
+                    Text(
+                      widget.errorMessage!,
+                      style: const TextStyle(color: Colors.red),
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
+                  const SizedBox(height: 8),
+                  OutlinedButton.icon(
+                    onPressed: widget.onAddProduct,
+                    icon: const Icon(Icons.add_shopping_cart),
+                    label: const Text('Agregar producto'),
                   ),
                   const SizedBox(height: 8),
                   Row(

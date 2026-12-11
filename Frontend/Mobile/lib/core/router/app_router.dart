@@ -1,6 +1,8 @@
 // Ticket FL-F3-01 — Router go_router del MVP Solo.
 // Refs: Docs/01-Specs/Inventario_Vistas_Figma_vs_Specs_v2.3.md §4; PWA: app.routes.ts + feature routes; Android: back gesture y deep links.
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -31,6 +33,7 @@ import 'package:sgfidm_mobile/presentation/pages/settings/settings_page.dart';
 import 'package:sgfidm_mobile/presentation/shell/app_shell.dart';
 import 'package:sgfidm_mobile/presentation/viewmodels/dashboard_viewmodel.dart';
 import 'package:sgfidm_mobile/presentation/viewmodels/products_viewmodel.dart';
+import 'package:sgfidm_mobile/presentation/viewmodels/pos_viewmodel.dart';
 import 'package:sgfidm_mobile/presentation/viewmodels/session_viewmodel.dart';
 import 'package:sgfidm_mobile/presentation/widgets/molecules/sf_empty_state.dart';
 
@@ -260,6 +263,250 @@ final inventoryItemsProvider = FutureProvider<List<InventoryItem>>((ref) async {
       )
       .toList();
 });
+
+final posViewModelProvider = Provider<PosViewModel>(
+  (ref) => PosViewModel(
+    ref.watch(salesRepositoryProvider),
+    ref.watch(sessionViewModelProvider(ref.watch(shellAuthProvider))),
+  ),
+);
+
+class _PosRoute extends ConsumerStatefulWidget {
+  const _PosRoute();
+
+  @override
+  ConsumerState<_PosRoute> createState() => _PosRouteState();
+}
+
+class _PosRouteState extends ConsumerState<_PosRoute> {
+  late Future<void> _ready;
+  bool _hasOpenCash = false;
+  String? _error;
+  String? _terminalCode;
+  List<Product> _products = const <Product>[];
+  Timer? _autoClose;
+  BuildContext? _dialogContext;
+
+  @override
+  void initState() {
+    super.initState();
+    _ready = _load();
+  }
+
+  @override
+  void dispose() {
+    _autoClose?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _load() async {
+    final auth = ref.read(shellAuthProvider);
+    final session = ref.read(sessionViewModelProvider(auth));
+    await session.load();
+    final user = await auth.getCurrentUser();
+    final currentSession = await auth.getCurrentSession();
+    _terminalCode = currentSession?.terminalCode;
+    final vm = ref.read(posViewModelProvider);
+    if (user != null) vm.setCashierCode(user.code);
+    final methods =
+        await ref.read(shellBusinessProvider).listPaymentMethods();
+    final cashMethods = methods.where((m) => m.isCash && m.activo).toList();
+    final method = cashMethods.isNotEmpty
+        ? cashMethods.first
+        : (methods.isNotEmpty ? methods.first : null);
+    if (method != null) vm.setPaymentMethod(method.code);
+    _products =
+        await ref.read(productsRepositoryProvider).listProducts(activeOnly: true);
+    _hasOpenCash = user != null &&
+        await ref.read(cashRepositoryProvider).getOpenSession(user.code) != null;
+  }
+
+  String _nameOf(String code) {
+    for (final p in _products) {
+      if (p.code == code) return p.name;
+    }
+    return code;
+  }
+
+  void _addLine(Product product) {
+    ref.read(posViewModelProvider).addLine(
+          CartLine(
+            productCode: product.code,
+            quantity: 1,
+            frozenUnitPrice: product.salePrice,
+            frozenUnitCost: product.acquisitionCost,
+            discount: 0,
+          ),
+        );
+    setState(() => _error = null);
+  }
+
+  Future<void> _pickProduct() async {
+    final picked = await showDialog<Product>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Agregar producto'),
+        content: SizedBox(
+          width: double.maxFinite,
+          child: _products.isEmpty
+              ? const Text('Sin productos')
+              : ListView.builder(
+                  shrinkWrap: true,
+                  itemCount: _products.length,
+                  itemBuilder: (context, index) {
+                    final p = _products[index];
+                    return ListTile(
+                      title: Text(p.name),
+                      subtitle: Text(p.code),
+                      trailing: Text('\$${p.salePrice}'),
+                      onTap: () => Navigator.of(dialogContext).pop(p),
+                    );
+                  },
+                ),
+        ),
+      ),
+    );
+    if (picked != null && mounted) _addLine(picked);
+  }
+
+  Future<void> _scanByBarcode() async {
+    var code = '';
+    final result = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Escanear código'),
+        content: TextField(
+          autofocus: true,
+          decoration: const InputDecoration(labelText: 'Código de barras'),
+          onChanged: (value) => code = value,
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: const Text('Cancelar'),
+          ),
+          TextButton(
+            onPressed: () =>
+                Navigator.of(dialogContext).pop(code.trim()),
+            child: const Text('Agregar'),
+          ),
+        ],
+      ),
+    );
+    if (result == null || result.isEmpty || !mounted) return;
+    final product =
+        await ref.read(productsRepositoryProvider).getProductByBarcode(result);
+    if (!mounted) return;
+    if (product == null) {
+      setState(() => _error = 'Producto no encontrado para el código');
+    } else {
+      _addLine(product);
+    }
+  }
+
+  Future<void> _checkout() async {
+    final vm = ref.read(posViewModelProvider);
+    if (vm.isEmpty) {
+      setState(() => _error = 'Agrega productos al carrito');
+      return;
+    }
+    try {
+      final sale = await vm.confirmSale(
+        terminalCode: _terminalCode ?? 'POS-001',
+      );
+      vm.clear();
+      ref.invalidate(firstStepsProvider);
+      ref.invalidate(dashboardDataProvider);
+      if (!mounted) return;
+      setState(() => _error = null);
+      // B2: la confirmación se auto-cierra a los 3 s. El diálogo vive en el
+      // Navigator raíz (showDialog por defecto), así que el pop se hace
+      // sobre su propio contexto, no sobre el de esta ruta.
+      _autoClose?.cancel();
+      _autoClose = Timer(const Duration(seconds: 3), () {
+        final dialogContext = _dialogContext;
+        if (mounted && dialogContext != null) {
+          Navigator.of(dialogContext).pop();
+        }
+      });
+      await showDialog<void>(
+        context: context,
+        barrierDismissible: false,
+        builder: (dialogContext) {
+          _dialogContext = dialogContext;
+          return AlertDialog(
+            title: const Text('Venta confirmada'),
+            content: Text('${sale.code} — \$${sale.total}'),
+          );
+        },
+      );
+      _dialogContext = null;
+      _autoClose?.cancel();
+    } catch (_) {
+      if (mounted) {
+        setState(
+          () => _error = 'No se pudo completar la venta. Inténtalo de nuevo.',
+        );
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<void>(
+      future: _ready,
+      builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          return _RouteError(
+            title: 'POS',
+            onRetry: () => setState(() => _ready = _load()),
+          );
+        }
+        if (!snapshot.hasData && snapshot.connectionState != ConnectionState.done) {
+          return const _RouteLoading(title: 'POS');
+        }
+        if (!_hasOpenCash) {
+          return Scaffold(
+            appBar: AppBar(title: const Text('POS')),
+            body: Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24.0),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Text('Abre una caja para vender'),
+                    const SizedBox(height: 16),
+                    ElevatedButton(
+                      onPressed: () => _go(context, '/cash/open'),
+                      child: const Text('Abrir caja'),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        }
+        final vm = ref.watch(posViewModelProvider);
+        return PosTerminalPage(
+          cartItems: vm.lines
+              .map(
+                (line) => PosCartItem(
+                  name: _nameOf(line.productCode),
+                  price: '\$${line.frozenUnitPrice}',
+                  quantity: line.quantity,
+                ),
+              )
+              .toList(),
+          total: vm.total.toStringAsFixed(2),
+          errorMessage: _error,
+          onAddProduct: _pickProduct,
+          onScan: _scanByBarcode,
+          onCheckout: _checkout,
+        );
+      },
+    );
+  }
+}
 
 class _RouteLoading extends StatelessWidget {
   const _RouteLoading({required this.title});
@@ -505,9 +752,7 @@ GoRouter createAppRouter({String initialLocation = loginPath}) {
           ),
           GoRoute(
             path: '/pos',
-            builder: (context, state) => PosTerminalPage(
-              onCheckout: () => _go(context, '/cash'),
-            ),
+            builder: (context, state) => const _PosRoute(),
           ),
           GoRoute(
             path: '/cash',

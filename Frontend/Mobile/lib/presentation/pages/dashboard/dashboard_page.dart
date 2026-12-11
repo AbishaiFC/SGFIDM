@@ -60,16 +60,14 @@ class _DashboardPageState extends State<DashboardPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Period filter
-              Row(
+              // Period filter (Wrap: a 320 dp los chips no desbordan).
+              Wrap(
+                spacing: 8.0,
                 children: ['Hoy', 'Semana', 'Mes'].map((p) {
-                  return Padding(
-                    padding: const EdgeInsets.only(right: 8.0),
-                    child: ChoiceChip(
-                      label: Text(p),
-                      selected: widget.period == p,
-                      onSelected: (_) => widget.onPeriodChanged?.call(p),
-                    ),
+                  return ChoiceChip(
+                    label: Text(p),
+                    selected: widget.period == p,
+                    onSelected: (_) => widget.onPeriodChanged?.call(p),
                   );
                 }).toList(),
               ),
@@ -82,7 +80,7 @@ class _DashboardPageState extends State<DashboardPage> {
                   crossAxisCount: 2,
                   mainAxisSpacing: 8,
                   crossAxisSpacing: 8,
-                  childAspectRatio: 1.5,
+                  mainAxisExtent: 112,
                 ),
                 itemCount: widget.indicators.length,
                 itemBuilder: (context, index) {

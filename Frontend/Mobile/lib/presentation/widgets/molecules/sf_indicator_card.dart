@@ -43,17 +43,26 @@ class SfIndicatorCard extends StatelessWidget {
           children: [
             Text(
               eyebrow.toUpperCase(),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: theme.textTheme.labelSmall?.copyWith(
                 color: colorScheme.onSurfaceVariant,
                 letterSpacing: 0.5,
               ),
             ),
             const SizedBox(height: 8.0),
-            Text(
-              value,
-              style: theme.textTheme.headlineSmall?.copyWith(
-                color: colorScheme.onSurface,
-                fontWeight: FontWeight.w600,
+            // El valor monetario nunca rompe la tarjeta: se escala a una
+            // sola línea en vez de envolver y desbordar la celda (FL-F7-02).
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(
+                value,
+                maxLines: 1,
+                style: theme.textTheme.headlineSmall?.copyWith(
+                  color: colorScheme.onSurface,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
             if (delta.isNotEmpty) ...[

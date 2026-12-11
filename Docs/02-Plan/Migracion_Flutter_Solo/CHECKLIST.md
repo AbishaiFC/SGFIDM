@@ -106,6 +106,14 @@ Estados: `pendiente` · `en_curso` · `hecho` · `bloqueado`.
 | FL-F7-02 | F7   | verificación | Golden tests contra Figma                       | hecho     | Kilo       | 2026-12-11 | [abrir](TICKETS/FL-F7-02.md) |
 | FL-F7-03 | F7   | verificación | CI y cierre del MVP Solo                        | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F7-03.md) |
 
+## Deuda técnica (correctivos P-06, fuera del conteo 87)
+
+| ID | Fase | Tipo | Título | Estado | Agente | Fecha | Ticket |
+|---|---|---|---|---|---|---|---|
+| FL-DT-01 | DT | correctivo | Test agregación 24 h notificaciones (FL-F1-15) | hecho     | Kilo       | 2026-12-11 | [abrir](TICKETS/FL-DT-01.md) |
+| FL-DT-02 | DT | correctivo | Warnings unused_field ReportsViewModel (FL-F1-23) | pendiente | Kilo | 2026-12-11 | [abrir](TICKETS/FL-DT-02.md) |
+| FL-DT-03 | DT | correctivo | Resto de issues de analyze (casts, variables, hex) | pendiente | Kilo | 2026-12-11 | [abrir](TICKETS/FL-DT-03.md) |
+
 ## Resumen
 - Total de tickets: 87
 - Hechos: 56

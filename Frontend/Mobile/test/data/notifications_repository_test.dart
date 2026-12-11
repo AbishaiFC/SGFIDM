@@ -428,7 +428,33 @@ void main() {
     });
 
     test('findAggregate devuelve existente dentro de la ventana', () async {
-      final Notification? aggregate = await repo.findAggregate(
+      // FL-DT-01: la semilla por defecto trae fechas fijas (2026-12-08) que
+      // ya salieron de la ventana de 24 h; se siembra un NOT-002 reciente.
+      final DateTime haceUnaHora = DateTime.now().toUtc().subtract(
+        const Duration(hours: 1),
+      );
+      final List<Map<String, dynamic>> dentroVentana =
+          <Map<String, dynamic>>[
+        <String, dynamic>{
+          'code': 'NOT-002',
+          'type': 'inventario',
+          'priority': 'media',
+          'branchCode': 'SUC-001',
+          'title': 'Stock bajo',
+          'message': 'Café de altura por debajo del mínimo.',
+          'state': 'generada',
+          'createdAt': haceUnaHora.toIso8601String(),
+          'aggregateKey': 'STOCK_BAJO_SUC-001',
+        },
+      ];
+      final HttpNotificationsRepository repoDentro =
+          HttpNotificationsRepository(
+        apiClient: ApiClient(
+          seedLoader: () async => _buildSeed(notifications: dentroVentana),
+        ),
+      );
+
+      final Notification? aggregate = await repoDentro.findAggregate(
         aggregateKey: 'STOCK_BAJO_SUC-001',
       );
       expect(aggregate, isNotNull);

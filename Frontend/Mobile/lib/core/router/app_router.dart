@@ -245,6 +245,22 @@ class _ProductsRouteState extends ConsumerState<_ProductsRoute> {
   }
 }
 
+/// Existencias de solo lectura (INV-01): productos activos del repositorio;
+/// la alerta marca `stock <= minimumStock`. Nunca se editan desde la vista.
+final inventoryItemsProvider = FutureProvider<List<InventoryItem>>((ref) async {
+  final products =
+      await ref.watch(productsRepositoryProvider).listProducts(activeOnly: true);
+  return products
+      .map(
+        (p) => InventoryItem(
+          productName: p.name,
+          stock: p.stock,
+          lowStock: p.minimumStock != null && p.stock <= p.minimumStock!,
+        ),
+      )
+      .toList();
+});
+
 class _RouteLoading extends StatelessWidget {
   const _RouteLoading({required this.title});
 
@@ -473,7 +489,19 @@ GoRouter createAppRouter({String initialLocation = loginPath}) {
           ),
           GoRoute(
             path: '/inventory',
-            builder: (context, state) => const InventoryPage(),
+            builder: (context, state) => Consumer(
+              builder: (context, ref, _) {
+                final data = ref.watch(inventoryItemsProvider);
+                return data.when(
+                  data: (items) => InventoryPage(items: items),
+                  loading: () => const _RouteLoading(title: 'Existencias'),
+                  error: (_, _) => _RouteError(
+                    title: 'Existencias',
+                    onRetry: () => ref.invalidate(inventoryItemsProvider),
+                  ),
+                );
+              },
+            ),
           ),
           GoRoute(
             path: '/pos',

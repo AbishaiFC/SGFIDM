@@ -27,6 +27,9 @@ Widget _host(GoRouter router) => ProviderScope(
         shellNotificationsProvider.overrideWith(
           (ref) => HttpNotificationsRepository(apiClient: ApiClient()),
         ),
+        inventoryItemsProvider.overrideWith(
+          (ref) => Future.value(const <InventoryItem>[]),
+        ),
       ],
       child: MaterialApp.router(routerConfig: router),
     );

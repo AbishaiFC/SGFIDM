@@ -54,7 +54,7 @@ class MockAuthRepository implements AuthRepository {
       session != null && session!.isActive;
 }
 
-Role _cashierRole() => Role(
+Role _cashierRole() => const Role(
   code: 'ROL-CAJERO',
   name: 'Cajero',
   kind: RoleKind.predefined,
@@ -63,7 +63,7 @@ Role _cashierRole() => Role(
     PermissionKeys.posOperate,
     PermissionKeys.salesViewOwn,
   ],
-  scope: const RoleScope(
+  scope: RoleScope(
     branches: ScopeBranches.active,
     sales: SalesScope.own,
     showCosts: false,
@@ -77,7 +77,7 @@ Role _cashierRole() => Role(
   createdAt: '2026-12-07T09:00:00.000Z',
 );
 
-Role _ownerRole() => Role(
+Role _ownerRole() => const Role(
   code: 'ROL-OWNER',
   name: 'Propietario',
   kind: RoleKind.owner,
@@ -88,7 +88,7 @@ Role _ownerRole() => Role(
     PermissionKeys.costsView,
     PermissionKeys.rolesManage,
   ],
-  scope: const RoleScope(
+  scope: RoleScope(
     branches: ScopeBranches.all,
     sales: SalesScope.consolidated,
     showCosts: true,
@@ -102,14 +102,14 @@ Role _ownerRole() => Role(
   createdAt: '2026-12-07T09:00:00.000Z',
 );
 
-Account _activeAccount() => Account(
+Account _activeAccount() => const Account(
   code: 'EMP-001',
   status: AccountStatus.active,
   failedAttempts: 0,
   pinFailedAttempts: 0,
 );
 
-Account _blockedAccount() => Account(
+Account _blockedAccount() => const Account(
   code: 'EMP-002',
   status: AccountStatus.blocked,
   failedAttempts: 5,
@@ -127,7 +127,7 @@ Session _activeSession(String roleCode) => Session(
   status: SessionStatus.active,
 );
 
-AuthUser _singleBranchUser() => AuthUser(
+AuthUser _singleBranchUser() => const AuthUser(
   code: 'EMP-001',
   name: 'Ana',
   rol: 'ROL-CAJERO',
@@ -136,7 +136,7 @@ AuthUser _singleBranchUser() => AuthUser(
   intentosFallidos: 0,
 );
 
-AuthUser _multiBranchUser() => AuthUser(
+AuthUser _multiBranchUser() => const AuthUser(
   code: 'EMP-001',
   name: 'Ana',
   rol: 'ROL-OWNER',
@@ -145,7 +145,7 @@ AuthUser _multiBranchUser() => AuthUser(
   intentosFallidos: 0,
 );
 
-AuthUser _noBranchUser() => AuthUser(
+AuthUser _noBranchUser() => const AuthUser(
   code: 'EMP-001',
   name: 'Ana',
   rol: 'ROL-CAJERO',
@@ -282,34 +282,34 @@ void main() {
       expect(vm.canExport, isFalse);
     });
 
-    test('canEditRole true para rol editable', () {
+    test('canEditRole false para el propietario (matriz §5)', () {
       final vm = SessionViewModel(MockAuthRepository(
         user: _multiBranchUser(),
         session: _activeSession('ROL-OWNER'),
       ));
       vm.setSessionData(role: _ownerRole(), account: _activeAccount());
-      expect(vm.canEditRole, isTrue);
+      expect(vm.canEditRole, isFalse);
     });
 
-    test('canEditRole false para rol no editable', () {
+    test('canEditRole true para rol predefinido', () {
       final vm = SessionViewModel(MockAuthRepository(
         user: _singleBranchUser(),
         session: _activeSession('ROL-CAJERO'),
       ));
       vm.setSessionData(role: _cashierRole(), account: _activeAccount());
-      expect(vm.canEditRole, isFalse);
+      expect(vm.canEditRole, isTrue);
     });
 
-    test('canDeleteRole true para rol deletable', () {
+    test('canDeleteRole false para el propietario (matriz §5)', () {
       final vm = SessionViewModel(MockAuthRepository(
         user: _multiBranchUser(),
         session: _activeSession('ROL-OWNER'),
       ));
       vm.setSessionData(role: _ownerRole(), account: _activeAccount());
-      expect(vm.canDeleteRole, isTrue);
+      expect(vm.canDeleteRole, isFalse);
     });
 
-    test('canDeleteRole false para rol no deletable', () {
+    test('canDeleteRole false para rol predefinido', () {
       final vm = SessionViewModel(MockAuthRepository(
         user: _singleBranchUser(),
         session: _activeSession('ROL-CAJERO'),

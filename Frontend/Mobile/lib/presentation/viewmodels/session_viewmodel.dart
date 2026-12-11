@@ -5,9 +5,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sgfidm_mobile/data/repositories/auth_repository.dart';
 import 'package:sgfidm_mobile/domain/entities/identity.dart';
+import 'package:sgfidm_mobile/domain/usecases/permissions_policy.dart';
 
 class SessionViewModel {
   SessionViewModel(this._auth);
+
+  static const PermissionsPolicy _permissionsPolicy = PermissionsPolicy();
 
   final AuthRepository _auth;
 
@@ -43,9 +46,11 @@ class SessionViewModel {
 
   bool get canExport => can(PermissionKeys.reportExport);
 
-  bool get canEditRole => _role?.editable ?? false;
+  bool get canEditRole =>
+      _role != null && _permissionsPolicy.canEdit(_role!);
 
-  bool get canDeleteRole => _role?.deletable ?? false;
+  bool get canDeleteRole =>
+      _role != null && _permissionsPolicy.canDelete(_role!);
 
   bool can(PermissionKey permission) =>
       _role?.permissions.contains(permission) ?? false;

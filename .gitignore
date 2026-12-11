@@ -26,3 +26,10 @@ MEMORY.md
 
 # Fuentes originales de Inter (la app usa public/fonts/ optimizado)
 Frontend/PWA/Inter/
+
+# Kilo (sesiones y cache del agente)
+.kilo/
+
+# Configuración local de DevTools y artefactos generados (no compartir)
+Frontend/Mobile/devtools_options.yaml
+Frontend/PWA/component-dependency-map.html

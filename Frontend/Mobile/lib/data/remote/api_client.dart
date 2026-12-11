@@ -141,6 +141,8 @@ abstract final class AuthEndpoints {
   static const String recovery = '/auth/recovery';
   static const String resetPassword = '/auth/reset-password';
   static const String account = '/auth/account';
+  static const String verifyEmail = '/auth/verify-email';
+  static const String resendVerification = '/auth/resend-verification';
 }
 
 abstract final class ApiCodePrefixes {
@@ -596,6 +598,22 @@ class MockApiInterceptor extends Interceptor {
         },
       );
       _resolve(handler, options, created, statusCode: 201);
+      return;
+    }
+
+    if (method == 'POST' && endpoint == AuthEndpoints.verifyEmail) {
+      final String token = (body['token'] ?? '').toString().trim();
+      if (token.isEmpty) {
+        _reject(handler, options, 400, 'Token de verificación inválido');
+        return;
+      }
+      _resolve(handler, options, null);
+      return;
+    }
+
+    if (method == 'POST' &&
+        endpoint == AuthEndpoints.resendVerification) {
+      _resolve(handler, options, null);
       return;
     }
 

@@ -42,6 +42,12 @@ const Role _ownerRole = Role(
 );
 
 class _FakeAuth implements AuthRepository {
+
+  @override
+  Future<void> verifyEmail({required String token}) async {}
+
+  @override
+  Future<void> resendVerification(String email) async {}
   bool fail = false;
   String? email;
   String? password;

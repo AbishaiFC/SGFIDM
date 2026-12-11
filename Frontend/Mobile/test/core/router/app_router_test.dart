@@ -28,6 +28,12 @@ import 'package:sgfidm_mobile/presentation/viewmodels/reports_viewmodel.dart';
 import 'package:sgfidm_mobile/presentation/viewmodels/session_viewmodel.dart';
 
 class _FakeAuth implements AuthRepository {
+
+  @override
+  Future<void> verifyEmail({required String token}) async {}
+
+  @override
+  Future<void> resendVerification(String email) async {}
   @override
   Future<LoginResult> login({required String email, required String password}) =>
       throw UnimplementedError();

@@ -108,6 +108,12 @@ abstract interface class AuthRepository {
     required String password,
   });
 
+  /// Confirma el correo con el token del enlace enviado a la bandeja.
+  Future<void> verifyEmail({required String token});
+
+  /// Reenvía el correo de verificación a [email].
+  Future<void> resendVerification(String email);
+
   Future<void> recoveryAccount(String email);
 
   Future<void> resetPassword({
@@ -189,6 +195,22 @@ class HttpAuthRepository implements AuthRepository {
       },
     );
     return Account.fromJson(_asMap(response.data));
+  });
+
+  @override
+  Future<void> verifyEmail({required String token}) => _guard(() async {
+    await _api.post(
+      AuthEndpoints.verifyEmail,
+      data: <String, dynamic>{'token': token.trim()},
+    );
+  });
+
+  @override
+  Future<void> resendVerification(String email) => _guard(() async {
+    await _api.post(
+      AuthEndpoints.resendVerification,
+      data: <String, dynamic>{'email': email.trim()},
+    );
   });
 
   @override

@@ -10,6 +10,12 @@ import 'package:sgfidm_mobile/presentation/viewmodels/dashboard_viewmodel.dart';
 import 'package:sgfidm_mobile/presentation/viewmodels/session_viewmodel.dart';
 
 class MockAuthRepository implements AuthRepository {
+
+  @override
+  Future<void> verifyEmail({required String token}) async {}
+
+  @override
+  Future<void> resendVerification(String email) async {}
   MockAuthRepository({this.user, this.session});
 
   final AuthUser? user;

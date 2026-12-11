@@ -9,10 +9,12 @@ class OpenCashPage extends StatefulWidget {
     super.key,
     this.suggestedAmount = '0',
     this.onOpen,
+    this.errorMessage,
   });
 
   final String suggestedAmount;
   final Future<void> Function(String amount)? onOpen;
+  final String? errorMessage;
 
   @override
   State<OpenCashPage> createState() => _OpenCashPageState();
@@ -58,6 +60,13 @@ class _OpenCashPageState extends State<OpenCashPage> {
                 label: 'Fondo inicial',
                 keyboardType: SfTextFieldKeyboardType.number,
               ),
+              if (widget.errorMessage != null) ...[
+                const SizedBox(height: 12),
+                Text(
+                  widget.errorMessage!,
+                  style: const TextStyle(color: Colors.red),
+                ),
+              ],
               const SizedBox(height: 24),
               ElevatedButton(
                 onPressed: _loading ? null : _submit,

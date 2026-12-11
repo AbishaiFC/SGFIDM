@@ -685,6 +685,112 @@ class _CashRouteState extends ConsumerState<_CashRoute> {
   }
 }
 
+class _OpenCashRoute extends ConsumerStatefulWidget {
+  const _OpenCashRoute();
+
+  @override
+  ConsumerState<_OpenCashRoute> createState() => _OpenCashRouteState();
+}
+
+class _OpenCashRouteState extends ConsumerState<_OpenCashRoute> {
+  late Future<void> _ready;
+  String _suggested = '0';
+  String? _error;
+  String? _employeeCode;
+  String? _branchCode;
+  String? _terminalCode;
+
+  @override
+  void initState() {
+    super.initState();
+    _ready = _load();
+  }
+
+  Future<void> _load() async {
+    final auth = ref.read(shellAuthProvider);
+    final session = ref.read(sessionViewModelProvider(auth));
+    await session.load();
+    final user = await auth.getCurrentUser();
+    if (user == null) return;
+    _employeeCode = user.code;
+    _branchCode = session.activeBranch;
+    _terminalCode = (await auth.getCurrentSession())?.terminalCode;
+    final repo = ref.read(cashRepositoryProvider);
+    await ref.read(cashViewModelProvider).getOpenSession(user.code);
+    final sessions = await repo.listSessions();
+    final closed = sessions
+        .where(
+          (s) =>
+              s.employeeCode == user.code &&
+              s.status == ops.CashSessionStatus.cerrada &&
+              s.closedAt != null,
+        )
+        .toList()
+      ..sort((a, b) => b.closedAt!.compareTo(a.closedAt!));
+    if (closed.isNotEmpty) {
+      _suggested =
+          (closed.first.countedCash ?? closed.first.expectedCash ?? 0)
+              .toString();
+    }
+  }
+
+  Future<void> _open(String raw) async {
+    final amount = num.tryParse(raw.replaceAll(',', ''));
+    if (amount == null || amount < 0) {
+      setState(
+        () => _error =
+            'Ingresa un fondo inicial válido mayor o igual a cero.',
+      );
+      return;
+    }
+    if (_employeeCode == null || _branchCode == null) {
+      setState(
+        () => _error = 'No hay una sucursal activa para abrir la caja.',
+      );
+      return;
+    }
+    try {
+      await ref.read(cashViewModelProvider).openSession(
+            employeeCode: _employeeCode!,
+            branchCode: _branchCode!,
+            initialFund: amount,
+            terminalCode: _terminalCode,
+          );
+      if (!mounted) return;
+      _go(context, '/cash');
+    } on CashException catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    } catch (_) {
+      if (mounted) {
+        setState(() => _error = 'No se pudo abrir la caja. Inténtalo de nuevo.');
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<void>(
+      future: _ready,
+      builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          return _RouteError(
+            title: 'Abrir caja',
+            onRetry: () => setState(() => _ready = _load()),
+          );
+        }
+        if (snapshot.connectionState != ConnectionState.done) {
+          return const _RouteLoading(title: 'Abrir caja');
+        }
+        return OpenCashPage(
+          suggestedAmount: _suggested,
+          errorMessage: _error,
+          onOpen: _open,
+        );
+      },
+    );
+  }
+}
+
 class _RouteLoading extends StatelessWidget {
   const _RouteLoading({required this.title});
 
@@ -937,9 +1043,7 @@ GoRouter createAppRouter({String initialLocation = loginPath}) {
           ),
           GoRoute(
             path: '/cash/open',
-            builder: (context, state) => OpenCashPage(
-              onOpen: (_) async => _go(context, '/cash'),
-            ),
+            builder: (context, state) => const _OpenCashRoute(),
           ),
           GoRoute(
             path: '/cash/close',

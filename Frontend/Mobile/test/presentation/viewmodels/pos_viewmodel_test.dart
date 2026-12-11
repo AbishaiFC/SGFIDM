@@ -6,6 +6,8 @@ import 'package:sgfidm_mobile/data/repositories/auth_repository.dart';
 import 'package:sgfidm_mobile/data/repositories/sales_repository.dart';
 import 'package:sgfidm_mobile/domain/entities/operations.dart';
 import 'package:sgfidm_mobile/domain/entities/identity.dart';
+import 'package:sgfidm_mobile/domain/usecases/cash_vs_commercial.dart'
+    as cash_policy;
 import 'package:sgfidm_mobile/presentation/viewmodels/pos_viewmodel.dart';
 import 'package:sgfidm_mobile/presentation/viewmodels/session_viewmodel.dart';
 
@@ -731,6 +733,25 @@ void main() {
       vm.dispose();
 
       expect(vm.autoCloseTimerActive, isFalse);
+    });
+  });
+
+  group('PosViewModel — método de pago comercial vs caja (FL-F5-06)', () {
+    test('solo el efectivo genera flujo de caja', () async {
+      final session = await _buildSession(_cashierRole(), _cashierUser());
+      final vm = PosViewModel(MockSalesRepository(), session);
+
+      vm.setPaymentMethodKind(cash_policy.PaymentMethod.card, code: 'TAR');
+      expect(vm.paymentMethodCode, 'TAR');
+      expect(vm.paymentGeneratesCash, isFalse);
+
+      vm.setPaymentMethodKind(
+          cash_policy.PaymentMethod.transfer,
+          code: 'TRF');
+      expect(vm.paymentGeneratesCash, isFalse);
+
+      vm.setPaymentMethodKind(cash_policy.PaymentMethod.cash, code: 'EFE');
+      expect(vm.paymentGeneratesCash, isTrue);
     });
   });
 

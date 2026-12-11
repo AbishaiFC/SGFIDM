@@ -6,6 +6,8 @@ import 'dart:async';
 import 'package:sgfidm_mobile/data/repositories/sales_repository.dart';
 import 'package:sgfidm_mobile/domain/entities/identity.dart';
 import 'package:sgfidm_mobile/domain/entities/operations.dart';
+import 'package:sgfidm_mobile/domain/usecases/cash_vs_commercial.dart'
+    as cash_policy;
 import 'package:sgfidm_mobile/domain/usecases/pos_lock_policy.dart';
 import 'package:sgfidm_mobile/presentation/viewmodels/session_viewmodel.dart';
 
@@ -157,6 +159,17 @@ class PosViewModel {
   void setPaymentMethod(String? code, {bool generatesCash = true}) {
     _paymentMethodCode = code;
     _paymentGeneratesCash = generatesCash;
+  }
+
+  /// Fija el método por su clase (FL-F5-06): solo el efectivo genera
+  /// flujo de caja; tarjeta/transferencia son ingreso comercial sin
+  /// suma al saldo físico.
+  void setPaymentMethodKind(cash_policy.PaymentMethod kind, {String? code}) {
+    setPaymentMethod(
+      code ?? kind.name,
+      generatesCash:
+          const cash_policy.CashVsCommercial().isCashFlow(kind),
+    );
   }
 
   void clear() {

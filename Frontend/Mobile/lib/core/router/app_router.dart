@@ -326,7 +326,9 @@ class _PosRouteState extends ConsumerState<_PosRoute> {
     final method = cashMethods.isNotEmpty
         ? cashMethods.first
         : (methods.isNotEmpty ? methods.first : null);
-    if (method != null) vm.setPaymentMethod(method.code);
+    if (method != null) {
+      vm.setPaymentMethod(method.code, generatesCash: method.isCash);
+    }
     _products =
         await ref.read(productsRepositoryProvider).listProducts(activeOnly: true);
     _hasOpenCash = user != null &&

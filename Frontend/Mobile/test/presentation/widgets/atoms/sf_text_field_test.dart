@@ -15,7 +15,7 @@ void main() {
     testWidgets('variante filled renderiza con fondo de contenedor', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfTextField(
+          const SfTextField(
             label: 'Nombre',
             variant: SfTextFieldVariant.filled,
           ),
@@ -28,7 +28,7 @@ void main() {
     testWidgets('variante outlined renderiza con borde', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfTextField(
+          const SfTextField(
             label: 'Apellido',
             variant: SfTextFieldVariant.outlined,
           ),
@@ -75,7 +75,7 @@ void main() {
     testWidgets('estado error muestra mensaje de error', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfTextField(
+          const SfTextField(
             label: 'Email',
             state: SfTextFieldState.error,
             errorText: 'Email inválido',
@@ -89,7 +89,7 @@ void main() {
     testWidgets('estado loading muestra CircularProgressIndicator', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfTextField(
+          const SfTextField(
             label: 'Cargando',
             state: SfTextFieldState.loading,
           ),
@@ -120,7 +120,7 @@ void main() {
     testWidgets('muestra hintText cuando se proporciona', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfTextField(
+          const SfTextField(
             label: 'Usuario',
             hintText: 'Ingresa tu usuario',
           ),
@@ -133,7 +133,7 @@ void main() {
     testWidgets('muestra contador de caracteres', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfTextField(
+          const SfTextField(
             label: 'Nota',
             counterText: '0/200',
           ),
@@ -146,9 +146,9 @@ void main() {
     testWidgets('muestra ícono de prefijo', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfTextField(
+          const SfTextField(
             label: 'Teléfono',
-            prefixIcon: const Icon(Icons.phone),
+            prefixIcon: Icon(Icons.phone),
           ),
         ),
       );
@@ -159,9 +159,9 @@ void main() {
     testWidgets('muestra ícono de sufijo', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfTextField(
+          const SfTextField(
             label: 'Contraseña',
-            suffixIcon: const Icon(Icons.visibility),
+            suffixIcon: Icon(Icons.visibility),
             obscureText: true,
           ),
         ),
@@ -173,7 +173,7 @@ void main() {
     testWidgets('target táctil mínimo 48 dp', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfTextField(
+          const SfTextField(
             label: 'Campo',
           ),
         ),

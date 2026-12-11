@@ -168,13 +168,13 @@ Product _product({
       createdAt: '2026-12-08T09:00:00.000Z',
     );
 
-Role _cashierRole() => Role(
+Role _cashierRole() => const Role(
   code: 'ROL-CAJERO',
   name: 'Cajero',
   kind: RoleKind.predefined,
   description: 'Cajero de punto de venta',
   permissions: <PermissionKey>[PermissionKeys.posOperate, PermissionKeys.salesViewOwn],
-  scope: const RoleScope(
+  scope: RoleScope(
     branches: ScopeBranches.active,
     sales: SalesScope.own,
     showCosts: false,
@@ -188,13 +188,13 @@ Role _cashierRole() => Role(
   createdAt: '2026-12-07T09:00:00.000Z',
 );
 
-Role _adminRole() => Role(
+Role _adminRole() => const Role(
   code: 'ROL-ADMIN',
   name: 'Admin',
   kind: RoleKind.owner,
   description: 'Administrador del negocio',
   permissions: <PermissionKey>[PermissionKeys.posOperate, PermissionKeys.costsView],
-  scope: const RoleScope(
+  scope: RoleScope(
     branches: ScopeBranches.all,
     sales: SalesScope.consolidated,
     showCosts: true,
@@ -208,7 +208,7 @@ Role _adminRole() => Role(
   createdAt: '2026-12-07T09:00:00.000Z',
 );
 
-Account _activeAccount() => Account(
+Account _activeAccount() => const Account(
   code: 'EMP-001',
   status: AccountStatus.active,
   failedAttempts: 0,
@@ -226,7 +226,7 @@ Session _activeSession(String roleCode) => Session(
   status: SessionStatus.active,
 );
 
-AuthUser _singleBranchUser() => AuthUser(
+AuthUser _singleBranchUser() => const AuthUser(
   code: 'EMP-001',
   name: 'Ana',
   rol: 'ROL-CAJERO',
@@ -235,7 +235,7 @@ AuthUser _singleBranchUser() => AuthUser(
   intentosFallidos: 0,
 );
 
-AuthUser _adminUser() => AuthUser(
+AuthUser _adminUser() => const AuthUser(
   code: 'EMP-001',
   name: 'Ana',
   rol: 'ROL-ADMIN',

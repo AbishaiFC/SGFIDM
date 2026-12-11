@@ -90,7 +90,7 @@ class SfSegmentedButton<T> extends StatelessWidget {
       width: double.infinity,
       height: _height,
       decoration: BoxDecoration(
-        color: c.surfaceVariant.withValues(alpha: 0.2),
+        color: c.surfaceContainerHighest.withValues(alpha: 0.2),
         borderRadius: _borderRadius,
       ),
       child: Row(

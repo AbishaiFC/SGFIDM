@@ -15,9 +15,9 @@ void main() {
     testWidgets('renderiza el widget hijo', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfTooltip(
+          const SfTooltip(
             message: 'Texto de ayuda',
-            child: const Text('Hover me'),
+            child: Text('Hover me'),
           ),
         ),
       );
@@ -28,9 +28,9 @@ void main() {
     testWidgets('expone mensaje en tooltip', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfTooltip(
+          const SfTooltip(
             message: 'Texto de ayuda',
-            child: const Text('Hover me'),
+            child: Text('Hover me'),
           ),
         ),
       );
@@ -45,9 +45,9 @@ void main() {
     testWidgets('muestra tooltip al long-press', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfTooltip(
+          const SfTooltip(
             message: 'Texto de ayuda',
-            child: const Text('Long press me'),
+            child: Text('Long press me'),
           ),
         ),
       );
@@ -63,9 +63,9 @@ void main() {
     testWidgets('no muestra datos de dominio hardcodeados', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfTooltip(
+          const SfTooltip(
             message: 'Ayuda',
-            child: const Text('Child'),
+            child: Text('Child'),
           ),
         ),
       );

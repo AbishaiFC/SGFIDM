@@ -113,11 +113,12 @@ Estados: `pendiente` · `en_curso` · `hecho` · `bloqueado`.
 | FL-DT-01 | DT | correctivo | Test agregación 24 h notificaciones (FL-F1-15) | hecho     | Kilo       | 2026-12-11 | [abrir](TICKETS/FL-DT-01.md) |
 | FL-DT-02 | DT | correctivo | Warnings unused_field ReportsViewModel (FL-F1-23) | hecho     | Kilo       | 2026-12-11 | [abrir](TICKETS/FL-DT-02.md) |
 | FL-DT-03 | DT | correctivo | Resto de issues de analyze (casts, variables, hex) | hecho     | Kilo       | 2026-12-11 | [abrir](TICKETS/FL-DT-03.md) |
+| FL-DT-04 | DT | correctivo | Issues de analyze restantes con Flutter 3.47.7 | hecho     | OpenCode   | 2026-12-11 | [abrir](TICKETS/FL-DT-04.md) |
 
 ## Resumen
 - Total de tickets: 87
 - Hechos: 87 (F0: 2, F1: 23, F2: 31, F3: 3, F4: 15, F5: 10, F7: 3)
 - Pendientes del MVP Solo: 0
-- Deuda técnica correctiva (sección propia, fuera del conteo 87): FL-DT-01..03 hechos; el test de agregación 24 h (FL-F1-15) quedó en verde y `flutter analyze` completo quedó en 0 issues.
+- Deuda técnica correctiva (sección propia, fuera del conteo 87): FL-DT-01..04 hechos; el test de agregación 24 h (FL-F1-15) quedó en verde y `flutter analyze` completo quedó en 0 issues (106 → 0 con Flutter 3.47.7).
 - Verificación de cierre (FL-F7-03, 2026-12-11): `flutter analyze` sin issues, suite completa 883/883 con `flutter test --coverage` y `flutter build apk --release` local OK (56 MB). La corrida en GitHub Actions con Flutter 3.47.7 se confirma con el próximo push a una rama con filtro (`feature/*`, `fix/*`, `ci/*`, `develop`, `main`).
 - F6 (backlog) fuera de alcance del MVP Solo, según FASES.md.

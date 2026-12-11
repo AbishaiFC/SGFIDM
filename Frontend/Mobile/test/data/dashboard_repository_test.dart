@@ -94,9 +94,7 @@ Map<String, dynamic> _buildSeed({
         },
       ],
   'widgets': widgets ?? _widgetCatalog(),
-  'widget-preferences': widgetPreferences != null
-      ? widgetPreferences
-      : <Map<String, dynamic>>[
+  'widget-preferences': widgetPreferences ?? <Map<String, dynamic>>[
           <String, dynamic>{
             'code': 'EMP-001', // mock store lookup key
             'accountCode': 'EMP-001',

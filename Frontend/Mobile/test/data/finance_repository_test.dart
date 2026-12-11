@@ -464,7 +464,7 @@ void main() {
   // -------------------------------------------------------------------------
 
   group('Resumen financiero — separación comercial / efectivo', () {
-    Map<String, dynamic> _buildFinanceSeed() => _buildSeed(
+    Map<String, dynamic> buildFinanceSeed() => _buildSeed(
       sales: <Map<String, dynamic>>[
         // Venta confirmada SUC-001: total 550, costo 90*2=180
         <String, dynamic>{
@@ -563,7 +563,7 @@ void main() {
         () async {
       final FinanceRepository repo = HttpFinanceRepository(
         apiClient:
-            ApiClient(seedLoader: () async => _buildFinanceSeed()),
+            ApiClient(seedLoader: () async => buildFinanceSeed()),
       );
 
       final FinanceSummaryResult summary =
@@ -576,7 +576,7 @@ void main() {
     test('cashFlow se calcula desde caja, no desde ventas (§10.2)', () async {
       final FinanceRepository repo = HttpFinanceRepository(
         apiClient:
-            ApiClient(seedLoader: () async => _buildFinanceSeed()),
+            ApiClient(seedLoader: () async => buildFinanceSeed()),
       );
 
       final FinanceSummaryResult summary =
@@ -589,7 +589,7 @@ void main() {
     test('grossProfit = commercialIncome − cogs', () async {
       final FinanceRepository repo = HttpFinanceRepository(
         apiClient:
-            ApiClient(seedLoader: () async => _buildFinanceSeed()),
+            ApiClient(seedLoader: () async => buildFinanceSeed()),
       );
 
       final FinanceSummaryResult summary =
@@ -604,7 +604,7 @@ void main() {
         () async {
       final FinanceRepository repo = HttpFinanceRepository(
         apiClient:
-            ApiClient(seedLoader: () async => _buildFinanceSeed()),
+            ApiClient(seedLoader: () async => buildFinanceSeed()),
       );
 
       final FinanceSummaryResult summary =
@@ -616,7 +616,7 @@ void main() {
     test('netProfit = grossProfit − operatingExpenses', () async {
       final FinanceRepository repo = HttpFinanceRepository(
         apiClient:
-            ApiClient(seedLoader: () async => _buildFinanceSeed()),
+            ApiClient(seedLoader: () async => buildFinanceSeed()),
       );
 
       final FinanceSummaryResult summary =
@@ -630,7 +630,7 @@ void main() {
     test('unlinkedExpenses cuenta gastos sin caja vinculada', () async {
       final FinanceRepository repo = HttpFinanceRepository(
         apiClient:
-            ApiClient(seedLoader: () async => _buildFinanceSeed()),
+            ApiClient(seedLoader: () async => buildFinanceSeed()),
       );
 
       final FinanceSummaryResult summary =
@@ -643,7 +643,7 @@ void main() {
     test('getSummary de otra sucursal devuelve ceros', () async {
       final FinanceRepository repo = HttpFinanceRepository(
         apiClient:
-            ApiClient(seedLoader: () async => _buildFinanceSeed()),
+            ApiClient(seedLoader: () async => buildFinanceSeed()),
       );
 
       final FinanceSummaryResult summary =

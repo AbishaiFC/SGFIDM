@@ -15,7 +15,7 @@ void main() {
     testWidgets('renderiza el campo PIN con label', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfPinField(
+          const SfPinField(
             label: 'Código PIN',
           ),
         ),
@@ -27,7 +27,7 @@ void main() {
     testWidgets('por defecto tiene 6 casillas', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfPinField(
+          const SfPinField(
             label: 'PIN',
           ),
         ),
@@ -41,7 +41,7 @@ void main() {
     testWidgets('renderiza longitud personalizada de casillas', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfPinField(
+          const SfPinField(
             label: 'PIN',
             length: 4,
           ),
@@ -129,7 +129,7 @@ void main() {
     testWidgets('estado error muestra mensaje de error', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfPinField(
+          const SfPinField(
             label: 'PIN',
             state: SfPinFieldState.error,
             errorText: 'PIN incorrecto',
@@ -143,7 +143,7 @@ void main() {
     testWidgets('estado loading muestra CircularProgressIndicator', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfPinField(
+          const SfPinField(
             label: 'PIN',
             state: SfPinFieldState.loading,
           ),
@@ -195,7 +195,7 @@ void main() {
     testWidgets('target táctil mínimo 48 dp en cada casilla', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfPinField(
+          const SfPinField(
             label: 'PIN',
           ),
         ),

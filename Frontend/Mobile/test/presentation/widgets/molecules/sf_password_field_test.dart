@@ -16,7 +16,7 @@ void main() {
     testWidgets('renderiza el campo de contraseña con label', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfPasswordField(
+          const SfPasswordField(
             label: 'Contraseña',
           ),
         ),
@@ -28,7 +28,7 @@ void main() {
     testWidgets('renderiza ícono de candado como prefijo', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfPasswordField(
+          const SfPasswordField(
             label: 'Contraseña',
           ),
         ),
@@ -40,7 +40,7 @@ void main() {
     testWidgets('renderiza ícono de visibilidad como sufijo', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfPasswordField(
+          const SfPasswordField(
             label: 'Contraseña',
           ),
         ),
@@ -54,7 +54,7 @@ void main() {
     testWidgets('inicia con texto oculto (visibility_off)', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfPasswordField(
+          const SfPasswordField(
             label: 'Contraseña',
           ),
         ),
@@ -66,7 +66,7 @@ void main() {
     testWidgets('al tocar el ícono cambia a visibilidad', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfPasswordField(
+          const SfPasswordField(
             label: 'Contraseña',
           ),
         ),
@@ -81,7 +81,7 @@ void main() {
     testWidgets('al tocar de nuevo vuelve a ocultar', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfPasswordField(
+          const SfPasswordField(
             label: 'Contraseña',
           ),
         ),
@@ -100,7 +100,7 @@ void main() {
     testWidgets('estado disabled no permite cambiar visibilidad', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfPasswordField(
+          const SfPasswordField(
             label: 'Contraseña',
             state: SfTextFieldState.disabled,
           ),
@@ -117,7 +117,7 @@ void main() {
     testWidgets('estado error muestra mensaje de error', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfPasswordField(
+          const SfPasswordField(
             label: 'Contraseña',
             state: SfTextFieldState.error,
             errorText: 'Contraseña inválida',
@@ -131,7 +131,7 @@ void main() {
     testWidgets('estado loading muestra CircularProgressIndicator', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfPasswordField(
+          const SfPasswordField(
             label: 'Contraseña',
             state: SfTextFieldState.loading,
           ),
@@ -146,7 +146,7 @@ void main() {
     testWidgets('muestra hintText cuando se proporciona', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfPasswordField(
+          const SfPasswordField(
             label: 'Contraseña',
             hintText: 'Ingresa tu contraseña',
           ),
@@ -159,7 +159,7 @@ void main() {
     testWidgets('muestra contador de caracteres', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfPasswordField(
+          const SfPasswordField(
             label: 'Contraseña',
             counterText: '0/50',
           ),
@@ -172,7 +172,7 @@ void main() {
     testWidgets('target táctil mínimo 48 dp', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfPasswordField(
+          const SfPasswordField(
             label: 'Contraseña',
           ),
         ),
@@ -186,7 +186,7 @@ void main() {
     testWidgets('readOnly no permite cambiar visibilidad', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfPasswordField(
+          const SfPasswordField(
             label: 'Contraseña',
             readOnly: true,
           ),

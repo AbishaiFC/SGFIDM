@@ -237,7 +237,7 @@ class MockDashboardRepository implements DashboardRepository {
   }
 }
 
-Role _cashierRole() => Role(
+Role _cashierRole() => const Role(
   code: 'ROL-CAJERO',
   name: 'Cajero',
   kind: RoleKind.predefined,
@@ -246,7 +246,7 @@ Role _cashierRole() => Role(
     PermissionKeys.posOperate,
     PermissionKeys.salesViewOwn,
   ],
-  scope: const RoleScope(
+  scope: RoleScope(
     branches: ScopeBranches.active,
     sales: SalesScope.own,
     showCosts: false,
@@ -260,7 +260,7 @@ Role _cashierRole() => Role(
   createdAt: '2026-12-07T09:00:00.000Z',
 );
 
-Role _adminRole() => Role(
+Role _adminRole() => const Role(
   code: 'ROL-ADMIN',
   name: 'Admin',
   kind: RoleKind.owner,
@@ -272,7 +272,7 @@ Role _adminRole() => Role(
     PermissionKeys.inventoryView,
     PermissionKeys.costsView,
   ],
-  scope: const RoleScope(
+  scope: RoleScope(
     branches: ScopeBranches.all,
     sales: SalesScope.consolidated,
     showCosts: true,
@@ -286,7 +286,7 @@ Role _adminRole() => Role(
   createdAt: '2026-12-07T09:00:00.000Z',
 );
 
-Account _activeAccount() => Account(
+Account _activeAccount() => const Account(
   code: 'EMP-001',
   status: AccountStatus.active,
   failedAttempts: 0,
@@ -304,7 +304,7 @@ Session _activeSession(String roleCode) => Session(
   status: SessionStatus.active,
 );
 
-AuthUser _singleBranchUser() => AuthUser(
+AuthUser _singleBranchUser() => const AuthUser(
   code: 'EMP-001',
   name: 'Ana',
   rol: 'ROL-CAJERO',
@@ -313,7 +313,7 @@ AuthUser _singleBranchUser() => AuthUser(
   intentosFallidos: 0,
 );
 
-AuthUser _adminUser() => AuthUser(
+AuthUser _adminUser() => const AuthUser(
   code: 'EMP-001',
   name: 'Ana',
   rol: 'ROL-ADMIN',
@@ -322,7 +322,7 @@ AuthUser _adminUser() => AuthUser(
   intentosFallidos: 0,
 );
 
-WidgetDefinition _widgetSalesToday() => WidgetDefinition(
+WidgetDefinition _widgetSalesToday() => const WidgetDefinition(
   key: WidgetKey.salesToday,
   label: 'Ventas hoy',
   kind: WidgetKind.optional,
@@ -333,7 +333,7 @@ WidgetDefinition _widgetSalesToday() => WidgetDefinition(
   ],
 );
 
-WidgetDefinition _widgetCashStatus() => WidgetDefinition(
+WidgetDefinition _widgetCashStatus() => const WidgetDefinition(
   key: WidgetKey.cashStatus,
   label: 'Estado de caja',
   kind: WidgetKind.critical,
@@ -343,7 +343,7 @@ WidgetDefinition _widgetCashStatus() => WidgetDefinition(
   ],
 );
 
-WidgetDefinition _widgetTopProducts() => WidgetDefinition(
+WidgetDefinition _widgetTopProducts() => const WidgetDefinition(
   key: WidgetKey.topProducts,
   label: 'Productos más vendidos',
   kind: WidgetKind.optional,
@@ -351,21 +351,21 @@ WidgetDefinition _widgetTopProducts() => WidgetDefinition(
   presets: <BusinessPreset>[BusinessPreset.conEmpleados],
 );
 
-DashboardIndicator _indicatorSales() => DashboardIndicator(
+DashboardIndicator _indicatorSales() => const DashboardIndicator(
   eyebrow: 'Ventas',
   value: '\$1.200',
   delta: '+12 %',
   range: DateRangeKey.hoy,
 );
 
-DashboardIndicator _indicatorCash() => DashboardIndicator(
+DashboardIndicator _indicatorCash() => const DashboardIndicator(
   eyebrow: 'Caja',
   value: '\$450',
   delta: '-5 %',
   range: DateRangeKey.hoy,
 );
 
-DashboardAlert _alertStock() => DashboardAlert(
+DashboardAlert _alertStock() => const DashboardAlert(
   title: 'Stock bajo',
   detail: 'Producto X bajo stock mínimo',
   route: '/inv',
@@ -375,7 +375,7 @@ DashboardAlert _alertStock() => DashboardAlert(
 
 void main() {
   group('DashboardViewModel — indicadores, alertas y widgets', () {
-    SessionViewModel _buildSession(Role role, AuthUser user) =>
+    SessionViewModel buildSession(Role role, AuthUser user) =>
         SessionViewModel(MockAuthRepository(user: user, session: _activeSession(role.code)))
           ..setSessionData(role: role, account: _activeAccount());
 
@@ -385,7 +385,7 @@ void main() {
         alerts: <DashboardAlert>[_alertStock()],
         widgetDefinitions: <WidgetDefinition>[_widgetSalesToday()],
       );
-      final session = _buildSession(_cashierRole(), _singleBranchUser());
+      final session = buildSession(_cashierRole(), _singleBranchUser());
       final vm = DashboardViewModel(repo, session);
       vm.setAccountCode('EMP-001');
       vm.setBusinessPreset(BusinessPreset.independiente);
@@ -402,7 +402,7 @@ void main() {
 
     test('load con rango semana filtra indicadores por rango', () async {
       final repo = MockDashboardRepository();
-      final session = _buildSession(_cashierRole(), _singleBranchUser());
+      final session = buildSession(_cashierRole(), _singleBranchUser());
       final vm = DashboardViewModel(repo, session);
       vm.setAccountCode('EMP-001');
       vm.setBusinessPreset(BusinessPreset.independiente);
@@ -416,7 +416,7 @@ void main() {
       final repo = MockDashboardRepository(
         indicators: <DashboardIndicator>[_indicatorSales(), _indicatorCash()],
       );
-      final session = _buildSession(_cashierRole(), _singleBranchUser());
+      final session = buildSession(_cashierRole(), _singleBranchUser());
       final vm = DashboardViewModel(repo, session);
       vm.setAccountCode('EMP-001');
       vm.setBusinessPreset(BusinessPreset.independiente);
@@ -430,7 +430,7 @@ void main() {
 
     test('alerts devuelve alertas cargadas', () async {
       final repo = MockDashboardRepository(alerts: <DashboardAlert>[_alertStock()]);
-      final session = _buildSession(_cashierRole(), _singleBranchUser());
+      final session = buildSession(_cashierRole(), _singleBranchUser());
       final vm = DashboardViewModel(repo, session);
       vm.setAccountCode('EMP-001');
       vm.setBusinessPreset(BusinessPreset.independiente);
@@ -449,7 +449,7 @@ void main() {
           _widgetTopProducts(),
         ],
       );
-      final session = _buildSession(_cashierRole(), _singleBranchUser());
+      final session = buildSession(_cashierRole(), _singleBranchUser());
       final vm = DashboardViewModel(repo, session);
       vm.setAccountCode('EMP-001');
       vm.setBusinessPreset(BusinessPreset.independiente);
@@ -466,7 +466,7 @@ void main() {
       final repo = MockDashboardRepository(
         widgetDefinitions: <WidgetDefinition>[_widgetTopProducts()],
       );
-      final session = _buildSession(_cashierRole(), _singleBranchUser());
+      final session = buildSession(_cashierRole(), _singleBranchUser());
       final vm = DashboardViewModel(repo, session);
       vm.setAccountCode('EMP-001');
       vm.setBusinessPreset(BusinessPreset.conEmpleados);
@@ -480,7 +480,7 @@ void main() {
       final repo = MockDashboardRepository(
         widgetDefinitions: <WidgetDefinition>[_widgetTopProducts()],
       );
-      final session = _buildSession(_adminRole(), _adminUser());
+      final session = buildSession(_adminRole(), _adminUser());
       final vm = DashboardViewModel(repo, session);
       vm.setAccountCode('EMP-001');
       vm.setBusinessPreset(BusinessPreset.conEmpleados);
@@ -494,7 +494,7 @@ void main() {
     test('widgets excluye widgets ocultos en preferencias', () async {
       final repo = MockDashboardRepository(
         widgetDefinitions: <WidgetDefinition>[_widgetSalesToday(), _widgetCashStatus()],
-        preferences: WidgetPreference(
+        preferences: const WidgetPreference(
           accountCode: 'EMP-001',
           order: <WidgetKey>[WidgetKey.cashStatus, WidgetKey.salesToday],
           hidden: <WidgetKey>[WidgetKey.salesToday],
@@ -502,7 +502,7 @@ void main() {
           updatedAt: '2026-12-08T09:00:00.000Z',
         ),
       );
-      final session = _buildSession(_cashierRole(), _singleBranchUser());
+      final session = buildSession(_cashierRole(), _singleBranchUser());
       final vm = DashboardViewModel(repo, session);
       vm.setAccountCode('EMP-001');
       vm.setBusinessPreset(BusinessPreset.independiente);
@@ -517,7 +517,7 @@ void main() {
       final repo = MockDashboardRepository(
         widgetDefinitions: <WidgetDefinition>[_widgetSalesToday()],
       );
-      final session = _buildSession(_cashierRole(), _singleBranchUser());
+      final session = buildSession(_cashierRole(), _singleBranchUser());
       final vm = DashboardViewModel(repo, session);
       vm.setAccountCode('EMP-001');
 
@@ -528,7 +528,7 @@ void main() {
 
     test('canCustomize true cuando rol tiene widgetsCustomize (W6 solo Admin)', () {
       final repo = MockDashboardRepository();
-      final session = _buildSession(_adminRole(), _adminUser());
+      final session = buildSession(_adminRole(), _adminUser());
       final vm = DashboardViewModel(repo, session);
 
       expect(vm.canCustomize, isTrue);
@@ -536,7 +536,7 @@ void main() {
 
     test('canCustomize false cuando rol no tiene widgetsCustomize (W6)', () {
       final repo = MockDashboardRepository();
-      final session = _buildSession(_cashierRole(), _singleBranchUser());
+      final session = buildSession(_cashierRole(), _singleBranchUser());
       final vm = DashboardViewModel(repo, session);
 
       expect(vm.canCustomize, isFalse);
@@ -544,7 +544,7 @@ void main() {
 
     test('hideWidget llama al repositorio con la clave correcta', () async {
       final repo = MockDashboardRepository();
-      final session = _buildSession(_adminRole(), _adminUser());
+      final session = buildSession(_adminRole(), _adminUser());
       final vm = DashboardViewModel(repo, session);
       vm.setAccountCode('EMP-001');
 
@@ -555,7 +555,7 @@ void main() {
 
     test('restoreWidget llama al repositorio con la clave correcta', () async {
       final repo = MockDashboardRepository();
-      final session = _buildSession(_adminRole(), _adminUser());
+      final session = buildSession(_adminRole(), _adminUser());
       final vm = DashboardViewModel(repo, session);
       vm.setAccountCode('EMP-001');
 
@@ -566,7 +566,7 @@ void main() {
 
     test('reorderWidgets llama al repositorio con el orden correcto', () async {
       final repo = MockDashboardRepository();
-      final session = _buildSession(_adminRole(), _adminUser());
+      final session = buildSession(_adminRole(), _adminUser());
       final vm = DashboardViewModel(repo, session);
       vm.setAccountCode('EMP-001');
 
@@ -584,7 +584,7 @@ void main() {
 
     test('resetToPreset llama al repositorio con el preset correcto', () async {
       final repo = MockDashboardRepository();
-      final session = _buildSession(_adminRole(), _adminUser());
+      final session = buildSession(_adminRole(), _adminUser());
       final vm = DashboardViewModel(repo, session);
       vm.setAccountCode('EMP-001');
 
@@ -598,7 +598,7 @@ void main() {
 
     test('hideWidget lanza excepción si accountCode no configurado', () async {
       final repo = MockDashboardRepository();
-      final session = _buildSession(_adminRole(), _adminUser());
+      final session = buildSession(_adminRole(), _adminUser());
       final vm = DashboardViewModel(repo, session);
 
       expect(
@@ -609,7 +609,7 @@ void main() {
 
     test('load lanza excepción cuando el repositorio falla', () async {
       final repo = MockDashboardRepository(throwOnLoad: true);
-      final session = _buildSession(_cashierRole(), _singleBranchUser());
+      final session = buildSession(_cashierRole(), _singleBranchUser());
       final vm = DashboardViewModel(repo, session);
       vm.setAccountCode('EMP-001');
       vm.setBusinessPreset(BusinessPreset.independiente);

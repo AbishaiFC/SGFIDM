@@ -15,7 +15,7 @@ void main() {
     testWidgets('tamaño sm renderiza 32×32 dp', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfAvatar(size: SfAvatarSize.sm),
+          const SfAvatar(size: SfAvatarSize.sm),
         ),
       );
 

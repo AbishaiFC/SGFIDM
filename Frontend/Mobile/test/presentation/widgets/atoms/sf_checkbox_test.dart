@@ -135,10 +135,10 @@ void main() {
     });
 
     testWidgets('sin onChanged no invoca callback', (WidgetTester tester) async {
-      bool changed = false;
+      final bool changed = false;
       await tester.pumpWidget(
         _wrap(
-          SfCheckbox(
+          const SfCheckbox(
             value: false,
             onChanged: null,
           ),

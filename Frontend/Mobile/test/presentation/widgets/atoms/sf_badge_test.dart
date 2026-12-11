@@ -15,7 +15,7 @@ void main() {
     testWidgets('variante primary renderiza con color primario', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfBadge(
+          const SfBadge(
             label: 'Nuevo',
             variant: SfBadgeVariant.primary,
           ),
@@ -28,7 +28,7 @@ void main() {
     testWidgets('variante secondary renderiza con contenedor secundario', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfBadge(
+          const SfBadge(
             label: 'Activo',
             variant: SfBadgeVariant.secondary,
           ),
@@ -41,7 +41,7 @@ void main() {
     testWidgets('variante success renderiza', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfBadge(
+          const SfBadge(
             label: 'Completado',
             variant: SfBadgeVariant.success,
           ),
@@ -54,7 +54,7 @@ void main() {
     testWidgets('variante warning renderiza', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfBadge(
+          const SfBadge(
             label: 'Pendiente',
             variant: SfBadgeVariant.warning,
           ),
@@ -67,7 +67,7 @@ void main() {
     testWidgets('variante error renderiza', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfBadge(
+          const SfBadge(
             label: 'Error',
             variant: SfBadgeVariant.error,
           ),
@@ -80,7 +80,7 @@ void main() {
     testWidgets('variante info renderiza', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfBadge(
+          const SfBadge(
             label: 'Info',
             variant: SfBadgeVariant.info,
           ),
@@ -95,7 +95,7 @@ void main() {
     testWidgets('tamaño sm renderiza con fuente 10 dp', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfBadge(
+          const SfBadge(
             label: 'S',
             size: SfBadgeSize.sm,
           ),
@@ -108,7 +108,7 @@ void main() {
     testWidgets('tamaño md renderiza con fuente 12 dp', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfBadge(
+          const SfBadge(
             label: 'M',
             size: SfBadgeSize.md,
           ),
@@ -121,7 +121,7 @@ void main() {
     testWidgets('tamaño lg renderiza con fuente 14 dp', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfBadge(
+          const SfBadge(
             label: 'L',
             size: SfBadgeSize.lg,
           ),
@@ -167,7 +167,7 @@ void main() {
     testWidgets('sin onPressed es solo decorativo', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfBadge(
+          const SfBadge(
             label: 'Decorativo',
           ),
         ),
@@ -181,9 +181,9 @@ void main() {
     testWidgets('muestra ícono cuando se proporciona', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfBadge(
+          const SfBadge(
             label: '99+',
-            icon: const Icon(Icons.notifications),
+            icon: Icon(Icons.notifications),
           ),
         ),
       );
@@ -211,7 +211,7 @@ void main() {
     testWidgets('no muestra datos de dominio hardcodeados', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfBadge(
+          const SfBadge(
             label: '3',
             variant: SfBadgeVariant.error,
           ),

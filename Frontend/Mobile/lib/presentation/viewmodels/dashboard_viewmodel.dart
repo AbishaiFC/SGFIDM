@@ -39,7 +39,9 @@ class DashboardViewModel {
     for (final WidgetDefinition w in _widgetDefinitions) {
       if (!w.presets.contains(preset)) continue;
       if (w.requiredPermission != null &&
-          !_session.can(w.requiredPermission!)) continue;
+          !_session.can(w.requiredPermission!)) {
+        continue;
+      }
       if (_preferences?.hidden.contains(w.key) ?? false) continue;
       if (_preferences?.deleted.contains(w.key) ?? false) continue;
       visibleKeys.add(w.key);

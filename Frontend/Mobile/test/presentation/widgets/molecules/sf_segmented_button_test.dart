@@ -17,9 +17,9 @@ void main() {
         _wrap(
           SfSegmentedButton<String>(
             segments: <SfSegment<String>>[
-              SfSegment(label: 'Hoy', value: 'hoy'),
-              SfSegment(label: 'Semana', value: 'semana'),
-              SfSegment(label: 'Mes', value: 'mes'),
+              const SfSegment(label: 'Hoy', value: 'hoy'),
+              const SfSegment(label: 'Semana', value: 'semana'),
+              const SfSegment(label: 'Mes', value: 'mes'),
             ],
             selectedValue: 'hoy',
             onValueChanged: (v) {},
@@ -37,7 +37,7 @@ void main() {
         _wrap(
           SfSegmentedButton<String>(
             segments: <SfSegment<String>>[
-              SfSegment(label: 'Único', value: 'unico'),
+              const SfSegment(label: 'Único', value: 'unico'),
             ],
             selectedValue: 'unico',
             onValueChanged: (v) {},
@@ -53,8 +53,8 @@ void main() {
         _wrap(
           SfSegmentedButton<String>(
             segments: <SfSegment<String>>[
-              SfSegment(label: 'Hoy', value: 'hoy'),
-              SfSegment(label: 'Semana', value: 'semana'),
+              const SfSegment(label: 'Hoy', value: 'hoy'),
+              const SfSegment(label: 'Semana', value: 'semana'),
             ],
             selectedValue: 'semana',
             onValueChanged: (v) {},
@@ -74,8 +74,8 @@ void main() {
         _wrap(
           SfSegmentedButton<String>(
             segments: <SfSegment<String>>[
-              SfSegment(label: 'Hoy', value: 'hoy'),
-              SfSegment(label: 'Semana', value: 'semana'),
+              const SfSegment(label: 'Hoy', value: 'hoy'),
+              const SfSegment(label: 'Semana', value: 'semana'),
             ],
             selectedValue: 'hoy',
             onValueChanged: (v) => newValue = v,
@@ -94,8 +94,8 @@ void main() {
         _wrap(
           SfSegmentedButton<String>(
             segments: <SfSegment<String>>[
-              SfSegment(label: 'Hoy', value: 'hoy'),
-              SfSegment(label: 'Semana', value: 'semana'),
+              const SfSegment(label: 'Hoy', value: 'hoy'),
+              const SfSegment(label: 'Semana', value: 'semana'),
             ],
             selectedValue: 'hoy',
             state: SfSegmentedButtonState.disabled,
@@ -115,8 +115,8 @@ void main() {
         _wrap(
           SfSegmentedButton<String>(
             segments: <SfSegment<String>>[
-              SfSegment(label: 'Hoy', value: 'hoy'),
-              SfSegment(label: 'Semana', value: 'semana'),
+              const SfSegment(label: 'Hoy', value: 'hoy'),
+              const SfSegment(label: 'Semana', value: 'semana'),
             ],
             selectedValue: 'hoy',
             onValueChanged: (v) {},
@@ -134,8 +134,8 @@ void main() {
         _wrap(
           SfSegmentedButton<int>(
             segments: <SfSegment<int>>[
-              SfSegment(label: 'Uno', value: 1),
-              SfSegment(label: 'Dos', value: 2),
+              const SfSegment(label: 'Uno', value: 1),
+              const SfSegment(label: 'Dos', value: 2),
             ],
             selectedValue: 1,
             onValueChanged: (v) {},

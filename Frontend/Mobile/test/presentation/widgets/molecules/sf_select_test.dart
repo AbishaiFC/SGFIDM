@@ -14,9 +14,9 @@ void main() {
   group('SfSelect — renderizado', () {
     testWidgets('renderiza el selector con label y ítem seleccionado', (WidgetTester tester) async {
       final items = <SfSelectItem<String>>[
-        SfSelectItem(code: 'hoy', label: 'Hoy'),
-        SfSelectItem(code: 'semana', label: 'Semana'),
-        SfSelectItem(code: 'mes', label: 'Mes'),
+        const SfSelectItem(code: 'hoy', label: 'Hoy'),
+        const SfSelectItem(code: 'semana', label: 'Semana'),
+        const SfSelectItem(code: 'mes', label: 'Mes'),
       ];
 
       await tester.pumpWidget(
@@ -36,7 +36,7 @@ void main() {
 
     testWidgets('muestra hintText cuando se proporciona', (WidgetTester tester) async {
       final items = <SfSelectItem<String>>[
-        SfSelectItem(code: 'hoy', label: 'Hoy'),
+        const SfSelectItem(code: 'hoy', label: 'Hoy'),
       ];
 
       await tester.pumpWidget(
@@ -58,8 +58,8 @@ void main() {
   group('SfSelect — interacción', () {
     testWidgets('invoca onItemSelected al tocar un ítem del bottom sheet', (WidgetTester tester) async {
       final items = <SfSelectItem<String>>[
-        SfSelectItem(code: 'hoy', label: 'Hoy'),
-        SfSelectItem(code: 'semana', label: 'Semana'),
+        const SfSelectItem(code: 'hoy', label: 'Hoy'),
+        const SfSelectItem(code: 'semana', label: 'Semana'),
       ];
       SfSelectItem<String>? selected;
 
@@ -88,7 +88,7 @@ void main() {
 
     testWidgets('estado disabled no invoca onItemSelected', (WidgetTester tester) async {
       final items = <SfSelectItem<String>>[
-        SfSelectItem(code: 'hoy', label: 'Hoy'),
+        const SfSelectItem(code: 'hoy', label: 'Hoy'),
       ];
       bool selected = false;
 
@@ -112,7 +112,7 @@ void main() {
 
     testWidgets('readOnly no invoca onItemSelected', (WidgetTester tester) async {
       final items = <SfSelectItem<String>>[
-        SfSelectItem(code: 'hoy', label: 'Hoy'),
+        const SfSelectItem(code: 'hoy', label: 'Hoy'),
       ];
       bool selected = false;
 
@@ -138,7 +138,7 @@ void main() {
   group('SfSelect — estados', () {
     testWidgets('estado error muestra mensaje de error', (WidgetTester tester) async {
       final items = <SfSelectItem<String>>[
-        SfSelectItem(code: 'hoy', label: 'Hoy'),
+        const SfSelectItem(code: 'hoy', label: 'Hoy'),
       ];
 
       await tester.pumpWidget(
@@ -159,7 +159,7 @@ void main() {
 
     testWidgets('estado loading muestra CircularProgressIndicator', (WidgetTester tester) async {
       final items = <SfSelectItem<String>>[
-        SfSelectItem(code: 'hoy', label: 'Hoy'),
+        const SfSelectItem(code: 'hoy', label: 'Hoy'),
       ];
 
       await tester.pumpWidget(
@@ -181,7 +181,7 @@ void main() {
   group('SfSelect — layout', () {
     testWidgets('target táctil mínimo 48 dp', (WidgetTester tester) async {
       final items = <SfSelectItem<String>>[
-        SfSelectItem(code: 'hoy', label: 'Hoy'),
+        const SfSelectItem(code: 'hoy', label: 'Hoy'),
       ];
 
       await tester.pumpWidget(
@@ -202,8 +202,8 @@ void main() {
 
     testWidgets('no muestra datos de dominio hardcodeados', (WidgetTester tester) async {
       final items = <SfSelectItem<int>>[
-        SfSelectItem(code: 1, label: 'Opción 1'),
-        SfSelectItem(code: 2, label: 'Opción 2'),
+        const SfSelectItem(code: 1, label: 'Opción 1'),
+        const SfSelectItem(code: 2, label: 'Opción 2'),
       ];
 
       await tester.pumpWidget(

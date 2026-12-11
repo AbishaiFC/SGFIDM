@@ -2,7 +2,6 @@
 // Refs: Docs/01-Specs/Specs_v2.3.md §10.2; Docs/04-Quality/auditoria-fuente-datos-mvvm-indexeddb.md §5
 
 import 'package:sgfidm_mobile/data/repositories/finance_repository.dart';
-import 'package:sgfidm_mobile/domain/entities/identity.dart';
 import 'package:sgfidm_mobile/domain/entities/operations.dart';
 import 'package:sgfidm_mobile/presentation/viewmodels/session_viewmodel.dart';
 

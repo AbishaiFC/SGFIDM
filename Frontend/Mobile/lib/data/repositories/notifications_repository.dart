@@ -352,20 +352,20 @@ class HttpNotificationsRepository implements NotificationsRepository {
 
   /// Preferencias por defecto cuando el store no tiene ningún registro.
   static NotificationPreferences
-  _defaultPreferences() => NotificationPreferences(
+  _defaultPreferences() => const NotificationPreferences(
     ownerOnly: true,
     channels: <NotificationChannelPreference>[
-      const NotificationChannelPreference(
+      NotificationChannelPreference(
         channel: NotificationChannel.inApp,
         enabled: true,
       ),
     ],
     types: <NotificationPreference>[
-      const NotificationPreference(type: 'alta', enabled: true, locked: true),
-      const NotificationPreference(type: 'media', enabled: true, locked: false),
-      const NotificationPreference(type: 'baja', enabled: true, locked: false),
+      NotificationPreference(type: 'alta', enabled: true, locked: true),
+      NotificationPreference(type: 'media', enabled: true, locked: false),
+      NotificationPreference(type: 'baja', enabled: true, locked: false),
     ],
-    thresholds: const NotificationThresholds(
+    thresholds: NotificationThresholds(
       aggregationHours: 24,
       discardRegenerationDays: 7,
     ),

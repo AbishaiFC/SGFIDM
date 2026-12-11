@@ -50,7 +50,7 @@ void main() {
     testWidgets('muestra mensaje vacío cuando no hay filas', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfAdminTable(
+          const SfAdminTable(
             columns: ['name'],
             rows: [],
             emptyMessage: 'Sin registros',
@@ -128,7 +128,7 @@ void main() {
     testWidgets('no muestra datos de dominio hardcodeados', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfAdminTable(
+          const SfAdminTable(
             columns: ['name'],
             rows: [
               {'name': 'Test'},

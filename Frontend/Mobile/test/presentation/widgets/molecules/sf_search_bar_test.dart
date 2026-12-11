@@ -15,7 +15,7 @@ void main() {
     testWidgets('renderiza el campo de búsqueda con hintText', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfSearchBar(
+          const SfSearchBar(
             hintText: 'Buscar productos',
           ),
         ),
@@ -27,7 +27,7 @@ void main() {
     testWidgets('muestra ícono de lupa', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfSearchBar(
+          const SfSearchBar(
             hintText: 'Buscar',
           ),
         ),
@@ -124,7 +124,7 @@ void main() {
     testWidgets('estado error muestra mensaje de error', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfSearchBar(
+          const SfSearchBar(
             hintText: 'Buscar',
             state: SfSearchBarState.error,
             errorText: 'Búsqueda inválida',
@@ -138,7 +138,7 @@ void main() {
     testWidgets('estado loading muestra CircularProgressIndicator', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfSearchBar(
+          const SfSearchBar(
             hintText: 'Buscar',
             state: SfSearchBarState.loading,
           ),
@@ -169,7 +169,7 @@ void main() {
     testWidgets('target táctil mínimo 48 dp', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfSearchBar(
+          const SfSearchBar(
             hintText: 'Buscar',
           ),
         ),
@@ -183,7 +183,7 @@ void main() {
     testWidgets('no muestra datos de dominio hardcodeados', (WidgetTester tester) async {
       await tester.pumpWidget(
         _wrap(
-          SfSearchBar(
+          const SfSearchBar(
             hintText: 'Buscar',
           ),
         ),

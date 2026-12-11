@@ -101,7 +101,7 @@ Estados: `pendiente` · `en_curso` · `hecho` · `bloqueado`.
 | FL-F5-07 | F5   | regla        | Comprobante térmico y leyenda                   | hecho     | Kilo       | 2026-12-11 | [abrir](TICKETS/FL-F5-07.md) |
 | FL-F5-08 | F5   | regla        | Auditoría de eventos sensibles                  | hecho     | Kilo       | 2026-12-11 | [abrir](TICKETS/FL-F5-08.md) |
 | FL-F5-09 | F5   | regla        | Permiso de exportación y límite                 | hecho     | Kilo       | 2026-12-11 | [abrir](TICKETS/FL-F5-09.md) |
-| FL-F5-10 | F5   | regla        | Auto-cierre de confirmación POS                 | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F5-10.md) |
+| FL-F5-10 | F5   | regla        | Auto-cierre de confirmación POS                 | hecho     | Kilo       | 2026-12-11 | [abrir](TICKETS/FL-F5-10.md) |
 | FL-F7-01 | F7   | verificación | Matriz de cobertura MVP Solo                    | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F7-01.md) |
 | FL-F7-02 | F7   | verificación | Golden tests contra Figma                       | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F7-02.md) |
 | FL-F7-03 | F7   | verificación | CI y cierre del MVP Solo                        | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F7-03.md) |

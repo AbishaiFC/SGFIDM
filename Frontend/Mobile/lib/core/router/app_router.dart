@@ -16,6 +16,7 @@ import 'package:sgfidm_mobile/data/repositories/reports_repository.dart';
 import 'package:sgfidm_mobile/data/repositories/sales_repository.dart';
 import 'package:sgfidm_mobile/domain/entities/catalog.dart';
 import 'package:sgfidm_mobile/domain/entities/operations.dart' as ops;
+import 'package:sgfidm_mobile/domain/usecases/pos_confirmation_policy.dart';
 import 'package:sgfidm_mobile/domain/usecases/receipt_policy.dart';
 import 'package:sgfidm_mobile/presentation/pages/auth/login_page.dart';
 import 'package:sgfidm_mobile/presentation/pages/cash/cash_page.dart';
@@ -450,19 +451,26 @@ class _PosRouteState extends ConsumerState<_PosRoute> {
       ref.invalidate(dashboardDataProvider);
       if (!mounted) return;
       setState(() => _error = null);
-      // B2: la confirmación se auto-cierra a los 3 s. El diálogo vive en el
-      // Navigator raíz (showDialog por defecto), así que el pop se hace
-      // sobre su propio contexto, no sobre el de esta ruta.
+      // B2: la confirmación se auto-cierra a los 3 s (FL-F5-10). El diálogo
+      // vive en el Navigator raíz (showDialog por defecto), así que el pop se
+      // hace sobre su propio contexto, no sobre el de esta ruta. Tap o
+      // «Imprimir comprobante» omiten el autocierre sin volver a cobrar.
+      const confirmationPolicy = PosConfirmationPolicy();
       _autoClose?.cancel();
-      _autoClose = Timer(const Duration(seconds: 3), () {
-        final dialogContext = _dialogContext;
-        if (mounted && dialogContext != null) {
-          Navigator.of(dialogContext).pop();
-        }
-      });
+      _autoClose = Timer(
+        Duration(seconds: confirmationPolicy.autoCloseDuration()),
+        () {
+          final dialogContext = _dialogContext;
+          if (mounted &&
+              dialogContext != null &&
+              Navigator.of(dialogContext).canPop()) {
+            Navigator.of(dialogContext).pop();
+          }
+        },
+      );
       await showDialog<void>(
         context: context,
-        barrierDismissible: false,
+        barrierDismissible: true,
         builder: (dialogContext) {
           _dialogContext = dialogContext;
           return AlertDialog(
@@ -471,6 +479,15 @@ class _PosRouteState extends ConsumerState<_PosRoute> {
               receiptLines.join('\n'),
               style: const TextStyle(fontFamily: 'monospace'),
             ),
+            actions: [
+              TextButton(
+                onPressed: () {
+                  _autoClose?.cancel();
+                  Navigator.of(dialogContext).pop();
+                },
+                child: const Text('Imprimir comprobante'),
+              ),
+            ],
           );
         },
       );

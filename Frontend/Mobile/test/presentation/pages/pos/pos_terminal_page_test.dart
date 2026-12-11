@@ -61,6 +61,7 @@ class _FakeSales extends HttpSalesRepository {
   _FakeSales() : super(apiClient: ApiClient());
 
   bool fail = false;
+  int createCalls = 0;
   String? branchCode;
   String? cashierCode;
   List<CartLine>? lines;
@@ -75,6 +76,7 @@ class _FakeSales extends HttpSalesRepository {
     String? terminalCode,
     String? customerName,
   }) async {
+    createCalls++;
     this.branchCode = branchCode;
     this.cashierCode = cashierCode;
     this.lines = lines;
@@ -270,6 +272,52 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Venta confirmada'), findsNothing);
       expect(find.text('Carrito vacío'), findsOneWidget);
+      expect(sales.createCalls, 1);
+    });
+
+    testWidgets('«Imprimir comprobante» omite el autocierre sin doble cobro',
+        (tester) async {
+      final sales = _FakeSales();
+      await tester.pumpWidget(_wiredApp(sales: sales, hasOpenCash: true));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Agregar producto'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Coca-Cola'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Cobrar'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+
+      expect(find.text('Venta confirmada'), findsOneWidget);
+      await tester.tap(find.text('Imprimir comprobante'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Venta confirmada'), findsNothing);
+      expect(find.text('Carrito vacío'), findsOneWidget);
+      expect(sales.createCalls, 1);
+    });
+
+    testWidgets('tap fuera de la confirmación omite el autocierre',
+        (tester) async {
+      final sales = _FakeSales();
+      await tester.pumpWidget(_wiredApp(sales: sales, hasOpenCash: true));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Agregar producto'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Coca-Cola'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Cobrar'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+
+      expect(find.text('Venta confirmada'), findsOneWidget);
+      await tester.tapAt(const Offset(8, 8));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Venta confirmada'), findsNothing);
+      expect(sales.createCalls, 1);
     });
 
     testWidgets('sin caja abierta no permite vender', (tester) async {

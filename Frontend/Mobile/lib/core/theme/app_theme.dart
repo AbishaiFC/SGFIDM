@@ -24,6 +24,10 @@ class AppColorScheme {
     required this.onError,
     required this.errorContainer,
     required this.onErrorContainer,
+    required this.warning,
+    required this.onWarning,
+    required this.warningContainer,
+    required this.onWarningContainer,
     required this.surface,
     required this.onSurface,
     required this.surfaceContainer,
@@ -58,6 +62,13 @@ class AppColorScheme {
   final Color onError;
   final Color errorContainer;
   final Color onErrorContainer;
+
+  /// Advertencia: rol semántico sin equivalente en el ColorScheme de M3;
+  /// se expone a las vistas vía [SgfidmSemanticColors].
+  final Color warning;
+  final Color onWarning;
+  final Color warningContainer;
+  final Color onWarningContainer;
 
   final Color surface;
   final Color onSurface;
@@ -201,6 +212,197 @@ class AppShapeTokens {
   final double full;
 }
 
+/// Extensión de tema con la escala de espaciado del DS.
+///
+/// Las vistas la consumen vía `context.spacing` (ver [SgfidmThemeContext])
+/// para que un ajuste de [AppSpacingTokens] se refleje sin tocar cada página.
+class SgfidmSpacingTheme extends ThemeExtension<SgfidmSpacingTheme> {
+  const SgfidmSpacingTheme({
+    required this.xs,
+    required this.sm,
+    required this.md,
+    required this.lg,
+    required this.xl,
+    required this.xxl,
+    required this.xxxl,
+  });
+
+  factory SgfidmSpacingTheme.fromTokens(AppSpacingTokens tokens) =>
+      SgfidmSpacingTheme(
+        xs: tokens.xs,
+        sm: tokens.sm,
+        md: tokens.md,
+        lg: tokens.lg,
+        xl: tokens.xl,
+        xxl: tokens.xxl,
+        xxxl: tokens.xxxl,
+      );
+
+  final double xs;
+  final double sm;
+  final double md;
+  final double lg;
+  final double xl;
+  final double xxl;
+  final double xxxl;
+
+  @override
+  SgfidmSpacingTheme copyWith({
+    double? xs,
+    double? sm,
+    double? md,
+    double? lg,
+    double? xl,
+    double? xxl,
+    double? xxxl,
+  }) =>
+      SgfidmSpacingTheme(
+        xs: xs ?? this.xs,
+        sm: sm ?? this.sm,
+        md: md ?? this.md,
+        lg: lg ?? this.lg,
+        xl: xl ?? this.xl,
+        xxl: xxl ?? this.xxl,
+        xxxl: xxxl ?? this.xxxl,
+      );
+
+  @override
+  SgfidmSpacingTheme lerp(SgfidmSpacingTheme? other, double t) {
+    if (other == null) return this;
+    double lerpValue(double a, double b) => a + (b - a) * t;
+    return SgfidmSpacingTheme(
+      xs: lerpValue(xs, other.xs),
+      sm: lerpValue(sm, other.sm),
+      md: lerpValue(md, other.md),
+      lg: lerpValue(lg, other.lg),
+      xl: lerpValue(xl, other.xl),
+      xxl: lerpValue(xxl, other.xxl),
+      xxxl: lerpValue(xxxl, other.xxxl),
+    );
+  }
+}
+
+/// Extensión de tema con los radios de borde del DS (`context.shape`).
+class SgfidmShapeTheme extends ThemeExtension<SgfidmShapeTheme> {
+  const SgfidmShapeTheme({
+    required this.none,
+    required this.sm,
+    required this.md,
+    required this.lg,
+    required this.xl,
+    required this.full,
+  });
+
+  factory SgfidmShapeTheme.fromTokens(AppShapeTokens tokens) =>
+      SgfidmShapeTheme(
+        none: tokens.none,
+        sm: tokens.sm,
+        md: tokens.md,
+        lg: tokens.lg,
+        xl: tokens.xl,
+        full: tokens.full,
+      );
+
+  final double none;
+  final double sm;
+  final double md;
+  final double lg;
+  final double xl;
+  final double full;
+
+  BorderRadius get radiusSm => BorderRadius.circular(sm);
+  BorderRadius get radiusMd => BorderRadius.circular(md);
+  BorderRadius get radiusLg => BorderRadius.circular(lg);
+  BorderRadius get radiusXl => BorderRadius.circular(xl);
+
+  @override
+  SgfidmShapeTheme copyWith({
+    double? none,
+    double? sm,
+    double? md,
+    double? lg,
+    double? xl,
+    double? full,
+  }) =>
+      SgfidmShapeTheme(
+        none: none ?? this.none,
+        sm: sm ?? this.sm,
+        md: md ?? this.md,
+        lg: lg ?? this.lg,
+        xl: xl ?? this.xl,
+        full: full ?? this.full,
+      );
+
+  @override
+  SgfidmShapeTheme lerp(SgfidmShapeTheme? other, double t) {
+    if (other == null) return this;
+    double lerpValue(double a, double b) {
+      if (a.isInfinite || b.isInfinite) return t < 0.5 ? a : b;
+      return a + (b - a) * t;
+    }
+
+    return SgfidmShapeTheme(
+      none: lerpValue(none, other.none),
+      sm: lerpValue(sm, other.sm),
+      md: lerpValue(md, other.md),
+      lg: lerpValue(lg, other.lg),
+      xl: lerpValue(xl, other.xl),
+      full: lerpValue(full, other.full),
+    );
+  }
+}
+
+/// Rol semántico de advertencia, sin equivalente en el ColorScheme de M3.
+class SgfidmSemanticColors extends ThemeExtension<SgfidmSemanticColors> {
+  const SgfidmSemanticColors({
+    required this.warning,
+    required this.onWarning,
+    required this.warningContainer,
+    required this.onWarningContainer,
+  });
+
+  final Color warning;
+  final Color onWarning;
+  final Color warningContainer;
+  final Color onWarningContainer;
+
+  @override
+  SgfidmSemanticColors copyWith({
+    Color? warning,
+    Color? onWarning,
+    Color? warningContainer,
+    Color? onWarningContainer,
+  }) =>
+      SgfidmSemanticColors(
+        warning: warning ?? this.warning,
+        onWarning: onWarning ?? this.onWarning,
+        warningContainer: warningContainer ?? this.warningContainer,
+        onWarningContainer: onWarningContainer ?? this.onWarningContainer,
+      );
+
+  @override
+  SgfidmSemanticColors lerp(SgfidmSemanticColors? other, double t) {
+    if (other == null) return this;
+    return SgfidmSemanticColors(
+      warning: Color.lerp(warning, other.warning, t)!,
+      onWarning: Color.lerp(onWarning, other.onWarning, t)!,
+      warningContainer:
+          Color.lerp(warningContainer, other.warningContainer, t)!,
+      onWarningContainer:
+          Color.lerp(onWarningContainer, other.onWarningContainer, t)!,
+    );
+  }
+}
+
+/// Accesos cortos a las extensiones del DS desde cualquier [BuildContext].
+extension SgfidmThemeContext on BuildContext {
+  SgfidmSpacingTheme get spacing =>
+      Theme.of(this).extension<SgfidmSpacingTheme>()!;
+  SgfidmShapeTheme get shape => Theme.of(this).extension<SgfidmShapeTheme>()!;
+  SgfidmSemanticColors get semanticColors =>
+      Theme.of(this).extension<SgfidmSemanticColors>()!;
+}
+
 /// Conjunto completo de tokens de diseño (colores, tipografía, espaciado, forma).
 class AppThemeTokens {
   const AppThemeTokens({
@@ -235,6 +437,10 @@ class AppThemeTokens {
       onError: Color(0xFFFFFFFF),
       errorContainer: Color(0xFFF9DEDC),
       onErrorContainer: Color(0xFF410E0B),
+      warning: Color(0xFF8A6414),
+      onWarning: Color(0xFFFFFFFF),
+      warningContainer: Color(0xFFF4ECD8),
+      onWarningContainer: Color(0xFF54400D),
       surface: Color(0xFFFFFFFF),
       onSurface: Color(0xFF1C1B1F),
       surfaceContainer: Color(0xFFFFFFFF),
@@ -357,10 +563,10 @@ class AppThemeTokens {
     spacing: AppSpacingTokens(
       xs: 4,
       sm: 8,
-      md: 16,
-      lg: 24,
-      xl: 32,
-      xxl: 40,
+      md: 12,
+      lg: 16,
+      xl: 24,
+      xxl: 32,
       xxxl: 48,
     ),
     shape: AppShapeTokens(
@@ -393,6 +599,10 @@ class AppThemeTokens {
       onError: Color(0xFF601410),
       errorContainer: Color(0xFF8C1D18),
       onErrorContainer: Color(0xFFF9DEDC),
+      warning: Color(0xFFE8B44A),
+      onWarning: Color(0xFF3A2A04),
+      warningContainer: Color(0xFF5C4712),
+      onWarningContainer: Color(0xFFF9E7C3),
       surface: Color(0xFF1C1B1F),
       onSurface: Color(0xFFE6E1E5),
       surfaceContainer: Color(0xFF2A292E),
@@ -515,10 +725,10 @@ class AppThemeTokens {
     spacing: AppSpacingTokens(
       xs: 4,
       sm: 8,
-      md: 16,
-      lg: 24,
-      xl: 32,
-      xxl: 40,
+      md: 12,
+      lg: 16,
+      xl: 24,
+      xxl: 32,
       xxxl: 48,
     ),
     shape: AppShapeTokens(
@@ -554,6 +764,16 @@ class AppTheme {
       brightness: tokens.colors.brightness,
       colorScheme: colorScheme,
       textTheme: textTheme,
+      extensions: <ThemeExtension<dynamic>>[
+        SgfidmSpacingTheme.fromTokens(tokens.spacing),
+        SgfidmShapeTheme.fromTokens(tokens.shape),
+        SgfidmSemanticColors(
+          warning: tokens.colors.warning,
+          onWarning: tokens.colors.onWarning,
+          warningContainer: tokens.colors.warningContainer,
+          onWarningContainer: tokens.colors.onWarningContainer,
+        ),
+      ],
       primaryColor: tokens.colors.primary,
       scaffoldBackgroundColor: tokens.colors.surface,
       cardColor: tokens.colors.surfaceContainer,
@@ -665,9 +885,9 @@ class AppTheme {
             width: 2,
           ),
         ),
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 16,
-          vertical: 16,
+        contentPadding: EdgeInsets.symmetric(
+          horizontal: tokens.spacing.lg,
+          vertical: tokens.spacing.lg,
         ),
       ),
 
@@ -677,13 +897,13 @@ class AppTheme {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(tokens.shape.lg),
         ),
-        margin: const EdgeInsets.symmetric(vertical: 8),
+        margin: EdgeInsets.symmetric(vertical: tokens.spacing.sm),
       ),
 
       dividerTheme: DividerThemeData(
         color: tokens.colors.outlineVariant,
         thickness: 1,
-        space: 16,
+        space: tokens.spacing.lg,
       ),
 
       listTileTheme: ListTileThemeData(

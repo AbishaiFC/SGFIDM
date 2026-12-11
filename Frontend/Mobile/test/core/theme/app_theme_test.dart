@@ -17,12 +17,13 @@ void main() {
     });
 
     test('espaciado usa múltiplos de 4 dp (base 360 dp)', () {
+      // Escala alineada a $sgfidm-space-* del PWA (4, 8, 12, 16, 24, 32, 48).
       expect(AppThemeTokens.light.spacing.xs, 4);
       expect(AppThemeTokens.light.spacing.sm, 8);
-      expect(AppThemeTokens.light.spacing.md, 16);
-      expect(AppThemeTokens.light.spacing.lg, 24);
-      expect(AppThemeTokens.light.spacing.xl, 32);
-      expect(AppThemeTokens.light.spacing.xxl, 40);
+      expect(AppThemeTokens.light.spacing.md, 12);
+      expect(AppThemeTokens.light.spacing.lg, 16);
+      expect(AppThemeTokens.light.spacing.xl, 24);
+      expect(AppThemeTokens.light.spacing.xxl, 32);
       expect(AppThemeTokens.light.spacing.xxxl, 48);
     });
 
@@ -196,6 +197,10 @@ extension on AppColorScheme {
       onError: onError,
       errorContainer: errorContainer,
       onErrorContainer: onErrorContainer,
+      warning: warning,
+      onWarning: onWarning,
+      warningContainer: warningContainer,
+      onWarningContainer: onWarningContainer,
       surface: surface,
       onSurface: onSurface,
       surfaceContainer: surfaceContainer,

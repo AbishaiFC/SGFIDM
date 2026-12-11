@@ -130,6 +130,21 @@ class _FakeBusiness extends HttpBusinessRepository {
   _FakeBusiness() : super(apiClient: ApiClient());
 
   @override
+  Future<Business> getBusiness() async => const Business(
+        code: 'BIZ-001',
+        name: 'Mi Negocio',
+        currency: 'MXN',
+        currencyLocked: false,
+        flags: BusinessModeFlags(
+          sucursalesMultiples: false,
+          empleadosRegistrados: false,
+        ),
+        state: BusinessState.operational,
+        implicitBranchCode: 'SUC-001',
+        createdAt: '2026-12-07T09:00:00.000Z',
+      );
+
+  @override
   Future<List<PaymentMethod>> listPaymentMethods(
           {bool activeOnly = false}) async =>
       const <PaymentMethod>[
@@ -247,6 +262,9 @@ void main() {
       expect(sales.cashierCode, 'EMP-003');
       expect(sales.lines, hasLength(1));
       expect(find.text('Venta confirmada'), findsOneWidget);
+      expect(find.textContaining('Mi Negocio'), findsOneWidget);
+      expect(find.textContaining('1 x Coca-Cola'), findsOneWidget);
+      expect(find.textContaining('No válido como factura'), findsOneWidget);
 
       await tester.pump(const Duration(seconds: 3));
       await tester.pumpAndSettle();

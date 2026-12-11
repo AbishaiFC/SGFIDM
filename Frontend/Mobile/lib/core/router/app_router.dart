@@ -16,6 +16,7 @@ import 'package:sgfidm_mobile/data/repositories/reports_repository.dart';
 import 'package:sgfidm_mobile/data/repositories/sales_repository.dart';
 import 'package:sgfidm_mobile/domain/entities/catalog.dart';
 import 'package:sgfidm_mobile/domain/entities/operations.dart' as ops;
+import 'package:sgfidm_mobile/domain/usecases/receipt_policy.dart';
 import 'package:sgfidm_mobile/presentation/pages/auth/login_page.dart';
 import 'package:sgfidm_mobile/presentation/pages/cash/cash_page.dart';
 import 'package:sgfidm_mobile/presentation/pages/cash/close_cash_page.dart';
@@ -291,6 +292,7 @@ class _PosRouteState extends ConsumerState<_PosRoute> {
   bool _noBranch = false;
   String? _error;
   String? _terminalCode;
+  String _businessName = '';
   List<Product> _products = const <Product>[];
   Timer? _autoClose;
   BuildContext? _dialogContext;
@@ -318,6 +320,12 @@ class _PosRouteState extends ConsumerState<_PosRoute> {
     final user = await auth.getCurrentUser();
     final currentSession = await auth.getCurrentSession();
     _terminalCode = currentSession?.terminalCode;
+    final businessRepo = ref.read(shellBusinessProvider);
+    try {
+      _businessName = (await businessRepo.getBusiness()).name;
+    } catch (_) {
+      _businessName = '';
+    }
     final vm = ref.read(posViewModelProvider);
     if (user != null) vm.setCashierCode(user.code);
     final methods =
@@ -429,6 +437,14 @@ class _PosRouteState extends ConsumerState<_PosRoute> {
       final sale = await vm.confirmSale(
         terminalCode: _terminalCode ?? 'POS-001',
       );
+      final receiptLines = const ReceiptPolicy().buildLines(
+        businessName: _businessName,
+        saleCode: sale.code,
+        itemLines: sale.lines
+            .map((l) => '${l.quantity} x ${_nameOf(l.productCode)} \$${l.subtotal}')
+            .toList(),
+        totalLine: 'Total: \$${sale.total}',
+      );
       vm.clear();
       ref.invalidate(firstStepsProvider);
       ref.invalidate(dashboardDataProvider);
@@ -451,7 +467,10 @@ class _PosRouteState extends ConsumerState<_PosRoute> {
           _dialogContext = dialogContext;
           return AlertDialog(
             title: const Text('Venta confirmada'),
-            content: Text('${sale.code} — \$${sale.total}'),
+            content: Text(
+              receiptLines.join('\n'),
+              style: const TextStyle(fontFamily: 'monospace'),
+            ),
           );
         },
       );

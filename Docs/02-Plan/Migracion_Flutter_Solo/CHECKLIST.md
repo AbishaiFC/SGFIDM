@@ -98,7 +98,7 @@ Estados: `pendiente` · `en_curso` · `hecho` · `bloqueado`.
 | FL-F5-04 | F5   | regla        | Caja huérfana R1-R7                             | hecho     | Kilo       | 2026-12-11 | [abrir](TICKETS/FL-F5-04.md) |
 | FL-F5-05 | F5   | regla        | PIN y bloqueo de terminal                       | hecho     | Kilo       | 2026-12-11 | [abrir](TICKETS/FL-F5-05.md) |
 | FL-F5-06 | F5   | regla        | Ingreso comercial vs flujo de efectivo          | hecho     | Kilo       | 2026-12-11 | [abrir](TICKETS/FL-F5-06.md) |
-| FL-F5-07 | F5   | regla        | Comprobante térmico y leyenda                   | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F5-07.md) |
+| FL-F5-07 | F5   | regla        | Comprobante térmico y leyenda                   | hecho     | Kilo       | 2026-12-11 | [abrir](TICKETS/FL-F5-07.md) |
 | FL-F5-08 | F5   | regla        | Auditoría de eventos sensibles                  | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F5-08.md) |
 | FL-F5-09 | F5   | regla        | Permiso de exportación y límite                 | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F5-09.md) |
 | FL-F5-10 | F5   | regla        | Auto-cierre de confirmación POS                 | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F5-10.md) |

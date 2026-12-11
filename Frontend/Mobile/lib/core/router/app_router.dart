@@ -12,6 +12,7 @@ import 'package:sgfidm_mobile/data/repositories/finance_repository.dart';
 import 'package:sgfidm_mobile/data/repositories/products_repository.dart';
 import 'package:sgfidm_mobile/data/repositories/sales_repository.dart';
 import 'package:sgfidm_mobile/domain/entities/catalog.dart';
+import 'package:sgfidm_mobile/domain/entities/operations.dart' as ops;
 import 'package:sgfidm_mobile/presentation/pages/auth/login_page.dart';
 import 'package:sgfidm_mobile/presentation/pages/cash/cash_page.dart';
 import 'package:sgfidm_mobile/presentation/pages/cash/close_cash_page.dart';
@@ -163,6 +164,19 @@ domain.DateRangeKey _rangeFromLabel(String label) => switch (label) {
       'Mes' => domain.DateRangeKey.mes,
       _ => domain.DateRangeKey.hoy,
     };
+
+/// Línea de actividad reciente para una venta confirmada (INICIO-06).
+String formatSaleActivity(ops.Sale sale) => 'Venta ${sale.code} — \$${sale.total}';
+
+/// Actividad reciente real: últimas ventas confirmadas del repositorio.
+final recentActivityProvider = FutureProvider<List<String>>((ref) async {
+  final sales =
+      await ref.watch(salesRepositoryProvider).listSales(confirmedOnly: true);
+  final sorted = [...sales]..sort(
+      (a, b) => (b.confirmedAt ?? b.createdAt).compareTo(a.confirmedAt ?? a.createdAt),
+    );
+  return sorted.take(10).map(formatSaleActivity).toList();
+});
 
 class _RouteLoading extends StatelessWidget {
   const _RouteLoading({required this.title});
@@ -345,8 +359,22 @@ GoRouter createAppRouter({String initialLocation = loginPath}) {
           ),
           GoRoute(
             path: '/dashboard/activity',
-            builder: (context, state) => ActivityPanel(
-              onCta: () => _go(context, '/dashboard'),
+            builder: (context, state) => Consumer(
+              builder: (context, ref, _) {
+                final data = ref.watch(recentActivityProvider);
+                return data.when(
+                  data: (activities) => ActivityPanel(
+                    activities: activities,
+                    onCta: () => _go(context, '/dashboard'),
+                  ),
+                  loading: () =>
+                      const _RouteLoading(title: 'Actividad reciente'),
+                  error: (_, _) => _RouteError(
+                    title: 'Actividad reciente',
+                    onRetry: () => ref.invalidate(recentActivityProvider),
+                  ),
+                );
+              },
             ),
           ),
           GoRoute(

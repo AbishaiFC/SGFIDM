@@ -111,6 +111,15 @@ class _FakeBusiness implements BusinessRepository {
 Widget _wiredApp(BusinessRepository business) => ProviderScope(
       overrides: [
         shellBusinessProvider.overrideWithValue(business),
+        // FL-F7-03: la ruta destino lee firstStepsProvider; sin esta
+        // sobreescritura el fake de negocio (getBusiness sin implementar)
+        // dejaba la pantalla en estado de error tras navegar.
+        firstStepsProvider.overrideWith(
+          (ref) async => (
+            steps: firstStepTitles,
+            done: const <bool>[false, false, false, false],
+          ),
+        ),
         shellContextProvider.overrideWith(
           (ref) => Future.value(
             const ShellContext(

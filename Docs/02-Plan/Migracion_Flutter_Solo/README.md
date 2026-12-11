@@ -18,4 +18,4 @@ Modo **Solo** del Administrador: 14 frames prototipados en Figma (`ADM - Solo`) 
 
 Reglas de trabajo: ver `Frontend/Mobile/AGENTS.md`. Referencias: Specs v2.3, Inventario de vistas, PWA (`Frontend/PWA/src/app`) y Figma SGFIDM.
 
-Progreso confirmado: **56/87 tickets hechos** (F0, F1 y F2 completos, mergeados en HEAD `dee2677`). Los 31 tickets restantes (F3–F7) tienen un borrador local sin commitear ni validar; no se contabilizan como hechos hasta su commit ticket por ticket. Ver [RECONCILIACION_2026-12-10.md](RECONCILIACION_2026-12-10.md).
+Progreso confirmado: **87/87 tickets hechos** (F0–F5 y F7 completos; F6 es backlog fuera del alcance del MVP Solo). La deuda técnica correctiva FL-DT-01..03 (fuera del conteo) también está cerrada y `flutter analyze` quedó en 0 issues. Verificación de cierre (FL-F7-03): suite completa 883/883 con cobertura y APK release local OK; la corrida de GitHub Actions (Flutter 3.47.7) se confirma con el próximo push a una rama del workflow. Histórico: [RECONCILIACION_2026-12-10.md](RECONCILIACION_2026-12-10.md).

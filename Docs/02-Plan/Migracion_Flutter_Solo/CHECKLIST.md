@@ -104,7 +104,7 @@ Estados: `pendiente` · `en_curso` · `hecho` · `bloqueado`.
 | FL-F5-10 | F5   | regla        | Auto-cierre de confirmación POS                 | hecho     | Kilo       | 2026-12-11 | [abrir](TICKETS/FL-F5-10.md) |
 | FL-F7-01 | F7   | verificación | Matriz de cobertura MVP Solo                    | hecho     | Kilo       | 2026-12-11 | [abrir](TICKETS/FL-F7-01.md) |
 | FL-F7-02 | F7   | verificación | Golden tests contra Figma                       | hecho     | Kilo       | 2026-12-11 | [abrir](TICKETS/FL-F7-02.md) |
-| FL-F7-03 | F7   | verificación | CI y cierre del MVP Solo                        | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F7-03.md) |
+| FL-F7-03 | F7   | verificación | CI y cierre del MVP Solo                        | hecho     | Kilo       | 2026-12-11 | [abrir](TICKETS/FL-F7-03.md) |
 
 ## Deuda técnica (correctivos P-06, fuera del conteo 87)
 
@@ -116,7 +116,8 @@ Estados: `pendiente` · `en_curso` · `hecho` · `bloqueado`.
 
 ## Resumen
 - Total de tickets: 87
-- Hechos: 56
-- Pendientes: 31
-- Hechos confirmados en HEAD (`dee2677`): F0 (2), F1 (23) y F2 (31).
-- Pendientes: F3 (3), F4 (15), F5 (10) y F7 (3), con borrador local en verificación; no cuentan como hechos hasta su commit.
+- Hechos: 87 (F0: 2, F1: 23, F2: 31, F3: 3, F4: 15, F5: 10, F7: 3)
+- Pendientes del MVP Solo: 0
+- Deuda técnica correctiva (sección propia, fuera del conteo 87): FL-DT-01..03 hechos; el test de agregación 24 h (FL-F1-15) quedó en verde y `flutter analyze` completo quedó en 0 issues.
+- Verificación de cierre (FL-F7-03, 2026-12-11): `flutter analyze` sin issues, suite completa 883/883 con `flutter test --coverage` y `flutter build apk --release` local OK (56 MB). La corrida en GitHub Actions con Flutter 3.47.7 se confirma con el próximo push a una rama con filtro (`feature/*`, `fix/*`, `ci/*`, `develop`, `main`).
+- F6 (backlog) fuera de alcance del MVP Solo, según FASES.md.

@@ -33,6 +33,7 @@ import 'package:sgfidm_mobile/presentation/pages/settings/settings_page.dart';
 import 'package:sgfidm_mobile/presentation/shell/app_shell.dart';
 import 'package:sgfidm_mobile/presentation/viewmodels/cash_viewmodel.dart';
 import 'package:sgfidm_mobile/presentation/viewmodels/dashboard_viewmodel.dart';
+import 'package:sgfidm_mobile/presentation/viewmodels/finance_viewmodel.dart';
 import 'package:sgfidm_mobile/presentation/viewmodels/products_viewmodel.dart';
 import 'package:sgfidm_mobile/presentation/viewmodels/pos_viewmodel.dart';
 import 'package:sgfidm_mobile/presentation/viewmodels/session_viewmodel.dart';
@@ -898,6 +899,139 @@ class _CloseCashRouteState extends ConsumerState<_CloseCashRoute> {
   }
 }
 
+final financeViewModelProvider = Provider<FinanceViewModel>(
+  (ref) => FinanceViewModel(
+    ref.watch(financeRepositoryProvider),
+    ref.watch(sessionViewModelProvider(ref.watch(shellAuthProvider))),
+  ),
+);
+
+class _RegisterExpenseRoute extends ConsumerStatefulWidget {
+  const _RegisterExpenseRoute();
+
+  @override
+  ConsumerState<_RegisterExpenseRoute> createState() =>
+      _RegisterExpenseRouteState();
+}
+
+class _RegisterExpenseRouteState extends ConsumerState<_RegisterExpenseRoute> {
+  late Future<void> _ready;
+  List<FinanceCategory> _categories = const <FinanceCategory>[];
+  List<PaymentMethod> _methods = const <PaymentMethod>[];
+  String? _error;
+  String? _userCode;
+  String? _cashSessionCode;
+
+  @override
+  void initState() {
+    super.initState();
+    _ready = _load();
+  }
+
+  Future<void> _load() async {
+    final auth = ref.read(shellAuthProvider);
+    final session = ref.read(sessionViewModelProvider(auth));
+    await session.load();
+    final user = await auth.getCurrentUser();
+    _userCode = user?.code;
+    final categories = await ref.read(financeRepositoryProvider).listCategories(
+          kind: FinanceCategoryKind.gasto,
+          activeOnly: true,
+        );
+    _categories =
+        categories.where((c) => c.kind == FinanceCategoryKind.gasto).toList();
+    final methods =
+        await ref.read(shellBusinessProvider).listPaymentMethods();
+    _methods = methods.where((m) => m.activo).toList();
+    if (user != null) {
+      final open =
+          await ref.read(cashRepositoryProvider).getOpenSession(user.code);
+      _cashSessionCode = open?.code;
+    }
+  }
+
+  Future<void> _save(
+    String concept,
+    String amountRaw,
+    String categoryName,
+    String methodName,
+  ) async {
+    if (concept.isEmpty) {
+      setState(() => _error = 'Ingresa el concepto o proveedor.');
+      return;
+    }
+    final amount = num.tryParse(amountRaw.replaceAll(',', ''));
+    if (amount == null || amount <= 0) {
+      setState(() => _error = 'Ingresa un monto válido mayor a cero.');
+      return;
+    }
+    String? categoryCode;
+    if (_categories.isNotEmpty) {
+      for (final c in _categories) {
+        if (c.name == categoryName) categoryCode = c.code;
+      }
+      if (categoryCode == null) {
+        setState(() => _error = 'Selecciona una categoría válida.');
+        return;
+      }
+    }
+    String? methodCode;
+    for (final m in _methods) {
+      if (m.name == methodName) methodCode = m.code;
+    }
+    if (methodCode == null) {
+      setState(() => _error = 'Selecciona un método de pago válido.');
+      return;
+    }
+    try {
+      await ref.read(financeViewModelProvider).createExpense(
+            concept: concept,
+            amount: amount,
+            paymentMethodCode: methodCode,
+            categoryCode: categoryCode,
+            cashSessionCode: _cashSessionCode,
+            createdBy: _userCode,
+          );
+      ref.invalidate(firstStepsProvider);
+      ref.invalidate(dashboardDataProvider);
+      if (!mounted) return;
+      _go(context, '/dashboard');
+    } on FinanceException catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    } catch (_) {
+      if (mounted) {
+        setState(
+          () => _error = 'No se pudo guardar el gasto. Inténtalo de nuevo.',
+        );
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<void>(
+      future: _ready,
+      builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          return _RouteError(
+            title: 'Registrar gasto',
+            onRetry: () => setState(() => _ready = _load()),
+          );
+        }
+        if (snapshot.connectionState != ConnectionState.done) {
+          return const _RouteLoading(title: 'Registrar gasto');
+        }
+        return RegisterExpensePage(
+          categories: _categories.map((c) => c.name).toList(),
+          paymentMethods: _methods.map((m) => m.name).toList(),
+          errorMessage: _error,
+          onSave: _save,
+        );
+      },
+    );
+  }
+}
+
 class _RouteLoading extends StatelessWidget {
   const _RouteLoading({required this.title});
 
@@ -1158,9 +1292,7 @@ GoRouter createAppRouter({String initialLocation = loginPath}) {
           ),
           GoRoute(
             path: '/finance/gastos/registrar',
-            builder: (context, state) => RegisterExpensePage(
-              onSave: (_, _, _) async => _go(context, '/dashboard'),
-            ),
+            builder: (context, state) => const _RegisterExpenseRoute(),
           ),
           GoRoute(
             path: '/reports',

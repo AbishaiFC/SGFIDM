@@ -111,7 +111,7 @@ Estados: `pendiente` · `en_curso` · `hecho` · `bloqueado`.
 | ID | Fase | Tipo | Título | Estado | Agente | Fecha | Ticket |
 |---|---|---|---|---|---|---|---|
 | FL-DT-01 | DT | correctivo | Test agregación 24 h notificaciones (FL-F1-15) | hecho     | Kilo       | 2026-12-11 | [abrir](TICKETS/FL-DT-01.md) |
-| FL-DT-02 | DT | correctivo | Warnings unused_field ReportsViewModel (FL-F1-23) | pendiente | Kilo | 2026-12-11 | [abrir](TICKETS/FL-DT-02.md) |
+| FL-DT-02 | DT | correctivo | Warnings unused_field ReportsViewModel (FL-F1-23) | hecho     | Kilo       | 2026-12-11 | [abrir](TICKETS/FL-DT-02.md) |
 | FL-DT-03 | DT | correctivo | Resto de issues de analyze (casts, variables, hex) | pendiente | Kilo | 2026-12-11 | [abrir](TICKETS/FL-DT-03.md) |
 
 ## Resumen

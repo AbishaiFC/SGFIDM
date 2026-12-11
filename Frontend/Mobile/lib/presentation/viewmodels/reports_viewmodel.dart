@@ -18,14 +18,6 @@ class ReportsViewModel {
   List<ReportDefinition> _definitions = const [];
   List<ExportRecord> _exports = const [];
 
-  String? _period;
-  List<String> _branches = const [];
-  List<ReportFilterEntry> _filters = const <ReportFilterEntry>[];
-  ExportFormat? _format;
-  String? _separator;
-  bool _includeTotals = false;
-  int _rowCount = 0;
-
   List<ReportDefinition> get definitions => _definitions;
 
   List<ExportRecord> get exports => _exports;
@@ -81,23 +73,6 @@ class ReportsViewModel {
   Future<ExportRecord?> getExport(ExportCode code) async {
     return _reportsRepository.getExport(code);
   }
-
-  // --- Configuración de solicitud de exportación ---
-
-  void setPeriod(String? period) => _period = period;
-
-  void setBranches(List<String> branches) => _branches = List.unmodifiable(branches);
-
-  void setFilters(List<ReportFilterEntry> filters) =>
-      _filters = List.unmodifiable(filters);
-
-  void setFormat(ExportFormat? format) => _format = format;
-
-  void setSeparator(String? separator) => _separator = separator;
-
-  void setIncludeTotals(bool includeTotals) => _includeTotals = includeTotals;
-
-  void setRowCount(int rowCount) => _rowCount = rowCount;
 
   /// Solicita una exportación (G11: exige permiso report.export).
   /// Lanza [ReportException.exportPermissionRequired] si no tiene el permiso.
@@ -161,12 +136,5 @@ class ReportsViewModel {
   void dispose() {
     _definitions = const [];
     _exports = const [];
-    _period = null;
-    _branches = const [];
-    _filters = const <ReportFilterEntry>[];
-    _format = null;
-    _separator = null;
-    _includeTotals = false;
-    _rowCount = 0;
   }
 }

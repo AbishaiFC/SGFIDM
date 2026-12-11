@@ -350,6 +350,7 @@ class _PosRouteState extends ConsumerState<_PosRoute> {
             discount: 0,
           ),
         );
+    ref.read(posViewModelProvider).registerActivity(DateTime.now());
     setState(() => _error = null);
   }
 

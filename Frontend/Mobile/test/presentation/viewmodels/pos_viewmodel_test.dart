@@ -303,7 +303,7 @@ CartLine _cartLine({
       discount: discount,
     );
 
-Role _cashierRole() => Role(
+Role _cashierRole() => const Role(
   code: 'ROL-CAJERO',
   name: 'Cajero',
   kind: RoleKind.predefined,
@@ -312,7 +312,7 @@ Role _cashierRole() => Role(
     PermissionKeys.posOperate,
     PermissionKeys.salesViewOwn,
   ],
-  scope: const RoleScope(
+  scope: RoleScope(
     branches: ScopeBranches.active,
     sales: SalesScope.own,
     showCosts: false,
@@ -326,7 +326,7 @@ Role _cashierRole() => Role(
   createdAt: '2026-12-07T09:00:00.000Z',
 );
 
-Role _adminRole() => Role(
+Role _adminRole() => const Role(
   code: 'ROL-ADMIN',
   name: 'Admin',
   kind: RoleKind.owner,
@@ -336,7 +336,7 @@ Role _adminRole() => Role(
     PermissionKeys.salesViewAll,
     PermissionKeys.salesViewOwn,
   ],
-  scope: const RoleScope(
+  scope: RoleScope(
     branches: ScopeBranches.all,
     sales: SalesScope.consolidated,
     showCosts: true,
@@ -350,7 +350,7 @@ Role _adminRole() => Role(
   createdAt: '2026-12-07T09:00:00.000Z',
 );
 
-Account _activeAccount() => Account(
+Account _activeAccount() => const Account(
   code: 'EMP-001',
   status: AccountStatus.active,
   failedAttempts: 0,
@@ -368,7 +368,7 @@ Session _activeSession(String roleCode, {String? branchCode}) => Session(
   status: SessionStatus.active,
 );
 
-AuthUser _cashierUser() => AuthUser(
+AuthUser _cashierUser() => const AuthUser(
   code: 'EMP-001',
   name: 'Ana',
   rol: 'ROL-CAJERO',
@@ -377,7 +377,7 @@ AuthUser _cashierUser() => AuthUser(
   intentosFallidos: 0,
 );
 
-AuthUser _adminUser() => AuthUser(
+AuthUser _adminUser() => const AuthUser(
   code: 'EMP-001',
   name: 'Ana',
   rol: 'ROL-ADMIN',
@@ -664,12 +664,12 @@ void main() {
     test('loadPending delega al repositorio', () async {
       final repo = MockSalesRepository(
         pendingOperations: <PendingSaleOperation>[
-          PendingSaleOperation(
+          const PendingSaleOperation(
             code: 'PEND-001',
             ownerCode: 'EMP-001',
             terminalCode: 'T-001',
             branchCode: 'SUC-001',
-            lines: const [],
+            lines: [],
             globalDiscount: 0,
             total: 10,
             stage: PendingSaleStage.carrito,
@@ -731,6 +731,145 @@ void main() {
       vm.dispose();
 
       expect(vm.autoCloseTimerActive, isFalse);
+    });
+  });
+
+  group('PosViewModel — bloqueo de terminal (FL-F5-05)', () {
+    test('sin actividad registrada no bloquea', () async {
+      final session = await _buildSession(_cashierRole(), _cashierUser());
+      final vm = PosViewModel(MockSalesRepository(), session);
+      final now = DateTime(2026, 12, 11, 12);
+
+      expect(vm.checkIdleLock(now), isFalse);
+      expect(vm.isTerminalLocked, isFalse);
+    });
+
+    test('bloquea a los 15 min de inactividad y no antes', () async {
+      final session = await _buildSession(_cashierRole(), _cashierUser());
+      final vm = PosViewModel(MockSalesRepository(), session);
+      final t0 = DateTime(2026, 12, 11, 12);
+      vm.registerActivity(t0);
+
+      expect(
+        vm.checkIdleLock(t0.add(const Duration(minutes: 14, seconds: 59))),
+        isFalse,
+      );
+      expect(
+        vm.checkIdleLock(t0.add(const Duration(minutes: 15))),
+        isTrue,
+      );
+      expect(vm.isTerminalLocked, isTrue);
+    });
+
+    test('actividad reciente reinicia el conteo de inactividad', () async {
+      final session = await _buildSession(_cashierRole(), _cashierUser());
+      final vm = PosViewModel(MockSalesRepository(), session);
+      final t0 = DateTime(2026, 12, 11, 12);
+      vm.registerActivity(t0);
+      vm.registerActivity(t0.add(const Duration(minutes: 14)));
+
+      expect(
+        vm.checkIdleLock(t0.add(const Duration(minutes: 28, seconds: 59))),
+        isFalse,
+      );
+      expect(
+        vm.checkIdleLock(t0.add(const Duration(minutes: 29))),
+        isTrue,
+      );
+    });
+
+    test('PIN correcto desbloquea y reinicia intentos', () async {
+      final session = await _buildSession(_cashierRole(), _cashierUser());
+      final vm = PosViewModel(MockSalesRepository(), session);
+      final t0 = DateTime(2026, 12, 11, 12);
+      vm.registerActivity(t0);
+      vm.checkIdleLock(t0.add(const Duration(minutes: 20)));
+
+      final now = t0.add(const Duration(minutes: 21));
+      expect(
+        vm.unlockTerminal('000000',
+            verifyPin: (pin) => pin == '123456', now: now),
+        isFalse,
+      );
+      expect(vm.failedPinAttempts, 1);
+      expect(vm.isTerminalLocked, isTrue);
+
+      expect(
+        vm.unlockTerminal('123456',
+            verifyPin: (pin) => pin == '123456', now: now),
+        isTrue,
+      );
+      expect(vm.isTerminalLocked, isFalse);
+      expect(vm.failedPinAttempts, 0);
+      expect(
+        vm.checkIdleLock(now.add(const Duration(minutes: 14))),
+        isFalse,
+      );
+    });
+
+    test('formato inválido cuenta como intento y no consulta el verifier',
+        () async {
+      final session = await _buildSession(_cashierRole(), _cashierUser());
+      final vm = PosViewModel(MockSalesRepository(), session);
+      final t0 = DateTime(2026, 12, 11, 12);
+      vm.registerActivity(t0);
+      vm.checkIdleLock(t0.add(const Duration(minutes: 15)));
+
+      var verifierCalls = 0;
+      final ok = vm.unlockTerminal(
+        '123',
+        verifyPin: (_) {
+          verifierCalls++;
+          return true;
+        },
+        now: t0.add(const Duration(minutes: 16)),
+      );
+
+      expect(ok, isFalse);
+      expect(verifierCalls, 0);
+      expect(vm.failedPinAttempts, 1);
+    });
+
+    test('al quinto intento hay lockout incluso con PIN correcto', () async {
+      final session = await _buildSession(_cashierRole(), _cashierUser());
+      final vm = PosViewModel(MockSalesRepository(), session);
+      final t0 = DateTime(2026, 12, 11, 12);
+      vm.registerActivity(t0);
+      vm.checkIdleLock(t0.add(const Duration(minutes: 15)));
+      final now = t0.add(const Duration(minutes: 16));
+
+      for (var i = 0; i < 5; i++) {
+        expect(
+          vm.unlockTerminal('000000', verifyPin: (_) => false, now: now),
+          isFalse,
+        );
+      }
+      expect(vm.isPinLockedOut, isTrue);
+      expect(vm.isTerminalLocked, isTrue);
+      expect(
+        vm.unlockTerminal('123456', verifyPin: (_) => true, now: now),
+        isFalse,
+      );
+
+      vm.resetTerminalLockout(now: now);
+      expect(vm.isPinLockedOut, isFalse);
+      expect(vm.isTerminalLocked, isFalse);
+      expect(
+        vm.checkIdleLock(now.add(const Duration(minutes: 14))),
+        isFalse,
+      );
+    });
+
+    test('desbloquear sin bloqueo no hace nada', () async {
+      final session = await _buildSession(_cashierRole(), _cashierUser());
+      final vm = PosViewModel(MockSalesRepository(), session);
+
+      expect(
+        vm.unlockTerminal('123456',
+            verifyPin: (_) => true, now: DateTime(2026, 12, 11, 12)),
+        isFalse,
+      );
+      expect(vm.failedPinAttempts, 0);
     });
   });
 }

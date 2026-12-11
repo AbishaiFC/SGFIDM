@@ -6,6 +6,7 @@ import 'dart:async';
 import 'package:sgfidm_mobile/data/repositories/sales_repository.dart';
 import 'package:sgfidm_mobile/domain/entities/identity.dart';
 import 'package:sgfidm_mobile/domain/entities/operations.dart';
+import 'package:sgfidm_mobile/domain/usecases/pos_lock_policy.dart';
 import 'package:sgfidm_mobile/presentation/viewmodels/session_viewmodel.dart';
 
 class PosViewModel {
@@ -20,6 +21,11 @@ class PosViewModel {
   String? _paymentMethodCode;
   bool _paymentGeneratesCash = true;
   Timer? _autoCloseTimer;
+  DateTime? _lastActivityAt;
+  int _failedPinAttempts = 0;
+  bool _terminalLocked = false;
+
+  static const PosLockPolicy _lockPolicy = PosLockPolicy();
 
   List<CartLine> get lines => List.unmodifiable(_lines);
 
@@ -48,6 +54,59 @@ class PosViewModel {
   bool get usesOwnFilter => !canViewAllSales;
 
   bool get autoCloseTimerActive => _autoCloseTimer?.isActive ?? false;
+
+  /// FL-F5-05: la terminal está bloqueada por inactividad o lockout.
+  bool get isTerminalLocked => _terminalLocked;
+
+  /// Intentos de PIN fallidos acumulados en el bloqueo actual.
+  int get failedPinAttempts => _failedPinAttempts;
+
+  /// True cuando los intentos fallidos alcanzan el máximo (requiere
+  /// reapertura por supervisor, ver [resetTerminalLockout]).
+  bool get isPinLockedOut => _lockPolicy.isLockedOut(_failedPinAttempts);
+
+  /// Registra actividad real en la terminal (interacción o reanudación
+  /// del ciclo de vida Android). Alimenta el bloqueo por inactividad.
+  void registerActivity(DateTime now) => _lastActivityAt = now;
+
+  /// Evalúa el bloqueo por inactividad a [now]; bloquea si la última
+  /// actividad supera el timeout de la política. Devuelve el estado.
+  bool checkIdleLock(DateTime now) {
+    final last = _lastActivityAt;
+    if (last != null && _lockPolicy.shouldLockFor(now.difference(last))) {
+      _terminalLocked = true;
+    }
+    return _terminalLocked;
+  }
+
+  /// Intenta desbloquear con PIN. El PIN nunca inicia sesión: solo
+  /// desbloquea una terminal ya autenticada. Un PIN incorrecto (o con
+  /// formato inválido) incrementa los intentos; al quinto hay lockout y
+  /// ni el PIN correcto desbloquea hasta [resetTerminalLockout].
+  bool unlockTerminal(
+    String pin, {
+    required bool Function(String pin) verifyPin,
+    required DateTime now,
+  }) {
+    if (!_terminalLocked || isPinLockedOut) return false;
+    if (!_lockPolicy.isValidPin(pin) || !verifyPin(pin)) {
+      _failedPinAttempts++;
+      return false;
+    }
+    _terminalLocked = false;
+    _failedPinAttempts = 0;
+    _lastActivityAt = now;
+    return true;
+  }
+
+  /// Reapertura por supervisor tras un lockout de PIN. Si se indica
+  /// [now], la actividad se reinicia en ese instante; sin él, la
+  /// inactividad acumulada puede volver a bloquear al evaluar.
+  void resetTerminalLockout({DateTime? now}) {
+    _failedPinAttempts = 0;
+    _terminalLocked = false;
+    if (now != null) _lastActivityAt = now;
+  }
 
   void setCashierCode(String code) => _cashierCode = code;
 

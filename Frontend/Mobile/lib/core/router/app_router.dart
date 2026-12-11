@@ -31,6 +31,7 @@ import 'package:sgfidm_mobile/presentation/pages/products/register_product_page.
 import 'package:sgfidm_mobile/presentation/pages/reports/reports_page.dart';
 import 'package:sgfidm_mobile/presentation/pages/settings/settings_page.dart';
 import 'package:sgfidm_mobile/presentation/shell/app_shell.dart';
+import 'package:sgfidm_mobile/presentation/viewmodels/cash_viewmodel.dart';
 import 'package:sgfidm_mobile/presentation/viewmodels/dashboard_viewmodel.dart';
 import 'package:sgfidm_mobile/presentation/viewmodels/products_viewmodel.dart';
 import 'package:sgfidm_mobile/presentation/viewmodels/pos_viewmodel.dart';
@@ -508,6 +509,182 @@ class _PosRouteState extends ConsumerState<_PosRoute> {
   }
 }
 
+final cashViewModelProvider = Provider<CashViewModel>(
+  (ref) => CashViewModel(
+    ref.watch(cashRepositoryProvider),
+    ref.watch(sessionViewModelProvider(ref.watch(shellAuthProvider))),
+  ),
+);
+
+class _CashRoute extends ConsumerStatefulWidget {
+  const _CashRoute();
+
+  @override
+  ConsumerState<_CashRoute> createState() => _CashRouteState();
+}
+
+class _CashRouteState extends ConsumerState<_CashRoute> {
+  late Future<void> _ready;
+  bool _isOpen = false;
+  String _balance = '0.00';
+  List<String> _movementLines = const <String>[];
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _ready = _load();
+  }
+
+  String _typeLabel(ops.CashMovementType type) {
+    switch (type) {
+      case ops.CashMovementType.fondoInicial:
+        return 'Fondo inicial';
+      case ops.CashMovementType.ventaEfectivo:
+        return 'Venta en efectivo';
+      case ops.CashMovementType.cancelacionEfectivo:
+        return 'Cancelación en efectivo';
+      case ops.CashMovementType.reembolsoEfectivo:
+        return 'Reembolso en efectivo';
+      case ops.CashMovementType.entradaManual:
+        return 'Entrada manual';
+      case ops.CashMovementType.salidaManual:
+        return 'Salida manual';
+      case ops.CashMovementType.contrario:
+        return 'Movimiento contrario';
+    }
+  }
+
+  Future<void> _refreshData() async {
+    final vm = ref.read(cashViewModelProvider);
+    final session = vm.sesionAbierta;
+    if (session == null) {
+      _isOpen = false;
+      _balance = '0.00';
+      _movementLines = const <String>[];
+      return;
+    }
+    _isOpen = true;
+    final expected = await vm.computeExpectedCash(session.code);
+    _balance = expected.toStringAsFixed(2);
+    _movementLines = vm.movements
+        .map((m) => '${_typeLabel(m.type)} — \$${m.amount}')
+        .toList();
+  }
+
+  Future<void> _load() async {
+    final auth = ref.read(shellAuthProvider);
+    final session = ref.read(sessionViewModelProvider(auth));
+    await session.load();
+    final user = await auth.getCurrentUser();
+    if (user == null) return;
+    final vm = ref.read(cashViewModelProvider);
+    await vm.getOpenSession(user.code);
+    await _refreshData();
+  }
+
+  Future<void> _addMovement() async {
+    var amountText = '';
+    var reason = '';
+    var isEntry = true;
+    final result = await showDialog<(String, bool, String)>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Registrar movimiento'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            DropdownButtonFormField<bool>(
+              initialValue: true,
+              decoration: const InputDecoration(labelText: 'Tipo'),
+              items: const [
+                DropdownMenuItem(value: true, child: Text('Entrada manual')),
+                DropdownMenuItem(value: false, child: Text('Salida manual')),
+              ],
+              onChanged: (value) => isEntry = value ?? true,
+            ),
+            TextField(
+              autofocus: true,
+              keyboardType:
+                  const TextInputType.numberWithOptions(decimal: true),
+              decoration: const InputDecoration(labelText: 'Monto'),
+              onChanged: (value) => amountText = value,
+            ),
+            TextField(
+              decoration: const InputDecoration(labelText: 'Motivo (opcional)'),
+              onChanged: (value) => reason = value,
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: const Text('Cancelar'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext)
+                .pop((amountText, isEntry, reason.trim())),
+            child: const Text('Guardar'),
+          ),
+        ],
+      ),
+    );
+    if (result == null || !mounted) return;
+    final (amountRaw, entry, movementReason) = result;
+    final amount = num.tryParse(amountRaw.replaceAll(',', ''));
+    if (amount == null || amount <= 0) {
+      setState(() => _error = 'Ingresa un monto válido mayor a cero.');
+      return;
+    }
+    try {
+      final vm = ref.read(cashViewModelProvider);
+      await vm.addMovement(
+        type: entry
+            ? ops.CashMovementType.entradaManual
+            : ops.CashMovementType.salidaManual,
+        amount: amount,
+        reason: movementReason.isEmpty ? null : movementReason,
+      );
+      await _refreshData();
+      if (mounted) setState(() => _error = null);
+    } catch (_) {
+      if (mounted) {
+        setState(
+          () => _error =
+              'No se pudo registrar el movimiento. Inténtalo de nuevo.',
+        );
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<void>(
+      future: _ready,
+      builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          return _RouteError(
+            title: 'Caja',
+            onRetry: () => setState(() => _ready = _load()),
+          );
+        }
+        if (snapshot.connectionState != ConnectionState.done) {
+          return const _RouteLoading(title: 'Caja');
+        }
+        return CashPage(
+          isOpen: _isOpen,
+          balance: _balance,
+          movementLines: _movementLines,
+          errorMessage: _error,
+          onOpen: () => _go(context, '/cash/open'),
+          onClose: () => _go(context, '/cash/close'),
+          onMovement: _isOpen ? _addMovement : null,
+        );
+      },
+    );
+  }
+}
+
 class _RouteLoading extends StatelessWidget {
   const _RouteLoading({required this.title});
 
@@ -756,10 +933,7 @@ GoRouter createAppRouter({String initialLocation = loginPath}) {
           ),
           GoRoute(
             path: '/cash',
-            builder: (context, state) => CashPage(
-              onOpen: () => _go(context, '/cash/open'),
-              onClose: () => _go(context, '/cash/close'),
-            ),
+            builder: (context, state) => const _CashRoute(),
           ),
           GoRoute(
             path: '/cash/open',

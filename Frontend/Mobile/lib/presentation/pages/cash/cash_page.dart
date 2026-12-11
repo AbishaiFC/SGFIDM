@@ -12,6 +12,8 @@ class CashPage extends StatelessWidget {
     this.onOpen,
     this.onClose,
     this.onMovement,
+    this.errorMessage,
+    this.movementLines = const <String>[],
   });
 
   final bool isOpen;
@@ -19,6 +21,8 @@ class CashPage extends StatelessWidget {
   final VoidCallback? onOpen;
   final VoidCallback? onClose;
   final VoidCallback? onMovement;
+  final String? errorMessage;
+  final List<String> movementLines;
 
   @override
   Widget build(BuildContext context) {
@@ -34,6 +38,26 @@ class CashPage extends StatelessWidget {
                 eyebrow: isOpen ? 'Caja abierta' : 'Caja cerrada',
                 child: Text('Saldo: $balance'),
               ),
+              if (errorMessage != null) ...[
+                const SizedBox(height: 16),
+                Text(
+                  errorMessage!,
+                  style: const TextStyle(color: Colors.red),
+                ),
+              ],
+              const SizedBox(height: 16),
+              if (movementLines.isNotEmpty)
+                Expanded(
+                  child: ListView.builder(
+                    itemCount: movementLines.length,
+                    itemBuilder: (context, index) => ListTile(
+                      dense: true,
+                      title: Text(movementLines[index]),
+                    ),
+                  ),
+                )
+              else
+                const Spacer(),
               const SizedBox(height: 16),
               if (!isOpen)
                 ElevatedButton(

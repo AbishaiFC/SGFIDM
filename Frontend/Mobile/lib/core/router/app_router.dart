@@ -450,8 +450,25 @@ GoRouter createAppRouter({String initialLocation = loginPath}) {
           ),
           GoRoute(
             path: '/products/registrar',
-            builder: (context, state) => RegisterProductPage(
-              onSave: (_, _) async => _go(context, '/products'),
+            builder: (context, state) => Consumer(
+              builder: (context, ref, _) => RegisterProductPage(
+                // FL-F4-07: alta en el repositorio (código PROD-XXX
+                // autogenerado allí), stock inicial 0 en todas las
+                // sucursales y refresco de la guía de primeros pasos.
+                onSave: (name, priceText) async {
+                  final price = num.tryParse(priceText);
+                  if (name.isEmpty || price == null) {
+                    throw ArgumentError('Nombre y precio válidos requeridos');
+                  }
+                  await ref.read(productsRepositoryProvider).createProduct(
+                        name: name,
+                        salePrice: price,
+                        stock: 0,
+                      );
+                  ref.invalidate(firstStepsProvider);
+                  if (context.mounted) _go(context, '/products');
+                },
+              ),
             ),
           ),
           GoRoute(

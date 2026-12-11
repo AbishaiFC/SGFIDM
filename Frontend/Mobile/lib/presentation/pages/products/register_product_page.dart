@@ -17,6 +17,7 @@ class _RegisterProductPageState extends State<RegisterProductPage> {
   final _nameController = TextEditingController();
   final _priceController = TextEditingController();
   bool _loading = false;
+  String? _error;
 
   @override
   void dispose() {
@@ -26,12 +27,21 @@ class _RegisterProductPageState extends State<RegisterProductPage> {
   }
 
   Future<void> _submit() async {
-    setState(() => _loading = true);
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
     try {
       await widget.onSave?.call(
         _nameController.text.trim(),
         _priceController.text.trim(),
       );
+    } catch (_) {
+      if (mounted) {
+        setState(
+          () => _error = 'No se pudo guardar el producto. Inténtalo de nuevo.',
+        );
+      }
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -57,6 +67,10 @@ class _RegisterProductPageState extends State<RegisterProductPage> {
                 label: 'Precio',
                 keyboardType: SfTextFieldKeyboardType.number,
               ),
+              if (_error != null) ...[
+                const SizedBox(height: 8),
+                Text(_error!, style: const TextStyle(color: Colors.red)),
+              ],
               const SizedBox(height: 24),
               ElevatedButton(
                 onPressed: _loading ? null : _submit,

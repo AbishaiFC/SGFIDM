@@ -83,7 +83,7 @@ Estados: `pendiente` · `en_curso` · `hecho` · `bloqueado`.
 | FL-F4-04 | F4   | vista        | INICIO-03 Dashboard operativo                   | hecho     | Kilo       | 2026-12-11 | [abrir](TICKETS/FL-F4-04.md) |
 | FL-F4-05 | F4   | vista        | INICIO-06 Actividad reciente                    | hecho     | Kilo       | 2026-12-11 | [abrir](TICKETS/FL-F4-05.md) |
 | FL-F4-06 | F4   | vista        | PROD-01 Catálogo de productos                   | hecho     | Kilo       | 2026-12-11 | [abrir](TICKETS/FL-F4-06.md) |
-| FL-F4-07 | F4   | vista        | PROD-02 Registrar producto                      | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F4-07.md) |
+| FL-F4-07 | F4   | vista        | PROD-02 Registrar producto                      | hecho     | Kilo       | 2026-12-11 | [abrir](TICKETS/FL-F4-07.md) |
 | FL-F4-08 | F4   | vista        | INV-01 Existencias generales                    | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F4-08.md) |
 | FL-F4-09 | F4   | vista        | POS-01 Terminal de venta                        | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F4-09.md) |
 | FL-F4-10 | F4   | vista        | CAJ-01 Caja / sesión activa                     | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F4-10.md) |

@@ -1,0 +1,73 @@
+// Ticket FL-F4-07 — PROD-02 Registrar producto.
+
+import 'package:flutter/material.dart';
+import 'package:sgfidm_mobile/presentation/widgets/atoms/sf_text_field.dart';
+
+/// Página de registro de producto (MVP Solo).
+class RegisterProductPage extends StatefulWidget {
+  const RegisterProductPage({super.key, this.onSave});
+
+  final Future<void> Function(String name, String price)? onSave;
+
+  @override
+  State<RegisterProductPage> createState() => _RegisterProductPageState();
+}
+
+class _RegisterProductPageState extends State<RegisterProductPage> {
+  final _nameController = TextEditingController();
+  final _priceController = TextEditingController();
+  bool _loading = false;
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _priceController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    setState(() => _loading = true);
+    try {
+      await widget.onSave?.call(
+        _nameController.text.trim(),
+        _priceController.text.trim(),
+      );
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Registrar producto')),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SfTextField(
+                controller: _nameController,
+                label: 'Nombre del producto',
+              ),
+              const SizedBox(height: 16),
+              SfTextField(
+                controller: _priceController,
+                label: 'Precio',
+                keyboardType: SfTextFieldKeyboardType.number,
+              ),
+              const SizedBox(height: 24),
+              ElevatedButton(
+                onPressed: _loading ? null : _submit,
+                child: _loading
+                    ? const CircularProgressIndicator()
+                    : const Text('Guardar'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

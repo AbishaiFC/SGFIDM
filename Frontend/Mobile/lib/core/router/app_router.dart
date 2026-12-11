@@ -1,0 +1,251 @@
+// Ticket FL-F3-01 — Router go_router del MVP Solo.
+// Refs: Docs/01-Specs/Inventario_Vistas_Figma_vs_Specs_v2.3.md §4; PWA: app.routes.ts + feature routes; Android: back gesture y deep links.
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:sgfidm_mobile/core/router/solo_guard.dart';
+import 'package:sgfidm_mobile/domain/entities/engagement.dart' as domain;
+import 'package:sgfidm_mobile/presentation/pages/auth/login_page.dart';
+import 'package:sgfidm_mobile/presentation/pages/cash/cash_page.dart';
+import 'package:sgfidm_mobile/presentation/pages/cash/close_cash_page.dart';
+import 'package:sgfidm_mobile/presentation/pages/cash/open_cash_page.dart';
+import 'package:sgfidm_mobile/presentation/pages/dashboard/activity_panel.dart';
+import 'package:sgfidm_mobile/presentation/pages/dashboard/dashboard_page.dart';
+import 'package:sgfidm_mobile/presentation/pages/finance/register_expense_page.dart';
+import 'package:sgfidm_mobile/presentation/pages/home/first_steps_page.dart';
+import 'package:sgfidm_mobile/presentation/pages/home/welcome_config_page.dart';
+import 'package:sgfidm_mobile/presentation/pages/inventory/inventory_page.dart';
+import 'package:sgfidm_mobile/presentation/pages/pos/pos_terminal_page.dart';
+import 'package:sgfidm_mobile/presentation/pages/products/products_page.dart';
+import 'package:sgfidm_mobile/presentation/pages/products/register_product_page.dart';
+import 'package:sgfidm_mobile/presentation/pages/reports/reports_page.dart';
+import 'package:sgfidm_mobile/presentation/pages/settings/settings_page.dart';
+import 'package:sgfidm_mobile/presentation/shell/app_shell.dart';
+import 'package:sgfidm_mobile/presentation/widgets/molecules/sf_empty_state.dart';
+
+/// Ruta de entrada del MVP Solo (idéntica al PWA).
+const String loginPath = '/auth/admin/login';
+
+/// Las 15 rutas del MVP Solo (una por vista de la fase F4).
+const List<String> mvpPaths = <String>[
+  loginPath,
+  '/home/configure',
+  '/home/first-steps',
+  '/dashboard',
+  '/dashboard/activity',
+  '/products',
+  '/products/registrar',
+  '/inventory',
+  '/pos',
+  '/cash',
+  '/cash/open',
+  '/cash/close',
+  '/finance/gastos/registrar',
+  '/reports',
+  '/dashboard/settings',
+];
+
+/// Rutas de infraestructura y flujos de auth sin vista propia en el MVP.
+const Set<String> _supportPaths = <String>{
+  '/',
+  '/home',
+  '/auth/admin/register',
+  '/auth/admin/verify-email',
+  '/auth/admin/recover-account',
+  '/auth/admin/recovery-sent',
+  '/auth/admin/reset-password',
+  '/notifications',
+};
+
+bool _isKnown(String path) =>
+    mvpPaths.contains(path) || _supportPaths.contains(path);
+
+void _go(BuildContext context, String path) => context.go(path);
+
+/// Construye el router. Se expone una fábrica para que cada test use una
+/// instancia limpia y no comparta historial entre pruebas.
+GoRouter createAppRouter({String initialLocation = loginPath}) {
+  return GoRouter(
+    initialLocation: initialLocation,
+    routes: <RouteBase>[
+      GoRoute(path: '/', redirect: (_, _) => loginPath),
+      GoRoute(path: '/home', redirect: (_, _) => '/home/configure'),
+
+      // Auth: la vista real del MVP y los flujos de soporte del PWA.
+      GoRoute(
+        path: loginPath,
+        builder: (context, state) => LoginPage(
+          onLogin: (_, _) async => _go(context, '/home/configure'),
+          onRegister: () => _go(context, '/auth/admin/register'),
+          onRecover: () => _go(context, '/auth/admin/recover-account'),
+        ),
+      ),
+      for (final path in <String>[
+        '/auth/admin/register',
+        '/auth/admin/verify-email',
+        '/auth/admin/recover-account',
+        '/auth/admin/recovery-sent',
+        '/auth/admin/reset-password',
+      ])
+        GoRoute(
+          path: path,
+          builder: (context, state) => _AuthFallback(title: path.split('/').last),
+        ),
+
+      // NOT-01: pantalla completa (los modales del PWA son rutas en Android).
+      GoRoute(
+        path: '/notifications',
+        builder: (context, state) => const _NotificationsScreen(),
+      ),
+
+      // Rutas del MVP con el shell como padre (NavigationDrawer + topbar).
+      ShellRoute(
+        builder: (context, state, child) => AppShell(
+          initialRoute: state.uri.path,
+          child: child,
+        ),
+        routes: <RouteBase>[
+          GoRoute(
+            path: '/home/configure',
+            builder: (context, state) => WelcomeConfigPage(
+              onSave: (_, _) async => _go(context, '/home/first-steps'),
+            ),
+          ),
+          GoRoute(
+            path: '/home/first-steps',
+            builder: (context, state) => const FirstStepsPage(),
+          ),
+          GoRoute(
+            path: '/dashboard',
+            builder: (context, state) => const DashboardPage(),
+          ),
+          GoRoute(
+            path: '/dashboard/activity',
+            builder: (context, state) => ActivityPanel(
+              onCta: () => _go(context, '/dashboard'),
+            ),
+          ),
+          GoRoute(
+            path: '/products',
+            builder: (context, state) => const ProductsPage(),
+          ),
+          GoRoute(
+            path: '/products/registrar',
+            builder: (context, state) => RegisterProductPage(
+              onSave: (_, _) async => _go(context, '/products'),
+            ),
+          ),
+          GoRoute(
+            path: '/inventory',
+            builder: (context, state) => const InventoryPage(),
+          ),
+          GoRoute(
+            path: '/pos',
+            builder: (context, state) => PosTerminalPage(
+              onCheckout: () => _go(context, '/cash'),
+            ),
+          ),
+          GoRoute(
+            path: '/cash',
+            builder: (context, state) => CashPage(
+              onOpen: () => _go(context, '/cash/open'),
+              onClose: () => _go(context, '/cash/close'),
+            ),
+          ),
+          GoRoute(
+            path: '/cash/open',
+            builder: (context, state) => OpenCashPage(
+              onOpen: (_) async => _go(context, '/cash'),
+            ),
+          ),
+          GoRoute(
+            path: '/cash/close',
+            builder: (context, state) => CloseCashPage(
+              onClose: (_, _) async => _go(context, '/cash'),
+            ),
+          ),
+          GoRoute(
+            path: '/finance/gastos/registrar',
+            builder: (context, state) => RegisterExpensePage(
+              onSave: (_, _, _) async => _go(context, '/dashboard'),
+            ),
+          ),
+          GoRoute(
+            path: '/reports',
+            builder: (context, state) => const ReportsPage(),
+          ),
+          GoRoute(
+            path: '/dashboard/settings',
+            builder: (context, state) => const SettingsPage(),
+          ),
+        ],
+      ),
+    ],
+    redirect: (context, state) {
+      final path = state.uri.path;
+      final guarded = soloGuard(path);
+      if (guarded != null) return guarded;
+      if (state.error != null || !_isKnown(path)) return loginPath;
+      return null;
+    },
+    errorBuilder: (context, state) => const _AuthFallback(title: '404'),
+  );
+}
+
+/// Router usado por `main.dart`.
+final GoRouter appRouter = createAppRouter();
+
+/// NOT-01: centro de notificaciones, alimentado por NotificationsRepository.
+class _NotificationsScreen extends ConsumerWidget {
+  const _NotificationsScreen();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final repository = ref.watch(shellNotificationsProvider);
+    return Scaffold(
+      appBar: AppBar(title: const Text('Notificaciones')),
+      body: FutureBuilder<List<domain.Notification>>(
+        future: repository.listNotifications(assignedBranchCodes: const []),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState != ConnectionState.done) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          if (snapshot.hasError ||
+              !snapshot.hasData ||
+              snapshot.data!.isEmpty) {
+            return const SfEmptyState(
+              title: 'Sin notificaciones',
+              message: 'No hay notificaciones para mostrar',
+            );
+          }
+          return ListView.builder(
+            itemCount: snapshot.data!.length,
+            itemBuilder: (context, index) {
+              final notification = snapshot.data![index];
+              return ListTile(
+                title: Text(notification.title),
+                subtitle: Text(notification.message),
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+}
+
+/// Pantalla mínima para los flujos de auth sin vista propia en el MVP.
+class _AuthFallback extends StatelessWidget {
+  const _AuthFallback({required this.title});
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text(title)),
+      body: SafeArea(child: Center(child: Text(title))),
+    );
+  }
+}

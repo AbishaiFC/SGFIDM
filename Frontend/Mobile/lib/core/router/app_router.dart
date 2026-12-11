@@ -30,6 +30,7 @@ import 'package:sgfidm_mobile/presentation/pages/reports/reports_page.dart';
 import 'package:sgfidm_mobile/presentation/pages/settings/settings_page.dart';
 import 'package:sgfidm_mobile/presentation/shell/app_shell.dart';
 import 'package:sgfidm_mobile/presentation/viewmodels/dashboard_viewmodel.dart';
+import 'package:sgfidm_mobile/presentation/viewmodels/products_viewmodel.dart';
 import 'package:sgfidm_mobile/presentation/viewmodels/session_viewmodel.dart';
 import 'package:sgfidm_mobile/presentation/widgets/molecules/sf_empty_state.dart';
 
@@ -177,6 +178,72 @@ final recentActivityProvider = FutureProvider<List<String>>((ref) async {
     );
   return sorted.take(10).map(formatSaleActivity).toList();
 });
+
+final productsViewModelProvider = Provider<ProductsViewModel>(
+  (ref) => ProductsViewModel(
+    ref.watch(productsRepositoryProvider),
+    ref.watch(sessionViewModelProvider(ref.watch(shellAuthProvider))),
+  ),
+);
+
+class _ProductsRoute extends ConsumerStatefulWidget {
+  const _ProductsRoute();
+
+  @override
+  ConsumerState<_ProductsRoute> createState() => _ProductsRouteState();
+}
+
+class _ProductsRouteState extends ConsumerState<_ProductsRoute> {
+  late Future<ProductsViewModel> _future;
+  String _query = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _future = _load();
+  }
+
+  Future<ProductsViewModel> _load() async {
+    final session =
+        ref.read(sessionViewModelProvider(ref.read(shellAuthProvider)));
+    await session.load();
+    final vm = ref.read(productsViewModelProvider);
+    await vm.load(activeOnly: true);
+    return vm;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<ProductsViewModel>(
+      future: _future,
+      builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          return _RouteError(
+            title: 'Productos',
+            onRetry: () => setState(() => _future = _load()),
+          );
+        }
+        final vm = snapshot.data;
+        if (vm == null) return const _RouteLoading(title: 'Productos');
+        vm.setSearchQuery(_query);
+        return ProductsPage(
+          products: vm.filteredProducts
+              .map(
+                (p) => ProductItem(
+                  name: p.name,
+                  code: p.code,
+                  price: vm.showCosts && p.acquisitionCost != null
+                      ? '\$${p.salePrice} · costo \$${p.acquisitionCost}'
+                      : '\$${p.salePrice}',
+                ),
+              )
+              .toList(),
+          onSearch: (query) => setState(() => _query = query),
+        );
+      },
+    );
+  }
+}
 
 class _RouteLoading extends StatelessWidget {
   const _RouteLoading({required this.title});
@@ -379,7 +446,7 @@ GoRouter createAppRouter({String initialLocation = loginPath}) {
           ),
           GoRoute(
             path: '/products',
-            builder: (context, state) => const ProductsPage(),
+            builder: (context, state) => const _ProductsRoute(),
           ),
           GoRoute(
             path: '/products/registrar',

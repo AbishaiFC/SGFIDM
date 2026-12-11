@@ -10,6 +10,8 @@ import 'package:sgfidm_mobile/data/remote/api_client.dart';
 import 'package:sgfidm_mobile/data/repositories/auth_repository.dart';
 import 'package:sgfidm_mobile/data/repositories/dashboard_repository.dart';
 import 'package:sgfidm_mobile/data/repositories/notifications_repository.dart';
+import 'package:sgfidm_mobile/data/repositories/products_repository.dart';
+import 'package:sgfidm_mobile/domain/entities/catalog.dart' as catalog;
 import 'package:sgfidm_mobile/domain/entities/engagement.dart' as domain;
 import 'package:sgfidm_mobile/domain/entities/identity.dart';
 import 'package:sgfidm_mobile/presentation/pages/auth/login_page.dart';
@@ -19,6 +21,7 @@ import 'package:sgfidm_mobile/presentation/pages/products/products_page.dart';
 import 'package:sgfidm_mobile/presentation/pages/reports/reports_page.dart';
 import 'package:sgfidm_mobile/presentation/shell/app_shell.dart';
 import 'package:sgfidm_mobile/presentation/viewmodels/dashboard_viewmodel.dart';
+import 'package:sgfidm_mobile/presentation/viewmodels/products_viewmodel.dart';
 import 'package:sgfidm_mobile/presentation/viewmodels/session_viewmodel.dart';
 
 class _FakeAuth implements AuthRepository {
@@ -121,6 +124,61 @@ class _FakeDashboard implements DashboardRepository {
       throw UnimplementedError();
 }
 
+class _FakeProducts implements ProductsRepository {
+  @override
+  Future<List<catalog.Product>> listProducts({bool activeOnly = false}) async =>
+      const <catalog.Product>[];
+  @override
+  Future<catalog.Product?> getProduct(catalog.ProductCode code) =>
+      throw UnimplementedError();
+  @override
+  Future<catalog.Product?> getProductByBarcode(String barcode) =>
+      throw UnimplementedError();
+  @override
+  Future<catalog.Product> createProduct({
+    required String name,
+    required num salePrice,
+    required int stock,
+    String? barcode,
+    catalog.CategoryCode? categoryCode,
+    String? description,
+    String? unitOfMeasure,
+    String? imageUrl,
+    num? acquisitionCost,
+    int? minimumStock,
+  }) =>
+      throw UnimplementedError();
+  @override
+  Future<catalog.Product> updateProduct(
+          catalog.ProductCode code, Map<String, dynamic> changes) =>
+      throw UnimplementedError();
+  @override
+  Future<catalog.Product> archiveProduct(catalog.ProductCode code) =>
+      throw UnimplementedError();
+  @override
+  Future<List<catalog.ProductCategory>> listCategories(
+          {bool activeOnly = false}) =>
+      throw UnimplementedError();
+  @override
+  Future<catalog.ProductCategory?> getCategory(catalog.CategoryCode code) =>
+      throw UnimplementedError();
+  @override
+  Future<catalog.ProductCategory> createCategory({
+    required String name,
+    String? description,
+  }) =>
+      throw UnimplementedError();
+  @override
+  Future<catalog.ProductCategory> updateCategory(
+    catalog.CategoryCode code,
+    Map<String, dynamic> changes,
+  ) =>
+      throw UnimplementedError();
+  @override
+  Future<catalog.ProductCategory> archiveCategory(catalog.CategoryCode code) =>
+      throw UnimplementedError();
+}
+
 Future<DashboardViewModel> _fakeDashboard(Ref ref) async {
   final vm = DashboardViewModel(_FakeDashboard(), SessionViewModel(_FakeAuth()));
   await vm.load(range: ref.watch(dashboardRangeProvider));
@@ -144,6 +202,9 @@ Widget _host(GoRouter router) => ProviderScope(
           (ref) => HttpNotificationsRepository(apiClient: ApiClient()),
         ),
         dashboardDataProvider.overrideWith(_fakeDashboard),
+        productsViewModelProvider.overrideWithValue(
+          ProductsViewModel(_FakeProducts(), SessionViewModel(_FakeAuth())),
+        ),
       ],
       child: MaterialApp.router(routerConfig: router),
     );

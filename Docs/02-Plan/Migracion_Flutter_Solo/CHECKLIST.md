@@ -77,7 +77,7 @@ Estados: `pendiente` · `en_curso` · `hecho` · `bloqueado`.
 | FL-F3-01 | F3   | navegación   | Router go_router del MVP Solo                   | hecho     | Kilo        | 2026-12-11  | [abrir](TICKETS/FL-F3-01.md) |
 | FL-F3-02 | F3   | shell        | Shell con sidebar y topbar                      | hecho     | Kilo        | 2026-12-11  | [abrir](TICKETS/FL-F3-02.md) |
 | FL-F3-03 | F3   | navegación   | Guards de modo Solo                             | hecho     | Kilo        | 2026-12-11  | [abrir](TICKETS/FL-F3-03.md) |
-| FL-F4-01 | F4   | vista        | AUTH-01 Login del propietario                   | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F4-01.md) |
+| FL-F4-01 | F4   | vista        | AUTH-01 Login del propietario                   | hecho     | Kilo       | 2026-12-11 | [abrir](TICKETS/FL-F4-01.md) |
 | FL-F4-02 | F4   | vista        | INICIO-01 Bienvenida y configuración            | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F4-02.md) |
 | FL-F4-03 | F4   | vista        | INICIO-02 Primeros pasos                        | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F4-03.md) |
 | FL-F4-04 | F4   | vista        | INICIO-03 Dashboard operativo                   | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F4-04.md) |

@@ -75,10 +75,20 @@ GoRouter createAppRouter({String initialLocation = loginPath}) {
       // Auth: la vista real del MVP y los flujos de soporte del PWA.
       GoRoute(
         path: loginPath,
-        builder: (context, state) => LoginPage(
-          onLogin: (_, _) async => _go(context, '/home/configure'),
-          onRegister: () => _go(context, '/auth/admin/register'),
-          onRecover: () => _go(context, '/auth/admin/recover-account'),
+        builder: (context, state) => Consumer(
+          builder: (context, ref, _) => LoginPage(
+            // FL-F4-01: sesión vía AuthRepository; solo se navega tras éxito.
+            // Si login lanza, la página muestra el error genérico sin avanzar.
+            onLogin: (email, password) async {
+              await ref.read(shellAuthProvider).login(
+                    email: email,
+                    password: password,
+                  );
+              if (context.mounted) _go(context, '/home/configure');
+            },
+            onRegister: () => _go(context, '/auth/admin/register'),
+            onRecover: () => _go(context, '/auth/admin/recover-account'),
+          ),
         ),
       ),
       for (final path in <String>[

@@ -121,5 +121,5 @@ Estados: `pendiente` · `en_curso` · `hecho` · `bloqueado`.
 - Hechos: 87 (F0: 2, F1: 23, F2: 31, F3: 3, F4: 15, F5: 10, F7: 3)
 - Pendientes del MVP Solo: 0
 - Deuda técnica correctiva (sección propia, fuera del conteo 87): FL-DT-01..04 hechos; el test de agregación 24 h (FL-F1-15) quedó en verde y `flutter analyze` completo quedó en 0 issues (106 → 0 con Flutter 3.47.7).
-- Verificación de cierre (FL-F7-03, 2026-12-11): `flutter analyze` sin issues, suite completa 883/883 con `flutter test --coverage` y `flutter build apk --release` local OK (56 MB). La corrida en GitHub Actions con Flutter 3.47.7 se confirma con el próximo push a una rama con filtro (`feature/*`, `fix/*`, `ci/*`, `develop`, `main`).
+- Verificación de cierre (FL-F7-03 / FL-DT-04 / FL-DT-05, 2026-12-11): `flutter analyze` 0 issues, suite completa 883/883 con `flutter test --coverage` y `flutter build apk --release` local OK (56 MB). GitHub Actions en verde sobre `4f159ef`: `flutter-solo.yml` (Flutter 3.47.7) Analyze ✓, Test ✓ (883 tests), Build APK ✓ (58,7 MB) — https://github.com/AbishaiFC/SGFIDM/actions/runs/48762242499 ; `ci.yml` (PWA) ✓ — https://github.com/AbishaiFC/SGFIDM/actions/runs/48762242501.
 - F6 (backlog) fuera de alcance del MVP Solo, según FASES.md.

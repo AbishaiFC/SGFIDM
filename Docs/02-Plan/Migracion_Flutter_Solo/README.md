@@ -4,6 +4,7 @@ Sistema de tickets atómicos para migrar el PWA de SGFIDM a Flutter. Cada ticket
 
 ## Documentos
 - [CHECKLIST.md](CHECKLIST.md) — estado de todos los tickets (la fuente de verdad del progreso).
+- [RECONCILIACION_2026-12-10.md](RECONCILIACION_2026-12-10.md) — reconciliación técnica contra HEAD `dee2677`: conteos reales, discrepancias e impedimentos de los 31 tickets F3–F7 en borrador local.
 - [FASES.md](FASES.md) — fases, orden y dependencias.
 - `TICKETS/*.md` — un archivo por ticket, con criterios y checklist de cierre.
 
@@ -17,4 +18,4 @@ Modo **Solo** del Administrador: 14 frames prototipados en Figma (`ADM - Solo`) 
 
 Reglas de trabajo: ver `Frontend/Mobile/AGENTS.md`. Referencias: Specs v2.3, Inventario de vistas, PWA (`Frontend/PWA/src/app`) y Figma SGFIDM.
 
-Progreso actual: 5/87 tickets hechos (F0 completo + FL-F1-01/02/03).
+Progreso confirmado: **56/87 tickets hechos** (F0, F1 y F2 completos, mergeados en HEAD `dee2677`). Los 31 tickets restantes (F3–F7) tienen un borrador local sin commitear ni validar; no se contabilizan como hechos hasta su commit ticket por ticket. Ver [RECONCILIACION_2026-12-10.md](RECONCILIACION_2026-12-10.md).

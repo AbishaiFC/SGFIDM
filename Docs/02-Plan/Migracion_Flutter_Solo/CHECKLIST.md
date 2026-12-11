@@ -1,6 +1,8 @@
 # Checklist — Migración Flutter · MVP modo Solo
 
-Estado actualizado: 2026-12-07. **Una IA = un ticket = una unidad atómica.**
+Estado actualizado: 2026-12-10. **Una IA = un ticket = una unidad atómica.**
+
+> **Reconciliación 2026-12-10 (HEAD `dee2677`):** las filas FL-F3-01…FL-F7-03 volvieron a `pendiente`. Esos 31 tickets tienen un borrador local (código y tests en el árbol de trabajo, sin commitear) que aún no supera la validación de sus criterios; ver [RECONCILIACION_2026-12-10.md](RECONCILIACION_2026-12-10.md). Agente/fecha en esas filas = trazabilidad del borrador, no cierre. Ningún ticket pasa a `hecho` sin su commit propio.
 
 **Dispositivo base de todo el MVP: Android, teléfono 360 × 800 dp (Material 3).** iOS y web son compatibilidad secundaria; no se diseña primero para navegador ni para escritorio. Ver `Frontend/Mobile/AGENTS.md`.
 
@@ -72,39 +74,41 @@ Estados: `pendiente` · `en_curso` · `hecho` · `bloqueado`.
 | FL-F2-29 | F2   | widget       | Widget SfFirstUseTour                           | hecho     | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F2-29.md) |
 | FL-F2-30 | F2   | widget       | Widget SfReportHeader                           | hecho     | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F2-30.md) |
 | FL-F2-31 | F2   | widget       | Widget SfConfirmationSheet                      | hecho     | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F2-31.md) |
-| FL-F3-01 | F3   | navegación   | Router go_router del MVP Solo                   | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F3-01.md) |
-| FL-F3-02 | F3   | shell        | Shell con sidebar y topbar                      | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F3-02.md) |
-| FL-F3-03 | F3   | navegación   | Guards de modo Solo                             | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F3-03.md) |
-| FL-F4-01 | F4   | vista        | AUTH-01 Login del propietario                   | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F4-01.md) |
-| FL-F4-02 | F4   | vista        | INICIO-01 Bienvenida y configuración            | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F4-02.md) |
-| FL-F4-03 | F4   | vista        | INICIO-02 Primeros pasos                        | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F4-03.md) |
-| FL-F4-04 | F4   | vista        | INICIO-03 Dashboard operativo                   | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F4-04.md) |
-| FL-F4-05 | F4   | vista        | INICIO-06 Actividad reciente                    | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F4-05.md) |
-| FL-F4-06 | F4   | vista        | PROD-01 Catálogo de productos                   | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F4-06.md) |
-| FL-F4-07 | F4   | vista        | PROD-02 Registrar producto                      | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F4-07.md) |
-| FL-F4-08 | F4   | vista        | INV-01 Existencias generales                    | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F4-08.md) |
-| FL-F4-09 | F4   | vista        | POS-01 Terminal de venta                        | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F4-09.md) |
-| FL-F4-10 | F4   | vista        | CAJ-01 Caja / sesión activa                     | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F4-10.md) |
-| FL-F4-11 | F4   | vista        | CAJ-02 Abrir caja                               | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F4-11.md) |
-| FL-F4-12 | F4   | vista        | CAJ-03/05 Cerrar caja y resumen                 | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F4-12.md) |
-| FL-F4-13 | F4   | vista        | FIN-08 Registrar gasto                          | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F4-13.md) |
-| FL-F4-14 | F4   | vista        | REP-01 Centro de reportes                       | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F4-14.md) |
-| FL-F4-15 | F4   | vista        | CONF-01 Configuración (hub)                     | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F4-15.md) |
-| FL-F5-01 | F5   | regla        | Flags de modo del negocio                       | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F5-01.md) |
-| FL-F5-02 | F5   | regla        | Matriz de roles y permisos                      | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F5-02.md) |
-| FL-F5-03 | F5   | regla        | Estado vacío T39 por sin sucursal               | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F5-03.md) |
-| FL-F5-04 | F5   | regla        | Caja huérfana R1-R7                             | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F5-04.md) |
-| FL-F5-05 | F5   | regla        | PIN y bloqueo de terminal                       | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F5-05.md) |
-| FL-F5-06 | F5   | regla        | Ingreso comercial vs flujo de efectivo          | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F5-06.md) |
-| FL-F5-07 | F5   | regla        | Comprobante térmico y leyenda                   | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F5-07.md) |
-| FL-F5-08 | F5   | regla        | Auditoría de eventos sensibles                  | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F5-08.md) |
-| FL-F5-09 | F5   | regla        | Permiso de exportación y límite                 | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F5-09.md) |
-| FL-F5-10 | F5   | regla        | Auto-cierre de confirmación POS                 | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F5-10.md) |
-| FL-F7-01 | F7   | verificación | Matriz de cobertura MVP Solo                    | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F7-01.md) |
-| FL-F7-02 | F7   | verificación | Golden tests contra Figma                       | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F7-02.md) |
-| FL-F7-03 | F7   | verificación | CI y cierre del MVP Solo                        | pendiente |             | 2026-12-07  | [abrir](TICKETS/FL-F7-03.md) |
+| FL-F3-01 | F3   | navegación   | Router go_router del MVP Solo                   | en_curso  | Copilot     | 2026-12-10  | [abrir](TICKETS/FL-F3-01.md) |
+| FL-F3-02 | F3   | shell        | Shell con sidebar y topbar                      | pendiente | OpenCode    | 2026-12-10  | [abrir](TICKETS/FL-F3-02.md) |
+| FL-F3-03 | F3   | navegación   | Guards de modo Solo                             | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F3-03.md) |
+| FL-F4-01 | F4   | vista        | AUTH-01 Login del propietario                   | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F4-01.md) |
+| FL-F4-02 | F4   | vista        | INICIO-01 Bienvenida y configuración            | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F4-02.md) |
+| FL-F4-03 | F4   | vista        | INICIO-02 Primeros pasos                        | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F4-03.md) |
+| FL-F4-04 | F4   | vista        | INICIO-03 Dashboard operativo                   | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F4-04.md) |
+| FL-F4-05 | F4   | vista        | INICIO-06 Actividad reciente                    | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F4-05.md) |
+| FL-F4-06 | F4   | vista        | PROD-01 Catálogo de productos                   | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F4-06.md) |
+| FL-F4-07 | F4   | vista        | PROD-02 Registrar producto                      | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F4-07.md) |
+| FL-F4-08 | F4   | vista        | INV-01 Existencias generales                    | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F4-08.md) |
+| FL-F4-09 | F4   | vista        | POS-01 Terminal de venta                        | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F4-09.md) |
+| FL-F4-10 | F4   | vista        | CAJ-01 Caja / sesión activa                     | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F4-10.md) |
+| FL-F4-11 | F4   | vista        | CAJ-02 Abrir caja                               | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F4-11.md) |
+| FL-F4-12 | F4   | vista        | CAJ-03/05 Cerrar caja y resumen                 | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F4-12.md) |
+| FL-F4-13 | F4   | vista        | FIN-08 Registrar gasto                          | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F4-13.md) |
+| FL-F4-14 | F4   | vista        | REP-01 Centro de reportes                       | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F4-14.md) |
+| FL-F4-15 | F4   | vista        | CONF-01 Configuración (hub)                     | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F4-15.md) |
+| FL-F5-01 | F5   | regla        | Flags de modo del negocio                       | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F5-01.md) |
+| FL-F5-02 | F5   | regla        | Matriz de roles y permisos                      | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F5-02.md) |
+| FL-F5-03 | F5   | regla        | Estado vacío T39 por sin sucursal               | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F5-03.md) |
+| FL-F5-04 | F5   | regla        | Caja huérfana R1-R7                             | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F5-04.md) |
+| FL-F5-05 | F5   | regla        | PIN y bloqueo de terminal                       | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F5-05.md) |
+| FL-F5-06 | F5   | regla        | Ingreso comercial vs flujo de efectivo          | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F5-06.md) |
+| FL-F5-07 | F5   | regla        | Comprobante térmico y leyenda                   | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F5-07.md) |
+| FL-F5-08 | F5   | regla        | Auditoría de eventos sensibles                  | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F5-08.md) |
+| FL-F5-09 | F5   | regla        | Permiso de exportación y límite                 | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F5-09.md) |
+| FL-F5-10 | F5   | regla        | Auto-cierre de confirmación POS                 | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F5-10.md) |
+| FL-F7-01 | F7   | verificación | Matriz de cobertura MVP Solo                    | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F7-01.md) |
+| FL-F7-02 | F7   | verificación | Golden tests contra Figma                       | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F7-02.md) |
+| FL-F7-03 | F7   | verificación | CI y cierre del MVP Solo                        | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F7-03.md) |
 
 ## Resumen
 - Total de tickets: 87
-- Hechos: 48
-- Pendientes: 39
+- Hechos: 56
+- Pendientes: 31
+- Hechos confirmados en HEAD (`dee2677`): F0 (2), F1 (23) y F2 (31).
+- Pendientes: F3 (3), F4 (15), F5 (10) y F7 (3), con borrador local en verificación; no cuentan como hechos hasta su commit.

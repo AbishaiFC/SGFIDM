@@ -90,7 +90,7 @@ Estados: `pendiente` · `en_curso` · `hecho` · `bloqueado`.
 | FL-F4-11 | F4   | vista        | CAJ-02 Abrir caja                               | hecho     | Kilo       | 2026-12-11 | [abrir](TICKETS/FL-F4-11.md) |
 | FL-F4-12 | F4   | vista        | CAJ-03/05 Cerrar caja y resumen                 | hecho     | Kilo       | 2026-12-11 | [abrir](TICKETS/FL-F4-12.md) |
 | FL-F4-13 | F4   | vista        | FIN-08 Registrar gasto                          | hecho     | Kilo       | 2026-12-11 | [abrir](TICKETS/FL-F4-13.md) |
-| FL-F4-14 | F4   | vista        | REP-01 Centro de reportes                       | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F4-14.md) |
+| FL-F4-14 | F4   | vista        | REP-01 Centro de reportes                       | hecho     | Kilo       | 2026-12-11 | [abrir](TICKETS/FL-F4-14.md) |
 | FL-F4-15 | F4   | vista        | CONF-01 Configuración (hub)                     | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F4-15.md) |
 | FL-F5-01 | F5   | regla        | Flags de modo del negocio                       | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F5-01.md) |
 | FL-F5-02 | F5   | regla        | Matriz de roles y permisos                      | pendiente | Kilo        | 2026-12-09  | [abrir](TICKETS/FL-F5-02.md) |

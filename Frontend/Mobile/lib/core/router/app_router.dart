@@ -12,6 +12,7 @@ import 'package:sgfidm_mobile/data/repositories/cash_repository.dart';
 import 'package:sgfidm_mobile/data/repositories/dashboard_repository.dart';
 import 'package:sgfidm_mobile/data/repositories/finance_repository.dart';
 import 'package:sgfidm_mobile/data/repositories/products_repository.dart';
+import 'package:sgfidm_mobile/data/repositories/reports_repository.dart';
 import 'package:sgfidm_mobile/data/repositories/sales_repository.dart';
 import 'package:sgfidm_mobile/domain/entities/catalog.dart';
 import 'package:sgfidm_mobile/domain/entities/operations.dart' as ops;
@@ -35,6 +36,7 @@ import 'package:sgfidm_mobile/presentation/viewmodels/cash_viewmodel.dart';
 import 'package:sgfidm_mobile/presentation/viewmodels/dashboard_viewmodel.dart';
 import 'package:sgfidm_mobile/presentation/viewmodels/finance_viewmodel.dart';
 import 'package:sgfidm_mobile/presentation/viewmodels/products_viewmodel.dart';
+import 'package:sgfidm_mobile/presentation/viewmodels/reports_viewmodel.dart';
 import 'package:sgfidm_mobile/presentation/viewmodels/pos_viewmodel.dart';
 import 'package:sgfidm_mobile/presentation/viewmodels/session_viewmodel.dart';
 import 'package:sgfidm_mobile/presentation/widgets/molecules/sf_empty_state.dart';
@@ -116,6 +118,9 @@ final salesRepositoryProvider = Provider<SalesRepository>(
 );
 final financeRepositoryProvider = Provider<FinanceRepository>(
   (ref) => HttpFinanceRepository(apiClient: ref.watch(shellApiProvider)),
+);
+final reportsRepositoryProvider = Provider<ReportsRepository>(
+  (ref) => HttpReportsRepository(apiClient: ref.watch(shellApiProvider)),
 );
 
 /// Progreso real de INICIO-02 desde los repositorios. El paso 3 se marca
@@ -1032,6 +1037,165 @@ class _RegisterExpenseRouteState extends ConsumerState<_RegisterExpenseRoute> {
   }
 }
 
+final reportsViewModelProvider = Provider<ReportsViewModel>(
+  (ref) => ReportsViewModel(
+    ref.watch(reportsRepositoryProvider),
+    ref.watch(sessionViewModelProvider(ref.watch(shellAuthProvider))),
+  ),
+);
+
+class _ReportsRoute extends ConsumerStatefulWidget {
+  const _ReportsRoute();
+
+  @override
+  ConsumerState<_ReportsRoute> createState() => _ReportsRouteState();
+}
+
+class _ReportsRouteState extends ConsumerState<_ReportsRoute> {
+  late Future<void> _ready;
+  List<domain.ReportDefinition> _definitions =
+      const <domain.ReportDefinition>[];
+  bool _canExport = false;
+  String _currency = 'MXN';
+  String? _userCode;
+  String? _branch;
+  String? _error;
+  String? _notice;
+
+  @override
+  void initState() {
+    super.initState();
+    _ready = _load();
+  }
+
+  String get _period {
+    final now = DateTime.now();
+    return '${now.year}-${now.month.toString().padLeft(2, '0')}';
+  }
+
+  Future<void> _load() async {
+    final auth = ref.read(shellAuthProvider);
+    final session = ref.read(sessionViewModelProvider(auth));
+    await session.load();
+    _userCode = (await auth.getCurrentUser())?.code;
+    _branch = session.activeBranch;
+    _canExport = session.canExport;
+    try {
+      _currency =
+          (await ref.read(shellBusinessProvider).getBusiness()).currency;
+    } catch (_) {
+      // Se conserva la moneda por defecto del MVP Solo.
+    }
+    final vm = ref.read(reportsViewModelProvider);
+    await vm.loadDefinitions();
+    _definitions = vm.definitions;
+  }
+
+  void _onTap(int index) {
+    final def = _definitions[index];
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(def.title),
+        content: Text(def.description),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: const Text('Cerrar'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _onExport(int index) async {
+    final def = _definitions[index];
+    var format = domain.ExportFormat.csv;
+    final picked = await showDialog<domain.ExportFormat>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text('Exportar ${def.title}'),
+        content: DropdownButtonFormField<domain.ExportFormat>(
+          initialValue: domain.ExportFormat.csv,
+          decoration: const InputDecoration(labelText: 'Formato'),
+          items: const [
+            DropdownMenuItem(
+              value: domain.ExportFormat.csv,
+              child: Text('CSV'),
+            ),
+            DropdownMenuItem(
+              value: domain.ExportFormat.xlsx,
+              child: Text('XLSX'),
+            ),
+          ],
+          onChanged: (value) => format = value ?? domain.ExportFormat.csv,
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: const Text('Cancelar'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(format),
+            child: const Text('Exportar'),
+          ),
+        ],
+      ),
+    );
+    if (picked == null || !mounted) return;
+    try {
+      final record = await ref.read(reportsViewModelProvider).requestExport(
+            reportCode: def.code,
+            format: picked,
+            period: _period,
+            currency: _currency,
+            branches: _branch == null ? const <String>[] : <String>[_branch!],
+            requestedBy: _userCode,
+          );
+      if (mounted) {
+        setState(() {
+          _error = null;
+          _notice = 'Exportación creada: ${record.code}';
+        });
+      }
+    } on ReportException catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    } catch (_) {
+      if (mounted) {
+        setState(
+          () => _error = 'No se pudo exportar el reporte. Inténtalo de nuevo.',
+        );
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<void>(
+      future: _ready,
+      builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          return _RouteError(
+            title: 'Reportes',
+            onRetry: () => setState(() => _ready = _load()),
+          );
+        }
+        if (snapshot.connectionState != ConnectionState.done) {
+          return const _RouteLoading(title: 'Reportes');
+        }
+        return ReportsPage(
+          reports: _definitions.map((d) => d.title).toList(),
+          canExport: _canExport,
+          onReportTap: _onTap,
+          onExportTap: _canExport ? _onExport : null,
+          errorMessage: _error,
+          noticeMessage: _notice,
+        );
+      },
+    );
+  }
+}
+
 class _RouteLoading extends StatelessWidget {
   const _RouteLoading({required this.title});
 
@@ -1296,7 +1460,7 @@ GoRouter createAppRouter({String initialLocation = loginPath}) {
           ),
           GoRoute(
             path: '/reports',
-            builder: (context, state) => const ReportsPage(),
+            builder: (context, state) => const _ReportsRoute(),
           ),
           GoRoute(
             path: '/dashboard/settings',

@@ -8,9 +8,11 @@ import 'package:go_router/go_router.dart';
 import 'package:sgfidm_mobile/core/router/app_router.dart';
 import 'package:sgfidm_mobile/data/remote/api_client.dart';
 import 'package:sgfidm_mobile/data/repositories/auth_repository.dart';
+import 'package:sgfidm_mobile/data/repositories/business_repository.dart';
 import 'package:sgfidm_mobile/data/repositories/dashboard_repository.dart';
 import 'package:sgfidm_mobile/data/repositories/notifications_repository.dart';
 import 'package:sgfidm_mobile/data/repositories/products_repository.dart';
+import 'package:sgfidm_mobile/data/repositories/reports_repository.dart';
 import 'package:sgfidm_mobile/domain/entities/catalog.dart' as catalog;
 import 'package:sgfidm_mobile/domain/entities/engagement.dart' as domain;
 import 'package:sgfidm_mobile/domain/entities/identity.dart';
@@ -22,6 +24,7 @@ import 'package:sgfidm_mobile/presentation/pages/reports/reports_page.dart';
 import 'package:sgfidm_mobile/presentation/shell/app_shell.dart';
 import 'package:sgfidm_mobile/presentation/viewmodels/dashboard_viewmodel.dart';
 import 'package:sgfidm_mobile/presentation/viewmodels/products_viewmodel.dart';
+import 'package:sgfidm_mobile/presentation/viewmodels/reports_viewmodel.dart';
 import 'package:sgfidm_mobile/presentation/viewmodels/session_viewmodel.dart';
 
 class _FakeAuth implements AuthRepository {
@@ -179,6 +182,77 @@ class _FakeProducts implements ProductsRepository {
       throw UnimplementedError();
 }
 
+class _FakeReports implements ReportsRepository {
+  @override
+  Future<List<domain.ReportDefinition>> listReportDefinitions() async =>
+      const <domain.ReportDefinition>[];
+
+  @override
+  Future<domain.ReportDefinition?> getReportDefinition(
+          domain.ReportKey code) =>
+      throw UnimplementedError();
+
+  @override
+  Future<List<domain.ExportRecord>> listExports({
+    domain.ReportKey? reportCode,
+    bool activeOnly = false,
+  }) =>
+      throw UnimplementedError();
+
+  @override
+  Future<domain.ExportRecord?> getExport(domain.ExportCode code) =>
+      throw UnimplementedError();
+
+  @override
+  Future<domain.ExportRecord> requestExport({
+    required domain.ExportRequest request,
+    required bool hasExportPermission,
+    String? requestedBy,
+  }) =>
+      throw UnimplementedError();
+
+  @override
+  Future<domain.ExportRecord> discardExport(domain.ExportCode code) =>
+      throw UnimplementedError();
+
+  @override
+  domain.ReportContextHeader buildContextHeader({
+    required String period,
+    required List<String> branches,
+    required String userCode,
+    required String currency,
+    List<domain.ReportFilterEntry> filters =
+        const <domain.ReportFilterEntry>[],
+  }) =>
+      domain.ReportContextHeader(
+        period: period,
+        branches: branches,
+        filters: filters,
+        generatedAt: '',
+        userCode: userCode,
+        currency: currency,
+      );
+}
+
+class _FakeBusiness extends HttpBusinessRepository {
+  _FakeBusiness() : super(apiClient: ApiClient());
+
+  @override
+  Future<catalog.Business> getBusiness() async => const catalog.Business(
+        code: 'BIZ-001',
+        name: 'Negocio',
+        currency: 'MXN',
+        currencyLocked: false,
+        flags: catalog.BusinessModeFlags(
+          sucursalesMultiples: false,
+          empleadosRegistrados: false,
+        ),
+        state: catalog.BusinessState.operational,
+        implicitBranchCode: 'SUC-001',
+        createdAt: '2026-12-07T09:00:00.000Z',
+      );
+}
+
 Future<DashboardViewModel> _fakeDashboard(Ref ref) async {
   final vm = DashboardViewModel(_FakeDashboard(), SessionViewModel(_FakeAuth()));
   await vm.load(range: ref.watch(dashboardRangeProvider));
@@ -187,6 +261,7 @@ Future<DashboardViewModel> _fakeDashboard(Ref ref) async {
 
 Widget _host(GoRouter router) => ProviderScope(
       overrides: [
+        shellAuthProvider.overrideWithValue(_FakeAuth()),
         shellContextProvider.overrideWith(
           (ref) => Future.value(
             const ShellContext(
@@ -204,6 +279,10 @@ Widget _host(GoRouter router) => ProviderScope(
         dashboardDataProvider.overrideWith(_fakeDashboard),
         productsViewModelProvider.overrideWithValue(
           ProductsViewModel(_FakeProducts(), SessionViewModel(_FakeAuth())),
+        ),
+        shellBusinessProvider.overrideWithValue(_FakeBusiness()),
+        reportsViewModelProvider.overrideWithValue(
+          ReportsViewModel(_FakeReports(), SessionViewModel(_FakeAuth())),
         ),
       ],
       child: MaterialApp.router(routerConfig: router),

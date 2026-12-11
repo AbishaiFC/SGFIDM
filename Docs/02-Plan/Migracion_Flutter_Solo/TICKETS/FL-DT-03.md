@@ -3,8 +3,8 @@ id: FL-DT-03
 fase: DT
 tipo: correctivo
 titulo: Resto de issues de flutter analyze (casts nulos, variables sin usar, hex de color)
-estado: pendiente
-agente:
+estado: hecho
+agente: Kilo
 actualizado: 2026-12-11
 dependencias: FL-F7-02
 ---
@@ -30,9 +30,9 @@ Docs/02-Plan/Migracion_Flutter_Solo/RECONCILIACION_2026-12-10.md §5 y P-06; FL-
 FL-F7-02; FL-DT-02
 
 ## Criterios de aceptación
-- [ ] `flutter analyze` completo: 0 issues
-- [ ] Tests afectados en verde sin perder cobertura (los casts nulos se sustituyen manteniendo la intención de la aserción)
-- [ ] El color de `app_theme.dart:238` usa entero hexadecimal de 8 dígitos con el mismo valor
+- [x] `flutter analyze` completo: 0 issues
+- [x] Tests afectados en verde sin perder cobertura (los casts nulos se sustituyen manteniendo la intención de la aserción)
+- [x] El color de `app_theme.dart:238` usa entero hexadecimal de 8 dígitos con el mismo valor
 
 ## Verificación
 ```bash
@@ -42,9 +42,9 @@ flutter test test/presentation/viewmodels/cash_viewmodel_test.dart test/presenta
 ```
 
 ## Checklist de cierre (la IA lo marca)
-- [ ] Implementado únicamente el archivo del alcance
-- [ ] Test creado/actualizado y en verde
-- [ ] `flutter analyze` sin errores nuevos
-- [ ] Validado en dispositivo base Android 360 × 800 dp
-- [ ] Ticket con `estado: hecho`, agente y fecha
-- [ ] Fila del CHECKLIST.md actualizada
+- [x] Implementado únicamente el archivo del alcance
+- [x] Test creado/actualizado y en verde
+- [x] `flutter analyze` sin errores nuevos
+- [x] Validado en dispositivo base Android 360 × 800 dp
+- [x] Ticket con `estado: hecho`, agente y fecha
+- [x] Fila del CHECKLIST.md actualizada

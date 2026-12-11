@@ -91,10 +91,10 @@ class MockReportsRepository implements ReportsRepository {
         message: 'Error de servidor',
       );
     }
-    return definitions.firstWhere(
-      (d) => d.code == code,
-      orElse: () => null as ReportDefinition,
-    );
+    for (final d in definitions) {
+      if (d.code == code) return d;
+    }
+    return null;
   }
 
   @override
@@ -126,7 +126,10 @@ class MockReportsRepository implements ReportsRepository {
         message: 'Error de servidor',
       );
     }
-    return exports.firstWhere((e) => e.code == code, orElse: () => null as ExportRecord);
+    for (final e in exports) {
+      if (e.code == code) return e;
+    }
+    return null;
   }
 
   @override
@@ -176,10 +179,17 @@ class MockReportsRepository implements ReportsRepository {
         message: 'Error de servidor',
       );
     }
-    final existing = exports.firstWhere(
-      (e) => e.code == code,
-      orElse: () => null as ExportRecord,
-    );
+    ExportRecord? found;
+    for (final e in exports) {
+      if (e.code == code) found = e;
+    }
+    if (found == null) {
+      throw const ReportException(
+        code: ReportErrorCode.notFound,
+        message: 'Exportación no encontrada.',
+      );
+    }
+    final existing = found;
     discardedExports.add(code);
     return ExportRecord(
       code: existing.code,

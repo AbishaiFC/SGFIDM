@@ -25,6 +25,9 @@ void main() {
       );
 
       expect(find.byIcon(Icons.add), findsOneWidget);
+
+      await tester.tap(find.byIcon(Icons.add));
+      expect(pressed, isTrue);
     });
 
     testWidgets('variante secondary usa contenedor secundario', (WidgetTester tester) async {
@@ -168,11 +171,11 @@ void main() {
     });
 
     testWidgets('sin onPressed está desactivado', (WidgetTester tester) async {
-      bool pressed = false;
+      final bool pressed = false;
       await tester.pumpWidget(
         _wrap(
-          SfIconButton(
-            icon: const Icon(Icons.add),
+          const SfIconButton(
+            icon: Icon(Icons.add),
           ),
         ),
       );

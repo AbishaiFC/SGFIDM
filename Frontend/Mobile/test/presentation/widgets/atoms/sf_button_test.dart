@@ -25,6 +25,9 @@ void main() {
       );
 
       expect(find.text('Primary'), findsOneWidget);
+
+      await tester.tap(find.text('Primary'));
+      expect(pressed, isTrue);
     });
 
     testWidgets('variante secondary usa contenedor secundario', (WidgetTester tester) async {
@@ -166,11 +169,11 @@ void main() {
     });
 
     testWidgets('sin onPressed está desactivado', (WidgetTester tester) async {
-      bool pressed = false;
+      final bool pressed = false;
       await tester.pumpWidget(
         _wrap(
-          SfButton(
-            child: const Text('Sin acción'),
+          const SfButton(
+            child: Text('Sin acción'),
           ),
         ),
       );

@@ -98,7 +98,10 @@ class MockCashRepository implements CashRepository {
         message: 'Error de servidor',
       );
     }
-    return sessions.firstWhere((s) => s.code == code, orElse: () => null as CashSession);
+    for (final s in sessions) {
+      if (s.code == code) return s;
+    }
+    return null;
   }
 
   @override
@@ -109,7 +112,10 @@ class MockCashRepository implements CashRepository {
         message: 'Error de servidor',
       );
     }
-    return openSessions.firstWhere((s) => s.employeeCode == employeeCode, orElse: () => null as CashSession);
+    for (final s in openSessions) {
+      if (s.employeeCode == employeeCode) return s;
+    }
+    return null;
   }
 
   @override
@@ -388,6 +394,8 @@ void main() {
       );
 
       expect(repo.openedSessions, hasLength(1));
+      expect(session.code, repo.openedSessions.first.code);
+      expect(session.initialFund, 100);
       expect(svm.hasOpenSession, isTrue);
       expect(svm.sesionAbierta?.code, repo.openedSessions.first.code);
       expect(svm.sesionAbierta?.branchCode, 'SUC-001');
@@ -430,6 +438,9 @@ void main() {
       );
 
       expect(repo.addedMovements, hasLength(1));
+      expect(movement.type, CashMovementType.entradaManual);
+      expect(movement.amount, 50);
+      expect(movement.reason, 'Depósito inicial');
       expect(svm.movements, hasLength(1));
       expect(svm.movements.first.amount, 50);
     });
@@ -561,6 +572,7 @@ void main() {
 
       final session = await svm.recoverOrphan('CS-001');
 
+      expect(session.code, 'CS-001');
       expect(repo.recoveredSessions, equals(<CashSessionCode>['CS-001']));
       expect(svm.hasOpenSession, isTrue);
     });
@@ -597,7 +609,7 @@ void main() {
 
       expect(svm.isSessionOpen(null), isFalse);
       expect(
-        svm.isSessionOpen(CashSession(
+        svm.isSessionOpen(const CashSession(
           code: 'CS-002',
           employeeCode: 'EMP-001',
           branchCode: 'SUC-001',

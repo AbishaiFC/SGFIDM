@@ -108,7 +108,10 @@ class MockFinanceRepository implements FinanceRepository {
         message: 'Error de servidor',
       );
     }
-    return incomes.firstWhere((i) => i.code == code, orElse: () => null as Income);
+    for (final i in incomes) {
+      if (i.code == code) return i;
+    }
+    return null;
   }
 
   @override
@@ -149,16 +152,17 @@ class MockFinanceRepository implements FinanceRepository {
         message: 'Error de servidor',
       );
     }
-    final existing = incomes.firstWhere(
-      (i) => i.code == code,
-      orElse: () => null as Income,
-    );
-    if (existing == null) {
+    Income? found;
+    for (final i in incomes) {
+      if (i.code == code) found = i;
+    }
+    if (found == null) {
       throw const FinanceException(
         code: FinanceErrorCode.notFound,
         message: 'Ingreso no encontrado.',
       );
     }
+    final existing = found;
     if (existing.annulledAt != null) {
       throw const FinanceException(
         code: FinanceErrorCode.alreadyAnnulled,
@@ -213,7 +217,10 @@ class MockFinanceRepository implements FinanceRepository {
         message: 'Error de servidor',
       );
     }
-    return expenses.firstWhere((e) => e.code == code, orElse: () => null as Expense);
+    for (final e in expenses) {
+      if (e.code == code) return e;
+    }
+    return null;
   }
 
   @override
@@ -255,16 +262,17 @@ class MockFinanceRepository implements FinanceRepository {
         message: 'Error de servidor',
       );
     }
-    final existing = expenses.firstWhere(
-      (e) => e.code == code,
-      orElse: () => null as Expense,
-    );
-    if (existing == null) {
+    Expense? found;
+    for (final e in expenses) {
+      if (e.code == code) found = e;
+    }
+    if (found == null) {
       throw const FinanceException(
         code: FinanceErrorCode.notFound,
         message: 'Gasto no encontrado.',
       );
     }
+    final existing = found;
     if (existing.annulledAt != null) {
       throw const FinanceException(
         code: FinanceErrorCode.alreadyAnnulled,
@@ -316,7 +324,10 @@ class MockFinanceRepository implements FinanceRepository {
         message: 'Error de servidor',
       );
     }
-    return categories.firstWhere((c) => c.code == code, orElse: () => null as FinanceCategory);
+    for (final c in categories) {
+      if (c.code == code) return c;
+    }
+    return null;
   }
 
   @override
@@ -356,16 +367,17 @@ class MockFinanceRepository implements FinanceRepository {
         message: 'Error de servidor',
       );
     }
-    final existing = categories.firstWhere(
-      (c) => c.code == code,
-      orElse: () => null as FinanceCategory,
-    );
-    if (existing == null) {
+    FinanceCategory? found;
+    for (final c in categories) {
+      if (c.code == code) found = c;
+    }
+    if (found == null) {
       throw const FinanceException(
         code: FinanceErrorCode.notFound,
         message: 'Categoría no encontrada.',
       );
     }
+    final existing = found;
     if (existing.implicit) {
       throw const FinanceException(
         code: FinanceErrorCode.implicitCategoryNotEditable,
@@ -389,7 +401,7 @@ class MockFinanceRepository implements FinanceRepository {
       );
     }
     return summary ??
-        FinanceSummaryResult(
+        const FinanceSummaryResult(
           commercialIncome: 0,
           cogs: 0,
           grossProfit: 0,
@@ -733,7 +745,7 @@ void main() {
 
     test('getSummary separa ingreso comercial de flujo de efectivo (T9)', () async {
       final repo = MockFinanceRepository(
-        summary: FinanceSummaryResult(
+        summary: const FinanceSummaryResult(
           commercialIncome: 1000,
           cogs: 400,
           grossProfit: 600,

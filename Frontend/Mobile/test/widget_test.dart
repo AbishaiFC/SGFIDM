@@ -1,5 +1,9 @@
 // Arnés de tests visuales del MVP SGFIDM.
 // Ticket FL-F0-02 · dispositivo base: Android, 360 × 800 dp (Material 3).
+// FL-DT-05: goldens separados por plataforma (el rasterizado de texto difiere
+// entre Windows y la CI Ubuntu).
+
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -21,9 +25,12 @@ Future<void> pumpOnAndroidPhone(WidgetTester tester, Widget widget) async {
 }
 
 /// Comparación golden reutilizable por las vistas del MVP.
-/// Los goldens se generan con: `flutter test --update-goldens <test>`
+/// Windows: `flutter test --update-goldens test/golden/golden_bundle_test.dart`.
+/// Linux (CI): job `Regenerar goldens Linux`, artefacto `goldens-linux`.
+/// La comparación pixel a pixel permanece activa en ambos sistemas.
 Future<void> expectGolden(WidgetTester tester, Finder finder, String name) async {
-  await expectLater(finder, matchesGoldenFile('goldens/$name.png'));
+  final golden = Platform.isLinux ? 'goldens/linux/$name.png' : 'goldens/$name.png';
+  await expectLater(finder, matchesGoldenFile(golden));
 }
 
 void main() {

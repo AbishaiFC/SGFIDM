@@ -136,6 +136,7 @@ RUN v5.1.1
 
 - `test/widget_test.dart` define `pumpOnAndroidPhone()` y `expectGolden()` (con `matchesGoldenFile`).
 - FL-F7-02 incorporó **17 imágenes golden** en `test/golden/goldens/` (14 pantallas MVP + 3 soportes) a 360 × 800 dp.
+- Tras FL-DT-05, la CI (Ubuntu) compara contra `test/golden/goldens/linux/` y Windows contra `test/golden/goldens/`: `expectGolden` elige la ruta con `Platform.isLinux`, de modo que la comparación pixel a pixel sigue activa en ambos sistemas (el rasterizado de texto difiere entre SO).
 - `test/golden/golden_bundle_test.dart` compara el bundle completo; la regresión visual pasa en la ejecución actual.
 
 ---

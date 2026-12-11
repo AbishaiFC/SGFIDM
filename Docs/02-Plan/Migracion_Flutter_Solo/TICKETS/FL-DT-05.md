@@ -3,7 +3,7 @@ id: FL-DT-05
 fase: DT
 tipo: correctivo
 titulo: Goldens por plataforma para CI verde en Ubuntu sin perder regresión visual
-estado: en_curso
+estado: hecho
 agente: OpenCode
 actualizado: 2026-12-11
 dependencias: FL-F7-02, FL-F7-03
@@ -29,10 +29,10 @@ El run de `flutter-solo.yml` sobre `13d2c19` falló: `Analyze` en verde, pero 17
 Run fallido: https://github.com/AbishaiFC/SGFIDM/actions/runs/48760421744 (`866 tests passed, 17 failed`).
 
 ## Criterios de aceptación
-- [ ] `flutter analyze`: 0 issues
-- [ ] Local (Windows): `flutter test --coverage` 883/883 con los goldens existentes
-- [ ] CI (Ubuntu): Analyze, Test y Build APK en verde con los goldens Linux
-- [ ] La comparación de imágenes sigue activa en ambos sistemas (sin tolerancias ni omisiones)
+- [x] `flutter analyze`: 0 issues
+- [x] Local (Windows): `flutter test --coverage` 883/883 con los goldens existentes
+- [x] CI (Ubuntu): Analyze, Test y Build APK en verde con los goldens Linux
+- [x] La comparación de imágenes sigue activa en ambos sistemas (sin tolerancias ni omisiones)
 
 ## Verificación
 ```bash
@@ -43,8 +43,8 @@ flutter build apk --release
 ```
 
 ## Checklist de cierre (la IA lo marca)
-- [ ] Goldens Linux generados en Ubuntu y commitados
-- [ ] `expectGolden` selecciona la ruta según la plataforma
-- [ ] Suite local y CI en verde
-- [ ] Ticket con `estado: hecho`, agente y fecha
-- [ ] Fila del CHECKLIST.md actualizada
+- [x] Goldens Linux generados en Ubuntu y commitados (17 PNG en `test/golden/goldens/linux/`)
+- [x] `expectGolden` selecciona la ruta según la plataforma
+- [x] Suite local y CI en verde
+- [x] Ticket con `estado: hecho`, agente y fecha
+- [x] Fila del CHECKLIST.md actualizada

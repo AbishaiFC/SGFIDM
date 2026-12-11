@@ -9,10 +9,25 @@ class CloseCashPage extends StatefulWidget {
     super.key,
     this.expectedAmount = '0.00',
     this.onClose,
+    this.errorMessage,
+    this.summaryExpected,
+    this.summaryCounted,
+    this.summaryDifference,
+    this.summaryReason,
+    this.onDone,
   });
 
   final String expectedAmount;
   final Future<void> Function(String counted, String reason)? onClose;
+  final String? errorMessage;
+
+  /// Resumen inmutable del cierre ya realizado; si se informan estos
+  /// campos la página muestra el resumen en lugar del formulario.
+  final String? summaryExpected;
+  final String? summaryCounted;
+  final String? summaryDifference;
+  final String? summaryReason;
+  final VoidCallback? onDone;
 
   @override
   State<CloseCashPage> createState() => _CloseCashPageState();
@@ -44,6 +59,36 @@ class _CloseCashPageState extends State<CloseCashPage> {
 
   @override
   Widget build(BuildContext context) {
+    if (widget.summaryExpected != null) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Resumen de cierre')),
+        body: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text('Monto esperado: ${widget.summaryExpected}'),
+                const SizedBox(height: 8),
+                Text('Monto contado: ${widget.summaryCounted ?? ''}'),
+                const SizedBox(height: 8),
+                Text('Diferencia: ${widget.summaryDifference ?? ''}'),
+                if (widget.summaryReason != null &&
+                    widget.summaryReason!.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  Text('Motivo: ${widget.summaryReason}'),
+                ],
+                const SizedBox(height: 24),
+                ElevatedButton(
+                  onPressed: widget.onDone,
+                  child: const Text('Volver a caja'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
     return Scaffold(
       appBar: AppBar(title: const Text('Cerrar caja')),
       body: SafeArea(
@@ -53,6 +98,13 @@ class _CloseCashPageState extends State<CloseCashPage> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text('Monto esperado: ${widget.expectedAmount}'),
+              if (widget.errorMessage != null) ...[
+                const SizedBox(height: 12),
+                Text(
+                  widget.errorMessage!,
+                  style: const TextStyle(color: Colors.red),
+                ),
+              ],
               const SizedBox(height: 16),
               SfTextField(
                 controller: _countedController,

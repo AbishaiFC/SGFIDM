@@ -791,6 +791,113 @@ class _OpenCashRouteState extends ConsumerState<_OpenCashRoute> {
   }
 }
 
+class _CloseCashRoute extends ConsumerStatefulWidget {
+  const _CloseCashRoute();
+
+  @override
+  ConsumerState<_CloseCashRoute> createState() => _CloseCashRouteState();
+}
+
+class _CloseCashRouteState extends ConsumerState<_CloseCashRoute> {
+  late Future<void> _ready;
+  num _expected = 0;
+  String? _error;
+  String? _summaryExpected;
+  String? _summaryCounted;
+  String? _summaryDifference;
+  String? _summaryReason;
+
+  @override
+  void initState() {
+    super.initState();
+    _ready = _load();
+  }
+
+  Future<void> _load() async {
+    final auth = ref.read(shellAuthProvider);
+    final session = ref.read(sessionViewModelProvider(auth));
+    await session.load();
+    final user = await auth.getCurrentUser();
+    if (user == null) return;
+    final vm = ref.read(cashViewModelProvider);
+    final open = await vm.getOpenSession(user.code);
+    if (open != null) {
+      _expected = await vm.computeExpectedCash(open.code);
+    }
+  }
+
+  Future<void> _close(String countedRaw, String reasonRaw) async {
+    final counted = num.tryParse(countedRaw.replaceAll(',', ''));
+    if (counted == null || counted < 0) {
+      setState(
+        () => _error =
+            'Ingresa un monto contado válido mayor o igual a cero.',
+      );
+      return;
+    }
+    final difference = counted - _expected;
+    final reason = reasonRaw.trim();
+    if (difference != 0 && reason.isEmpty) {
+      setState(() => _error = 'La diferencia requiere un motivo.');
+      return;
+    }
+    try {
+      final result = await ref.read(cashViewModelProvider).closeSession(
+            countedCash: counted,
+            differenceReason: reason.isEmpty ? null : reason,
+          );
+      if (!mounted) return;
+      setState(() {
+        _error = null;
+        _summaryExpected = result.expectedCash.toStringAsFixed(2);
+        _summaryCounted = result.countedCash.toStringAsFixed(2);
+        _summaryDifference = result.difference.toStringAsFixed(2);
+        _summaryReason = result.differenceReason;
+      });
+    } on CashException catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    } catch (_) {
+      if (mounted) {
+        setState(
+          () => _error = 'No se pudo cerrar la caja. Inténtalo de nuevo.',
+        );
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<void>(
+      future: _ready,
+      builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          return _RouteError(
+            title: 'Cerrar caja',
+            onRetry: () => setState(() => _ready = _load()),
+          );
+        }
+        if (snapshot.connectionState != ConnectionState.done) {
+          return const _RouteLoading(title: 'Cerrar caja');
+        }
+        if (_summaryExpected != null) {
+          return CloseCashPage(
+            summaryExpected: _summaryExpected,
+            summaryCounted: _summaryCounted,
+            summaryDifference: _summaryDifference,
+            summaryReason: _summaryReason,
+            onDone: () => _go(context, '/cash'),
+          );
+        }
+        return CloseCashPage(
+          expectedAmount: _expected.toStringAsFixed(2),
+          errorMessage: _error,
+          onClose: _close,
+        );
+      },
+    );
+  }
+}
+
 class _RouteLoading extends StatelessWidget {
   const _RouteLoading({required this.title});
 
@@ -1047,9 +1154,7 @@ GoRouter createAppRouter({String initialLocation = loginPath}) {
           ),
           GoRoute(
             path: '/cash/close',
-            builder: (context, state) => CloseCashPage(
-              onClose: (_, _) async => _go(context, '/cash'),
-            ),
+            builder: (context, state) => const _CloseCashRoute(),
           ),
           GoRoute(
             path: '/finance/gastos/registrar',

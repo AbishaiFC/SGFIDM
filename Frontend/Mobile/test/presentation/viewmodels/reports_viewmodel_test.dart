@@ -148,7 +148,7 @@ class MockReportsRepository implements ReportsRepository {
       );
     }
     if (request.exceedsMaxRows) {
-      throw ReportException(
+      throw const ReportException(
         code: ReportErrorCode.exportLimitExceeded,
         message: 'Límite de filas excedido.',
       );
@@ -180,12 +180,6 @@ class MockReportsRepository implements ReportsRepository {
       (e) => e.code == code,
       orElse: () => null as ExportRecord,
     );
-    if (existing == null) {
-      throw const ReportException(
-        code: ReportErrorCode.notFound,
-        message: 'Exportación no encontrada.',
-      );
-    }
     discardedExports.add(code);
     return ExportRecord(
       code: existing.code,
@@ -296,7 +290,7 @@ Future<SessionViewModel> _buildSession({
       permissions: canExport
           ? <PermissionKey>[PermissionKeys.reportExport]
           : <PermissionKey>[],
-      scope: RoleScope(
+      scope: const RoleScope(
         branches: ScopeBranches.active,
         sales: SalesScope.consolidated,
         showCosts: true,
@@ -365,7 +359,7 @@ void main() {
         branches: <String>['SUC-001'],
         currency: 'MXN',
         filters: <ReportFilterEntry>[
-          ReportFilterEntry(key: 'sucursal', label: 'Sucursal', value: 'SUC-001'),
+          const ReportFilterEntry(key: 'sucursal', label: 'Sucursal', value: 'SUC-001'),
         ],
       );
 
@@ -487,16 +481,41 @@ void main() {
       final repo = MockReportsRepository();
       final svm = ReportsViewModel(repo, await _buildSession(activeBranch: 'SUC-001'));
 
-      expect(
-        () => svm.requestExport(
+      await expectLater(
+        svm.requestExport(
           reportCode: ReportKey.rep02,
           format: ExportFormat.csv,
           period: 'mes',
           currency: 'MXN',
-          rowCount: 60000,
+          rowCount: 50001,
         ),
-        throwsA(isA<ReportException>()),
+        throwsA(
+          isA<ReportException>().having(
+            (e) => e.code,
+            'code',
+            ReportErrorCode.exportLimitExceeded,
+          ),
+        ),
       );
+      expect(repo.requestedExports, isEmpty,
+          reason: 'la policy rechaza antes de pedir la exportación');
+    });
+
+    test('requestExport acepta exactamente 50,000 filas', () async {
+      final repo = MockReportsRepository();
+      final svm = ReportsViewModel(repo, await _buildSession(activeBranch: 'SUC-001'));
+
+      final record = await svm.requestExport(
+        reportCode: ReportKey.rep02,
+        format: ExportFormat.csv,
+        period: 'mes',
+        currency: 'MXN',
+        rowCount: 50000,
+        requestedBy: 'EMP-001',
+      );
+
+      expect(record.rowCount, 50000);
+      expect(repo.requestedExports, hasLength(1));
     });
 
     test('discardExport marca exportación como descartada', () async {

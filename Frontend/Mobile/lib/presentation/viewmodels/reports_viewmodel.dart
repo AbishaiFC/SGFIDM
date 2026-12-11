@@ -4,13 +4,16 @@
 import 'package:sgfidm_mobile/data/repositories/reports_repository.dart';
 import 'package:sgfidm_mobile/domain/entities/engagement.dart';
 import 'package:sgfidm_mobile/domain/entities/identity.dart';
+import 'package:sgfidm_mobile/domain/usecases/export_policy.dart';
 import 'package:sgfidm_mobile/presentation/viewmodels/session_viewmodel.dart';
 
 class ReportsViewModel {
-  ReportsViewModel(this._reportsRepository, this._session);
+  ReportsViewModel(this._reportsRepository, this._session,
+      {this._exportPolicy = const ExportPolicy()});
 
   final ReportsRepository _reportsRepository;
   final SessionViewModel _session;
+  final ExportPolicy _exportPolicy;
 
   List<ReportDefinition> _definitions = const [];
   List<ExportRecord> _exports = const [];
@@ -116,6 +119,13 @@ class ReportsViewModel {
         code: ReportErrorCode.exportPermissionRequired,
         message:
             'Se requiere el permiso report.export para exportar datos.',
+      );
+    }
+    if (_exportPolicy.exceedsLimit(rowCount)) {
+      throw ReportException(
+        code: ReportErrorCode.exportLimitExceeded,
+        message: 'La exportación supera el límite de '
+            '${_exportPolicy.maxRows()} filas (solicitadas: $rowCount).',
       );
     }
 
